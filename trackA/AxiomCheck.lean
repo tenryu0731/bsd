@@ -82,3 +82,11 @@ import BSDTrackA
 #print axioms BSDTrackA.bsdRank_ECN_106
 #check @BSDTrackA.bsdRank_ECN_122
 #print axioms BSDTrackA.bsdRank_ECN_122
+#check @BSDTrackA.Zhao.Λn_eq_sum_classes
+#print axioms BSDTrackA.Zhao.Λn_eq_sum_classes
+#check @BSDTrackA.Zhao.Ln_one_eq_sum_classes
+#print axioms BSDTrackA.Zhao.Ln_one_eq_sum_classes
+#check @BSDTrackA.Zhao.hasSum_Zc
+#print axioms BSDTrackA.Zhao.hasSum_Zc
+#check @BSDTrackA.Zhao.Zc_one_eq_Zd_one
+#print axioms BSDTrackA.Zhao.Zc_one_eq_Zd_one
