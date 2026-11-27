@@ -70,3 +70,6 @@ open BsdB
 #print axioms ECN_localPolynomial_of_three_mod_four
 #print axioms ECN_localPolynomial_of_one_mod_four
 #print axioms LFunction_ECN_eq_of
+#print axioms descP_mem
+#print axioms ECN_rank_zero_of_prime_three_mod_eight
+#print axioms mwRank_ECN_of_prime_three_mod_eight
