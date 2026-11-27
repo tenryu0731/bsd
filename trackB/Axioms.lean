@@ -11,3 +11,8 @@ open BsdB
 #print axioms two_not_congruent
 #print axioms card_points
 #print axioms card_points_zmod
+#print axioms fermat_right_triangle
+#print axioms E₃_points
+#print axioms E₃_card
+#print axioms E₃_freeRank
+#print axioms one_not_congruent

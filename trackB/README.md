@@ -8,6 +8,9 @@
 | `E₁_freeRank`, `E₁_rank` | y²=x³+x の Mordell–Weil ランクは 0 | 同上 |
 | `E₂_points`, `E₂_card`, `E₂_freeRank` | y²=x³−4x の有理点は O,(0,0),(±2,0) の4点、ランク0 | 同上 |
 | `two_not_congruent` | 面積2の有理直角三角形は存在しない（2は合同数でない） | 同上 |
+| `fermat_right_triangle` | a⁴−b⁴=c² の整数解は b=0 か c=0 のみ（フェルマーの直角三角形定理、Mathlib未収録） | `BsdB/RightTriangle.lean` |
+| `E₃_points`, `E₃_card`, `E₃_freeRank` | y²=x³−x の有理点は O,(0,0),(±1,0) の4点、ランク0 | 同上 |
+| `one_not_congruent` | 面積1の有理直角三角形は存在しない（1は合同数でない） | 同上 |
 | `card_points`, `card_points_zmod` | 位数 q≡3 (mod 4) の有限体上で y²=x³+x の点の数は q+1（a_p=0） | `BsdB/PointCount.lean` |
 
 ## 健全性チェック
