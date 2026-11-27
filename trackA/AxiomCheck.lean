@@ -96,3 +96,13 @@ import BSDTrackA
 #print axioms BSDTrackA.ZhaoW.g₂_ne_zero
 #check @BSDTrackA.ZhaoW.weierstrass_point_equation
 #print axioms BSDTrackA.ZhaoW.weierstrass_point_equation
+#check @BSDTrackA.ZhaoW.wp_mul_wp_hh
+#print axioms BSDTrackA.ZhaoW.wp_mul_wp_hh
+#check @BSDTrackA.ZhaoW.Ch_ne_zero
+#print axioms BSDTrackA.ZhaoW.Ch_ne_zero
+#check @BSDTrackA.ZhaoW.wp_one_add_I'
+#print axioms BSDTrackA.ZhaoW.wp_one_add_I'
+#check @BSDTrackA.ZhaoW.xw_one_add_I
+#print axioms BSDTrackA.ZhaoW.xw_one_add_I
+#check @BSDTrackA.ZhaoW.xw_periodic
+#print axioms BSDTrackA.ZhaoW.xw_periodic
