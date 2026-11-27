@@ -40,3 +40,5 @@ import BSDTrackA
 #print axioms BSDTrackA.ECN_analytic
 #check @BSDTrackA.bsdRank_ECN_iff
 #print axioms BSDTrackA.bsdRank_ECN_iff
+#check @BSDTrackA.bsdRank_ECN_iff_of_root_number_neg
+#print axioms BSDTrackA.bsdRank_ECN_iff_of_root_number_neg
