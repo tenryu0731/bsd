@@ -37,3 +37,9 @@ open BsdB
 #print axioms LFunction_E₃_eq_of
 #print axioms sum_sq_unique
 #print axioms LFunction_E₃_eq_of'
+#print axioms gauss_E₁
+#print axioms E₁_localPolynomial_of_prime_two
+#print axioms E₁_localPolynomial_of_prime_one_mod_four
+#print axioms isMultiplicative_LFunction
+#print axioms LFunction_prime_pow
+#print axioms LFunction_E₁_eq_of'

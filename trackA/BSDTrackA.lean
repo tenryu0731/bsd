@@ -17,3 +17,6 @@ import BSDTrackA.CM32Gauss
 import BSDTrackA.CM32Hecke
 import BSDTrackA.CM32Coeff
 import BSDTrackA.BSD32
+import BSDTrackA.CM64FE
+import BSDTrackA.CM64Coeff
+import BSDTrackA.BSD64

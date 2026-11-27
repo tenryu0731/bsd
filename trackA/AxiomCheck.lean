@@ -29,3 +29,5 @@ import BSDTrackA
 #print axioms BSDTrackA.CM32.C_prime_three
 #check @BSDTrackA.bsdRank_E₃
 #print axioms BSDTrackA.bsdRank_E₃
+#check @BSDTrackA.bsdRank_E₁
+#print axioms BSDTrackA.bsdRank_E₁

@@ -11,6 +11,11 @@ product of Mathlib's local factors at all primes) unchanged. The proof: an entir
 it for `Re s > 3/2`, `ord_{s=1} Lk = 0`, and `rank E(ℚ) = 0`. Joint work with Track B (rank 0,
 local factors, the `LFunction` coefficient interface).
 
+**Also: `BSDTrackA.bsdRank_E₁ : BSDRank BsdB.E₁`** for `y² = x³ + x` (conductor 64). Kernel
+`thA (2t) · thD (8t)` with Jacobi's self-dual theta `thD`; coefficients `χ₈ n · cfun n`, obtained
+from the level-32 lattice sum by the sign flip `(p, q) ↦ ((-1)^{q/2} p, q)`
+(`CM64FE.lean`, `CM64Coeff.lean`, `BSD64.lean`).
+
 | Theorem | Statement |
 |---|---|
 | `BSDTrackA.mordellWeil_rat` | **Mordell–Weil theorem over ℚ**: for every `W : WeierstrassCurve ℚ` with `[W.IsElliptic]`, `AddGroup.FG W.toAffine.Point`. |

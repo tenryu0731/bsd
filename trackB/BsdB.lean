@@ -10,3 +10,4 @@ import BsdB.Gauss
 import BsdB.LocalFactorOne
 import BsdB.LFunctionCoeff
 import BsdB.SumSqUnique
+import BsdB.E1Coeff
