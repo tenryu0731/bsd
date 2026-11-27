@@ -1,0 +1,21 @@
+# Track B: 非主流・具体計算ルート
+
+## 証明済み（Lean 4 + Mathlib、sorry なし、標準3公理のみ）
+
+| 定理 | 内容 | ファイル |
+|---|---|---|
+| `E₁_points`, `E₁_card` | y²=x³+x の有理点は O と (0,0) のみ（ちょうど2点） | `BsdB/RankZero.lean` |
+| `E₁_freeRank`, `E₁_rank` | y²=x³+x の Mordell–Weil ランクは 0 | 同上 |
+| `E₂_points`, `E₂_card`, `E₂_freeRank` | y²=x³−4x の有理点は O,(0,0),(±2,0) の4点、ランク0 | 同上 |
+| `two_not_congruent` | 面積2の有理直角三角形は存在しない（2は合同数でない） | 同上 |
+| `card_points`, `card_points_zmod` | 位数 q≡3 (mod 4) の有限体上で y²=x³+x の点の数は q+1（a_p=0） | `BsdB/PointCount.lean` |
+
+## 健全性チェック
+- 命題の一致: 曲線・点群・ランクはすべて Mathlib の `WeierstrassCurve` / `Affine.Point` / `AddCommGroup.freeRank` / `Module.rank` をそのまま使用。独自定義は曲線の係数指定のみ。
+- 仮定の利用: 各仮定は証明中で使用（`ringChar F ≠ 2` は楕円性、`#F % 4 = 3` は χ(−1)=−1）。
+- 結論の強さ: 点集合を「完全に」決定（包含の片側ではない）。
+- 公理: `lake env lean trackB/Axioms.lean` で `propext, Classical.choice, Quot.sound` のみ。`sorry`/`native_decide`/独自 axiom なし。
+
+## まだ示していないこと（正直な範囲）
+- BSD 本体には未到達。L(E,1)≠0 側は Mathlib の L関数が形式的ディリクレ級数のみ（解析接続なし）のため述べられない。
+- `card_points` は Mathlib の `localPolynomial`（極小モデルと還元を経由）との接続をまだしていない。
