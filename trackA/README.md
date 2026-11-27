@@ -26,10 +26,10 @@ Dirichlet's unit theorem, splitting fields, Vieta for cubics.
 - `BSDTrackA/NFArith.lean` — `v`-adic valuations on number fields, finiteness of `K(S,2)`.
 - `BSDTrackA/NFDescent.lean` — weak MW and MW over number fields (full 2-torsion).
 - `BSDTrackA/MordellWeil.lean` — MW for all elliptic curves over ℚ / number fields (splitting field).
+- `BSDTrackA/Statement.lean` — `mwRank`, `BSDRank`, `BSDConjecture` (rank part of BSD, stated with Mathlib's `WeierstrassCurve.LSeries`; **not proved**).
 - `BSDTrackA/Examples.lean` — `y² = x³ - x`, LMFDB 15.a1.
 - `AxiomCheck.lean` — `#print axioms`.
 
 ## Next
-1. Define the Mordell–Weil rank (`Module.finrank ℤ (E(ℚ) ⧸ torsion)`) and state (weak) BSD
-   with Mathlib's `WeierstrassCurve.LFunction`, making the analytic-continuation hypothesis explicit.
+1. (done: statement only) `BSDConjecture` in `Statement.lean`.
 2. Known cases toward BSD (rank 0 examples via descent bounds, Selmer bounds).
