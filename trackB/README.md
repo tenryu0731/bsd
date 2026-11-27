@@ -28,6 +28,9 @@
 | `E₃₆_rank`, `mwRank_E₃₆` | **y²=x³−36x のランクは 1**（完全2-降下。像はちょうど8類で、他の56類は符号か mod 9 で解のない2次曲線で排除） | `BsdB/Rank36.lean` |
 | `localPolynomial_eq_one_of_val`, `c₄_ne_four_mul_unit` | 付値だけで加法的還元（局所因子1）を判定する汎用補題。2 が素元のとき c₄=4·単数 となる整モデルは存在しない | `BsdB/LocalFactorBad.lean` |
 | `gauss_E₃₆`, `E₃₆_localPolynomial_of_prime_*`, `LFunction_E₃₆_eq_of'` | y²=x³−36x の全素点の局所因子（p=2,3 で 1）、点の数（(3/p) は平方剰余の相互法則で決定）、L関数の係数の接続定理 | `BsdB/E36Coeff.lean` |
+| `no_conic_mod_rat`, `sqfree_part_N`, `even_val_x_n`, `sign_contra_n` | 合同数曲線 y²=x³−n²x の降下で使う汎用部品（任意の法 m で解のない2次曲線、平方因子分解、符号） | `BsdB/ConicMod.lean`, `BsdB/CNDescent.lean` |
+| `E₂₅_rank`, `mwRank_E₂₅` | **y²=x³−25x のランクは 1**（生成器 `tools/gen_rank.py` が出力。56類を符号と mod 8 / mod 16 の2次曲線で排除） | `BsdB/Rank25.lean` |
+| `gauss_E₂₅`, `E₂₅_localPolynomial_of_prime_*`, `LFunction_E₂₅_eq_of'` | y²=x³−25x の全素点の局所因子（p=2,5 で 1）、(5/p) を相互法則で決定、L関数係数の接続定理 | `BsdB/E25Coeff.lean` |
 | `card_points`, `card_points_zmod`, `card_points_c` | 位数 q≡3 (mod 4) の有限体上で y²=x³+x の点の数は q+1（a_p=0） | `BsdB/PointCount.lean` |
 
 ## 健全性チェック

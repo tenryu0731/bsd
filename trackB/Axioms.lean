@@ -53,3 +53,14 @@ open BsdB
 #print axioms E₃₆_localPolynomial_of_prime_three_mod_four
 #print axioms E₃₆_localPolynomial_of_prime_one_mod_four
 #print axioms LFunction_E₃₆_eq_of'
+#print axioms no_conic_mod_rat
+#print axioms sqfree_part_N
+#print axioms desc25_mem
+#print axioms E₂₅_rank
+#print axioms mwRank_E₂₅
+#print axioms gauss_E₂₅
+#print axioms E₂₅_localPolynomial_of_prime_two
+#print axioms E₂₅_localPolynomial_of_prime_five
+#print axioms E₂₅_localPolynomial_of_prime_three_mod_four
+#print axioms E₂₅_localPolynomial_of_prime_one_mod_four
+#print axioms LFunction_E₂₅_eq_of'

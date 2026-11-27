@@ -12,5 +12,9 @@ import BsdB.LFunctionCoeff
 import BsdB.SumSqUnique
 import BsdB.E1Coeff
 import BsdB.Rank36
+import BsdB.ConicMod
+import BsdB.CNDescent
+import BsdB.Rank25
 import BsdB.LocalFactorBad
 import BsdB.E36Coeff
+import BsdB.E25Coeff
