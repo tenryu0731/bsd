@@ -28,3 +28,5 @@ import BsdB.TunnellBSD
 import BsdB.NewtonSlope
 import BsdB.ZhaoThree
 import BsdB.ZhaoOdd
+import BsdB.ZhaoPhi
+import BsdB.ZhaoCM
