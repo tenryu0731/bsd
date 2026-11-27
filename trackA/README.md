@@ -13,6 +13,9 @@ Goal: build toward BSD in Lean 4 + Mathlib along the established path
 | `BSDTrackA.NF.finite_sqClass` | Finiteness of `K(S,2)`: square classes of `a ∈ Kˣ` with even valuation outside a finite `S` (class group finiteness + Dirichlet unit theorem). |
 | `BSDTrackA.mordellWeil`, `finiteIndex_two` | Elementary `p`-adic version over ℚ for curves with full rational 2-torsion. |
 | `BSDTrackA.deltaPt_add`, `ker_descentHom_le` | Complete 2-descent over any field with `2 ≠ 0`, any Weierstrass equation with split 2-division polynomial: `δₑ` is a homomorphism to `Fˣ/(Fˣ)²`, and `ker (δ_{e₁}, δ_{e₂}) ⊆ 2·W(F)` (explicit halving formula). |
+| `BSDTrackA.index_two_eq` | For any finitely generated abelian group `G`: `[G : 2G] = 2^rank(G) · #G[2]`. |
+| `BSDTrackA.two_pow_rank_add_two`, `card_ker_two`, `ker_descentHom_eq` | Over a number field with full 2-torsion: `#W(K)[2] = 4`, `ker (δ_{e₁}, δ_{e₂}) = 2W(K)`, hence `2^(rank W(K) + 2) = #image(δ_{e₁}, δ_{e₂})` exactly. |
+| `BSDTrackA.rank_le_of_range_subset` | Rank upper bound: if the descent image lies in a finite set `A`, then `2^(rank+2) ≤ #A`. |
 
 Ingredients from Mathlib (2a7a1fb): Weierstrass curves and group law, base change of points,
 naive height, approximate parallelogram law, Northcott property for number fields,
@@ -26,6 +29,8 @@ Dirichlet's unit theorem, splitting fields, Vieta for cubics.
 - `BSDTrackA/NFArith.lean` — `v`-adic valuations on number fields, finiteness of `K(S,2)`.
 - `BSDTrackA/NFDescent.lean` — weak MW and MW over number fields (full 2-torsion).
 - `BSDTrackA/MordellWeil.lean` — MW for all elliptic curves over ℚ / number fields (splitting field).
+- `BSDTrackA/RankFormula.lean` — `[G:2G] = 2^rank·#G[2]`.
+- `BSDTrackA/RankDescent.lean` — rank read off from the 2-descent image.
 - `BSDTrackA/Statement.lean` — `mwRank`, `BSDRank`, `BSDConjecture` (rank part of BSD, stated with Mathlib's `WeierstrassCurve.LSeries`; **not proved**).
 - `BSDTrackA/Examples.lean` — `y² = x³ - x`, LMFDB 15.a1.
 - `AxiomCheck.lean` — `#print axioms`.

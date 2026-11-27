@@ -12,3 +12,8 @@ import BSDTrackA
 #print axioms BSDTrackA.finiteIndex_two
 #print axioms BSDTrackA.ker_descentHom_le
 #print axioms BSDTrackA.deltaPt_add
+#print axioms BSDTrackA.index_two_eq
+#print axioms BSDTrackA.card_ker_two
+#print axioms BSDTrackA.ker_descentHom_eq
+#print axioms BSDTrackA.two_pow_rank_add_two
+#print axioms BSDTrackA.rank_le_of_range_subset
