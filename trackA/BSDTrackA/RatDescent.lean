@@ -167,7 +167,9 @@ lemma finite_range_deltaPt (h : IsRoots W e e' e'') (hne' : e ≠ e') (hne'' : e
   · rw [hx, delta_self]; exact Set.mem_insert_of_mem _ (Set.mem_insert _ _)
   rw [delta_of_ne hx]
   refine Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ ?_)
-  have heq := (h.equation_iff x y).1 hxy.1
+  have heq₀ := (h.equation_iff two_ne_zero x y).1 hxy.1
+  have heq : ((2 * y + W.a₁ * x + W.a₃) / 2) ^ 2 = (x - e) * (x - e') * (x - e'') := by
+    rw [div_pow, heq₀]; field_simp; ring
   obtain ⟨d, hd, hdq⟩ := sqClass_mem_of_even S (sub_ne_zero.2 hx) (fun p hp hpS => by
     have := Fact.mk hp
     have hN := badNat_ne_zero hne' hne''
@@ -200,7 +202,7 @@ variable {e₁ e₂ e₃ : ℚ}
 theorem finiteIndex_two (h : IsRoots W e₁ e₂ e₃) (h₁₂ : e₁ ≠ e₂) (h₁₃ : e₁ ≠ e₃)
     (h₂₃ : e₂ ≠ e₃) :
     (nsmulAddMonoidHom 2 : W.toAffine.Point →+ W.toAffine.Point).range.FiniteIndex := by
-  refine finiteIndex_two_of_finite_range (descentHom W e₁ e₂ e₃ h h₁₂ h₁₃ h₂₃)
+  refine finiteIndex_two_of_finite_range (descentHom W e₁ e₂ e₃ h two_ne_zero h₁₂ h₁₃ h₂₃)
     (ker_descentHom_le h two_ne_zero h₁₂ h₁₃ h₂₃) ?_
   have f₁ := (finite_range_deltaPt h h₁₂ h₁₃).image Additive.ofMul
   have f₂ := (finite_range_deltaPt h.swap₁₂ (Ne.symm h₁₂) h₂₃).image Additive.ofMul
