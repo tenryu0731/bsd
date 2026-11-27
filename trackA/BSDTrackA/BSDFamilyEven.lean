@@ -1,6 +1,6 @@
 import BSDTrackA.FamilyEvenCoeff
 import BSDTrackA.BSDFamilyNeg
-import BsdB.RankTwoP
+import BsdB.RankTwoP37
 
 /-!
 # Even congruent-number curves `y² = x³ - (2m)² x`, `m` odd squarefree
@@ -112,5 +112,36 @@ theorem LnE_one_eq_zero_of_mod_four (hsq : Squarefree m) (hm : Odd m) (h4 : m % 
   rw [hε, show (2 : ℂ) - 1 = 1 by norm_num] at h
   have h0 : ΛE m hsq hm 1 = 0 := by linear_combination h / 2
   simp [LnE, h0]
+
+/-- **For every prime `p ≡ 3 (mod 4)`, BSD (rank part) for `y² = x³ - (2p)² x` is equivalent to
+`L'(E_{2p}, 1) ≠ 0` and `rank E_{2p}(ℚ) = 1`** (root number `-1`; Track B: rank `≤ 1`). -/
+theorem bsdRank_ECN_two_iff_of_root_number_neg {p : ℕ} (hp : p.Prime) (h4 : p % 4 = 3) :
+    BSDRank (BsdB.ECN (2 * p)) ↔
+      deriv (LnE p hp.squarefree (hp.odd_of_ne_two (by rintro rfl; omega))) 1 ≠ 0 ∧
+        mwRank (BsdB.ECN (2 * p)) = 1 := by
+  set hsq := hp.squarefree
+  set hn := hp.odd_of_ne_two (by rintro rfl; omega)
+  have hA := (differentiable_LnE hsq hn).analyticAt 1
+  have h0 := LnE_one_eq_zero_of_mod_four hsq hn h4
+  have hle : mwRank (BsdB.ECN (2 * p)) ≤ 1 := by
+    rcases (by omega : p % 8 = 3 ∨ p % 8 = 7) with h | h
+    · exact BsdB.ECN_two_mul_rank_le_one_of_prime_three_mod_eight hp h
+    · exact BsdB.ECN_two_mul_rank_le_one_of_prime_seven_mod_eight hp h
+  have hdo := hA.analyticOrderAt_deriv_add_one
+  simp only [h0, sub_zero] at hdo
+  have hd0 : analyticOrderAt (deriv (LnE p hsq hn)) 1 = 0 ↔ deriv (LnE p hsq hn) 1 ≠ 0 :=
+    ((differentiable_LnE hsq hn).analyticAt 1).deriv.analyticOrderAt_eq_zero
+  rw [bsdRank_ECN_two_iff_order hsq hn, ← hdo]
+  constructor
+  · intro h
+    have hr : (mwRank (BsdB.ECN (2 * p)) : ℕ∞) = 1 := by
+      have : (1 : ℕ∞) ≤ mwRank (BsdB.ECN (2 * p)) := by rw [← h]; exact le_add_self
+      have h2 : (mwRank (BsdB.ECN (2 * p)) : ℕ∞) ≤ 1 := by exact_mod_cast hle
+      exact le_antisymm h2 this
+    refine ⟨hd0.1 ?_, by exact_mod_cast hr⟩
+    rw [hr] at h
+    exact enat_add_one_eq_one h
+  · rintro ⟨hd, hr⟩
+    rw [hd0.2 hd, hr]; simp
 
 end BSDTrackA
