@@ -21,3 +21,4 @@ import BsdB.E25Coeff
 import BsdB.CNCoeff
 import BsdB.RankPrime
 import BsdB.RankPrime57
+import BsdB.RankTwoP
