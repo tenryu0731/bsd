@@ -23,6 +23,7 @@
 | `gauss_E₃` | **ガウスの公式**：p≡1 (mod 4) で #E(𝔽_p) = p+1−2(−1)^m a（p=a²+4m², a≡1 mod 4） | `BsdB/Gauss.lean` |
 | `E₃_localPolynomial_of_prime_one_mod_four` | y²=x³−x の p≡1 (mod 4) での局所多項式 = 1 − 2(−1)^m a T + pT² | `BsdB/LocalFactorOne.lean` |
 | `isMultiplicative_LFunction_E₃`, `LFunction_E₃_prime_pow`, `LFunction_E₃_eq_of` | Mathlib の `E₃.LFunction`（y²=x³−x）は乗法的で、p^k での値は p 上の局所べき級数の k 次係数。局所漸化式を満たす任意の乗法的 c と n≥1 で一致（Track A との接続定理） | `BsdB/LFunctionCoeff.lean` |
+| `sum_sq_unique`, `LFunction_E₃_eq_of'` | 素数 p=a²+4m²（a≡1 mod 4）の表示は一意（a と |m| が決まる）。これにより接続定理の p≡1 条件を「ある一つの表示で成り立つ」に弱められる | `BsdB/SumSqUnique.lean` |
 | `card_points`, `card_points_zmod`, `card_points_c` | 位数 q≡3 (mod 4) の有限体上で y²=x³+x の点の数は q+1（a_p=0） | `BsdB/PointCount.lean` |
 
 ## 健全性チェック

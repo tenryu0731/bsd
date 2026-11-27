@@ -35,3 +35,5 @@ open BsdB
 #print axioms isMultiplicative_LFunction_E₃
 #print axioms LFunction_E₃_prime_pow
 #print axioms LFunction_E₃_eq_of
+#print axioms sum_sq_unique
+#print axioms LFunction_E₃_eq_of'

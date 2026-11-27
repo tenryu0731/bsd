@@ -9,3 +9,4 @@ import BsdB.EightDvd
 import BsdB.Gauss
 import BsdB.LocalFactorOne
 import BsdB.LFunctionCoeff
+import BsdB.SumSqUnique
