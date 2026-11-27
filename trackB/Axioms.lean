@@ -78,3 +78,7 @@ open BsdB
 #print axioms ECN_two_mul_rank_zero_of_prime_five_mod_eight
 #print axioms ECN_two_mul_rank_le_one_of_prime_three_mod_eight
 #print axioms ECN_two_mul_rank_le_one_of_prime_seven_mod_eight
+#print axioms exists_sq_add_two_sq
+#print axioms sq_add_two_sq_unique
+#print axioms tunnellA_ne_two_mul_tunnellB
+#print axioms bsdRank_ECN_of_tunnell

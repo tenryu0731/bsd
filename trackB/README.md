@@ -36,6 +36,9 @@
 | `ECN_rank_le_one_of_prime_five_mod_eight`, `ECN_rank_le_one_of_prime_seven_mod_eight` | **p≡5, 7 (mod 8) の全ての素数 p で y²=x³−p²x のランクは 1 以下**（同じ記号的2-降下。像は8類に収まる。生成器 `tools/gen_fam57.py`） | `BsdB/RankPrime57.lean` |
 | `ECN_two_mul_rank_zero_of_prime_five_mod_eight` | **p≡5 (mod 8) の全ての素数 p で y²=x³−(2p)²x のランクは 0**（n=2p の記号的2-降下。像は6元以下の集合に入る部分群なので位数4。生成器 `tools/gen_fam2p.py`） | `BsdB/RankTwoP.lean` |
 | `ECN_two_mul_rank_le_one_of_prime_three_mod_eight`, `..._seven_mod_eight` | **p≡3, 7 (mod 8) の全ての素数 p で y²=x³−(2p)²x のランクは 1 以下**（生成器 `tools/gen_fam2p37.py`） | `BsdB/RankTwoP37.lean` |
+| `exists_sq_add_two_sq`, `sq_add_two_sq_unique` | p≡3 (mod 8) の素数は p=a²+2b² と書け（Thue の鳩の巣論法）、表し方は符号を除き一意 | `BsdB/Tunnell.lean` |
+| `tunnellA_ne_two_mul_tunnellB` | **p≡3 (mod 8) の全ての素数で Tunnell の数 A(p)=#{x²+2y²+8z²=p} と B(p)=#{x²+2y²+32z²=p} について A(p)−2B(p)≡4 (mod 8)、特に A(p)≠2B(p)** | `BsdB/Tunnell.lean` |
+| `TunnellCriterion`, `bsdRank_ECN_of_tunnell` | Tunnell の定理の「L(E_n,1)=0 ⇒ A(n)=2B(n)」を**仮定として**（公理ではない）置けば、p≡3 (mod 8) の全素数で BSD ランク部分が成り立つ | `BsdB/TunnellBSD.lean` |
 | `no_pair_mod_rat` | 変数を共有する2本の2次曲線の連立に、法 m の障害で有理点がないことを示す（単独の2次曲線では排除できない類用） | `BsdB/ConicMod.lean` |
 | `card_points`, `card_points_zmod`, `card_points_c` | 位数 q≡3 (mod 4) の有限体上で y²=x³+x の点の数は q+1（a_p=0） | `BsdB/PointCount.lean` |
 
