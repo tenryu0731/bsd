@@ -20,3 +20,4 @@ Lean 4 + Mathlib（rev `2a7a1fb`, toolchain `v4.37.0-rc1`）。
 - `BSDTrackA.bsdRank_ECN_three`: **y²=x³−9x（導手 288、ランク0）で BSD ランク部分を無条件で証明**。核 G の正値性から L(1)≠0 を出した（`Family.Ln_one_ne_zero_of_re_pos`, `Family.Kn_re_lower`）。
 - `BSDTrackA.bsdRank_E₂`: **y²=x³−4x（導手 64、ランク0）で BSD ランク部分を無条件で証明**（偶数族の核の正値性、`Family.LnE_one_ne_zero_of_re_pos`）。
 - `BSDTrackA.bsdRank_ECN_eleven`, `bsdRank_ECN_19`, `bsdRank_ECN_10`, `bsdRank_ECN_26`: **y²=x³−n²x（n=11, 19, 10, 26、ランク0）で BSD ランク部分を無条件で証明**。∫₁^∞G を有限箱の格子和と尾の評価で下から抑え、有理数の証明書を `decide +kernel` で検証した（`Family.integral_lower`, `Family.tail_le`、生成器 `trackA/tools/gen_num.py`）。
+- `BSDTrackA.bsdRank_ECN_43`, `_59`, `_67`, `_83`, `_58`, `_74`, `_106`, `_122`: 同じ証明書方式で、y²=x³−n²x（n=43, 59, 67, 83, 58, 74, 106, 122、導手は最大 238144）でも BSD ランク部分を無条件で証明した。箱を R=24〜40 に広げ、γ を最適化した。
