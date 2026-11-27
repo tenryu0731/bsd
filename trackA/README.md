@@ -1,0 +1,49 @@
+# Track A — conventional route
+
+Goal: build toward BSD in Lean 4 + Mathlib along the established path
+(Mordell–Weil → L-functions → Gross–Zagier/Kolyvagin/Euler systems/Iwasawa theory).
+
+## Proved (no `sorry`, axioms = `propext`, `Classical.choice`, `Quot.sound`)
+
+**Headline: `BSDTrackA.bsdRank_E₃ : BSDRank BsdB.E₃`** — the rank part of BSD for
+`y² = x³ - x` (conductor 32). The statement uses Mathlib's `WeierstrassCurve.LSeries` (Euler
+product of Mathlib's local factors at all primes) unchanged. The proof: an entire `Lk` agrees with
+it for `Re s > 3/2`, `ord_{s=1} Lk = 0`, and `rank E(ℚ) = 0`. Joint work with Track B (rank 0,
+local factors, the `LFunction` coefficient interface).
+
+| Theorem | Statement |
+|---|---|
+| `BSDTrackA.mordellWeil_rat` | **Mordell–Weil theorem over ℚ**: for every `W : WeierstrassCurve ℚ` with `[W.IsElliptic]`, `AddGroup.FG W.toAffine.Point`. |
+| `BSDTrackA.mordellWeil_numberField` | **Mordell–Weil over any number field `K`**: `AddGroup.FG W.toAffine.Point` for every elliptic `W/K`. |
+| `BSDTrackA.NF.mordellWeil`, `NF.finiteIndex_two` | MW and weak MW over a number field when the 2-division polynomial splits (`IsRoots`). |
+| `BSDTrackA.NF.finite_sqClass` | Finiteness of `K(S,2)`: square classes of `a ∈ Kˣ` with even valuation outside a finite `S` (class group finiteness + Dirichlet unit theorem). |
+| `BSDTrackA.mordellWeil`, `finiteIndex_two` | Elementary `p`-adic version over ℚ for curves with full rational 2-torsion. |
+| `BSDTrackA.deltaPt_add`, `ker_descentHom_le` | Complete 2-descent over any field with `2 ≠ 0`, any Weierstrass equation with split 2-division polynomial: `δₑ` is a homomorphism to `Fˣ/(Fˣ)²`, and `ker (δ_{e₁}, δ_{e₂}) ⊆ 2·W(F)` (explicit halving formula). |
+| `BSDTrackA.index_two_eq` | For any finitely generated abelian group `G`: `[G : 2G] = 2^rank(G) · #G[2]`. |
+| `BSDTrackA.two_pow_rank_add_two`, `card_ker_two`, `ker_descentHom_eq` | Over a number field with full 2-torsion: `#W(K)[2] = 4`, `ker (δ_{e₁}, δ_{e₂}) = 2W(K)`, hence `2^(rank W(K) + 2) = #image(δ_{e₁}, δ_{e₂})` exactly. |
+| `BSDTrackA.rank_le_of_range_subset` | Rank upper bound: if the descent image lies in a finite set `A`, then `2^(rank+2) ≤ #A`. |
+
+Ingredients from Mathlib (2a7a1fb): Weierstrass curves and group law, base change of points,
+naive height, approximate parallelogram law, Northcott property for number fields,
+`AddCommGroup.fg_of_descent'`, fractional ideals / `count`, class group finiteness,
+Dirichlet's unit theorem, splitting fields, Vieta for cubics.
+
+## Files
+- `BSDTrackA/SqClass.lean` — `Fˣ/(Fˣ)²`.
+- `BSDTrackA/TwoDescent.lean` — algebraic 2-descent (any field, `2 ≠ 0`).
+- `BSDTrackA/RatDescent.lean` — `p`-adic version over ℚ (full 2-torsion).
+- `BSDTrackA/NFArith.lean` — `v`-adic valuations on number fields, finiteness of `K(S,2)`.
+- `BSDTrackA/NFDescent.lean` — weak MW and MW over number fields (full 2-torsion).
+- `BSDTrackA/MordellWeil.lean` — MW for all elliptic curves over ℚ / number fields (splitting field).
+- `BSDTrackA/RankFormula.lean` — `[G:2G] = 2^rank·#G[2]`.
+- `BSDTrackA/RankDescent.lean` — rank read off from the 2-descent image.
+- `BSDTrackA/CM32Theta.lean`, `CM32Product.lean`, `CM32Pos.lean`, `CM32FE.lean` — theta functions on the imaginary axis, Fricke functional equation, positivity, entire `Lk` with `Lk 1 ≠ 0`.
+- `BSDTrackA/CM32Dirichlet.lean`, `CM32Gauss.lean`, `CM32Hecke.lean`, `CM32Coeff.lean` — `Lk` as a Dirichlet series, Hecke character sum over primary Gaussian integers (multiplicativity, prime-power recursions).
+- `BSDTrackA/BSD32.lean` — `bsdRank_E₃`.
+- `BSDTrackA/Statement.lean` — `mwRank`, `BSDRank`, `BSDConjecture` (rank part of BSD, stated with Mathlib's `WeierstrassCurve.LSeries`; **not proved**).
+- `BSDTrackA/Examples.lean` — `y² = x³ - x`, LMFDB 15.a1.
+- `AxiomCheck.lean` — `#print axioms`.
+
+## Next
+1. (done: statement only) `BSDConjecture` in `Statement.lean`.
+2. Known cases toward BSD (rank 0 examples via descent bounds, Selmer bounds).

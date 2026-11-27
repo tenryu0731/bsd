@@ -1,0 +1,31 @@
+import BSDTrackA
+/-! Run `lake env lean trackA/AxiomCheck.lean`. Every theorem must depend only on
+`propext`, `Classical.choice`, `Quot.sound` (no `sorryAx`, no extra axioms). -/
+#check @BSDTrackA.mordellWeil_rat
+#check @BSDTrackA.mordellWeil_numberField
+#print axioms BSDTrackA.mordellWeil_rat
+#print axioms BSDTrackA.mordellWeil_numberField
+#print axioms BSDTrackA.NF.mordellWeil
+#print axioms BSDTrackA.NF.finiteIndex_two
+#print axioms BSDTrackA.NF.finite_sqClass
+#print axioms BSDTrackA.mordellWeil
+#print axioms BSDTrackA.finiteIndex_two
+#print axioms BSDTrackA.ker_descentHom_le
+#print axioms BSDTrackA.deltaPt_add
+#print axioms BSDTrackA.index_two_eq
+#print axioms BSDTrackA.card_ker_two
+#print axioms BSDTrackA.ker_descentHom_eq
+#print axioms BSDTrackA.two_pow_rank_add_two
+#print axioms BSDTrackA.rank_le_of_range_subset
+#print axioms BSDTrackA.CM32.thA_functional_equation
+#print axioms BSDTrackA.CM32.thB_functional_equation
+#print axioms BSDTrackA.CM32.thA_mul_thC
+#print axioms BSDTrackA.CM32.thA_mul_thB_pos
+#print axioms BSDTrackA.CM32.differentiable_Lk
+#print axioms BSDTrackA.CM32.analyticOrderAt_Lk_one
+#print axioms BSDTrackA.CM32.hasSum_Lk
+#print axioms BSDTrackA.CM32.C_mul_of_coprime
+#print axioms BSDTrackA.CM32.C_prime_one_rec
+#print axioms BSDTrackA.CM32.C_prime_three
+#check @BSDTrackA.bsdRank_E₃
+#print axioms BSDTrackA.bsdRank_E₃

@@ -1,0 +1,38 @@
+# Track B: 非主流・具体計算ルート
+
+## 証明済み（Lean 4 + Mathlib、sorry なし、標準3公理のみ）
+
+| 定理 | 内容 | ファイル |
+|---|---|---|
+| `E₁_points`, `E₁_card` | y²=x³+x の有理点は O と (0,0) のみ（ちょうど2点） | `BsdB/RankZero.lean` |
+| `E₁_freeRank`, `E₁_rank` | y²=x³+x の Mordell–Weil ランクは 0 | 同上 |
+| `E₂_points`, `E₂_card`, `E₂_freeRank` | y²=x³−4x の有理点は O,(0,0),(±2,0) の4点、ランク0 | 同上 |
+| `two_not_congruent` | 面積2の有理直角三角形は存在しない（2は合同数でない） | 同上 |
+| `fermat_right_triangle` | a⁴−b⁴=c² の整数解は b=0 か c=0 のみ（フェルマーの直角三角形定理、Mathlib未収録） | `BsdB/RightTriangle.lean` |
+| `E₃_points`, `E₃_card`, `E₃_freeRank` | y²=x³−x の有理点は O,(0,0),(±1,0) の4点、ランク0 | 同上 |
+| `one_not_congruent` | 面積1の有理直角三角形は存在しない（1は合同数でない） | 同上 |
+| `card_point_variableChange` | 変数変換で点の個数は不変 | `BsdB/LocalFactor.lean` |
+| `localPolynomial_of_isUnit_Δ` | 判別式が単数の整モデルを持つ曲線について、Mathlib の L関数の局所多項式 = 1 − aT + qT²（a = q+1−#E(k)）。Mathlib が内部で選ぶ極小モデルに依存しないことも証明 | 同上 |
+| `localPolynomial_Ecx_of_three_mod_four` | y²=x³+cx（c単数）で剰余体の位数 q≡3 (mod 4)、標数≠2 なら局所多項式 = 1+qT² | 同上 |
+| `E₃_localPolynomial`, `E₁_localPolynomial` | ℚ 上の y²=x³−x, y²=x³+x について、Mathlib の `LFunction` が使う各有限素点での局所多項式が 1+qT²（q≡3 mod 4 の素点） | 同上 |
+| `localPolynomial_Ecx_of_irreducible_two`, `E₃_localPolynomial_two` | 2 が素元となる素点（p=2）で y²=x³+cx（c単数）の局所多項式 = 1（加法的還元）。極小モデルの選び方に依らない | `BsdB/LocalFactorTwo.lean` |
+| `E₃_localPolynomial_of_prime_three_mod_four`, `E₃_localPolynomial_of_prime_two`, `E₁_localPolynomial_of_prime_three_mod_four` | ℚ の素点 v（下にある素数 p）で、仮定なしに：p≡3 (mod 4) なら局所多項式 = 1+pT²、p=2 なら 1 | `BsdB/ResidueQ.lean` |
+| `card_residueField`, `irreducible_placePrime` | ℚ_v の整数環の剰余体は位数 p、p は素元 | 同上 |
+| `jacobsthal` | ヤコビスタール恒等式 φ(1)²+φ(b)²=4q（−1 が平方の有限体、b 非平方） | `BsdB/Jacobsthal.lean` |
+| `eight_dvd_card` | −1 が平方なら y²=x³−x の点の数は 8 の倍数（ℤ/4×ℤ/2 が埋め込まれる） | `BsdB/EightDvd.lean` |
+| `gauss_E₃` | **ガウスの公式**：p≡1 (mod 4) で #E(𝔽_p) = p+1−2(−1)^m a（p=a²+4m², a≡1 mod 4） | `BsdB/Gauss.lean` |
+| `E₃_localPolynomial_of_prime_one_mod_four` | y²=x³−x の p≡1 (mod 4) での局所多項式 = 1 − 2(−1)^m a T + pT² | `BsdB/LocalFactorOne.lean` |
+| `isMultiplicative_LFunction_E₃`, `LFunction_E₃_prime_pow`, `LFunction_E₃_eq_of` | Mathlib の `E₃.LFunction`（y²=x³−x）は乗法的で、p^k での値は p 上の局所べき級数の k 次係数。局所漸化式を満たす任意の乗法的 c と n≥1 で一致（Track A との接続定理） | `BsdB/LFunctionCoeff.lean` |
+| `sum_sq_unique`, `LFunction_E₃_eq_of'` | 素数 p=a²+4m²（a≡1 mod 4）の表示は一意（a と |m| が決まる）。これにより接続定理の p≡1 条件を「ある一つの表示で成り立つ」に弱められる | `BsdB/SumSqUnique.lean` |
+| `card_points`, `card_points_zmod`, `card_points_c` | 位数 q≡3 (mod 4) の有限体上で y²=x³+x の点の数は q+1（a_p=0） | `BsdB/PointCount.lean` |
+
+## 健全性チェック
+- 命題の一致: 曲線・点群・ランクはすべて Mathlib の `WeierstrassCurve` / `Affine.Point` / `AddCommGroup.freeRank` / `Module.rank` をそのまま使用。独自定義は曲線の係数指定のみ。
+- 仮定の利用: 各仮定は証明中で使用（`ringChar F ≠ 2` は楕円性、`#F % 4 = 3` は χ(−1)=−1）。
+- 結論の強さ: 点集合を「完全に」決定（包含の片側ではない）。
+- 公理: `lake env lean trackB/Axioms.lean` で `propext, Classical.choice, Quot.sound` のみ。`sorry`/`native_decide`/独自 axiom なし。
+
+## まだ示していないこと（正直な範囲）
+- BSD 本体には未到達。L(E,1)≠0 側は Mathlib の L関数が形式的ディリクレ級数のみ（解析接続なし）のため述べられない。
+- 剰余体に関する仮定は `ResidueQ.lean` で外した（Mathlib の ℤ_[p] ≃ 完備化整数環 と ResidueField ℤ_[p] ≃ ZMod p を使用）。
+- これで y²=x³−x の全素点の局所因子が決定済み。ただし p≡1 mod 4 の (a,m) は存在形で、表示 p=a²+4m² の一意性は未証明。
