@@ -24,3 +24,7 @@ open BsdB
 #print axioms card_points_c
 #print axioms localPolynomial_Ecx_of_irreducible_two
 #print axioms E₃_localPolynomial_two
+#print axioms E₃_localPolynomial_of_prime_three_mod_four
+#print axioms E₃_localPolynomial_of_prime_two
+#print axioms E₁_localPolynomial_of_prime_three_mod_four
+#print axioms card_residueField

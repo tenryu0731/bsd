@@ -16,6 +16,8 @@
 | `localPolynomial_Ecx_of_three_mod_four` | y²=x³+cx（c単数）で剰余体の位数 q≡3 (mod 4)、標数≠2 なら局所多項式 = 1+qT² | 同上 |
 | `E₃_localPolynomial`, `E₁_localPolynomial` | ℚ 上の y²=x³−x, y²=x³+x について、Mathlib の `LFunction` が使う各有限素点での局所多項式が 1+qT²（q≡3 mod 4 の素点） | 同上 |
 | `localPolynomial_Ecx_of_irreducible_two`, `E₃_localPolynomial_two` | 2 が素元となる素点（p=2）で y²=x³+cx（c単数）の局所多項式 = 1（加法的還元）。極小モデルの選び方に依らない | `BsdB/LocalFactorTwo.lean` |
+| `E₃_localPolynomial_of_prime_three_mod_four`, `E₃_localPolynomial_of_prime_two`, `E₁_localPolynomial_of_prime_three_mod_four` | ℚ の素点 v（下にある素数 p）で、仮定なしに：p≡3 (mod 4) なら局所多項式 = 1+pT²、p=2 なら 1 | `BsdB/ResidueQ.lean` |
+| `card_residueField`, `irreducible_placePrime` | ℚ_v の整数環の剰余体は位数 p、p は素元 | 同上 |
 | `card_points`, `card_points_zmod`, `card_points_c` | 位数 q≡3 (mod 4) の有限体上で y²=x³+x の点の数は q+1（a_p=0） | `BsdB/PointCount.lean` |
 
 ## 健全性チェック
@@ -26,6 +28,5 @@
 
 ## まだ示していないこと（正直な範囲）
 - BSD 本体には未到達。L(E,1)≠0 側は Mathlib の L関数が形式的ディリクレ級数のみ（解析接続なし）のため述べられない。
-- `E₃_localPolynomial` 等は「剰余体が有限」「剰余体の位数」を仮定として取る（Mathlib に完備化の剰余体 ≅ 𝔽_p の API が未整備のため）。素点 p との対応付けは未了。
-- `E₃_localPolynomial_two` は「2 が完備化整数環の素元」を仮定として取る（同上の理由）。
+- 剰余体に関する仮定は `ResidueQ.lean` で外した（Mathlib の ℤ_[p] ≃ 完備化整数環 と ResidueField ℤ_[p] ≃ ZMod p を使用）。
 - p≡1 (mod 4) の素点の局所因子は未計算。
