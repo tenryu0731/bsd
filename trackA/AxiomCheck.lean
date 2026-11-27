@@ -42,3 +42,11 @@ import BSDTrackA
 #print axioms BSDTrackA.bsdRank_ECN_iff
 #check @BSDTrackA.bsdRank_ECN_iff_of_root_number_neg
 #print axioms BSDTrackA.bsdRank_ECN_iff_of_root_number_neg
+#check @BSDTrackA.Family.KE_functional_equation
+#print axioms BSDTrackA.Family.KE_functional_equation
+#check @BSDTrackA.ECN_even_analytic
+#print axioms BSDTrackA.ECN_even_analytic
+#check @BSDTrackA.bsdRank_ECN_two_iff
+#print axioms BSDTrackA.bsdRank_ECN_two_iff
+#check @BSDTrackA.LnE_one_eq_zero_of_mod_four
+#print axioms BSDTrackA.LnE_one_eq_zero_of_mod_four

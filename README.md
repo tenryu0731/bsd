@@ -13,3 +13,6 @@ Lean 4 + Mathlib（rev `2a7a1fb`, toolchain `v4.37.0-rc1`）。
 - `BSDTrackA.ECN_analytic`: 奇数で平方因子なしの**すべての** n について、y²=x³−n²x の L級数が整関数に延び、Λ(2−s)=χ₄(n)J(2|n)Λ(s) を満たす。
 - `BSDTrackA.bsdRank_ECN_iff`: p≡3 (mod 8) のすべての素数 p について、BSDRank(y²=x³−p²x) ⇔ L(1)≠0。
 - `BSDTrackA.bsdRank_ECN_iff_of_root_number_neg`: p≡5,7 (mod 8) のすべての素数 p について、根数 −1 から L(1)=0、BSDRank ⇔ (L′(1)≠0 ∧ ランク=1)。
+- `BSDTrackA.ECN_even_analytic`: 奇数で平方因子なしのすべての m について、y²=x³−(2m)²x の L級数が整関数に延び、Λ(s)=(8m/2π)^s Γ(s) L(s)（導手 64m²）が Λ(2−s)=χ₄(m)Λ(s) を満たす。奇数の場合と合わせて、平方因子なしのすべての n で合同数曲線の L 関数の解析接続と関数等式が揃った。
+- `BSDTrackA.bsdRank_ECN_two_iff`: p≡5 (mod 8) のすべての素数 p について、BSDRank(y²=x³−(2p)²x) ⇔ L(1)≠0。
+- `BSDTrackA.LnE_one_eq_zero_of_mod_four`: m≡3 (mod 4) なら、根数 −1 から L(y²=x³−(2m)²x, 1)=0。
