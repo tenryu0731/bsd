@@ -31,6 +31,8 @@
 | `no_conic_mod_rat`, `sqfree_part_N`, `even_val_x_n`, `sign_contra_n` | 合同数曲線 y²=x³−n²x の降下で使う汎用部品（任意の法 m で解のない2次曲線、平方因子分解、符号） | `BsdB/ConicMod.lean`, `BsdB/CNDescent.lean` |
 | `E₂₅_rank`, `mwRank_E₂₅` | **y²=x³−25x のランクは 1**（生成器 `tools/gen_rank.py` が出力。56類を符号と mod 8 / mod 16 の2次曲線で排除） | `BsdB/Rank25.lean` |
 | `gauss_E₂₅`, `E₂₅_localPolynomial_of_prime_*`, `LFunction_E₂₅_eq_of'` | y²=x³−25x の全素点の局所因子（p=2,5 で 1）、(5/p) を相互法則で決定、L関数係数の接続定理 | `BsdB/E25Coeff.lean` |
+| `ECN n`, `gauss_ECN`, `ECN_localPolynomial_of_*`, `LFunction_ECN_eq_of` | **平方因子のない任意の n** で合同数曲線 y²=x³−n²x の全素点の局所因子（p∣2n で 1、p≡3 mod 4 で 1+pT²、p≡1 mod 4 で係数 (n/p)·2(−1)^m a）と L関数係数の接続定理 | `BsdB/CNCoeff.lean` |
+| `no_pair_mod_rat` | 変数を共有する2本の2次曲線の連立に、法 m の障害で有理点がないことを示す（単独の2次曲線では排除できない類用） | `BsdB/ConicMod.lean` |
 | `card_points`, `card_points_zmod`, `card_points_c` | 位数 q≡3 (mod 4) の有限体上で y²=x³+x の点の数は q+1（a_p=0） | `BsdB/PointCount.lean` |
 
 ## 健全性チェック

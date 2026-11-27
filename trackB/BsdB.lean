@@ -18,3 +18,4 @@ import BsdB.Rank25
 import BsdB.LocalFactorBad
 import BsdB.E36Coeff
 import BsdB.E25Coeff
+import BsdB.CNCoeff

@@ -64,3 +64,9 @@ open BsdB
 #print axioms E₂₅_localPolynomial_of_prime_three_mod_four
 #print axioms E₂₅_localPolynomial_of_prime_one_mod_four
 #print axioms LFunction_E₂₅_eq_of'
+#print axioms no_pair_mod_rat
+#print axioms gauss_ECN
+#print axioms ECN_localPolynomial_of_bad
+#print axioms ECN_localPolynomial_of_three_mod_four
+#print axioms ECN_localPolynomial_of_one_mod_four
+#print axioms LFunction_ECN_eq_of
