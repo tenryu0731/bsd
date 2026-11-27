@@ -5,6 +5,12 @@ Goal: build toward BSD in Lean 4 + Mathlib along the established path
 
 ## Proved (no `sorry`, axioms = `propext`, `Classical.choice`, `Quot.sound`)
 
+**Headline: `BSDTrackA.bsdRank_E₃ : BSDRank BsdB.E₃`** — the rank part of BSD for
+`y² = x³ - x` (conductor 32). The statement uses Mathlib's `WeierstrassCurve.LSeries` (Euler
+product of Mathlib's local factors at all primes) unchanged. The proof: an entire `Lk` agrees with
+it for `Re s > 3/2`, `ord_{s=1} Lk = 0`, and `rank E(ℚ) = 0`. Joint work with Track B (rank 0,
+local factors, the `LFunction` coefficient interface).
+
 | Theorem | Statement |
 |---|---|
 | `BSDTrackA.mordellWeil_rat` | **Mordell–Weil theorem over ℚ**: for every `W : WeierstrassCurve ℚ` with `[W.IsElliptic]`, `AddGroup.FG W.toAffine.Point`. |
@@ -31,6 +37,9 @@ Dirichlet's unit theorem, splitting fields, Vieta for cubics.
 - `BSDTrackA/MordellWeil.lean` — MW for all elliptic curves over ℚ / number fields (splitting field).
 - `BSDTrackA/RankFormula.lean` — `[G:2G] = 2^rank·#G[2]`.
 - `BSDTrackA/RankDescent.lean` — rank read off from the 2-descent image.
+- `BSDTrackA/CM32Theta.lean`, `CM32Product.lean`, `CM32Pos.lean`, `CM32FE.lean` — theta functions on the imaginary axis, Fricke functional equation, positivity, entire `Lk` with `Lk 1 ≠ 0`.
+- `BSDTrackA/CM32Dirichlet.lean`, `CM32Gauss.lean`, `CM32Hecke.lean`, `CM32Coeff.lean` — `Lk` as a Dirichlet series, Hecke character sum over primary Gaussian integers (multiplicativity, prime-power recursions).
+- `BSDTrackA/BSD32.lean` — `bsdRank_E₃`.
 - `BSDTrackA/Statement.lean` — `mwRank`, `BSDRank`, `BSDConjecture` (rank part of BSD, stated with Mathlib's `WeierstrassCurve.LSeries`; **not proved**).
 - `BSDTrackA/Examples.lean` — `y² = x³ - x`, LMFDB 15.a1.
 - `AxiomCheck.lean` — `#print axioms`.

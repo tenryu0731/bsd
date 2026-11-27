@@ -27,3 +27,5 @@ import BSDTrackA
 #print axioms BSDTrackA.CM32.C_mul_of_coprime
 #print axioms BSDTrackA.CM32.C_prime_one_rec
 #print axioms BSDTrackA.CM32.C_prime_three
+#check @BSDTrackA.bsdRank_E₃
+#print axioms BSDTrackA.bsdRank_E₃
