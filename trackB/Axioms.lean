@@ -16,3 +16,9 @@ open BsdB
 #print axioms E₃_card
 #print axioms E₃_freeRank
 #print axioms one_not_congruent
+#print axioms card_point_variableChange
+#print axioms localPolynomial_of_isUnit_Δ
+#print axioms localPolynomial_Ecx_of_three_mod_four
+#print axioms E₃_localPolynomial
+#print axioms E₁_localPolynomial
+#print axioms card_points_c

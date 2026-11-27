@@ -11,7 +11,11 @@
 | `fermat_right_triangle` | a⁴−b⁴=c² の整数解は b=0 か c=0 のみ（フェルマーの直角三角形定理、Mathlib未収録） | `BsdB/RightTriangle.lean` |
 | `E₃_points`, `E₃_card`, `E₃_freeRank` | y²=x³−x の有理点は O,(0,0),(±1,0) の4点、ランク0 | 同上 |
 | `one_not_congruent` | 面積1の有理直角三角形は存在しない（1は合同数でない） | 同上 |
-| `card_points`, `card_points_zmod` | 位数 q≡3 (mod 4) の有限体上で y²=x³+x の点の数は q+1（a_p=0） | `BsdB/PointCount.lean` |
+| `card_point_variableChange` | 変数変換で点の個数は不変 | `BsdB/LocalFactor.lean` |
+| `localPolynomial_of_isUnit_Δ` | 判別式が単数の整モデルを持つ曲線について、Mathlib の L関数の局所多項式 = 1 − aT + qT²（a = q+1−#E(k)）。Mathlib が内部で選ぶ極小モデルに依存しないことも証明 | 同上 |
+| `localPolynomial_Ecx_of_three_mod_four` | y²=x³+cx（c単数）で剰余体の位数 q≡3 (mod 4)、標数≠2 なら局所多項式 = 1+qT² | 同上 |
+| `E₃_localPolynomial`, `E₁_localPolynomial` | ℚ 上の y²=x³−x, y²=x³+x について、Mathlib の `LFunction` が使う各有限素点での局所多項式が 1+qT²（q≡3 mod 4 の素点） | 同上 |
+| `card_points`, `card_points_zmod`, `card_points_c` | 位数 q≡3 (mod 4) の有限体上で y²=x³+x の点の数は q+1（a_p=0） | `BsdB/PointCount.lean` |
 
 ## 健全性チェック
 - 命題の一致: 曲線・点群・ランクはすべて Mathlib の `WeierstrassCurve` / `Affine.Point` / `AddCommGroup.freeRank` / `Module.rank` をそのまま使用。独自定義は曲線の係数指定のみ。
@@ -21,4 +25,5 @@
 
 ## まだ示していないこと（正直な範囲）
 - BSD 本体には未到達。L(E,1)≠0 側は Mathlib の L関数が形式的ディリクレ級数のみ（解析接続なし）のため述べられない。
-- `card_points` は Mathlib の `localPolynomial`（極小モデルと還元を経由）との接続をまだしていない。
+- `E₃_localPolynomial` 等は「剰余体が有限」「剰余体の位数」を仮定として取る（Mathlib に完備化の剰余体 ≅ 𝔽_p の API が未整備のため）。素点 p との対応付けは未了。
+- p≡1 (mod 4) の素点と p=2 の局所因子は未計算。
