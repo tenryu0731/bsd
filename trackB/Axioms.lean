@@ -101,3 +101,5 @@ open BsdB
 #print axioms BsdB.Zhao.periodic_valuations
 #print axioms BsdB.Zhao.odd_order_two_adic
 #print axioms BsdB.Zhao.nonsingular_of_equation
+#print axioms BsdB.Zhao.periodic_two_adic
+#print axioms BsdB.Zhao.av_two_y
