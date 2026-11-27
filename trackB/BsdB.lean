@@ -23,3 +23,5 @@ import BsdB.RankPrime
 import BsdB.RankPrime57
 import BsdB.RankTwoP
 import BsdB.RankTwoP37
+import BsdB.Tunnell
+import BsdB.TunnellBSD
