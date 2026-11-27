@@ -35,3 +35,8 @@ import BSDTrackA.FamilyL
 import BSDTrackA.FamilyCoeff
 import BSDTrackA.BSDFamily
 import BSDTrackA.BSDFamilyNeg
+import BSDTrackA.FamilyEvenTab
+import BSDTrackA.FamilyEven
+import BSDTrackA.FamilyEvenL
+import BSDTrackA.FamilyEvenCoeff
+import BSDTrackA.BSDFamilyEven
