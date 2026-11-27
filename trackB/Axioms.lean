@@ -92,3 +92,5 @@ open BsdB
 #print axioms BsdB.Zhao.iota
 #print axioms BsdB.Zhao.psi_four
 #print axioms BsdB.Zhao.av_sub_i_pow_four_of_odd_order
+#print axioms BsdB.Zhao.periodic_of_odd_order
+#print axioms BsdB.Zhao.odd_order_valuations

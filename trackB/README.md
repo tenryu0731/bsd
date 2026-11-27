@@ -43,6 +43,7 @@
 | `av_sub_i_pow_four_of_preΨ'_3/5/7` | **Zhao 法の鍵補題の m=3,5,7 の場合**：y²=x³−x の m 等分多項式（Mathlib の `preΨ'`）の任意の根 x と、2 の上にある任意の非アルキメデス絶対値で \|x−i\|⁴=\|2\|³（v₂(x−i)=3/4） | `BsdB/ZhaoOdd.lean`（`tools/gen_zhao.py` で生成） |
 | `av_eq_one_of_periodic`, `av_sub_i_pow_four_of_periodic` | 虚数乗法 [1+i] の x 座標写像 φ(x)=−i(x²−1)/(2x) の周期点（0 以外）は \|x\|=1 かつ \|x−i\|⁴=\|2\|³（\|x\|≠1 なら φ で大きさが単調増加して周期に矛盾） | `BsdB/ZhaoPhi.lean` |
 | `iota`, `psi_four`, `av_sub_i_pow_four_of_odd_order` | **Zhao の鍵補題（全ての奇数位数）**：y²=x³−x 上の [i](x,y)=(−x,iy) を点の群の準同型として構成し、[1+i]⁴=−4 から奇数位数点の x 座標が φ の周期点であることを示した。結論：2≠0 の体と \|2\|<1 の任意の超距離絶対値で、奇数位数の任意の点 (x,y) について \|x−i\|⁴=\|2\|³ | `BsdB/ZhaoCM.lean` |
+| `odd_order_valuations` | **Birch–Swinnerton-Dyer の Lemma 5（Nomoto の Lemma 3.1）を全ての奇数位数点で**：v₂(℘)=0, v₂(℘∓1)=1/2, v₂(℘²−1)=1, v₂(℘²+1)=3/2, v₂(℘²∓2℘−1)=7/4, v₂(℘′)=3/2（Zhao 型 L 値公式の各項の 2 進評価に使う値の一式） | `BsdB/ZhaoVal.lean` |
 | `no_pair_mod_rat` | 変数を共有する2本の2次曲線の連立に、法 m の障害で有理点がないことを示す（単独の2次曲線では排除できない類用） | `BsdB/ConicMod.lean` |
 | `card_points`, `card_points_zmod`, `card_points_c` | 位数 q≡3 (mod 4) の有限体上で y²=x³+x の点の数は q+1（a_p=0） | `BsdB/PointCount.lean` |
 

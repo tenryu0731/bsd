@@ -210,48 +210,54 @@ lemma eq_zero_of_odd_of_two {A : Type*} [AddCommGroup A] {P : A} {m : ℕ} (hm :
   rw [add_nsmul, one_nsmul, mul_comm, ← smul_smul, h2, smul_zero, zero_add] at hP
   exact hP
 
-/-- **Zhao's lemma for all odd orders.**  Let `W : y² = x³ - x` over a field `K` with `2 ≠ 0`
-containing `i` with `i² = -1`.  For every point `P = (x, y)` of odd order and every
-nonarchimedean absolute value with `|2| < 1`, `|x - i|⁴ = |2|³`, i.e. `v₂(x(P) - i) = 3/4`. -/
-theorem av_sub_i_pow_four_of_odd_order (v : AbsoluteValue K ℝ)
-    (hv : ∀ a b, v (a + b) ≤ max (v a) (v b)) (h2 : v 2 < 1) (h20 : (2 : K) ≠ 0)
-    {x y : K} (h : (EK K).Nonsingular x y) {m : ℕ} (hm : Odd m)
-    (hP : m • (Point.some x y h : (EK K).Point) = 0) :
-    v (x - i) ^ 4 = v 2 ^ 3 := by
-  set P : (EK K).Point := .some x y h with hPdef
-  -- nonzero points killed by `m` have nonzero x-coordinate
-  have hxc : ∀ R : (EK K).Point, m • R = 0 → R ≠ 0 → xc R ≠ 0 := by
-    rintro (_ | ⟨x', y', h'⟩) hR hR0
-    · exact absurd rfl hR0
-    · intro hx'
-      simp only [xc] at hx'
-      subst hx'
-      have he := Wi_equation.mp h'.1
-      have hy' : y' = 0 := by
-        have : y' ^ 2 = 0 := by rw [he]; ring
-        exact pow_eq_zero_iff (two_ne_zero) |>.mp this
-      subst hy'
-      apply hR0
-      apply eq_zero_of_odd_of_two hm hR
-      rw [two_nsmul]
-      exact Point.add_self_of_Y_eq (by simp [Wi])
-  have hpsi0 : ∀ R : (EK K).Point, m • R = 0 → R ≠ 0 → psi hi R ≠ 0 := by
-    intro R hR hR0 hpsi
-    rw [psi_apply] at hpsi
-    have h1 : iota hi R = -R := eq_neg_of_add_eq_zero_right hpsi
-    have h2' : iota hi (iota hi R) = R := by rw [h1, map_neg, h1, neg_neg]
-    rw [iota_iota] at h2'
+omit hi in
+/-- Nonzero points killed by an odd `m` have nonzero x-coordinate (they are not `(0, 0)`). -/
+lemma xc_ne_zero_of_odd {m : ℕ} (hm : Odd m) (R : (EK K).Point) (hR : m • R = 0) (hR0 : R ≠ 0) :
+    xc R ≠ 0 := by
+  rcases R with _ | ⟨x', y', h'⟩
+  · exact absurd rfl hR0
+  · intro hx'
+    simp only [xc] at hx'
+    subst hx'
+    have he := Wi_equation.mp h'.1
+    have hy' : y' = 0 := by
+      have : y' ^ 2 = 0 := by rw [he]; ring
+      exact pow_eq_zero_iff (two_ne_zero) |>.mp this
+    subst hy'
     apply hR0
     apply eq_zero_of_odd_of_two hm hR
     rw [two_nsmul]
-    nth_rewrite 1 [← h2']
-    exact neg_add_cancel R
-  have hpsim : ∀ R : (EK K).Point, m • R = 0 → m • psi hi R = 0 := by
-    intro R hR; rw [← map_nsmul, hR, map_zero]
-  have hxpsi : ∀ R : (EK K).Point, m • R = 0 → R ≠ 0 → xc (psi hi R) = phi i (xc R) := by
-    rintro (_ | ⟨x', y', h'⟩) hR hR0
-    · exact absurd rfl hR0
-    · exact psi_some hi h' (hxc _ hR hR0) h20
+    exact Point.add_self_of_Y_eq (by simp [Wi])
+
+lemma psi_ne_zero_of_odd {m : ℕ} (hm : Odd m) (R : (EK K).Point) (hR : m • R = 0)
+    (hR0 : R ≠ 0) : psi hi R ≠ 0 := by
+  intro hpsi
+  rw [psi_apply] at hpsi
+  have h1 : iota hi R = -R := eq_neg_of_add_eq_zero_right hpsi
+  have h2' : iota hi (iota hi R) = R := by rw [h1, map_neg, h1, neg_neg]
+  rw [iota_iota] at h2'
+  apply hR0
+  apply eq_zero_of_odd_of_two hm hR
+  rw [two_nsmul]
+  nth_rewrite 1 [← h2']
+  exact neg_add_cancel R
+
+lemma psi_nsmul_eq_zero {m : ℕ} (R : (EK K).Point) (hR : m • R = 0) : m • psi hi R = 0 := by
+  rw [← map_nsmul, hR, map_zero]
+
+lemma xc_psi_of_odd {m : ℕ} (hm : Odd m) (h20 : (2 : K) ≠ 0) (R : (EK K).Point)
+    (hR : m • R = 0) (hR0 : R ≠ 0) : xc (psi hi R) = phi i (xc R) := by
+  rcases R with _ | ⟨x', y', h'⟩
+  · exact absurd rfl hR0
+  · exact psi_some hi h' (xc_ne_zero_of_odd hm _ hR hR0) h20
+
+/-- The x-coordinate of a point of odd order `m` is a nonzero periodic point of `φ`, with
+period `8 φ(m)`. -/
+theorem periodic_of_odd_order (h20 : (2 : K) ≠ 0)
+    {x y : K} (h : (EK K).Nonsingular x y) {m : ℕ} (hm : Odd m)
+    (hP : m • (Point.some x y h : (EK K).Point) = 0) :
+    x ≠ 0 ∧ 0 < 8 * Nat.totient m ∧ (phi i)^[8 * Nat.totient m] x = x := by
+  set P : (EK K).Point := .some x y h with hPdef
   have hP0 : P ≠ 0 := by rw [hPdef]; exact Point.some_ne_zero h
   have iter : ∀ k, (m • (psi hi)^[k] P = 0 ∧ (psi hi)^[k] P ≠ 0) ∧
       xc ((psi hi)^[k] P) = (phi i)^[k] x := by
@@ -261,18 +267,27 @@ theorem av_sub_i_pow_four_of_odd_order (v : AbsoluteValue K ℝ)
     | succ k ih =>
       obtain ⟨⟨h1, h2⟩, h3⟩ := ih
       rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ← h3]
-      exact ⟨⟨hpsim _ h1, hpsi0 _ h1 h2⟩, hxpsi _ h1 h2⟩
+      exact ⟨⟨psi_nsmul_eq_zero hi _ h1, psi_ne_zero_of_odd hi hm _ h1 h2⟩,
+        xc_psi_of_odd hi hm h20 _ h1 h2⟩
   have hm0 : 0 < m := hm.pos
-  set t := Nat.totient m
-  have ht : 0 < t := Nat.totient_pos.mpr hm0
+  have ht : 0 < Nat.totient m := Nat.totient_pos.mpr hm0
   have hcop : Nat.Coprime 16 m := by
     have := (Nat.coprime_two_left.mpr hm).pow_left 4
     norm_num at this; exact this
-  have hper : (psi hi)^[8 * t] P = P := by
+  have hper : (psi hi)^[8 * Nat.totient m] P = P := by
     rw [psi_iterate_eight_mul, nsmul_eq_of_modEq hP (Nat.ModEq.pow_totient hcop), one_nsmul]
-  have hx0 : x ≠ 0 := hxc P hP hP0
-  have hperx : (phi i)^[8 * t] x = x := by
-    rw [← (iter (8 * t)).2, hper]; rfl
-  exact av_sub_i_pow_four_of_periodic v hv h2 hi hx0 (by omega) hperx
+  refine ⟨xc_ne_zero_of_odd hm P hP hP0, by omega, ?_⟩
+  rw [← (iter (8 * Nat.totient m)).2, hper]; rfl
+
+/-- **Zhao's lemma for all odd orders.**  Let `W : y² = x³ - x` over a field `K` with `2 ≠ 0`
+containing `i` with `i² = -1`.  For every point `P = (x, y)` of odd order and every
+nonarchimedean absolute value with `|2| < 1`, `|x - i|⁴ = |2|³`, i.e. `v₂(x(P) - i) = 3/4`. -/
+theorem av_sub_i_pow_four_of_odd_order (v : AbsoluteValue K ℝ)
+    (hv : ∀ a b, v (a + b) ≤ max (v a) (v b)) (h2 : v 2 < 1) (h20 : (2 : K) ≠ 0)
+    {x y : K} (h : (EK K).Nonsingular x y) {m : ℕ} (hm : Odd m)
+    (hP : m • (Point.some x y h : (EK K).Point) = 0) :
+    v (x - i) ^ 4 = v 2 ^ 3 := by
+  obtain ⟨hx0, hn, hper⟩ := periodic_of_odd_order hi h20 h hm hP
+  exact av_sub_i_pow_four_of_periodic v hv h2 hi hx0 hn hper
 
 end BsdB.Zhao
