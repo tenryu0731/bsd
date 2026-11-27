@@ -50,3 +50,5 @@ import BSDTrackA
 #print axioms BSDTrackA.bsdRank_ECN_two_iff
 #check @BSDTrackA.LnE_one_eq_zero_of_mod_four
 #print axioms BSDTrackA.LnE_one_eq_zero_of_mod_four
+#check @BSDTrackA.bsdRank_ECN_two_iff_of_root_number_neg
+#print axioms BSDTrackA.bsdRank_ECN_two_iff_of_root_number_neg
