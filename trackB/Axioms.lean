@@ -82,3 +82,15 @@ open BsdB
 #print axioms sq_add_two_sq_unique
 #print axioms tunnellA_ne_two_mul_tunnellB
 #print axioms bsdRank_ECN_of_tunnell
+#print axioms BsdB.Zhao.av_root_eq_of_slope
+#print axioms BsdB.Zhao.av_sub_i_pow_four_of_psi3
+#print axioms BsdB.Zhao.av_sub_i_pow_four_of_preΨ'_3
+#print axioms BsdB.Zhao.av_sub_i_pow_four_of_preΨ'_5
+#print axioms BsdB.Zhao.av_sub_i_pow_four_of_preΨ'_7
+#print axioms BsdB.Zhao.av_eq_one_of_periodic
+#print axioms BsdB.Zhao.av_sub_i_pow_four_of_periodic
+#print axioms BsdB.Zhao.iota
+#print axioms BsdB.Zhao.psi_four
+#print axioms BsdB.Zhao.av_sub_i_pow_four_of_odd_order
+#print axioms BsdB.Zhao.periodic_of_odd_order
+#print axioms BsdB.Zhao.odd_order_valuations

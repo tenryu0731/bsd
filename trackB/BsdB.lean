@@ -25,3 +25,9 @@ import BsdB.RankTwoP
 import BsdB.RankTwoP37
 import BsdB.Tunnell
 import BsdB.TunnellBSD
+import BsdB.NewtonSlope
+import BsdB.ZhaoThree
+import BsdB.ZhaoOdd
+import BsdB.ZhaoPhi
+import BsdB.ZhaoCM
+import BsdB.ZhaoVal
