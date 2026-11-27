@@ -28,3 +28,7 @@ open BsdB
 #print axioms E₃_localPolynomial_of_prime_two
 #print axioms E₁_localPolynomial_of_prime_three_mod_four
 #print axioms card_residueField
+#print axioms jacobsthal
+#print axioms eight_dvd_card
+#print axioms gauss_E₃
+#print axioms E₃_localPolynomial_of_prime_one_mod_four

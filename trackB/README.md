@@ -18,6 +18,10 @@
 | `localPolynomial_Ecx_of_irreducible_two`, `E₃_localPolynomial_two` | 2 が素元となる素点（p=2）で y²=x³+cx（c単数）の局所多項式 = 1（加法的還元）。極小モデルの選び方に依らない | `BsdB/LocalFactorTwo.lean` |
 | `E₃_localPolynomial_of_prime_three_mod_four`, `E₃_localPolynomial_of_prime_two`, `E₁_localPolynomial_of_prime_three_mod_four` | ℚ の素点 v（下にある素数 p）で、仮定なしに：p≡3 (mod 4) なら局所多項式 = 1+pT²、p=2 なら 1 | `BsdB/ResidueQ.lean` |
 | `card_residueField`, `irreducible_placePrime` | ℚ_v の整数環の剰余体は位数 p、p は素元 | 同上 |
+| `jacobsthal` | ヤコビスタール恒等式 φ(1)²+φ(b)²=4q（−1 が平方の有限体、b 非平方） | `BsdB/Jacobsthal.lean` |
+| `eight_dvd_card` | −1 が平方なら y²=x³−x の点の数は 8 の倍数（ℤ/4×ℤ/2 が埋め込まれる） | `BsdB/EightDvd.lean` |
+| `gauss_E₃` | **ガウスの公式**：p≡1 (mod 4) で #E(𝔽_p) = p+1−2(−1)^m a（p=a²+4m², a≡1 mod 4） | `BsdB/Gauss.lean` |
+| `E₃_localPolynomial_of_prime_one_mod_four` | y²=x³−x の p≡1 (mod 4) での局所多項式 = 1 − 2(−1)^m a T + pT² | `BsdB/LocalFactorOne.lean` |
 | `card_points`, `card_points_zmod`, `card_points_c` | 位数 q≡3 (mod 4) の有限体上で y²=x³+x の点の数は q+1（a_p=0） | `BsdB/PointCount.lean` |
 
 ## 健全性チェック
@@ -29,4 +33,4 @@
 ## まだ示していないこと（正直な範囲）
 - BSD 本体には未到達。L(E,1)≠0 側は Mathlib の L関数が形式的ディリクレ級数のみ（解析接続なし）のため述べられない。
 - 剰余体に関する仮定は `ResidueQ.lean` で外した（Mathlib の ℤ_[p] ≃ 完備化整数環 と ResidueField ℤ_[p] ≃ ZMod p を使用）。
-- p≡1 (mod 4) の素点の局所因子は未計算。
+- これで y²=x³−x の全素点の局所因子が決定済み。ただし p≡1 mod 4 の (a,m) は存在形で、表示 p=a²+4m² の一意性は未証明。
