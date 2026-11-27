@@ -94,3 +94,7 @@ open BsdB
 #print axioms BsdB.Zhao.av_sub_i_pow_four_of_odd_order
 #print axioms BsdB.Zhao.periodic_of_odd_order
 #print axioms BsdB.Zhao.odd_order_valuations
+#print axioms BsdB.Zhao.perPoly_ne_zero
+#print axioms BsdB.Zhao.isAlgebraic_of_periodic
+#print axioms BsdB.Zhao.isAlgebraic_of_odd_order
+#print axioms BsdB.Zhao.exists_two_adic_av
