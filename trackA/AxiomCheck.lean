@@ -17,3 +17,7 @@ import BSDTrackA
 #print axioms BSDTrackA.ker_descentHom_eq
 #print axioms BSDTrackA.two_pow_rank_add_two
 #print axioms BSDTrackA.rank_le_of_range_subset
+#print axioms BSDTrackA.CM32.thA_functional_equation
+#print axioms BSDTrackA.CM32.thB_functional_equation
+#print axioms BSDTrackA.CM32.thA_mul_thC
+#print axioms BSDTrackA.CM32.thA_mul_thB_pos

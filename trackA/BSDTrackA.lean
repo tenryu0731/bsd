@@ -8,3 +8,6 @@ import BSDTrackA.Examples
 import BSDTrackA.Statement
 import BSDTrackA.RankFormula
 import BSDTrackA.RankDescent
+import BSDTrackA.CM32Theta
+import BSDTrackA.CM32Product
+import BSDTrackA.CM32Pos
