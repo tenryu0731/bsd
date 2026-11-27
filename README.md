@@ -17,3 +17,4 @@ Lean 4 + Mathlib（rev `2a7a1fb`, toolchain `v4.37.0-rc1`）。
 - `BSDTrackA.bsdRank_ECN_two_iff`: p≡5 (mod 8) のすべての素数 p について、BSDRank(y²=x³−(2p)²x) ⇔ L(1)≠0。
 - `BSDTrackA.LnE_one_eq_zero_of_mod_four`: m≡3 (mod 4) なら、根数 −1 から L(y²=x³−(2m)²x, 1)=0。
 - `BSDTrackA.bsdRank_ECN_two_iff_of_root_number_neg`: p≡3 (mod 4) のすべての素数 p について、根数 −1 から L(1)=0、BSDRank(y²=x³−(2p)²x) ⇔ (L′(1)≠0 ∧ ランク=1)（Track B のランク ≤1 を使用）。
+- `BSDTrackA.bsdRank_ECN_three`: **y²=x³−9x（導手 288、ランク0）で BSD ランク部分を無条件で証明**。核 G の正値性から L(1)≠0 を出した（`Family.Ln_one_ne_zero_of_re_pos`, `Family.Kn_re_lower`）。
