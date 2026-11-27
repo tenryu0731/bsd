@@ -98,3 +98,5 @@ open BsdB
 #print axioms BsdB.Zhao.isAlgebraic_of_periodic
 #print axioms BsdB.Zhao.isAlgebraic_of_odd_order
 #print axioms BsdB.Zhao.exists_two_adic_av
+#print axioms BsdB.Zhao.periodic_valuations
+#print axioms BsdB.Zhao.odd_order_two_adic
