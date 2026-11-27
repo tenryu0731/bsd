@@ -22,3 +22,5 @@ open BsdB
 #print axioms E₃_localPolynomial
 #print axioms E₁_localPolynomial
 #print axioms card_points_c
+#print axioms localPolynomial_Ecx_of_irreducible_two
+#print axioms E₃_localPolynomial_two
