@@ -25,3 +25,12 @@ import BSDTrackA.CM576Deriv
 import BSDTrackA.CM576Pos
 import BSDTrackA.CM576Coeff
 import BSDTrackA.BSD576
+import BSDTrackA.ThetaZMod
+import BSDTrackA.EigenTwist
+import BSDTrackA.TwistCRT
+import BSDTrackA.FamilyDual
+import BSDTrackA.FamilySymm
+import BSDTrackA.FamilyFE
+import BSDTrackA.FamilyL
+import BSDTrackA.FamilyCoeff
+import BSDTrackA.BSDFamily
