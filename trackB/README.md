@@ -25,6 +25,9 @@
 | `isMultiplicative_LFunction_E₃`, `LFunction_E₃_prime_pow`, `LFunction_E₃_eq_of` | Mathlib の `E₃.LFunction`（y²=x³−x）は乗法的で、p^k での値は p 上の局所べき級数の k 次係数。局所漸化式を満たす任意の乗法的 c と n≥1 で一致（Track A との接続定理） | `BsdB/LFunctionCoeff.lean` |
 | `sum_sq_unique`, `LFunction_E₃_eq_of'` | 素数 p=a²+4m²（a≡1 mod 4）の表示は一意（a と |m| が決まる）。これにより接続定理の p≡1 条件を「ある一つの表示で成り立つ」に弱められる | `BsdB/SumSqUnique.lean` |
 | `gauss_E₁`, `E₁_localPolynomial_of_prime_two`, `E₁_localPolynomial_of_prime_one_mod_four`, `LFunction_E₁_eq_of'` | y²=x³+x：p≡1 (mod 4) で #E(𝔽_p)=p+1−(2/p)·2(−1)^m a、全素点の局所因子、L関数の係数の接続定理。汎用版 `isMultiplicative_LFunction`・`LFunction_prime_pow` は任意の W/ℚ で成立 | `BsdB/E1Coeff.lean` |
+| `E₃₆_rank`, `mwRank_E₃₆` | **y²=x³−36x のランクは 1**（完全2-降下。像はちょうど8類で、他の56類は符号か mod 9 で解のない2次曲線で排除） | `BsdB/Rank36.lean` |
+| `localPolynomial_eq_one_of_val`, `c₄_ne_four_mul_unit` | 付値だけで加法的還元（局所因子1）を判定する汎用補題。2 が素元のとき c₄=4·単数 となる整モデルは存在しない | `BsdB/LocalFactorBad.lean` |
+| `gauss_E₃₆`, `E₃₆_localPolynomial_of_prime_*`, `LFunction_E₃₆_eq_of'` | y²=x³−36x の全素点の局所因子（p=2,3 で 1）、点の数（(3/p) は平方剰余の相互法則で決定）、L関数の係数の接続定理 | `BsdB/E36Coeff.lean` |
 | `card_points`, `card_points_zmod`, `card_points_c` | 位数 q≡3 (mod 4) の有限体上で y²=x³+x の点の数は q+1（a_p=0） | `BsdB/PointCount.lean` |
 
 ## 健全性チェック
