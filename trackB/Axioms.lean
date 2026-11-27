@@ -43,3 +43,5 @@ open BsdB
 #print axioms isMultiplicative_LFunction
 #print axioms LFunction_prime_pow
 #print axioms LFunction_E₁_eq_of'
+#print axioms E₃₆_rank
+#print axioms mwRank_E₃₆

@@ -11,3 +11,4 @@ import BsdB.LocalFactorOne
 import BsdB.LFunctionCoeff
 import BsdB.SumSqUnique
 import BsdB.E1Coeff
+import BsdB.Rank36
