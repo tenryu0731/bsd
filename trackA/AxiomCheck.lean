@@ -34,3 +34,9 @@ import BSDTrackA
 #print axioms BSDTrackA.CM576.analyticOrderAt_L₆_one
 #check @BSDTrackA.bsdRank_E₃₆
 #print axioms BSDTrackA.bsdRank_E₃₆
+#check @BSDTrackA.Family.Kn_functional_equation
+#print axioms BSDTrackA.Family.Kn_functional_equation
+#check @BSDTrackA.ECN_analytic
+#print axioms BSDTrackA.ECN_analytic
+#check @BSDTrackA.bsdRank_ECN_iff
+#print axioms BSDTrackA.bsdRank_ECN_iff
