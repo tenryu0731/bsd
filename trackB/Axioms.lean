@@ -75,3 +75,4 @@ open BsdB
 #print axioms mwRank_ECN_of_prime_three_mod_eight
 #print axioms ECN_rank_le_one_of_prime_five_mod_eight
 #print axioms ECN_rank_le_one_of_prime_seven_mod_eight
+#print axioms ECN_two_mul_rank_zero_of_prime_five_mod_eight
