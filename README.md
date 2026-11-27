@@ -19,3 +19,4 @@ Lean 4 + Mathlib（rev `2a7a1fb`, toolchain `v4.37.0-rc1`）。
 - `BSDTrackA.bsdRank_ECN_two_iff_of_root_number_neg`: p≡3 (mod 4) のすべての素数 p について、根数 −1 から L(1)=0、BSDRank(y²=x³−(2p)²x) ⇔ (L′(1)≠0 ∧ ランク=1)（Track B のランク ≤1 を使用）。
 - `BSDTrackA.bsdRank_ECN_three`: **y²=x³−9x（導手 288、ランク0）で BSD ランク部分を無条件で証明**。核 G の正値性から L(1)≠0 を出した（`Family.Ln_one_ne_zero_of_re_pos`, `Family.Kn_re_lower`）。
 - `BSDTrackA.bsdRank_E₂`: **y²=x³−4x（導手 64、ランク0）で BSD ランク部分を無条件で証明**（偶数族の核の正値性、`Family.LnE_one_ne_zero_of_re_pos`）。
+- `BSDTrackA.bsdRank_ECN_eleven`, `bsdRank_ECN_19`, `bsdRank_ECN_10`, `bsdRank_ECN_26`: **y²=x³−n²x（n=11, 19, 10, 26、ランク0）で BSD ランク部分を無条件で証明**。∫₁^∞G を有限箱の格子和と尾の評価で下から抑え、有理数の証明書を `decide +kernel` で検証した（`Family.integral_lower`, `Family.tail_le`、生成器 `trackA/tools/gen_num.py`）。

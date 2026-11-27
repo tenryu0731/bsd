@@ -58,3 +58,11 @@ import BSDTrackA
 #print axioms BSDTrackA.bsdRank_ECN_three
 #check @BSDTrackA.bsdRank_E₂
 #print axioms BSDTrackA.bsdRank_E₂
+#check @BSDTrackA.bsdRank_ECN_eleven
+#print axioms BSDTrackA.bsdRank_ECN_eleven
+#check @BSDTrackA.bsdRank_ECN_19
+#print axioms BSDTrackA.bsdRank_ECN_19
+#check @BSDTrackA.bsdRank_ECN_10
+#print axioms BSDTrackA.bsdRank_ECN_10
+#check @BSDTrackA.bsdRank_ECN_26
+#print axioms BSDTrackA.bsdRank_ECN_26
