@@ -11,3 +11,4 @@ import BSDTrackA.RankDescent
 import BSDTrackA.CM32Theta
 import BSDTrackA.CM32Product
 import BSDTrackA.CM32Pos
+import BSDTrackA.CM32FE
