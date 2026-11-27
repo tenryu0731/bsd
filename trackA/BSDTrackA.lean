@@ -12,3 +12,4 @@ import BSDTrackA.CM32Theta
 import BSDTrackA.CM32Product
 import BSDTrackA.CM32Pos
 import BSDTrackA.CM32FE
+import BSDTrackA.CM32Dirichlet
