@@ -24,3 +24,6 @@ import BSDTrackA
 #print axioms BSDTrackA.CM32.differentiable_Lk
 #print axioms BSDTrackA.CM32.analyticOrderAt_Lk_one
 #print axioms BSDTrackA.CM32.hasSum_Lk
+#print axioms BSDTrackA.CM32.C_mul_of_coprime
+#print axioms BSDTrackA.CM32.C_prime_one_rec
+#print axioms BSDTrackA.CM32.C_prime_three

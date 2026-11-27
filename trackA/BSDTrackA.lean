@@ -13,3 +13,5 @@ import BSDTrackA.CM32Product
 import BSDTrackA.CM32Pos
 import BSDTrackA.CM32FE
 import BSDTrackA.CM32Dirichlet
+import BSDTrackA.CM32Gauss
+import BSDTrackA.CM32Hecke
