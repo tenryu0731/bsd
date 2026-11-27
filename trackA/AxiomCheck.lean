@@ -90,3 +90,9 @@ import BSDTrackA
 #print axioms BSDTrackA.Zhao.hasSum_Zc
 #check @BSDTrackA.Zhao.Zc_one_eq_Zd_one
 #print axioms BSDTrackA.Zhao.Zc_one_eq_Zd_one
+#check @BSDTrackA.ZhaoW.g₃_eq
+#print axioms BSDTrackA.ZhaoW.g₃_eq
+#check @BSDTrackA.ZhaoW.g₂_ne_zero
+#print axioms BSDTrackA.ZhaoW.g₂_ne_zero
+#check @BSDTrackA.ZhaoW.weierstrass_point_equation
+#print axioms BSDTrackA.ZhaoW.weierstrass_point_equation

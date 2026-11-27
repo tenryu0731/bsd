@@ -55,6 +55,7 @@ Dirichlet's unit theorem, splitting fields, Vieta for cubics.
 - `BSDTrackA/Statement.lean` — `mwRank`, `BSDRank`, `BSDConjecture` (rank part of BSD, stated with Mathlib's `WeierstrassCurve.LSeries`; **not proved**).
 - `BSDTrackA/Examples.lean` — `y² = x³ - x`, LMFDB 15.a1.
 - `BSDTrackA/ZhaoSplit.lean` — Zhao 路線 1段目: `Λn_eq_sum_classes`（全 `s` で `Λn` を (ℤ/4n)² の剰余類ごとの整関数 `Zc` の有限和に分解）, `Ln_one_eq_sum_classes`（`L(E_n,1) = (π/4n) Σ_p Ψn(p) Zc_p(1)`）, `hasSum_Zc`（`Re s > 3/2` で `Zc_p` = 部分 Epstein ゼータ `Σ_{y≡p} y₁/|y|^{2s}`）, `Zc_one_eq_Zd_one`（中心で双対値と一致）.
+- `BSDTrackA/ZhaoWeierstrass.lean` — Mathlib の Weierstrass ℘ をガウス格子 ℤ[i] に適用: `g₃_eq`（g₃ = 0）, `g₂_ne_zero`（G₄(ℤ[i]) の実部 > 0 を有限箱＋尾の評価で証明）, `weierstrass_point_equation`（(℘/c, ℘′/(2cv)) が y² = x³ − x 上の点、c² = g₂/4, v² = c）.
 - `AxiomCheck.lean` — `#print axioms`.
 
 ## Next

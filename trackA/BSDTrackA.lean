@@ -56,3 +56,4 @@ import BSDTrackA.FamilyNumE37
 import BSDTrackA.FamilyNumE53
 import BSDTrackA.FamilyNumE61
 import BSDTrackA.ZhaoSplit
+import BSDTrackA.ZhaoWeierstrass
