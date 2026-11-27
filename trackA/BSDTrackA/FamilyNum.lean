@@ -375,4 +375,97 @@ theorem tail_le {β γ δ : ℝ} (R : ℕ) (hγ : 0 < γ) (hδ : 0 ≤ δ) (hβ 
   refine mul_le_mul_of_nonneg_left ?_ hc
   exact mul_le_mul hUle hΘle hΘ0 (by positivity)
 
+/-! ### Rational certificates -/
+
+lemma nR_eq (v : ℤ × ℤ) : nR v = ((nrm v : ℤ) : ℝ) := by simp [nR, nrm]
+
+/-- Rational lower bound for `a e^{-βN}/(βN)`. -/
+def Lq' (a N : ℤ) (rl rh bl bh : ℚ) : ℚ :=
+  if a = 0 then 0 else if 0 < a then a * rl ^ N.toNat / (bh * N) else a * rh ^ N.toNat / (bl * N)
+
+lemma term_ge {a N : ℤ} (h0 : a = 0 ∨ 0 < N) {β : ℝ} {rl rh bl bh : ℚ} (hbl0 : 0 < bl)
+    (hbl : (bl : ℝ) ≤ β) (hbh : β ≤ bh) (hrl0 : 0 ≤ rl) (hrl : (rl : ℝ) ≤ rexp (-β))
+    (hrh : rexp (-β) ≤ rh) :
+    ((Lq' a N rl rh bl bh : ℚ) : ℝ) ≤ (a : ℝ) * (rexp (-(β * N)) / (β * N)) := by
+  unfold Lq'
+  rcases h0 with h | hN
+  · simp [h]
+  by_cases ha : a = 0
+  · simp [ha]
+  have hb0 : (0 : ℝ) < bl := by exact_mod_cast hbl0
+  have hβ : 0 < β := lt_of_lt_of_le hb0 hbl
+  have hNr : (0 : ℝ) < N := by exact_mod_cast hN
+  have hpow : rexp (-(β * N)) = rexp (-β) ^ N.toNat := by
+    rw [← Real.exp_natCast_mul]
+    congr 1
+    have : ((N.toNat : ℕ) : ℝ) = (N : ℝ) := by exact_mod_cast Int.toNat_of_nonneg hN.le
+    rw [this]; ring
+  rw [if_neg ha, hpow]
+  have he0 : 0 ≤ rexp (-β) := (Real.exp_pos _).le
+  split_ifs with hpos
+  · push_cast
+    have hapos : (0 : ℝ) < a := by exact_mod_cast hpos
+    have h1 : ((rl : ℝ)) ^ N.toNat ≤ rexp (-β) ^ N.toNat :=
+      pow_le_pow_left₀ (by exact_mod_cast hrl0) hrl _
+    have h2 : β * N ≤ (bh : ℝ) * N := mul_le_mul_of_nonneg_right hbh hNr.le
+    rw [mul_div_assoc]
+    refine mul_le_mul_of_nonneg_left ?_ hapos.le
+    exact div_le_div₀ (by positivity) h1 (by positivity) h2
+  · push_cast
+    have haneg : (a : ℝ) < 0 := by
+      have : a < 0 := lt_of_le_of_ne (not_lt.1 hpos) ha
+      exact_mod_cast this
+    have h1 : rexp (-β) ^ N.toNat ≤ ((rh : ℝ)) ^ N.toNat := pow_le_pow_left₀ he0 hrh _
+    have h2 : (bl : ℝ) * N ≤ β * N := mul_le_mul_of_nonneg_right hbl hNr.le
+    rw [mul_div_assoc]
+    refine mul_le_mul_of_nonpos_left ?_ haneg.le
+    exact div_le_div₀ (pow_nonneg (he0.trans hrh) _) h1 (by positivity) h2
+
+lemma exp_neg_bounds {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ 1) :
+    1 - c + c ^ 2 / 2 - c ^ 3 / 6 - 5 * c ^ 4 / 96 ≤ rexp (-c) ∧
+      rexp (-c) ≤ 1 - c + c ^ 2 / 2 - c ^ 3 / 6 + 5 * c ^ 4 / 96 := by
+  have h := Real.exp_bound (x := -c) (by rw [abs_neg, abs_of_nonneg hc0]; exact hc1)
+    (n := 4) (by norm_num)
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial, abs_neg,
+    abs_of_nonneg hc0] at h
+  norm_num at h
+  rw [abs_le] at h
+  constructor <;> nlinarith [h.1, h.2]
+
+lemma exp_neg_nat_le (k : ℕ) : rexp (-(k : ℝ)) ≤ (10 / 27) ^ k := by
+  have he := Real.exp_one_gt_d9
+  have h1 : rexp (-1) ≤ 10 / 27 := by
+    rw [Real.exp_neg, inv_le_comm₀ (Real.exp_pos _) (by norm_num)]
+    linarith
+  rw [show -(k : ℝ) = k * (-1) by ring, Real.exp_natCast_mul]
+  exact pow_le_pow_left₀ (Real.exp_pos _).le h1 k
+
+/-! ### The real part of the kernels as lattice sums -/
+
+lemma hasSum_Gn_re (hn : n ≠ 0) {x : ℝ} (hx : 0 < x) :
+    HasSum (fun v ↦ (acon n v : ℝ) * rexp (-((2 * π / cN n) * nR v) * x)) (Gn n x).re := by
+  have h := Complex.hasSum_re (hasSum_Gn n hn hx)
+  refine h.congr_fun fun v ↦ ?_
+  rw [← Complex.ofReal_intCast, ← Complex.ofReal_mul, Complex.ofReal_re, nR_eq]
+  congr 2; ring
+
+lemma integrableOn_Gn_re (hsq : Squarefree n) (hn : Odd n) :
+    IntegrableOn (fun x ↦ (Gn n x).re) (Ioi 0) := by
+  have hconv := ((isStrong_fePair hsq hn).hasMellin 1).1
+  simp only [MellinConvergent, sub_self, Complex.cpow_zero, one_smul] at hconv
+  have := hconv.re; simpa [fePair] using this
+
+lemma hasSum_GE_re {m : ℕ} (hm : m ≠ 0) {x : ℝ} (hx : 0 < x) :
+    HasSum (fun v ↦ (acoE m v : ℝ) * rexp (-((2 * π / cE m) * nR v) * x)) (GE m x).re := by
+  have h := Complex.hasSum_re (hasSum_GE m hm hx)
+  refine h.congr_fun fun v ↦ ?_
+  rw [← Complex.ofReal_intCast, ← Complex.ofReal_mul, Complex.ofReal_re, nR_eq]
+  congr 2; ring
+
+lemma integrableOn_GE_re {m : ℕ} (hsq : Squarefree m) (hm : Odd m) :
+    IntegrableOn (fun x ↦ (GE m x).re) (Ioi 0) := by
+  have hconv := ((isStrong_fePairE hsq hm).hasMellin 1).1
+  simp only [MellinConvergent, sub_self, Complex.cpow_zero, one_smul] at hconv
+  have := hconv.re; simpa [fePairE] using this
+
 end BSDTrackA.Family
