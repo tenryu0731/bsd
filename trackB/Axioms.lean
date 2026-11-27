@@ -32,3 +32,6 @@ open BsdB
 #print axioms eight_dvd_card
 #print axioms gauss_E₃
 #print axioms E₃_localPolynomial_of_prime_one_mod_four
+#print axioms isMultiplicative_LFunction_E₃
+#print axioms LFunction_E₃_prime_pow
+#print axioms LFunction_E₃_eq_of

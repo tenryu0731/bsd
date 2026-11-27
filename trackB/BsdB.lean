@@ -8,3 +8,4 @@ import BsdB.Jacobsthal
 import BsdB.EightDvd
 import BsdB.Gauss
 import BsdB.LocalFactorOne
+import BsdB.LFunctionCoeff
