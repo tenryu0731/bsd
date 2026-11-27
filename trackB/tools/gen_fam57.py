@@ -1,0 +1,124 @@
+import sys
+from gen_fam import gen, lean
+def section(r8, r16, A, sfx):
+    L=", ".join(f"({lean(a)}, {lean(b)})" for a,b in A)
+    cases="\n".join(gen(A,r16,f"memAP{sfx}",f"LP{sfx}"))
+    return f'''
+section Prime{sfx}mod8
+
+variable (p : ℕ)
+
+def LP{sfx} : List (ℤ × ℤ) := [{L}]
+
+open Classical in
+noncomputable def AP{sfx} : Finset (Additive (SqClass ℚ) × Additive (SqClass ℚ)) :=
+  ((LP{sfx} p).map fun q ↦ (Additive.ofMul (sqClass (q.1 : ℚ)), Additive.ofMul (sqClass (q.2 : ℚ)))).toFinset
+
+lemma memAP{sfx} (d1 d2 : ℤ) (h : (d1, d2) ∈ LP{sfx} p) :
+    (Additive.ofMul (sqClass (d1 : ℚ)), Additive.ofMul (sqClass (d2 : ℚ))) ∈ AP{sfx} p := by
+  classical
+  unfold AP{sfx}
+  rw [List.mem_toFinset]
+  exact List.mem_map.mpr ⟨_, h, rfl⟩
+
+lemma card_AP{sfx} : (AP{sfx} p).card ≤ 8 := by
+  classical
+  unfold AP{sfx}
+  exact (List.toFinset_card_le _).trans (by simp [LP{sfx}])
+
+variable {{p}}
+
+set_option maxHeartbeats 20000000 in
+theorem descP_mem{sfx} (hp : p.Prime) (h8 : p % 8 = {r8}) (P : (ECN p).toAffine.Point) :
+    descP hp P ∈ AP{sfx} p := by
+  have hp0 : (0 : ℚ) < p := by exact_mod_cast hp.pos
+  have h8' : (p : ZMod 8) = {r8} := by
+    rw [← ZMod.natCast_mod, h8]; rfl
+  have h16 : (p : ZMod 16) = {r16[0]} ∨ (p : ZMod 16) = {r16[1]} := by
+    have : p % 16 = {r16[0]} ∨ p % 16 = {r16[1]} := by omega
+    rcases this with h | h <;> [left; right] <;> rw [← ZMod.natCast_mod, h] <;> rfl
+  rcases P with _ | ⟨x, y, h⟩
+  · have h1 : sqClass ((1 : ℤ) : ℚ) = 1 := by simpa using sqClass_sq (1 : ℚ)
+    have := memAP{sfx} p 1 1 (by simp [LP{sfx}])
+    rw [h1] at this
+    exact this
+  have hy := (ECN_equation_iff p x y).mp h.1
+  by_cases hx0 : x = 0
+  · subst hx0
+    have := memAP{sfx} p (-1) (-(p : ℤ)) (by simp [LP{sfx}])
+    have e1 : sqClass ((0 - p) * (0 - -p) : ℚ) = sqClass ((-1 : ℤ) : ℚ) := by
+      rw [show ((0 - p) * (0 - -p) : ℚ) = (-1 : ℚ) * p ^ 2 by ring]
+      push_cast; exact sqClass_mul_sq (by norm_num) hp0.ne'
+    rw [descP_apply, deltaPt_some, deltaPt_some, delta_self,
+      delta_of_ne (show (0 : ℚ) ≠ p from hP12 hp), e1]
+    convert this using 4; push_cast; ring
+  by_cases hxn : x = p
+  · subst hxn
+    have := memAP{sfx} p (p : ℤ) 2 (by simp [LP{sfx}])
+    have e2 : sqClass ((p - 0) * (p - -p) : ℚ) = sqClass ((2 : ℤ) : ℚ) := by
+      rw [show ((p - 0) * (p - -p) : ℚ) = (2 : ℚ) * p ^ 2 by ring]
+      push_cast; exact sqClass_mul_sq (by norm_num) hp0.ne'
+    rw [descP_apply, deltaPt_some, deltaPt_some, delta_self,
+      delta_of_ne (show (p : ℚ) ≠ 0 from (hP12 hp).symm), e2]
+    convert this using 4; simp
+  rw [descP_some hp h hx0 hxn]
+  obtain ⟨d2, hD2, s, hs, hxn'⟩ := sqfree_part_N (2 * p) (by have := hp.pos; omega)
+    (sub_ne_zero.mpr hxn) (even_val_xn_n p hy hxn hp.ne_zero)
+  obtain ⟨d1, hD1, t, ht, hx⟩ := sqfree_part_N (2 * p) (by have := hp.pos; omega) hx0
+    (even_val_x_n p hy hx0 hp.ne_zero)
+  replace hD1 := mem_DP p hp hD1
+  replace hD2 := mem_DP p hp hD2
+  have hd1 := DP_ne_zero p hp hD1
+  have hd2 := DP_ne_zero p hp hD2
+  rw [hxn', hx, sqClass_mul_sq hd1 ht, sqClass_mul_sq hd2 hs]
+  subst hx
+  obtain ⟨Q, hR⟩ : ∃ Q : ℚ, (d1 : ℚ) * t ^ 2 + p = d1 * d2 * Q ^ 2 := by
+    refine ⟨y / (d1 * d2 * t * s), ?_⟩
+    have hden : ((d1 : ℚ) * d2 * t * s) ^ 2 ≠ 0 := pow_ne_zero 2 (by simp [hd1, hd2, ht, hs])
+    rw [div_pow, mul_div_assoc', eq_div_iff hden, hy]
+    linear_combination (-(d1 : ℚ) ^ 2 * d2 * t ^ 2 * (d1 * t ^ 2 + p)) * hxn'
+  clear hd1 hd2
+  simp only [DP, Finset.mem_insert, Finset.mem_singleton] at hD1 hD2
+  rcases hD1 with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    rcases hD2 with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    push_cast at hxn' hy hR
+{cases}
+
+/-- For every prime `p ≡ {r8} (mod 8)`, the Mordell–Weil rank of `y² = x³ - p²x` is at most `1`. -/
+theorem ECN_rank_le_one_of_prime_{sfx}_mod_eight (hp : p.Prime) (h8 : p % 8 = {r8}) :
+    Module.finrank ℤ (ECN p).toAffine.Point ≤ 1 := by
+  have hup := rank_le_of_range_subset (ECN_isRoots p) (hP12 hp) (hP13 hp) (hP23 hp) (AP{sfx} p)
+    (descP_mem{sfx} hp h8)
+  have h4 := card_AP{sfx} p
+  set r := Module.finrank ℤ (ECN p).toAffine.Point
+  have : 2 ^ (r + 2) ≤ 8 := hup.trans h4
+  by_contra hr
+  have := Nat.pow_le_pow_right (show 1 ≤ 2 by norm_num) (show 4 ≤ r + 2 by omega)
+  norm_num at this; omega
+
+end Prime{sfx}mod8
+'''
+T=[((1,0,0),(1,0,0)),((-1,0,0),(-1,0,1)),((1,0,1),(1,1,0)),((-1,0,1),(-1,1,1))]
+def coset(e):
+    out=[]
+    for a,b in T:
+        out.append(((a[0]*e[0][0],(a[1]+e[0][1])%2,(a[2]+e[0][2])%2),(b[0]*e[1][0],(b[1]+e[1][1])%2,(b[2]+e[1][2])%2)))
+    return out
+A5=T+coset(((1,0,0),(1,0,1)))
+A7=T+coset(((1,0,0),(1,1,0)))
+head='''import BsdB.RankPrime
+
+/-!
+# Track B: for every prime `p ≡ 5, 7 (mod 8)`, the curve `y² = x³ - p²x` has rank `≤ 1`
+
+The same uniform 2-descent as `RankPrime`: the image lies in 8 classes (the 2-torsion and one
+more coset, `(1, p)` for `p ≡ 5` and `(1, 2)` for `p ≡ 7`), and every other class is excluded by
+a sign, or by a 2-adic congruence depending only on `p mod 16`. Generated by
+`tools/gen_fam57.py`.
+-/
+
+namespace BsdB
+
+open WeierstrassCurve BSDTrackA
+'''
+open(sys.argv[1],'w').write(head+section(5,(5,13),A5,"five")+section(7,(7,15),A7,"seven")+"\nend BsdB\n")
