@@ -31,3 +31,6 @@ import BSDTrackA
 #print axioms BSDTrackA.bsdRank_E₃
 #check @BSDTrackA.bsdRank_E₁
 #print axioms BSDTrackA.bsdRank_E₁
+#print axioms BSDTrackA.CM576.analyticOrderAt_L₆_one
+#check @BSDTrackA.bsdRank_E₃₆
+#print axioms BSDTrackA.bsdRank_E₃₆

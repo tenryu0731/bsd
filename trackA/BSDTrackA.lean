@@ -20,3 +20,8 @@ import BSDTrackA.BSD32
 import BSDTrackA.CM64FE
 import BSDTrackA.CM64Coeff
 import BSDTrackA.BSD64
+import BSDTrackA.CM576FE
+import BSDTrackA.CM576Deriv
+import BSDTrackA.CM576Pos
+import BSDTrackA.CM576Coeff
+import BSDTrackA.BSD576

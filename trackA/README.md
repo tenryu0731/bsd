@@ -11,6 +11,13 @@ product of Mathlib's local factors at all primes) unchanged. The proof: an entir
 it for `Re s > 3/2`, `ord_{s=1} Lk = 0`, and `rank E(ℚ) = 0`. Joint work with Track B (rank 0,
 local factors, the `LFunction` coefficient interface).
 
+**Rank 1: `BSDTrackA.bsdRank_E₃₆ : BSDRank BsdB.E₃₆`** for `y² = x³ - 36x` (conductor 576), whose
+Mordell–Weil rank is 1. The kernel `G₆ = -P + 9Q - 6R + 2S` (four rescaled products of `thA`,
+`thD`) has root number `-1`, so `L(1) = 0`; `L'(1) = (2π/24) · 2∫_1^∞ G₆(x) log x dx > 0` by explicit
+theta tail bounds (`G₆ x ≥ E - 7E⁵`, `E = e^{-πx/12}`), so `ord_{s=1} L = 1`. Coefficients
+`(n/3) · χ₈ n · cfun n`. Track B: rank 1 by complete 2-descent and the `LFunction` interface
+(`CM576FE.lean`, `CM576Deriv.lean`, `CM576Pos.lean`, `CM576Coeff.lean`, `BSD576.lean`).
+
 **Also: `BSDTrackA.bsdRank_E₁ : BSDRank BsdB.E₁`** for `y² = x³ + x` (conductor 64). Kernel
 `thA (2t) · thD (8t)` with Jacobi's self-dual theta `thD`; coefficients `χ₈ n · cfun n`, obtained
 from the level-32 lattice sum by the sign flip `(p, q) ↦ ((-1)^{q/2} p, q)`

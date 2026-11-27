@@ -43,3 +43,13 @@ open BsdB
 #print axioms isMultiplicative_LFunction
 #print axioms LFunction_prime_pow
 #print axioms LFunction_E₁_eq_of'
+#print axioms E₃₆_rank
+#print axioms mwRank_E₃₆
+#print axioms localPolynomial_eq_one_of_val
+#print axioms c₄_ne_four_mul_unit
+#print axioms gauss_E₃₆
+#print axioms E₃₆_localPolynomial_of_prime_two
+#print axioms E₃₆_localPolynomial_of_prime_three
+#print axioms E₃₆_localPolynomial_of_prime_three_mod_four
+#print axioms E₃₆_localPolynomial_of_prime_one_mod_four
+#print axioms LFunction_E₃₆_eq_of'
