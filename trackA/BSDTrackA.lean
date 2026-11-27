@@ -26,3 +26,4 @@ import BSDTrackA.CM576Pos
 import BSDTrackA.CM576Coeff
 import BSDTrackA.BSD576
 import BSDTrackA.ThetaZMod
+import BSDTrackA.EigenTwist
