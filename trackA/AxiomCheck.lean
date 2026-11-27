@@ -56,3 +56,5 @@ import BSDTrackA
 #print axioms BSDTrackA.Family.Ln_one_ne_zero_of_re_pos
 #check @BSDTrackA.bsdRank_ECN_three
 #print axioms BSDTrackA.bsdRank_ECN_three
+#check @BSDTrackA.bsdRank_E₂
+#print axioms BSDTrackA.bsdRank_E₂
