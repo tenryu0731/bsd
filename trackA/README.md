@@ -7,22 +7,29 @@ Goal: build toward BSD in Lean 4 + Mathlib along the established path
 
 | Theorem | Statement |
 |---|---|
-| `BSDTrackA.mordellWeil` | For `W : WeierstrassCurve ℚ` with `a₁ = a₃ = 0` and `x³+a₂x²+a₄x+a₆ = (x-e₁)(x-e₂)(x-e₃)`, `eᵢ ∈ ℚ` distinct: `AddGroup.FG W.toAffine.Point` (**Mordell–Weil for elliptic curves over ℚ with full rational 2-torsion**). |
-| `BSDTrackA.finiteIndex_two` | Weak Mordell–Weil for the same curves: `2·W(ℚ)` has finite index in `W(ℚ)`. |
-| `BSDTrackA.deltaPt_add`, `ker_descentHom_le` | Complete 2-descent over any field with `2 ≠ 0`: `δₑ` is a homomorphism to `Fˣ/(Fˣ)²`, and `ker (δ_{e₁}, δ_{e₂}) ⊆ 2·W(F)` (explicit halving formula). |
+| `BSDTrackA.mordellWeil_rat` | **Mordell–Weil theorem over ℚ**: for every `W : WeierstrassCurve ℚ` with `[W.IsElliptic]`, `AddGroup.FG W.toAffine.Point`. |
+| `BSDTrackA.mordellWeil_numberField` | **Mordell–Weil over any number field `K`**: `AddGroup.FG W.toAffine.Point` for every elliptic `W/K`. |
+| `BSDTrackA.NF.mordellWeil`, `NF.finiteIndex_two` | MW and weak MW over a number field when the 2-division polynomial splits (`IsRoots`). |
+| `BSDTrackA.NF.finite_sqClass` | Finiteness of `K(S,2)`: square classes of `a ∈ Kˣ` with even valuation outside a finite `S` (class group finiteness + Dirichlet unit theorem). |
+| `BSDTrackA.mordellWeil`, `finiteIndex_two` | Elementary `p`-adic version over ℚ for curves with full rational 2-torsion. |
+| `BSDTrackA.deltaPt_add`, `ker_descentHom_le` | Complete 2-descent over any field with `2 ≠ 0`, any Weierstrass equation with split 2-division polynomial: `δₑ` is a homomorphism to `Fˣ/(Fˣ)²`, and `ker (δ_{e₁}, δ_{e₂}) ⊆ 2·W(F)` (explicit halving formula). |
 
-Ingredients from Mathlib (2a7a1fb): Weierstrass curves and the group law, naive height,
-approximate parallelogram law, Northcott property for number fields, `AddCommGroup.fg_of_descent'`.
+Ingredients from Mathlib (2a7a1fb): Weierstrass curves and group law, base change of points,
+naive height, approximate parallelogram law, Northcott property for number fields,
+`AddCommGroup.fg_of_descent'`, fractional ideals / `count`, class group finiteness,
+Dirichlet's unit theorem, splitting fields, Vieta for cubics.
 
 ## Files
 - `BSDTrackA/SqClass.lean` — `Fˣ/(Fˣ)²`.
 - `BSDTrackA/TwoDescent.lean` — algebraic 2-descent (any field, `2 ≠ 0`).
-- `BSDTrackA/RatDescent.lean` — `p`-adic finiteness of the image over `ℚ`, weak MW, MW.
-- `BSDTrackA/Examples.lean` — `y² = x³ - x`.
+- `BSDTrackA/RatDescent.lean` — `p`-adic version over ℚ (full 2-torsion).
+- `BSDTrackA/NFArith.lean` — `v`-adic valuations on number fields, finiteness of `K(S,2)`.
+- `BSDTrackA/NFDescent.lean` — weak MW and MW over number fields (full 2-torsion).
+- `BSDTrackA/MordellWeil.lean` — MW for all elliptic curves over ℚ / number fields (splitting field).
+- `BSDTrackA/Examples.lean` — `y² = x³ - x`, LMFDB 15.a1.
 - `AxiomCheck.lean` — `#print axioms`.
 
 ## Next
-1. Finiteness of the 2-Selmer-type group `K(S,2)` for number fields (class group + unit theorem).
-2. Weak MW over number fields for full 2-torsion; then **Mordell–Weil for every E/ℚ** via the
-   splitting field of the 2-division polynomial (subgroup of a f.g. abelian group is f.g.).
-3. Rank, L-function statement of BSD on top of `WeierstrassCurve.LFunction`.
+1. Define the Mordell–Weil rank (`Module.finrank ℤ (E(ℚ) ⧸ torsion)`) and state (weak) BSD
+   with Mathlib's `WeierstrassCurve.LFunction`, making the analytic-continuation hypothesis explicit.
+2. Known cases toward BSD (rank 0 examples via descent bounds, Selmer bounds).
