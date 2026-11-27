@@ -25,3 +25,4 @@ import BSDTrackA.CM576Deriv
 import BSDTrackA.CM576Pos
 import BSDTrackA.CM576Coeff
 import BSDTrackA.BSD576
+import BSDTrackA.ThetaZMod
