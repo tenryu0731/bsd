@@ -58,3 +58,5 @@ import BSDTrackA.FamilyNumE61
 import BSDTrackA.ZhaoSplit
 import BSDTrackA.ZhaoWeierstrass
 import BSDTrackA.ZhaoMulI
+import BSDTrackA.ZhaoZeta
+import BSDTrackA.ZhaoZetaAdd

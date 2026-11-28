@@ -57,6 +57,7 @@ Dirichlet's unit theorem, splitting fields, Vieta for cubics.
 - `BSDTrackA/ZhaoSplit.lean` — Zhao 路線 1段目: `Λn_eq_sum_classes`（全 `s` で `Λn` を (ℤ/4n)² の剰余類ごとの整関数 `Zc` の有限和に分解）, `Ln_one_eq_sum_classes`（`L(E_n,1) = (π/4n) Σ_p Ψn(p) Zc_p(1)`）, `hasSum_Zc`（`Re s > 3/2` で `Zc_p` = 部分 Epstein ゼータ `Σ_{y≡p} y₁/|y|^{2s}`）, `Zc_one_eq_Zd_one`（中心で双対値と一致）.
 - `BSDTrackA/ZhaoWeierstrass.lean` — Mathlib の Weierstrass ℘ をガウス格子 ℤ[i] に適用: `g₃_eq`（g₃ = 0）, `g₂_ne_zero`（G₄(ℤ[i]) の実部 > 0 を有限箱＋尾の評価で証明）, `weierstrass_point_equation`（(℘/c, ℘′/(2cv)) が y² = x³ − x 上の点、c² = g₂/4, v² = c）.
 - `BSDTrackA/ZhaoMulI.lean` — ℤ[i] 上の虚数乗法 [1+i] を解析的に: `wp_mul_wp_hh`（℘(z+h)℘(z)=C, h=(1+i)/2）, `Ch_ne_zero`（一致の定理）, `wp_one_add_I'`（℘((1+i)z) = (℘(z)+C/℘(z))/(2i)）, `xw_periodic`（Δ 奇数の Δ 等分点 z ∉ L で、x=℘/c（c²=−C）は φ(x) = −i(x²−1)/(2x) の周期 8φ(Δ) の周期点、x≠0）。すべて楕円関数＋Liouville（Mathlib の relation_eq_zero と同型の議論）.
+- `BSDTrackA/ZhaoZeta.lean`, `ZhaoZetaAdd.lean` — 任意の PeriodPair 上の Weierstrass ζ（Mathlib には未収録）: `deriv_zeta`（ζ′ = −℘）, `zeta_eq_zeta0`（ζ = ζ₀ + 1/z）, `zeta_add_coe`（擬周期性）, `zeta_add_theorem`（(ζ(a+b)−ζ(a)−ζ(b))(℘(a)−℘(b)) = (℘′(a)−℘′(b))/2）.
 - `AxiomCheck.lean` — `#print axioms`.
 
 ## Next
