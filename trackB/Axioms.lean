@@ -124,3 +124,6 @@ open BsdB
 #print axioms BsdB.GoodPrime.descentHom_zmod_surjective
 #print axioms BsdB.GoodPrime.unit_classes_mem_range
 #print axioms BsdB.GoodPrime.mem_localCond_of_units
+#print axioms BsdB.PadicSq2.sqClass_eq_of_val
+#print axioms BsdB.CNTwo.mem_range_iff
+#print axioms BsdB.CNTwo.ECN_mem_localCond_two_iff
