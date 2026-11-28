@@ -132,3 +132,9 @@ open BsdB
 #print axioms BsdB.SqClassCompute.sqClass_padic_unit_eq_one_iff
 #print axioms BsdB.SqClassCompute.sqClass_two_adic_eq_one_iff
 #print axioms BsdB.SqClassCompute.not_sqClass_eq_one_of_odd_val
+#print axioms BsdB.SelTest.mem_selmer2_iff_selTest
+#print axioms BsdB.SelTest.card_selmer2_le
+#print axioms BsdB.SelTest.sqClass_ne_of_sepTest
+#print axioms BsdB.Rank41.rank_eq_two
+#print axioms BsdB.Rank41.card_selmer2_eq_16
+#print axioms BsdB.Rank41.sha2_trivial
