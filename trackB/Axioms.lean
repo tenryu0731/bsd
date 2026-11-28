@@ -174,3 +174,8 @@ open BsdB
 #print axioms BsdB.ParityEven.ECN_even_order_even_iff
 #print axioms BsdB.ParityEven.ECN_even_parity
 #print axioms BsdB.ParityEven.ECN_parity_squarefree
+#print axioms BsdB.LocalImageCluster.range_descentHom_eq_torsImage_cluster
+#print axioms BsdB.LocalImageCluster.descentHom_diag_cluster
+#print axioms BsdB.LocalImageCluster.descentHom_mem_clusterImage
+#print axioms BsdB.LocalImageCluster.descentHom_evenPair
+#print axioms BsdB.LocalImageCluster.evenClass_eq
