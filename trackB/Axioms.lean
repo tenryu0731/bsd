@@ -167,3 +167,10 @@ open BsdB
 #print axioms BsdB.SelTestEven.mem_selmer2_iff_selTestE
 #print axioms BsdB.SelTestEven.selmer2_subset
 #print axioms BsdB.MonskyEvenMatrix.even_finrank_rad_iff
+#print axioms BsdB.MonskyEven.mem_selE_iff
+#print axioms BsdB.MonskyEven.card_selmer2E
+#print axioms BsdB.MonskyEven.even_dimE_iff
+#print axioms BsdB.ParityEven.order_ne_top
+#print axioms BsdB.ParityEven.ECN_even_order_even_iff
+#print axioms BsdB.ParityEven.ECN_even_parity
+#print axioms BsdB.ParityEven.ECN_parity_squarefree
