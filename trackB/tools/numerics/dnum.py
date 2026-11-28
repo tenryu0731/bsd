@@ -1,5 +1,5 @@
 import mpmath as mp, sys
-sys.path.insert(0,'/tmp/claude-0/w')
+sys.path.insert(0, __import__('os').path.dirname(__file__))
 from lnum import Lval, legendre
 mp.mp.dps=30
 q=mp.exp(-mp.pi)
