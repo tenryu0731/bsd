@@ -62,3 +62,5 @@ import BSDTrackA.ZhaoZeta
 import BSDTrackA.ZhaoZetaAdd
 import BSDTrackA.ZhaoBessel
 import BSDTrackA.ZhaoKronecker
+import BSDTrackA.ZhaoCotZeta
+import BSDTrackA.ZhaoLZeta
