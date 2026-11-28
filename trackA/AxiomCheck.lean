@@ -132,3 +132,37 @@ import BSDTrackA
 #print axioms BSDTrackA.KronZ.Zc_one_eq_zeta
 #check @BSDTrackA.KronZ.Ln_one_eq_sum_zeta
 #print axioms BSDTrackA.KronZ.Ln_one_eq_sum_zeta
+#check @BSDTrackA.bsdRank_of_selmer_bound
+#print axioms BSDTrackA.bsdRank_of_selmer_bound
+#check @BSDTrackA.bsdRank_of_selmer2_bound
+#print axioms BSDTrackA.bsdRank_of_selmer2_bound
+#check @BSDTrackA.bsdRank_ECN41_iff
+#print axioms BSDTrackA.bsdRank_ECN41_iff
+#check @BSDTrackA.two_le_order_Ln
+#print axioms BSDTrackA.two_le_order_Ln
+#check @BSDTrackA.bsdRank_ECN_iff_of_tunnell
+#print axioms BSDTrackA.bsdRank_ECN_iff_of_tunnell
+#check @BSDTrackA.bsdRank_ECN41_iff_of_tunnell
+#print axioms BSDTrackA.bsdRank_ECN41_iff_of_tunnell
+#check @BSDTrackA.deriv_deriv_Λn_one_re
+#print axioms BSDTrackA.deriv_deriv_Λn_one_re
+#check @BSDTrackA.analyticOrderAt_Ln_eq_two
+#print axioms BSDTrackA.analyticOrderAt_Ln_eq_two
+#check @BSDTrackA.Family.integral_lower2
+#print axioms BSDTrackA.Family.integral_lower2
+#check @BSDTrackA.Family.term2_le
+#print axioms BSDTrackA.Family.term2_le
+#check @BSDTrackA.Family.integral_hG2_pos_41
+#print axioms BSDTrackA.Family.integral_hG2_pos_41
+#check @BSDTrackA.bsdRank_ECN41_iff_L_one
+#print axioms BSDTrackA.bsdRank_ECN41_iff_L_one
+#check @BSDTrackA.bsdRank_ECN41_of_tunnell
+#print axioms BSDTrackA.bsdRank_ECN41_of_tunnell
+#check @BSDTrackA.iteratedDeriv_Λn_one_re
+#print axioms BSDTrackA.iteratedDeriv_Λn_one_re
+#check @BSDTrackA.analyticOrderAt_eq_add
+#print axioms BSDTrackA.analyticOrderAt_eq_add
+#check @BSDTrackA.analyticOrderAt_Ln_eq_of_vanishing
+#print axioms BSDTrackA.analyticOrderAt_Ln_eq_of_vanishing
+#check @BSDTrackA.bsdRank_ECN_of_order
+#print axioms BSDTrackA.bsdRank_ECN_of_order

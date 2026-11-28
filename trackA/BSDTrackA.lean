@@ -67,3 +67,10 @@ import BSDTrackA.ZhaoLZeta
 import BSDTrackA.WeakBSDBridge
 import BSDTrackA.ConditionalRank
 import BSDTrackA.ConditionalSelmer2
+import BSDTrackA.BSD41
+import BSDTrackA.BSD41Tunnell
+import BSDTrackA.FamilyDeriv2
+import BSDTrackA.FamilyNum2
+import BSDTrackA.BSD41Num
+import BSDTrackA.BSD41Rank2
+import BSDTrackA.FamilyDerivR
