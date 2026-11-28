@@ -176,3 +176,11 @@ import BSDTrackA
 #print axioms BSDTrackA.Family.JK_crude
 #check @BSDTrackA.Family.termK_le
 #print axioms BSDTrackA.Family.termK_le
+#check @BSDTrackA.Family.termT_le
+#print axioms BSDTrackA.Family.termT_le
+#check @BSDTrackA.Family.fix_bounds
+#print axioms BSDTrackA.Family.fix_bounds
+#check @BSDTrackA.Family.val_powDn_le
+#print axioms BSDTrackA.Family.val_powDn_le
+#check @BSDTrackA.Family.le_val_powUp
+#print axioms BSDTrackA.Family.le_val_powUp
