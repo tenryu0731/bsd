@@ -174,3 +174,17 @@ open BsdB
 #print axioms BsdB.ParityEven.ECN_even_order_even_iff
 #print axioms BsdB.ParityEven.ECN_even_parity
 #print axioms BsdB.ParityEven.ECN_parity_squarefree
+#print axioms BsdB.LocalImageCluster.range_descentHom_eq_torsImage_cluster
+#print axioms BsdB.LocalImageCluster.descentHom_diag_cluster
+#print axioms BsdB.LocalImageCluster.descentHom_mem_clusterImage
+#print axioms BsdB.LocalImageCluster.descentHom_evenPair
+#print axioms BsdB.LocalImageCluster.evenClass_eq
+#print axioms BsdB.LocalCover.descentHom_mem_cover
+#print axioms BsdB.LocalCoverQ.mem_localCond_cover
+#print axioms BsdB.LocalCoverQ.test_of_mem_localCond
+#print axioms BsdB.GenSelmer.two_pow_rank_add_two_le_count
+#print axioms BsdB.GenExample66.rank_le
+#print axioms BsdB.GenSelmer.card_selmer2_le_count
+#print axioms BsdB.GenLower.le_rank_add_two
+#print axioms BsdB.GenExample66.rank_eq_two
+#print axioms BsdB.GenExample66.sha2_trivial

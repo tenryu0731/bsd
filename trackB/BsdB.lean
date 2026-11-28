@@ -68,3 +68,9 @@ import BsdB.SelTestEven
 import BsdB.MonskyEvenMatrix
 import BsdB.MonskyEven
 import BsdB.ParityEven
+import BsdB.LocalImageCluster
+import BsdB.LocalCover
+import BsdB.LocalCoverQ
+import BsdB.GenSelmer
+import BsdB.GenLower
+import BsdB.GenExample66
