@@ -161,3 +161,16 @@ open BsdB
 #print axioms BsdB.GeneralParity.ECN_parity
 #print axioms BsdB.MonskyBSD.rank_add_le
 #print axioms BsdB.MonskyBSD.bsdRank_ECN_of_kernel
+#print axioms BsdB.CNTwoEven.classes_mem_S2E
+#print axioms BsdB.CNTwoEven.mem_range_iff
+#print axioms BsdB.CNTwoEven.ECN_mem_localCond_two_iff
+#print axioms BsdB.SelTestEven.mem_selmer2_iff_selTestE
+#print axioms BsdB.SelTestEven.selmer2_subset
+#print axioms BsdB.MonskyEvenMatrix.even_finrank_rad_iff
+#print axioms BsdB.MonskyEven.mem_selE_iff
+#print axioms BsdB.MonskyEven.card_selmer2E
+#print axioms BsdB.MonskyEven.even_dimE_iff
+#print axioms BsdB.ParityEven.order_ne_top
+#print axioms BsdB.ParityEven.ECN_even_order_even_iff
+#print axioms BsdB.ParityEven.ECN_even_parity
+#print axioms BsdB.ParityEven.ECN_parity_squarefree
