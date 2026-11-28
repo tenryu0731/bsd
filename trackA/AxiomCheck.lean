@@ -144,3 +144,17 @@ import BSDTrackA
 #print axioms BSDTrackA.bsdRank_ECN_iff_of_tunnell
 #check @BSDTrackA.bsdRank_ECN41_iff_of_tunnell
 #print axioms BSDTrackA.bsdRank_ECN41_iff_of_tunnell
+#check @BSDTrackA.deriv_deriv_Λn_one_re
+#print axioms BSDTrackA.deriv_deriv_Λn_one_re
+#check @BSDTrackA.analyticOrderAt_Ln_eq_two
+#print axioms BSDTrackA.analyticOrderAt_Ln_eq_two
+#check @BSDTrackA.Family.integral_lower2
+#print axioms BSDTrackA.Family.integral_lower2
+#check @BSDTrackA.Family.term2_le
+#print axioms BSDTrackA.Family.term2_le
+#check @BSDTrackA.Family.integral_hG2_pos_41
+#print axioms BSDTrackA.Family.integral_hG2_pos_41
+#check @BSDTrackA.bsdRank_ECN41_iff_L_one
+#print axioms BSDTrackA.bsdRank_ECN41_iff_L_one
+#check @BSDTrackA.bsdRank_ECN41_of_tunnell
+#print axioms BSDTrackA.bsdRank_ECN41_of_tunnell
