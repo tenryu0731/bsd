@@ -179,3 +179,8 @@ open BsdB
 #print axioms BsdB.LocalImageCluster.descentHom_mem_clusterImage
 #print axioms BsdB.LocalImageCluster.descentHom_evenPair
 #print axioms BsdB.LocalImageCluster.evenClass_eq
+#print axioms BsdB.LocalCover.descentHom_mem_cover
+#print axioms BsdB.LocalCoverQ.mem_localCond_cover
+#print axioms BsdB.LocalCoverQ.test_of_mem_localCond
+#print axioms BsdB.GenSelmer.two_pow_rank_add_two_le_count
+#print axioms BsdB.GenExample66.rank_le
