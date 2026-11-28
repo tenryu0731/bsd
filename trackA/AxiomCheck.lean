@@ -166,3 +166,11 @@ import BSDTrackA
 #print axioms BSDTrackA.analyticOrderAt_Ln_eq_of_vanishing
 #check @BSDTrackA.bsdRank_ECN_of_order
 #print axioms BSDTrackA.bsdRank_ECN_of_order
+#check @BSDTrackA.Family.integral_lowerK
+#print axioms BSDTrackA.Family.integral_lowerK
+#check @BSDTrackA.Family.JK_upper
+#print axioms BSDTrackA.Family.JK_upper
+#check @BSDTrackA.Family.JK_lower
+#print axioms BSDTrackA.Family.JK_lower
+#check @BSDTrackA.Family.JK_crude
+#print axioms BSDTrackA.Family.JK_crude
