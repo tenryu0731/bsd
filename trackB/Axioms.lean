@@ -105,3 +105,6 @@ open BsdB
 #print axioms BsdB.Zhao.av_two_y
 #print axioms BsdB.Zhao.xw_two_adic
 #print axioms BsdB.Zhao.xw_isAlgebraic
+#print axioms BsdB.Zhao.preΨ'_eval_deriv_i
+#print axioms BsdB.Zhao.preΨ'_deriv_i_of_odd
+#print axioms BsdB.Zhao.sum_roots_inv_sub_i

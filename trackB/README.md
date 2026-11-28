@@ -47,6 +47,7 @@
 | `isAlgebraic_of_odd_order`, `exists_two_adic_av` | ℂ から 2 進評価への橋渡し：標数 0 の体で y²=x³−x の奇数位数点の座標は ℚ 上代数的（φ の周期点は、ℚ̄₂ で 1/2 が無限遠へ逃げることから非零多項式の根）。代数的数の集合 S が生成する体 ℚ(S) は ℚ̄₂ に埋め込めるので、\|2\|=1/2 の超距離絶対値を持つ | `BsdB/ZhaoAlgebraic.lean` |
 | `periodic_valuations`, `odd_order_two_adic` | 付値一式を「φ の偶数周期点」だけから導く形に一般化し、単射環準同型で周期性を移す。結論：標数 0 の体（例: ℂ）上の奇数位数点 (x,y) と、i, x を含む代数的数の任意の集合 S について、ℚ(S) に \|2\|=1/2 の超距離絶対値があり、x は BSD Lemma 5 の付値一式を満たす | `BsdB/ZhaoTransfer.lean` |
 | `periodic_two_adic`, `xw_two_adic` | **ℂ 上の ℘ 等分値から 2 進付値一式まで接続完了**：Track A の `xw_periodic`（格子 ℤ[i] の奇数等分点で正規化 ℘ 値が φ の周期点）と合わせ、奇数 Δ と Δz∈L, z∉L について xw z は代数的で、ℚ(S) 上の 2 進絶対値で BSD Lemma 5 の付値一式を満たす | `BsdB/ZhaoPeriodic.lean`, `BsdB/ZhaoLattice.lean` |
+| `preΨ'_eval_deriv_i`, `preΨ'_deriv_i_of_odd`, `sum_roots_inv_sub_i` | **和の打ち消し公式（自明指標）**：y²=x³−x の除算多項式 ψ̃_n の x=i での値・微分を全 n で閉じた形に決定（EDS 漸化式で強帰納法）。系として奇数 m で Σ_{ψ̃_m(x)=0} 1/(x−i) = i·m·⌊(m+1)/4⌋（m≡±3 mod 8 で 2 進単数） | `BsdB/ZhaoCancel.lean`, `tools/gen_cancel.py` |
 | `no_pair_mod_rat` | 変数を共有する2本の2次曲線の連立に、法 m の障害で有理点がないことを示す（単独の2次曲線では排除できない類用） | `BsdB/ConicMod.lean` |
 | `card_points`, `card_points_zmod`, `card_points_c` | 位数 q≡3 (mod 4) の有限体上で y²=x³+x の点の数は q+1（a_p=0） | `BsdB/PointCount.lean` |
 
