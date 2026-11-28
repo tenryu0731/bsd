@@ -106,3 +106,9 @@ import BSDTrackA
 #print axioms BSDTrackA.ZhaoW.xw_one_add_I
 #check @BSDTrackA.ZhaoW.xw_periodic
 #print axioms BSDTrackA.ZhaoW.xw_periodic
+#check @BSDTrackA.WZeta.deriv_zeta
+#print axioms BSDTrackA.WZeta.deriv_zeta
+#check @BSDTrackA.WZeta.zeta_add_coe
+#print axioms BSDTrackA.WZeta.zeta_add_coe
+#check @BSDTrackA.WZeta.zeta_add_theorem
+#print axioms BSDTrackA.WZeta.zeta_add_theorem
