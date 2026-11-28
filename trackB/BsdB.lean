@@ -76,3 +76,4 @@ import BsdB.GenLower
 import BsdB.GenExample66
 import BsdB.OddTest
 import BsdB.GenExample89
+import BsdB.TateSkeleton

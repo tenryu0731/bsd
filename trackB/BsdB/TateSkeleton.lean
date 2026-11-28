@@ -1,0 +1,116 @@
+import BSDTrackA.Statement
+import Mathlib.LinearAlgebra.Eigenspace.Zero
+
+/-!
+# The skeleton of Tate's argument (rank ≤ order of vanishing)
+
+Over a global function field, the inequality `rank E(K) ≤ ord_{s=1} L(E,s)` comes from Tate's argument.
+* (a) `L` is the (reversed) characteristic polynomial of Frobenius `φ` on a finite-dimensional
+  cohomology space `H` (Grothendieck).
+* (b) Rational points give linearly independent `φ`-fixed vectors (Kummer map plus
+  Hochschild–Serre).
+* (c) The geometric multiplicity of an eigenvalue is at most its algebraic multiplicity.
+
+Equality holds iff the fixed vectors coming from points fill the generalised eigenspace, which
+amounts to finiteness of Ш and semisimplicity.
+
+Over `ℚ`, (b) and (c) are formal. What is missing is (a): a space with a flow whose spectral
+multiplicities are the orders of vanishing of `L(E,s)` (Deninger, and the Weil-étale programme of
+Lichtenbaum and Flach–Morin). This file isolates that missing input as a hypothesis
+(`IsSpectralRealization`) and proves the formal part.
+
+* `finrank_le_rootMultiplicity_one`: (b)+(c) in finite dimension, function-field form.
+* `finrank_eq_rootMultiplicity_one_iff`: equality iff the point space equals the generalised
+  eigenspace.
+* `mwRank_le_analyticOrder`: over `ℚ`, a spectral realization of `L(E,s)` at `s = 1`, together
+  with `mwRank` independent `Θ`-fixed vectors, gives `mwRank ≤ ord_{s=1}`.
+* `bsdRank_of_spectralRealization`: adding the upper bound (generalised eigenspace of dimension
+  `≤ mwRank`, the analogue of finiteness of Ш plus semisimplicity) gives `BSDRank`.
+
+Nothing here constructs a spectral realization. That is the open problem, and this file only
+states it precisely.
+-/
+
+open Module
+
+namespace BsdB.TateSkeleton
+
+section FiniteDim
+
+variable {K H : Type*} [Field K] [AddCommGroup H] [Module K H] [FiniteDimensional K H]
+
+/-- Tate's inequality in finite dimension: a subspace of `φ`-fixed vectors has dimension at most
+the multiplicity of `1` as a root of the characteristic polynomial of `φ`. -/
+theorem finrank_le_rootMultiplicity_one (φ : End K H) (W : Submodule K H)
+    (hW : W ≤ φ.eigenspace 1) : finrank K W ≤ φ.charpoly.rootMultiplicity 1 :=
+  (Submodule.finrank_mono hW).trans (LinearMap.finrank_eigenspace_le φ 1)
+
+/-- Equality in Tate's inequality holds iff the fixed vectors fill the generalised eigenspace. -/
+theorem finrank_eq_rootMultiplicity_one_iff (φ : End K H) (W : Submodule K H)
+    (hW : W ≤ φ.eigenspace 1) :
+    finrank K W = φ.charpoly.rootMultiplicity 1 ↔ W = φ.maxGenEigenspace 1 := by
+  have hle : W ≤ φ.maxGenEigenspace 1 := hW.trans End.eigenspace_le_maxGenEigenspace
+  rw [← LinearMap.finrank_maxGenEigenspace_eq]
+  constructor
+  · intro h
+    exact Submodule.eq_of_le_of_finrank_eq hle h
+  · intro h
+    rw [h]
+
+end FiniteDim
+
+section SpectralRealization
+
+/-- **The missing input over `ℚ`** (the analogue of Grothendieck's cohomological interpretation).
+A `ℂ`-linear "flow generator" `Θ` on a possibly infinite-dimensional space `H` is a spectral
+realization of `f` at `s = 1` when its generalised `0`-eigenspace is finite-dimensional and its
+dimension is the order of vanishing of `f` at `1`. -/
+def IsSpectralRealization (f : ℂ → ℂ) {H : Type*} [AddCommGroup H] [Module ℂ H]
+    (Θ : End ℂ H) : Prop :=
+  FiniteDimensional ℂ (Θ.maxGenEigenspace 0) ∧
+    analyticOrderAt f 1 = (finrank ℂ (Θ.maxGenEigenspace 0) : ℕ∞)
+
+variable {H : Type*} [AddCommGroup H] [Module ℂ H]
+
+/-- The formal part of Tate's argument over `ℚ`: a spectral realization of `f` plus `r` linearly
+independent `Θ`-invariant vectors give `r ≤ ord_{s=1} f`. -/
+theorem le_analyticOrder {f : ℂ → ℂ} {Θ : End ℂ H} (hΘ : IsSpectralRealization f Θ) {r : ℕ}
+    (v : Fin r → H) (hv : LinearIndependent ℂ v) (hfix : ∀ i, Θ (v i) = 0) :
+    (r : ℕ∞) ≤ analyticOrderAt f 1 := by
+  have := hΘ.1
+  have hspan : Submodule.span ℂ (Set.range v) ≤ Θ.maxGenEigenspace 0 := by
+    refine (Submodule.span_le.2 ?_).trans End.eigenspace_le_maxGenEigenspace
+    rintro _ ⟨i, rfl⟩
+    exact (End.mem_eigenspace_iff).2 (by rw [hfix i, zero_smul])
+  have h1 : finrank ℂ (Submodule.span ℂ (Set.range v)) = r := by
+    rw [finrank_span_eq_card hv, Fintype.card_fin]
+  have h2 := Submodule.finrank_mono hspan
+  rw [hΘ.2]
+  exact_mod_cast h1 ▸ h2
+
+open BSDTrackA
+
+/-- Over `ℚ`: a spectral realization of an entire continuation of `L(W,s)`, carrying `mwRank W`
+independent fixed vectors (the would-be Kummer images of a basis of `W(ℚ)/tors`), gives
+`mwRank W ≤ ord_{s=1}`. -/
+theorem mwRank_le_analyticOrder (W : WeierstrassCurve ℚ) {f : ℂ → ℂ} {Θ : End ℂ H}
+    (hΘ : IsSpectralRealization f Θ) (v : Fin (mwRank W) → H) (hv : LinearIndependent ℂ v)
+    (hfix : ∀ i, Θ (v i) = 0) : (mwRank W : ℕ∞) ≤ analyticOrderAt f 1 :=
+  le_analyticOrder hΘ v hv hfix
+
+/-- **Conditional rank BSD from a spectral realization.** Suppose `f` is an entire continuation
+of `L(W,s)` with a spectral realization `Θ`, the points give `mwRank W` independent fixed
+vectors, and the generalised `0`-eigenspace has dimension `≤ mwRank W` (the analogue of
+"Ш finite and `Θ` semisimple at `0`"). Then `BSDRank W`. -/
+theorem bsdRank_of_spectralRealization (W : WeierstrassCurve ℚ) {f : ℂ → ℂ}
+    (hf : Differentiable ℂ f) (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) {Θ : End ℂ H}
+    (hΘ : IsSpectralRealization f Θ) (v : Fin (mwRank W) → H) (hv : LinearIndependent ℂ v)
+    (hfix : ∀ i, Θ (v i) = 0) (hup : finrank ℂ (Θ.maxGenEigenspace 0) ≤ mwRank W) :
+    BSDRank W := by
+  refine ⟨f, hf, hL, le_antisymm ?_ (mwRank_le_analyticOrder W hΘ v hv hfix)⟩
+  rw [hΘ.2]
+  exact_mod_cast hup
+
+end SpectralRealization
+
+end BsdB.TateSkeleton
