@@ -39,3 +39,7 @@ import BsdB.ZhaoLattice
 import BsdB.ZhaoCancel
 import BsdB.ZhaoTwist
 import BsdB.Selmer2
+import BsdB.PadicSq
+import BsdB.LocalImage
+import BsdB.CNLocal
+import BsdB.GoodPrime
