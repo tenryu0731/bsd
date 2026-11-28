@@ -20,6 +20,7 @@ local conditions is made.
 Main results:
 * `range_le_selmer2`: the global descent image lies in the Selmer group.
 * `two_pow_rank_add_two_le`: `2 ^ (rank W(ℚ) + 2) ≤ #Sel⁽²⁾`, valid for every rank.
+* `mem_localCond_real_iff`: the condition at `∞` is `a > 0` when `e₁` is the smallest root.
 -/
 
 open WeierstrassCurve WeierstrassCurve.Affine BSDTrackA
@@ -397,5 +398,99 @@ theorem rank_eq_of_selmer2_eq (hS : (descentHom W e₁ e₂ e₃ h two_ne_zero h
   rw [two_pow_rank_add_two h h₁₂ h₁₃ h₂₃, hS]
 
 end Finite
+
+
+/-! ### The real place -/
+
+section Real
+
+lemma sqClass_real_of_pos {a : ℝ} (ha : 0 < a) : sqClass a = 1 :=
+  (sqClass_eq_one_iff ha.ne').2 ⟨Real.sqrt a, Real.sq_sqrt ha.le⟩
+
+lemma sqClass_real_of_neg {a : ℝ} (ha : a < 0) : sqClass a = sqClass (-1 : ℝ) :=
+  sqClass_eq_of_mul_eq_sq ha.ne (by norm_num) (c := Real.sqrt (-a))
+    (by rw [Real.sq_sqrt (by linarith)]; ring)
+
+lemma sqClass_real_cases (c : SqClass ℝ) : c = 1 ∨ c = sqClass (-1 : ℝ) := by
+  obtain ⟨u, rfl⟩ := SqClass.mk_surjective c
+  have hu : (u : ℝ) ≠ 0 := u.ne_zero
+  have hsq : sqClass (u : ℝ) = SqClass.mk u := by rw [sqClass_of_ne hu]; congr 1; ext; simp
+  rw [← hsq]
+  rcases lt_or_gt_of_ne hu with hneg | hpos
+  · exact Or.inr (sqClass_real_of_neg hneg)
+  · exact Or.inl (sqClass_real_of_pos hpos)
+
+/-- On real points, when `e₁` is the smallest root, `δ_{e₁}` is trivial. -/
+lemma deltaPt_real_eq_one {W : WeierstrassCurve ℚ} {e₁ e₂ e₃ : ℚ} (h : IsRoots W e₁ e₂ e₃)
+    (h1 : e₁ < e₂) (h2 : e₁ < e₃)
+    (P : (W.map (Rat.castHom ℝ)).toAffine.Point) :
+    deltaPt (W.map (Rat.castHom ℝ)) ((Rat.castHom ℝ) e₁) ((Rat.castHom ℝ) e₂)
+      ((Rat.castHom ℝ) e₃) P = 1 := by
+  have h1' : (Rat.castHom ℝ) e₁ < (Rat.castHom ℝ) e₂ := by simp only [Rat.coe_castHom]; exact_mod_cast h1
+  have h2' : (Rat.castHom ℝ) e₁ < (Rat.castHom ℝ) e₃ := by simp only [Rat.coe_castHom]; exact_mod_cast h2
+  rcases P with _ | ⟨x, y, hxy⟩
+  · exact deltaPt_zero
+  rw [deltaPt_some]
+  by_cases hx : x = (Rat.castHom ℝ) e₁
+  · rw [hx, delta_self]
+    exact sqClass_real_of_pos (mul_pos_of_neg_of_neg (by linarith) (by linarith))
+  rw [delta_of_ne hx]
+  have hR := (h.map (Rat.castHom ℝ))
+  have h2R : (2 : ℝ) ≠ 0 := by norm_num
+  have heq₀ := (IsRoots.equation_iff hR h2R x y).1 hxy.1
+  refine sqClass_real_of_pos ?_
+  by_contra hle
+  replace hle := not_lt.1 hle
+  have hlt : x < (Rat.castHom ℝ) e₁ := lt_of_le_of_ne (by linarith) hx
+  have hneg : (x - (Rat.castHom ℝ) e₁) * (x - (Rat.castHom ℝ) e₂) * (x - (Rat.castHom ℝ) e₃) < 0 :=
+    mul_neg_of_pos_of_neg (mul_pos_of_neg_of_neg (by linarith) (by linarith)) (by linarith)
+  have hz := sq_nonneg (2 * y + (W.map (Rat.castHom ℝ)).a₁ * x + (W.map (Rat.castHom ℝ)).a₃)
+  rw [heq₀] at hz
+  linarith
+
+variable {W : WeierstrassCurve ℚ} {e₁ e₂ e₃ : ℚ}
+  (h : IsRoots W e₁ e₂ e₃) (h₁₂ : e₁ ≠ e₂) (h₁₃ : e₁ ≠ e₃) (h₂₃ : e₂ ≠ e₃)
+
+/-- **The local condition at `∞`**: if `e₁` is the smallest root, a class `(a, b)` is locally
+in the image at `ℝ` iff `a > 0` (i.e. its image in `ℝˣ/(ℝˣ)²` is trivial); `b` is unrestricted. -/
+theorem mem_localCond_real_iff (h1 : e₁ < e₂) (h2 : e₁ < e₃)
+    (d : Additive (SqClass ℚ) × Additive (SqClass ℚ)) :
+    d ∈ localCond h h₁₂ h₁₃ h₂₃ (Rat.castHom ℝ) ↔
+      sqMap (Rat.castHom ℝ) (Additive.toMul d.1) = 1 := by
+  constructor
+  · rintro ⟨P, hP⟩
+    have h1P : deltaPt (W.map (Rat.castHom ℝ)) ((Rat.castHom ℝ) e₁) ((Rat.castHom ℝ) e₂)
+        ((Rat.castHom ℝ) e₃) P = sqMap (Rat.castHom ℝ) (Additive.toMul d.1) :=
+      congrArg (fun z => Additive.toMul z.1) hP
+    rw [← h1P, deltaPt_real_eq_one h h1 h2]
+  · intro hd
+    rcases sqClass_real_cases (sqMap (Rat.castHom ℝ) (Additive.toMul d.2)) with hb | hb
+    · refine ⟨0, ?_⟩
+      apply Prod.ext
+      · show Additive.ofMul (1 : SqClass ℝ) = Additive.ofMul (sqMap (Rat.castHom ℝ) (Additive.toMul d.1))
+        rw [hd]
+      · show Additive.ofMul (1 : SqClass ℝ) = Additive.ofMul (sqMap (Rat.castHom ℝ) (Additive.toMul d.2))
+        rw [hb]
+    · have hR := h.map (Rat.castHom ℝ)
+      have n12 : (Rat.castHom ℝ) e₁ ≠ (Rat.castHom ℝ) e₂ := fun h' => h₁₂ ((Rat.castHom ℝ).injective h')
+      have n13 : (Rat.castHom ℝ) e₁ ≠ (Rat.castHom ℝ) e₃ := fun h' => h₁₃ ((Rat.castHom ℝ).injective h')
+      have n23 : (Rat.castHom ℝ) e₂ ≠ (Rat.castHom ℝ) e₃ := fun h' => h₂₃ ((Rat.castHom ℝ).injective h')
+      refine ⟨twoTorsionPt hR two_ne_zero n12 n13 n23 _ (Or.inl rfl), ?_⟩
+      apply Prod.ext
+      · show Additive.ofMul (deltaPt (W.map (Rat.castHom ℝ)) ((Rat.castHom ℝ) e₁) ((Rat.castHom ℝ) e₂)
+          ((Rat.castHom ℝ) e₃) (twoTorsionPt hR two_ne_zero n12 n13 n23 _ (Or.inl rfl))) =
+          Additive.ofMul (sqMap (Rat.castHom ℝ) (Additive.toMul d.1))
+        rw [deltaPt_real_eq_one h h1 h2, hd]
+      · show Additive.ofMul (deltaPt (W.map (Rat.castHom ℝ)) ((Rat.castHom ℝ) e₂) ((Rat.castHom ℝ) e₁)
+          ((Rat.castHom ℝ) e₃) (twoTorsionPt hR two_ne_zero n12 n13 n23 _ (Or.inl rfl))) =
+          Additive.ofMul (sqMap (Rat.castHom ℝ) (Additive.toMul d.2))
+        rw [hb, twoTorsionPt, deltaPt_some, delta_of_ne n12]
+        congr 1
+        refine sqClass_real_of_neg ?_
+        simp only [Rat.coe_castHom]
+        have : ((e₁ : ℝ)) < e₂ := by exact_mod_cast h1
+        linarith
+
+end Real
 
 end BsdB.Selmer
