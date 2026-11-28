@@ -188,3 +188,6 @@ open BsdB
 #print axioms BsdB.GenLower.le_rank_add_two
 #print axioms BsdB.GenExample66.rank_eq_two
 #print axioms BsdB.GenExample66.sha2_trivial
+#print axioms BsdB.OddTest.oddTest_of_mem_localCond
+#print axioms BsdB.GenExample89.rank_eq_three
+#print axioms BsdB.GenExample89.sha2_trivial

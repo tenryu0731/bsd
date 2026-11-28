@@ -74,3 +74,5 @@ import BsdB.LocalCoverQ
 import BsdB.GenSelmer
 import BsdB.GenLower
 import BsdB.GenExample66
+import BsdB.OddTest
+import BsdB.GenExample89
