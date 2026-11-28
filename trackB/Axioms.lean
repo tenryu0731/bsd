@@ -116,3 +116,4 @@ open BsdB
 #print axioms BsdB.Selmer.two_pow_rank_add_two_le
 #print axioms BsdB.Selmer.two_pow_rank_add_two_mul_index
 #print axioms BsdB.Selmer.rank_eq_of_selmer2_eq
+#print axioms BsdB.Selmer.mem_localCond_real_iff
