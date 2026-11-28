@@ -101,14 +101,13 @@ lemma εn_41 : εn 41 = 1 := by
   rw [εn, jacobiSym.at_two (by decide), ZMod.χ₄_nat_eq_if_mod_four, ZMod.χ₈_nat_eq_if_mod_eight]
   norm_num
 
-open BsdB.Rank41 in
-/-- `L(E₄₁, 1) = 0` already forces `ord_{s=1} L(E₄₁, s) ≥ 2` (root number `+1`). -/
-theorem two_le_order_Ln41 (h0 : Ln 41 sq41 odd41 1 = 0) :
-    2 ≤ analyticOrderAt (Ln 41 sq41 odd41) 1 := by
-  set Λ := Λn 41 sq41 odd41
-  have hΛ := differentiable_Λn sq41 odd41
-  set A : ℂ := ((2 * π / cN 41 : ℝ) : ℂ)
-  have hc := cN_pos (show (41 : ℕ) ≠ 0 by norm_num)
+/-- For root number `+1`, `L(E_n, 1) = 0` already forces `ord_{s=1} L(E_n, s) ≥ 2`. -/
+theorem two_le_order_Ln {n : ℕ} (hsq : Squarefree n) (hn : Odd n) (hε : εn n = 1)
+    (h0 : Ln n hsq hn 1 = 0) : 2 ≤ analyticOrderAt (Ln n hsq hn) 1 := by
+  set Λ := Λn n hsq hn
+  have hΛ := differentiable_Λn hsq hn
+  set A : ℂ := ((2 * π / cN n : ℝ) : ℂ)
+  have hc := cN_pos (show n ≠ 0 by rintro rfl; simp at hn)
   have hA0 : A ≠ 0 := Complex.ofReal_ne_zero.2 (by positivity)
   -- `Λ(1) = 0`
   have hΛ0 : Λ 1 = 0 := by
@@ -119,8 +118,8 @@ theorem two_le_order_Ln41 (h0 : Ln 41 sq41 odd41 1 = 0) :
     · exact h
   -- `Λ'(1) = 0` from `Λ(2 - s) = Λ(s)`
   have hfe : (fun s ↦ Λ (2 - s)) = Λ := funext fun s ↦ by
-    show Λn 41 sq41 odd41 (2 - s) = Λn 41 sq41 odd41 s
-    rw [Λn_functional_equation sq41 odd41 s, εn_41, one_mul]
+    show Λn n hsq hn (2 - s) = Λn n hsq hn s
+    rw [Λn_functional_equation hsq hn s, hε, one_mul]
   have hΛ1 : deriv Λ 1 = 0 := by
     have := deriv_comp_const_sub (f := Λ) (a := 2) (x := 1)
     rw [hfe, show (2 : ℂ) - 1 = 1 by norm_num] at this
@@ -129,7 +128,7 @@ theorem two_le_order_Ln41 (h0 : Ln 41 sq41 odd41 1 = 0) :
   set h : ℂ → ℂ := fun s ↦ A ^ s * (Complex.Gamma s)⁻¹
   have hh : Differentiable ℂ h :=
     (differentiable_id.const_cpow (Or.inl hA0)).mul Complex.differentiable_one_div_Gamma
-  have hLeq : Ln 41 sq41 odd41 = h * Λ := funext fun s ↦ by
+  have hLeq : Ln n hsq hn = h * Λ := funext fun s ↦ by
     simp only [Ln, h, Pi.mul_apply, A, Λ]; ring
   have hh1 : h 1 ≠ 0 := by simp [h, hA0]
   rw [hLeq, analyticOrderAt_mul (hh.analyticAt 1) (hΛ.analyticAt 1),
@@ -137,18 +136,26 @@ theorem two_le_order_Ln41 (h0 : Ln 41 sq41 odd41 1 = 0) :
     analyticOrderAt_eq_add_two hΛ hΛ0 hΛ1]
   exact le_add_self
 
+/-- **Tunnell's converse ⇒ for every odd square-free `n` with root number `+1`,
+`A(n) = 2 B(n)` and `rank E_n(ℚ) = 2`: BSD (rank part) for `E_n` ⇔ `L''(E_n, 1) ≠ 0`.** -/
+theorem bsdRank_ECN_iff_of_tunnell (hT : TunnellConverse) {n : ℕ} (hsq : Squarefree n)
+    (hn : Odd n) (hε : εn n = 1) (hAB : BsdB.tunnellA n = 2 * BsdB.tunnellB n)
+    (hr : mwRank (BsdB.ECN n) = 2) :
+    BSDRank (BsdB.ECN n) ↔ deriv (deriv (Ln n hsq hn)) 1 ≠ 0 := by
+  have hL := differentiable_Ln hsq hn
+  have h0 : Ln n hsq hn 1 = 0 :=
+    hT n hsq hn hAB _ hL (fun s hs ↦ (LSeries_ECN_eq_Ln hsq hn hs).symm)
+  obtain ⟨-, h1⟩ := eq_zero_of_two_le_order hL (two_le_order_Ln hsq hn hε h0)
+  rw [bsdRank_ECN_iff_order hsq hn, hr, analyticOrderAt_eq_add_two hL h0 h1,
+    ← (hL.analyticAt 1).deriv.deriv.analyticOrderAt_eq_zero]
+  exact enat_add_two_eq_two
+
 open BsdB.Rank41 in
 /-- **Tunnell's converse ⇒ (BSD rank part for the rank-2 curve `y² = x³ - 41²x` ⇔
 `L''(E₄₁, 1) ≠ 0`).** -/
 theorem bsdRank_ECN41_iff_of_tunnell (hT : TunnellConverse) :
-    BSDRank (BsdB.ECN 41) ↔ deriv (deriv (Ln 41 sq41 odd41)) 1 ≠ 0 := by
-  have hL := differentiable_Ln sq41 odd41
-  have h0 : Ln 41 sq41 odd41 1 = 0 :=
-    hT 41 sq41 odd41 (by rw [tunnellA_41, tunnellB_41]) _ hL
-      (fun s hs ↦ (LSeries_ECN_eq_Ln sq41 odd41 hs).symm)
-  obtain ⟨-, h1⟩ := eq_zero_of_two_le_order hL (two_le_order_Ln41 h0)
-  rw [bsdRank_ECN41_iff, analyticOrderAt_eq_add_two hL h0 h1,
-    ← (hL.analyticAt 1).deriv.deriv.analyticOrderAt_eq_zero]
-  exact enat_add_two_eq_two
+    BSDRank (BsdB.ECN 41) ↔ deriv (deriv (Ln 41 sq41 odd41)) 1 ≠ 0 :=
+  bsdRank_ECN_iff_of_tunnell hT sq41 odd41 εn_41 (by rw [tunnellA_41, tunnellB_41])
+    rank_eq_two
 
 end BSDTrackA
