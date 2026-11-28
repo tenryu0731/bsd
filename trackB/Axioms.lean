@@ -138,3 +138,5 @@ open BsdB
 #print axioms BsdB.Rank41.rank_eq_two
 #print axioms BsdB.Rank41.card_selmer2_eq_16
 #print axioms BsdB.Rank41.sha2_trivial
+#print axioms BsdB.RankPrime1.ECN_rank_le_two_of_prime_one_mod_eight
+#print axioms BsdB.RankPrime1.card_selmer2_le
