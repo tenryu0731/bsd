@@ -47,3 +47,5 @@ import BsdB.PadicSq2
 import BsdB.CNTwo
 import BsdB.ECNSelmer
 import BsdB.SqClassCompute
+import BsdB.SelTest
+import BsdB.Rank41
