@@ -161,3 +161,6 @@ open BsdB
 #print axioms BsdB.GeneralParity.ECN_parity
 #print axioms BsdB.MonskyBSD.rank_add_le
 #print axioms BsdB.MonskyBSD.bsdRank_ECN_of_kernel
+#print axioms BsdB.CNTwoEven.classes_mem_S2E
+#print axioms BsdB.CNTwoEven.mem_range_iff
+#print axioms BsdB.CNTwoEven.ECN_mem_localCond_two_iff
