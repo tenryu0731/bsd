@@ -111,3 +111,8 @@ open BsdB
 #print axioms BsdB.Zhao.sum_roots_inv_sq_add_one
 #print axioms BsdB.Zhao.av_twisted_sum_eq_one
 #print axioms BsdB.Zhao.twisted_sum_ne_zero
+#print axioms BsdB.Selmer.range_le_selmer2
+#print axioms BsdB.Selmer.selmer2_finite
+#print axioms BsdB.Selmer.two_pow_rank_add_two_le
+#print axioms BsdB.Selmer.two_pow_rank_add_two_mul_index
+#print axioms BsdB.Selmer.rank_eq_of_selmer2_eq
