@@ -108,3 +108,6 @@ open BsdB
 #print axioms BsdB.Zhao.preΨ'_eval_deriv_i
 #print axioms BsdB.Zhao.preΨ'_deriv_i_of_odd
 #print axioms BsdB.Zhao.sum_roots_inv_sub_i
+#print axioms BsdB.Zhao.sum_roots_inv_sq_add_one
+#print axioms BsdB.Zhao.av_twisted_sum_eq_one
+#print axioms BsdB.Zhao.twisted_sum_ne_zero
