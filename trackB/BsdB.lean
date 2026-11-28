@@ -64,3 +64,5 @@ import BsdB.MonskyCount
 import BsdB.GeneralParity
 import BsdB.MonskyBSD
 import BsdB.CNTwoEven
+import BsdB.SelTestEven
+import BsdB.MonskyEvenMatrix

@@ -164,3 +164,6 @@ open BsdB
 #print axioms BsdB.CNTwoEven.classes_mem_S2E
 #print axioms BsdB.CNTwoEven.mem_range_iff
 #print axioms BsdB.CNTwoEven.ECN_mem_localCond_two_iff
+#print axioms BsdB.SelTestEven.mem_selmer2_iff_selTestE
+#print axioms BsdB.SelTestEven.selmer2_subset
+#print axioms BsdB.MonskyEvenMatrix.even_finrank_rad_iff
