@@ -158,3 +158,11 @@ import BSDTrackA
 #print axioms BSDTrackA.bsdRank_ECN41_iff_L_one
 #check @BSDTrackA.bsdRank_ECN41_of_tunnell
 #print axioms BSDTrackA.bsdRank_ECN41_of_tunnell
+#check @BSDTrackA.iteratedDeriv_Λn_one_re
+#print axioms BSDTrackA.iteratedDeriv_Λn_one_re
+#check @BSDTrackA.analyticOrderAt_eq_add
+#print axioms BSDTrackA.analyticOrderAt_eq_add
+#check @BSDTrackA.analyticOrderAt_Ln_eq_of_vanishing
+#print axioms BSDTrackA.analyticOrderAt_Ln_eq_of_vanishing
+#check @BSDTrackA.bsdRank_ECN_of_order
+#print axioms BSDTrackA.bsdRank_ECN_of_order
