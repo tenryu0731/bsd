@@ -138,7 +138,9 @@ import BSDTrackA
 #print axioms BSDTrackA.bsdRank_of_selmer2_bound
 #check @BSDTrackA.bsdRank_ECN41_iff
 #print axioms BSDTrackA.bsdRank_ECN41_iff
-#check @BSDTrackA.two_le_order_Ln41
-#print axioms BSDTrackA.two_le_order_Ln41
+#check @BSDTrackA.two_le_order_Ln
+#print axioms BSDTrackA.two_le_order_Ln
+#check @BSDTrackA.bsdRank_ECN_iff_of_tunnell
+#print axioms BSDTrackA.bsdRank_ECN_iff_of_tunnell
 #check @BSDTrackA.bsdRank_ECN41_iff_of_tunnell
 #print axioms BSDTrackA.bsdRank_ECN41_iff_of_tunnell
