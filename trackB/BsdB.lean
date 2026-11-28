@@ -46,3 +46,4 @@ import BsdB.GoodPrime
 import BsdB.PadicSq2
 import BsdB.CNTwo
 import BsdB.ECNSelmer
+import BsdB.SqClassCompute
