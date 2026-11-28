@@ -43,3 +43,5 @@ import BsdB.PadicSq
 import BsdB.LocalImage
 import BsdB.CNLocal
 import BsdB.GoodPrime
+import BsdB.PadicSq2
+import BsdB.CNTwo
