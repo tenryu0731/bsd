@@ -127,3 +127,5 @@ open BsdB
 #print axioms BsdB.PadicSq2.sqClass_eq_of_val
 #print axioms BsdB.CNTwo.mem_range_iff
 #print axioms BsdB.CNTwo.ECN_mem_localCond_two_iff
+#print axioms BsdB.ECNSelmer.mem_localCond_real_mid_iff
+#print axioms BsdB.ECNSelmer.ECN_mem_selmer2_iff
