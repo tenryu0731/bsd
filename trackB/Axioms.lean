@@ -184,3 +184,7 @@ open BsdB
 #print axioms BsdB.LocalCoverQ.test_of_mem_localCond
 #print axioms BsdB.GenSelmer.two_pow_rank_add_two_le_count
 #print axioms BsdB.GenExample66.rank_le
+#print axioms BsdB.GenSelmer.card_selmer2_le_count
+#print axioms BsdB.GenLower.le_rank_add_two
+#print axioms BsdB.GenExample66.rank_eq_two
+#print axioms BsdB.GenExample66.sha2_trivial

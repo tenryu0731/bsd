@@ -205,15 +205,15 @@ def passing (ps : List ℕ) (T : ℕ → ℤ → ℤ → Bool) : List (ℤ × �
   ((cands ps).product (cands ps)).filter fun ab =>
     decide (0 < ab.1) && ps.all fun p => T p ab.1 ab.2
 
-/-- **Computable rank bound for every curve with three integer roots, for every rank.** -/
-theorem two_pow_rank_add_two_le_count (h : IsRoots W (E₁ : ℚ) (E₂ : ℚ) (E₃ : ℚ))
+/-- **Computable bound on `#Sel⁽²⁾`** for every curve with three integer roots. -/
+theorem card_selmer2_le_count (h : IsRoots W (E₁ : ℚ) (E₂ : ℚ) (E₃ : ℚ))
     (h₁₂ : (E₁ : ℚ) ≠ E₂) (h₁₃ : (E₁ : ℚ) ≠ E₃) (h₂₃ : (E₂ : ℚ) ≠ E₃)
     (hlt₂ : E₁ < E₂) (hlt₃ : E₁ < E₃) {ps : List ℕ} (hG : GoodList E₁ E₂ E₃ ps)
     (T : ℕ → ℤ → ℤ → Bool)
     (hT : ∀ p ∈ ps, ∀ (hp : p.Prime) (a b : ℤ), a ≠ 0 → b ≠ 0 →
       (haveI := Fact.mk hp; (Additive.ofMul (sqClass (a : ℚ)), Additive.ofMul (sqClass (b : ℚ))) ∈
         Selmer.localCond h h₁₂ h₁₃ h₂₃ (Rat.castHom ℚ_[p])) → T p a b = true) :
-    2 ^ (Module.finrank ℤ W.toAffine.Point + 2) ≤ (passing ps T).length := by
+    Nat.card (Selmer.selmer2 h h₁₂ h₁₃ h₂₃) ≤ (passing ps T).length := by
   classical
   set f : ℤ × ℤ → Additive (SqClass ℚ) × Additive (SqClass ℚ) :=
     fun ab => (Additive.ofMul (sqClass (ab.1 : ℚ)), Additive.ofMul (sqClass (ab.2 : ℚ)))
@@ -234,12 +234,22 @@ theorem two_pow_rank_add_two_le_count (h : IsRoots W (E₁ : ℚ) (E₂ : ℚ) (
     refine ⟨List.mem_product.2 ⟨ha, hb⟩, ?_⟩
     rw [Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true]
     exact ⟨hpos, fun p hp => hT p hp (hG.prime p hp) a b ha0 hb0 (hloc p (hG.prime p hp))⟩
-  calc 2 ^ (Module.finrank ℤ W.toAffine.Point + 2) ≤ Nat.card (Selmer.selmer2 h h₁₂ h₁₃ h₂₃) :=
-        Selmer.two_pow_rank_add_two_le h h₁₂ h₁₃ h₂₃
-    _ ≤ Nat.card (((passing ps T).map f).toFinset : Set _) :=
+  calc Nat.card (Selmer.selmer2 h h₁₂ h₁₃ h₂₃) ≤ Nat.card (((passing ps T).map f).toFinset : Set _) :=
         Nat.card_mono (Finset.finite_toSet _) hsub
     _ = ((passing ps T).map f).toFinset.card := Nat.card_eq_card_toFinset _ |>.trans (by simp)
     _ ≤ ((passing ps T).map f).length := List.toFinset_card_le _
     _ = (passing ps T).length := List.length_map _
+
+/-- **Computable rank bound for every curve with three integer roots, for every rank.** -/
+theorem two_pow_rank_add_two_le_count (h : IsRoots W (E₁ : ℚ) (E₂ : ℚ) (E₃ : ℚ))
+    (h₁₂ : (E₁ : ℚ) ≠ E₂) (h₁₃ : (E₁ : ℚ) ≠ E₃) (h₂₃ : (E₂ : ℚ) ≠ E₃)
+    (hlt₂ : E₁ < E₂) (hlt₃ : E₁ < E₃) {ps : List ℕ} (hG : GoodList E₁ E₂ E₃ ps)
+    (T : ℕ → ℤ → ℤ → Bool)
+    (hT : ∀ p ∈ ps, ∀ (hp : p.Prime) (a b : ℤ), a ≠ 0 → b ≠ 0 →
+      (haveI := Fact.mk hp; (Additive.ofMul (sqClass (a : ℚ)), Additive.ofMul (sqClass (b : ℚ))) ∈
+        Selmer.localCond h h₁₂ h₁₃ h₂₃ (Rat.castHom ℚ_[p])) → T p a b = true) :
+    2 ^ (Module.finrank ℤ W.toAffine.Point + 2) ≤ (passing ps T).length :=
+  (Selmer.two_pow_rank_add_two_le h h₁₂ h₁₃ h₂₃).trans
+    (card_selmer2_le_count h h₁₂ h₁₃ h₂₃ hlt₂ hlt₃ hG T hT)
 
 end BsdB.GenSelmer

@@ -72,4 +72,5 @@ import BsdB.LocalImageCluster
 import BsdB.LocalCover
 import BsdB.LocalCoverQ
 import BsdB.GenSelmer
+import BsdB.GenLower
 import BsdB.GenExample66
