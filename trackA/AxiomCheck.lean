@@ -132,3 +132,13 @@ import BSDTrackA
 #print axioms BSDTrackA.KronZ.Zc_one_eq_zeta
 #check @BSDTrackA.KronZ.Ln_one_eq_sum_zeta
 #print axioms BSDTrackA.KronZ.Ln_one_eq_sum_zeta
+#check @BSDTrackA.bsdRank_of_selmer_bound
+#print axioms BSDTrackA.bsdRank_of_selmer_bound
+#check @BSDTrackA.bsdRank_of_selmer2_bound
+#print axioms BSDTrackA.bsdRank_of_selmer2_bound
+#check @BSDTrackA.bsdRank_ECN41_iff
+#print axioms BSDTrackA.bsdRank_ECN41_iff
+#check @BSDTrackA.two_le_order_Ln41
+#print axioms BSDTrackA.two_le_order_Ln41
+#check @BSDTrackA.bsdRank_ECN41_iff_of_tunnell
+#print axioms BSDTrackA.bsdRank_ECN41_iff_of_tunnell
