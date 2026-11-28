@@ -140,3 +140,5 @@ open BsdB
 #print axioms BsdB.Rank41.sha2_trivial
 #print axioms BsdB.RankPrime1.ECN_rank_le_two_of_prime_one_mod_eight
 #print axioms BsdB.RankPrime1.card_selmer2_le
+#print axioms BsdB.RankBound.ECN_rank_le
+#print axioms BsdB.RankBound.card_selmer2_le
