@@ -10,8 +10,10 @@ rev = "2a7a1fb7323dcb7f2c1bcc87b675c8396a116112"
 [[lean_lib]]
 name = "BsdB"
 srcDir = "trackB"
+allowNonModules = true
 
 # Track A (conventional route: descent, heights, Euler systems, ...)
 [[lean_lib]]
 name = "BSDTrackA"
 srcDir = "trackA"
+allowNonModules = true

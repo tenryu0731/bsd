@@ -53,3 +53,5 @@ import BsdB.RankPrime1
 import BsdB.RankBound
 import BsdB.SqfreeInj
 import BsdB.RankPrime1Exact
+import BsdB.OrderParity
+import BsdB.PrimeSelmer
