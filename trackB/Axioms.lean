@@ -150,3 +150,5 @@ open BsdB
 #print axioms BsdB.OrderParity.ECN_order_even_or_odd
 #print axioms BsdB.PrimeSelmer.card_selmer2_prime
 #print axioms BsdB.PrimeSelmer.ECN_prime_selmer_parity
+#print axioms BsdB.ParityFinite.order_ne_top
+#print axioms BsdB.ParityFinite.ECN_prime_parity
