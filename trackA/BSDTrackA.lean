@@ -73,3 +73,4 @@ import BSDTrackA.FamilyDeriv2
 import BSDTrackA.FamilyNum2
 import BSDTrackA.BSD41Num
 import BSDTrackA.BSD41Rank2
+import BSDTrackA.FamilyDerivR
