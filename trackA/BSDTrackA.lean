@@ -67,3 +67,4 @@ import BSDTrackA.ZhaoLZeta
 import BSDTrackA.WeakBSDBridge
 import BSDTrackA.ConditionalRank
 import BSDTrackA.ConditionalSelmer2
+import BSDTrackA.BSD41
