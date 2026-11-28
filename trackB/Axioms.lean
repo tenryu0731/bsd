@@ -191,3 +191,7 @@ open BsdB
 #print axioms BsdB.OddTest.oddTest_of_mem_localCond
 #print axioms BsdB.GenExample89.rank_eq_three
 #print axioms BsdB.GenExample89.sha2_trivial
+#print axioms BsdB.TateSkeleton.finrank_le_rootMultiplicity_one
+#print axioms BsdB.TateSkeleton.finrank_eq_rootMultiplicity_one_iff
+#print axioms BsdB.TateSkeleton.mwRank_le_analyticOrder
+#print axioms BsdB.TateSkeleton.bsdRank_of_spectralRealization
