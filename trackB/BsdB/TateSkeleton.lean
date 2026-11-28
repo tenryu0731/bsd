@@ -57,6 +57,19 @@ theorem finrank_eq_rootMultiplicity_one_iff (φ : End K H) (W : Submodule K H)
   · intro h
     rw [h]
 
+/-- The Iwasawa-theoretic form, with `T = γ - 1` on `H = X_∞ ⊗ ℚ_p` (finite-dimensional when
+`μ = 0`). The control theorem bounds `rank E(ℚ)` by the dimension of the coinvariants `H/TH`.
+Since `dim coker T = dim ker T` in finite dimension, this dimension is at most the multiplicity of
+`0` as a root of the characteristic polynomial of `T`. Under the main conjecture, that
+multiplicity is the order of vanishing of the `p`-adic `L`-function. -/
+theorem finrank_quotient_range_le_rootMultiplicity_zero (T : End K H) :
+    finrank K (H ⧸ LinearMap.range T) ≤ T.charpoly.rootMultiplicity 0 := by
+  have h1 := (LinearMap.range T).finrank_quotient_add_finrank
+  have h2 := LinearMap.finrank_range_add_finrank_ker T
+  have h3 := LinearMap.finrank_eigenspace_le T 0
+  rw [End.eigenspace_zero] at h3
+  omega
+
 end FiniteDim
 
 section SpectralRealization
