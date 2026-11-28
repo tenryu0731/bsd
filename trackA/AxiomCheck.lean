@@ -112,3 +112,15 @@ import BSDTrackA
 #print axioms BSDTrackA.WZeta.zeta_add_coe
 #check @BSDTrackA.WZeta.zeta_add_theorem
 #print axioms BSDTrackA.WZeta.zeta_add_theorem
+#check @BSDTrackA.Bessel.integral_bessel
+#print axioms BSDTrackA.Bessel.integral_bessel
+#check @BSDTrackA.Kron.hasSum_integral_oddKernel
+#print axioms BSDTrackA.Kron.hasSum_integral_oddKernel
+#check @BSDTrackA.Kron.hasSum_re_cot
+#print axioms BSDTrackA.Kron.hasSum_re_cot
+#check @BSDTrackA.Kron.integral_oddKernel_mul_exp
+#print axioms BSDTrackA.Kron.integral_oddKernel_mul_exp
+#check @BSDTrackA.Kron.Zc_one_eq_integral
+#print axioms BSDTrackA.Kron.Zc_one_eq_integral
+#check @BSDTrackA.Kron.hasSum_oddEven
+#print axioms BSDTrackA.Kron.hasSum_oddEven
