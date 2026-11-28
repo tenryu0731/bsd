@@ -146,3 +146,7 @@ open BsdB
 #print axioms BsdB.RankPrime1.card_selmer2_eq
 #print axioms BsdB.RankPrime1.rank_sha_formula
 #print axioms BsdB.RankPrime1.rank_eq_two_iff
+#print axioms BsdB.OrderParity.order_parity
+#print axioms BsdB.OrderParity.ECN_order_even_or_odd
+#print axioms BsdB.PrimeSelmer.card_selmer2_prime
+#print axioms BsdB.PrimeSelmer.ECN_prime_selmer_parity
