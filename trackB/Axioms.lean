@@ -142,3 +142,7 @@ open BsdB
 #print axioms BsdB.RankPrime1.card_selmer2_le
 #print axioms BsdB.RankBound.ECN_rank_le
 #print axioms BsdB.RankBound.card_selmer2_le
+#print axioms BsdB.SqfreeInj.eq_of_sqClass_eq
+#print axioms BsdB.RankPrime1.card_selmer2_eq
+#print axioms BsdB.RankPrime1.rank_sha_formula
+#print axioms BsdB.RankPrime1.rank_eq_two_iff
