@@ -174,3 +174,5 @@ import BSDTrackA
 #print axioms BSDTrackA.Family.JK_lower
 #check @BSDTrackA.Family.JK_crude
 #print axioms BSDTrackA.Family.JK_crude
+#check @BSDTrackA.Family.termK_le
+#print axioms BSDTrackA.Family.termK_le
