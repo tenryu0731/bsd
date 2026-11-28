@@ -152,3 +152,10 @@ open BsdB
 #print axioms BsdB.PrimeSelmer.ECN_prime_selmer_parity
 #print axioms BsdB.ParityFinite.order_ne_top
 #print axioms BsdB.ParityFinite.ECN_prime_parity
+#print axioms BsdB.AltRank.even_finrank_sub_ker_iff
+#print axioms BsdB.MonskyMatrix.even_finrank_rad_iff
+#print axioms BsdB.MonskySelmer.mem_sel_iff
+#print axioms BsdB.MonskyCount.card_selmer2_eq
+#print axioms BsdB.MonskyCount.even_dim_iff
+#print axioms BsdB.GeneralParity.ECN_selmer_parity
+#print axioms BsdB.GeneralParity.ECN_parity
