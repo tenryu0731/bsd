@@ -117,3 +117,10 @@ open BsdB
 #print axioms BsdB.Selmer.two_pow_rank_add_two_mul_index
 #print axioms BsdB.Selmer.rank_eq_of_selmer2_eq
 #print axioms BsdB.Selmer.mem_localCond_real_iff
+#print axioms BsdB.PadicSq.sqClass_eq_of_norm_sub_lt
+#print axioms BsdB.LocalImage.range_descentHom_eq_torsImage
+#print axioms BsdB.LocalImage.mem_localCond_iff
+#print axioms BsdB.CNLocal.ECN_mem_localCond_iff
+#print axioms BsdB.GoodPrime.descentHom_zmod_surjective
+#print axioms BsdB.GoodPrime.unit_classes_mem_range
+#print axioms BsdB.GoodPrime.mem_localCond_of_units
