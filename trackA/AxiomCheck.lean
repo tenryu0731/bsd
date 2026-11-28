@@ -124,3 +124,11 @@ import BSDTrackA
 #print axioms BSDTrackA.Kron.Zc_one_eq_integral
 #check @BSDTrackA.Kron.hasSum_oddEven
 #print axioms BSDTrackA.Kron.hasSum_oddEven
+#check @BSDTrackA.KronZ.zeta_eq_pi_E
+#print axioms BSDTrackA.KronZ.zeta_eq_pi_E
+#check @BSDTrackA.KronZ.hasSum_re_cot_zeta
+#print axioms BSDTrackA.KronZ.hasSum_re_cot_zeta
+#check @BSDTrackA.KronZ.Zc_one_eq_zeta
+#print axioms BSDTrackA.KronZ.Zc_one_eq_zeta
+#check @BSDTrackA.KronZ.Ln_one_eq_sum_zeta
+#print axioms BSDTrackA.KronZ.Ln_one_eq_sum_zeta
