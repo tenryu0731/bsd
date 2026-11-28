@@ -129,3 +129,6 @@ open BsdB
 #print axioms BsdB.CNTwo.ECN_mem_localCond_two_iff
 #print axioms BsdB.ECNSelmer.mem_localCond_real_mid_iff
 #print axioms BsdB.ECNSelmer.ECN_mem_selmer2_iff
+#print axioms BsdB.SqClassCompute.sqClass_padic_unit_eq_one_iff
+#print axioms BsdB.SqClassCompute.sqClass_two_adic_eq_one_iff
+#print axioms BsdB.SqClassCompute.not_sqClass_eq_one_of_odd_val
