@@ -159,3 +159,5 @@ open BsdB
 #print axioms BsdB.MonskyCount.even_dim_iff
 #print axioms BsdB.GeneralParity.ECN_selmer_parity
 #print axioms BsdB.GeneralParity.ECN_parity
+#print axioms BsdB.MonskyBSD.rank_add_le
+#print axioms BsdB.MonskyBSD.bsdRank_ECN_of_kernel
