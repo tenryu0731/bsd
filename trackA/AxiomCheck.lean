@@ -190,3 +190,5 @@ import BSDTrackA
 #print axioms BSDTrackA.bsd_and_sha_of_global_data
 #print axioms BSDTrackA.finrank_rat_tensor
 #print axioms BSDTrackA.bsdRank_of_global_realization_rat
+#print axioms BSDTrackA.finrank_ker_le_one_of_cyclic
+#print axioms BSDTrackA.mwRank_le_one_of_cyclic_realization
