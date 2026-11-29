@@ -265,3 +265,6 @@ open BsdB
 #print axioms BsdB.Augmentation.augIdeal_sq_eq_self
 #print axioms BsdB.Augmentation.augIdeal_sq_ne_self
 #print axioms BsdB.Augmentation.fox_mul
+#print axioms BsdB.MixedFiltration.mem_F_mul
+#print axioms BsdB.MixedFiltration.X_pow_dvd_map
+#print axioms BsdB.MixedFiltration.F_eq_of_sq_eq

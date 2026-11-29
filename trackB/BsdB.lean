@@ -97,3 +97,4 @@ import BsdB.DerivedFiltration
 import BsdB.LeadingTerm
 import BsdB.Zolotarev
 import BsdB.Augmentation
+import BsdB.MixedFiltration
