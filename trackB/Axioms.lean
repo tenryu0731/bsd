@@ -205,3 +205,5 @@ open BsdB
 #print axioms BsdB.PencilInt.natAbs_det_eq_card
 #print axioms BsdB.PencilInt.exists_isCompl_ker
 #print axioms BsdB.PencilInt.natAbs_coeff_det_pencilZ
+#print axioms BsdB.PencilInt.index_sup_eq
+#print axioms BsdB.PencilInt.natAbs_coeff_det_pencilZ_eq_mul
