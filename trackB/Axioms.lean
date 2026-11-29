@@ -214,3 +214,6 @@ open BsdB
 #print axioms BsdB.UniformSha.isInternal_pieces
 #print axioms BsdB.UniformSha.finite_of_bound
 #print axioms BsdB.UniformSha.card_dvd_of_bound
+#print axioms BsdB.UniformSha.card_dvd_prime_pow_of_nsmul
+#print axioms BsdB.UniformSha.finite_card_dvd_of_embeddings
+#print axioms BsdB.UniformSha.finite_card_dvd_of_pencil
