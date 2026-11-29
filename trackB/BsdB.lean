@@ -89,3 +89,4 @@ import BsdB.Capstone
 import BsdB.BFPartition
 import BsdB.BFBilinear
 import BsdB.CSGauss
+import BsdB.Polarization
