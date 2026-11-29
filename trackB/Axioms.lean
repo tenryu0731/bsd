@@ -238,3 +238,6 @@ open BsdB
 #print axioms BsdB.CSGauss.radSum_eq_mul
 #print axioms BsdB.CSGauss.Zq_mul_Zq_neg_eq_zero
 #print axioms BsdB.CSGauss.Zq_mul_Zq_neg_eq_card
+#print axioms BsdB.Polarization.no_jordan
+#print axioms BsdB.Polarization.rank_eq_ord_of_polarization
+#print axioms BsdB.Polarization.rank_eq_ord_of_positive
