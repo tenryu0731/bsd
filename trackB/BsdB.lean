@@ -80,3 +80,4 @@ import BsdB.TateSkeleton
 import BsdB.CyclicRealization
 import BsdB.Pencil
 import BsdB.PencilInt
+import BsdB.UniformSha

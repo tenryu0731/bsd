@@ -210,3 +210,7 @@ open BsdB
 #print axioms BsdB.Pencil.bockstein_bijective_of_anisotropic
 #print axioms BsdB.Pencil.not_X_pow_succ_dvd_of_anisotropic
 #print axioms BsdB.PencilInt.prime_not_dvd_card_torsion
+#print axioms BsdB.UniformSha.nsmul_eq_zero_of_bound
+#print axioms BsdB.UniformSha.isInternal_pieces
+#print axioms BsdB.UniformSha.finite_of_bound
+#print axioms BsdB.UniformSha.card_dvd_of_bound
