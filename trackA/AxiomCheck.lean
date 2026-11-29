@@ -188,3 +188,5 @@ import BSDTrackA
 #print axioms BSDTrackA.bsdRank_of_global_realization
 #check @BSDTrackA.bsd_and_sha_of_global_data
 #print axioms BSDTrackA.bsd_and_sha_of_global_data
+#print axioms BSDTrackA.finrank_rat_tensor
+#print axioms BSDTrackA.bsdRank_of_global_realization_rat
