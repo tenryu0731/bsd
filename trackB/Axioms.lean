@@ -209,3 +209,4 @@ open BsdB
 #print axioms BsdB.PencilInt.natAbs_coeff_det_pencilZ_eq_mul
 #print axioms BsdB.Pencil.bockstein_bijective_of_anisotropic
 #print axioms BsdB.Pencil.not_X_pow_succ_dvd_of_anisotropic
+#print axioms BsdB.PencilInt.prime_not_dvd_card_torsion

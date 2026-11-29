@@ -252,4 +252,16 @@ theorem natAbs_coeff_det_pencilZ_eq_mul {ι : Type*} [Fintype ι] [DecidableEq �
   rw [hmap]
   rfl
 
+/-- **Uniformity is automatic for a global integral pencil.** The leading coefficient `c_m` is one
+integer. So every prime `p ∤ c_m` fails to divide `#tors(coker A₀)`, for all `p` at once. In the
+BSD analogy, a global (over `ℤ`, not `ℤ_p`) pencil whose torsion is Ш would give the uniform
+source of B93. -/
+theorem prime_not_dvd_card_torsion {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (b : Basis ι ℤ M) (A₀ A₁ : M →ₗ[ℤ] M)
+    (hinj : ∀ k ∈ LinearMap.ker A₀, ∀ n : ℤ, n ≠ 0 → n • A₁ k ∈ LinearMap.range A₀ → k = 0)
+    {p : ℕ} (hp : ¬ p ∣ ((pencilZ b A₀ A₁).det.coeff (finrank ℤ (LinearMap.ker A₀))).natAbs) :
+    ¬ p ∣ Nat.card (Submodule.torsion ℤ (M ⧸ LinearMap.range A₀)) := by
+  rw [natAbs_coeff_det_pencilZ_eq_mul b A₀ A₁ hinj] at hp
+  exact fun h => hp (Dvd.dvd.mul_left h _)
+
 end BsdB.PencilInt
