@@ -234,3 +234,7 @@ open BsdB
 #print axioms BsdB.BFPartition.bilinChar_eq_zero_iff
 #print axioms BsdB.BFPartition.Z_bilin
 #print axioms BsdB.BFPartition.Z_bilin_eq_card_iff
+#print axioms BsdB.CSGauss.Zq_mul_Zq_neg
+#print axioms BsdB.CSGauss.radSum_eq_mul
+#print axioms BsdB.CSGauss.Zq_mul_Zq_neg_eq_zero
+#print axioms BsdB.CSGauss.Zq_mul_Zq_neg_eq_card
