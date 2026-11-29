@@ -92,3 +92,4 @@ import BsdB.CSGauss
 import BsdB.Polarization
 import BsdB.DiagRealization
 import BsdB.SymPencil
+import BsdB.HalfP2
