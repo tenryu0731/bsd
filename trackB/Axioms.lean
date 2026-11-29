@@ -258,3 +258,7 @@ open BsdB
 #print axioms BsdB.LeadingTerm.rootMultiplicity_eq
 #print axioms BsdB.DerivedFiltration.rootMultiplicity_eq_sum_derived
 #print axioms BsdB.DerivedFiltration.finrank_eigenspace_eq_rootMultiplicity_iff
+#print axioms BsdB.Zolotarev.sign_mulPerm
+#print axioms BsdB.Zolotarev.sign_mul_eq_legendreSym
+#print axioms BsdB.Zolotarev2.sign_matPerm
+#print axioms BsdB.Zolotarev2.sign_affine
