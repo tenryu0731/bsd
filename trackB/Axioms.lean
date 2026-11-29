@@ -198,3 +198,5 @@ open BsdB
 #print axioms BsdB.TateSkeleton.finrank_quotient_range_le_rootMultiplicity_zero
 #print axioms BsdB.TateSkeleton.isSpectralRealization_zero
 #print axioms BsdB.TateSkeleton.exists_spectralRealization_of_bsdRank
+#print axioms BsdB.CyclicRealization.finrank_ker_le_one_of_cyclic
+#print axioms BsdB.CyclicRealization.le_one_of_cyclic

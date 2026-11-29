@@ -77,3 +77,4 @@ import BsdB.GenExample66
 import BsdB.OddTest
 import BsdB.GenExample89
 import BsdB.TateSkeleton
+import BsdB.CyclicRealization
