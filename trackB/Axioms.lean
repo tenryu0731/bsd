@@ -250,3 +250,6 @@ open BsdB
 #print axioms BsdB.SymPencil.not_X_pow_succ_dvd_of_selfAdjoint
 #print axioms BsdB.SymPencil.not_X_pow_succ_dvd_of_definite
 #print axioms BsdB.HalfP2.rank_le_ord
+#print axioms BsdB.DerivedFiltration.sum_finrank_derived
+#print axioms BsdB.DerivedFiltration.sum_finrank_derived_of_nilpotent
+#print axioms BsdB.DerivedFiltration.finrank_ker_eq_iff_derived_one_eq_bot
