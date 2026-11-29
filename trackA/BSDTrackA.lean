@@ -71,6 +71,7 @@ import BSDTrackA.ConditionalGlobal
 import BSDTrackA.CyclicNoGo
 import BSDTrackA.PolarizedGlobal
 import BSDTrackA.MultiplicityNoGo
+import BSDTrackA.RankTwoReduction
 import BSDTrackA.BSD41
 import BSDTrackA.BSD41Tunnell
 import BSDTrackA.FamilyDeriv2

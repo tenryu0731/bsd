@@ -196,3 +196,5 @@ import BSDTrackA
 #print axioms BSDTrackA.bsdRank_of_selfAdjoint_realization
 #print axioms BSDTrackA.finrank_ker_le_of_generated
 #print axioms BSDTrackA.mwRank_le_of_generated_realization
+#print axioms BSDTrackA.bsdRank_of_rank_two_of_order_le_three
+#print axioms BSDTrackA.order_eq_two_of_rank_two

@@ -64,6 +64,7 @@ Dirichlet's unit theorem, splitting fields, Vieta for cubics.
 - `BSDTrackA/CyclicNoGo.lean` — 巡回的な実現の否定結果（A98）: `finrank_ker_le_one_of_cyclic`（巡回ベクトルをもつ φ の固有空間は 1 次元以下）, `mwRank_le_one_of_cyclic_realization`（Connes–Meyer 型の単一 Jordan 細胞の実現では仮定 (b) から `mwRank W ≤ 1`。ランク ≥2 には使えない）.
 - `BSDTrackA/PolarizedGlobal.lean` — 偏極つき大域実現からの条件付き BSD（A105、Track B の Polarization と接続）: `bsdRank_of_positive_realization`（φ が B の相似変換、中心固有空間で B が正値、ord L = 重複度、固有空間の次元 = MW 階数 ⇒ `BSDRank W`）, `bsdRank_of_selfAdjoint_realization`（自己共役・非退化版）.
 - `BSDTrackA/MultiplicityNoGo.lean` — スペクトル重複度の否定結果（A108）: `finrank_ker_le_of_generated`（k 個のベクトルで生成される φ の固有空間は k 次元以下）, `mwRank_le_of_generated_realization`（重複度 ≤ k の実現では mwRank ≤ k。k×k 正準系・de Branges 型の実現は階数 k までしか扱えない）.
+- `BSDTrackA/RankTwoReduction.lean` — ランク 2 の帰着（A109）: `bsdRank_of_rank_two_of_order_le_three`（GZK と偶奇を仮定に、mwRank = 2 なら ord ≤ 3（= L''(1) ≠ 0）で `BSDRank W`）, `order_eq_two_of_rank_two`。Zywina のランク 2 無限族に適用すると、「BSD を満たすランク 2 曲線が無限個」は族の L''≠0 に帰着する.
 - `AxiomCheck.lean` — `#print axioms`.
 
 ## Next
