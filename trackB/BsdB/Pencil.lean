@@ -243,4 +243,34 @@ theorem X_pow_succ_dvd_det_pencil_iff {ι : Type*} [Fintype ι] [DecidableEq ι]
     ← hrange, LinearMap.range_eq_top, ← LinearMap.injective_iff_surjective, Ne,
     LinearMap.ker_eq_bot]
 
+/-- **Hodge-index type criterion.** If some pairing `δ : coker A₀ → (ker A₀)*` makes the
+Bockstein anisotropic (`δ (β k) k ≠ 0` for `k ≠ 0`; e.g. definite, as the arithmetic
+intersection form is by the Hodge index theorem of Faltings–Hriljac), then the Bockstein is
+bijective. -/
+theorem bockstein_bijective_of_anisotropic (A₀ A₁ : V →ₗ[K] V)
+    (δ : (V ⧸ LinearMap.range A₀) →ₗ[K] Module.Dual K (LinearMap.ker A₀))
+    (hδ : ∀ k : LinearMap.ker A₀, k ≠ 0 → δ (bockstein A₀ A₁ k) k ≠ 0) :
+    Function.Bijective (bockstein A₀ A₁) := by
+  have hdim : finrank K (LinearMap.ker A₀) = finrank K (V ⧸ LinearMap.range A₀) := by
+    have h1 := (LinearMap.range A₀).finrank_quotient_add_finrank
+    have h2 := LinearMap.finrank_range_add_finrank_ker A₀
+    omega
+  have hinj : Function.Injective (bockstein A₀ A₁) := by
+    rw [← LinearMap.ker_eq_bot, eq_bot_iff]
+    intro k hk
+    by_contra h
+    exact hδ k h (by rw [LinearMap.mem_ker.1 hk, map_zero, LinearMap.zero_apply])
+  exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).1 hinj⟩
+
+/-- **`ord = dim ker` from anisotropy.** Under the hypothesis of
+`bockstein_bijective_of_anisotropic`, the order of `det (A₀ + X A₁)` at `0` is exactly
+`dim ker A₀`. -/
+theorem not_X_pow_succ_dvd_of_anisotropic {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (b c : Basis ι K V) (A₀ A₁ : V →ₗ[K] V)
+    (δ : (V ⧸ LinearMap.range A₀) →ₗ[K] Module.Dual K (LinearMap.ker A₀))
+    (hδ : ∀ k : LinearMap.ker A₀, k ≠ 0 → δ (bockstein A₀ A₁ k) k ≠ 0) :
+    ¬ X ^ (finrank K (LinearMap.ker A₀) + 1) ∣ (pencil b c A₀ A₁).det := by
+  rw [X_pow_succ_dvd_det_pencil_iff, not_not]
+  exact bockstein_bijective_of_anisotropic A₀ A₁ δ hδ
+
 end BsdB.Pencil

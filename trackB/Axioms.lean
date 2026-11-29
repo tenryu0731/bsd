@@ -207,3 +207,5 @@ open BsdB
 #print axioms BsdB.PencilInt.natAbs_coeff_det_pencilZ
 #print axioms BsdB.PencilInt.index_sup_eq
 #print axioms BsdB.PencilInt.natAbs_coeff_det_pencilZ_eq_mul
+#print axioms BsdB.Pencil.bockstein_bijective_of_anisotropic
+#print axioms BsdB.Pencil.not_X_pow_succ_dvd_of_anisotropic
