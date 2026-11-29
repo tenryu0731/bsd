@@ -1,0 +1,106 @@
+/-
+B154：導来高さのフィルトレーションと位数の公式（Bertolini–Darmon の Sel(k+1) = ker ⟨,⟩_k の線形代数版）
+
+`N : V →ₗ[K] V` を「中心での変形パラメータ T の作用」とみる（岩澤加群の T 準素部分、
+または Pencil の Jordan 構造）。導来フィルトレーションを
+  S⁽ᵏ⁺¹⁾ := ker N ⊓ range (N^k)
+で定める（k 段目まで持ち上がる核の元。Bertolini–Darmon の Sel(k+1)）。
+
+主定理：Σ_{k<m} dim S⁽ᵏ⁺¹⁾ = dim ker (N^m)。
+N が冪零なら右辺は dim V（= 位数・長さ）で、S⁽¹⁾ = ker N の次元がランクに当たる。
+したがって「ランク = 位数」⇔ S⁽²⁾ = 0（1 段目の高さが非退化）。
+-/
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.LinearAlgebra.Dimension.RankNullity
+import Mathlib.Algebra.BigOperators.Intervals
+
+namespace BsdB.DerivedFiltration
+
+open Module LinearMap Submodule
+
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+
+/-- 導来フィルトレーションの k+1 段目：`ker N ⊓ range (N^k)`。 -/
+def derived (N : V →ₗ[K] V) (k : ℕ) : Submodule K V := ker N ⊓ range (N ^ k)
+
+/-- 一段の公式：dim range N^(k+1) + dim S⁽ᵏ⁺¹⁾ = dim range N^k。 -/
+theorem finrank_range_succ_add_derived (N : V →ₗ[K] V) (k : ℕ) :
+    finrank K (range (N ^ (k + 1))) + finrank K (derived N k) =
+      finrank K (range (N ^ k)) := by
+  have hmap : map N (range (N ^ k)) = range (N ^ (k + 1)) := by
+    rw [pow_succ', Module.End.mul_eq_comp, range_comp]
+  have h := (N.submoduleMap (range (N ^ k))).finrank_range_add_finrank_ker
+  rw [range_submoduleMap, finrank_top, ker_submoduleMap, hmap,
+    (submoduleOfEquivInf (ker N) (range (N ^ k))).finrank_eq, inf_comm] at h
+  exact h
+
+omit [FiniteDimensional K V] in
+theorem range_pow_zero (N : V →ₗ[K] V) : range (N ^ 0) = ⊤ := by
+  rw [pow_zero, Module.End.one_eq_id, range_id]
+
+/-- 主定理：Σ_{k<m} dim S⁽ᵏ⁺¹⁾ = dim ker (N^m)。 -/
+theorem sum_finrank_derived (N : V →ₗ[K] V) (m : ℕ) :
+    ∑ k ∈ Finset.range m, finrank K (derived N k) = finrank K (ker (N ^ m)) := by
+  have key : ∀ m, ∑ k ∈ Finset.range m, finrank K (derived N k) + finrank K (range (N ^ m))
+      = finrank K V := by
+    intro m
+    induction m with
+    | zero =>
+      simp only [Finset.range_zero, Finset.sum_empty, zero_add]
+      rw [range_pow_zero N, finrank_top]
+    | succ m ih =>
+      rw [Finset.sum_range_succ, ← ih, ← finrank_range_succ_add_derived N m]
+      ring
+  have hrn := (N ^ m).finrank_range_add_finrank_ker
+  have hk := key m
+  omega
+
+/-- 冪零なら：Σ_{k<m} dim S⁽ᵏ⁺¹⁾ = dim V（位数 = 導来フィルトレーションの次元の和）。 -/
+theorem sum_finrank_derived_of_nilpotent (N : V →ₗ[K] V) (m : ℕ) (hN : N ^ m = 0) :
+    ∑ k ∈ Finset.range m, finrank K (derived N k) = finrank K V := by
+  rw [sum_finrank_derived, hN, ker_zero, finrank_top]
+
+omit [FiniteDimensional K V] in
+/-- 1 段目は核そのもの（ランク）。 -/
+theorem derived_zero (N : V →ₗ[K] V) : derived N 0 = ker N := by
+  rw [derived, range_pow_zero, inf_top_eq]
+
+/-- ランク = 位数 ⇔ 2 段目が消える（1 段目の高さが非退化）。冪零の場合。 -/
+theorem finrank_ker_eq_iff_derived_one_eq_bot (N : V →ₗ[K] V) (m : ℕ) (hN : N ^ m = 0) :
+    finrank K (ker N) = finrank K V ↔ derived N 1 = ⊥ := by
+  have h1 := finrank_range_succ_add_derived N 0
+  have h2 := finrank_range_succ_add_derived N 1
+  rw [derived_zero, range_pow_zero, finrank_top, zero_add, pow_one] at h1
+  rw [pow_one] at h2
+  constructor
+  · intro h
+    have hr : finrank K (range N) = 0 := by omega
+    rw [← finrank_eq_zero]; omega
+  · intro h
+    rw [h, finrank_bot, add_zero] at h2
+    -- range N^(n+1) = range N^n for all n ≥ 1 ⇒ range N = range N^m = 0
+    have hstab : ∀ n, finrank K (range (N ^ (n + 1))) = finrank K (range N) := by
+      intro n
+      induction n with
+      | zero => rw [pow_one]
+      | succ n ih =>
+        have hle : derived N (n + 1) ≤ derived N 1 := by
+          apply inf_le_inf_left
+          rw [pow_succ', pow_one, Module.End.mul_eq_comp]; exact range_comp_le_range _ _
+        have h0 : derived N (n + 1) = ⊥ := le_bot_iff.mp (h ▸ hle)
+        have h3 := finrank_range_succ_add_derived N (n + 1)
+        rw [h0, finrank_bot, add_zero] at h3
+        omega
+    have hm : finrank K (range N) = 0 := by
+      rcases m with _ | m
+      · have htop : (⊤ : Submodule K V) = ⊥ := by
+          ext v
+          simp only [mem_top, mem_bot, true_iff]
+          have := congrArg (fun f : V →ₗ[K] V => f v) hN
+          simpa using this
+        have hV : finrank K V = 0 := by rw [← finrank_top K V, htop, finrank_bot]
+        omega
+      · have := hstab m; rw [hN, range_zero, finrank_bot] at this; omega
+    omega
+
+end BsdB.DerivedFiltration
