@@ -222,3 +222,6 @@ open BsdB
 #print axioms BsdB.MultiPencil.diag_order_eq
 #print axioms BsdB.GroupDet.circ_mul_vandermonde
 #print axioms BsdB.GroupDet.det_circ
+#print axioms BsdB.OrdRank.geom_eq_alg_iff
+#print axioms BsdB.OrdRank.eigenspace_eq_max_iff
+#print axioms BsdB.OrdRank.geom_eq_alg_iff_semisimple
