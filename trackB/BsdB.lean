@@ -83,3 +83,4 @@ import BsdB.PencilInt
 import BsdB.UniformSha
 import BsdB.UniformShaPencil
 import BsdB.MultiPencil
+import BsdB.GroupDet

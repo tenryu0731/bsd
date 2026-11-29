@@ -220,3 +220,5 @@ open BsdB
 #print axioms BsdB.MultiPencil.det_legs
 #print axioms BsdB.MultiPencil.diag_det_legs
 #print axioms BsdB.MultiPencil.diag_order_eq
+#print axioms BsdB.GroupDet.circ_mul_vandermonde
+#print axioms BsdB.GroupDet.det_circ
