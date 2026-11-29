@@ -253,3 +253,6 @@ open BsdB
 #print axioms BsdB.DerivedFiltration.sum_finrank_derived
 #print axioms BsdB.DerivedFiltration.sum_finrank_derived_of_nilpotent
 #print axioms BsdB.DerivedFiltration.finrank_ker_eq_iff_derived_one_eq_bot
+#print axioms BsdB.LeadingTerm.leading_term
+#print axioms BsdB.LeadingTerm.coeff_card_eq_det
+#print axioms BsdB.LeadingTerm.rootMultiplicity_eq
