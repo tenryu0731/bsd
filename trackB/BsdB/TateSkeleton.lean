@@ -27,8 +27,15 @@ Lichtenbaum and Flach–Morin). This file isolates that missing input as a hypot
 * `bsdRank_of_spectralRealization`: adding the upper bound (generalised eigenspace of dimension
   `≤ mwRank`, the analogue of finiteness of Ш plus semisimplicity) gives `BSDRank`.
 
-Nothing here constructs a spectral realization. That is the open problem, and this file only
-states it precisely.
+Nothing here constructs a spectral realization from arithmetic.
+
+**Caveat (B77).** `IsSpectralRealization` alone has no content: for any `f` of finite order `n`
+at `1`, the zero map on `ℂⁿ` is one (`isSpectralRealization_zero`). Conversely, `BSDRank W` gives
+all the hypotheses of `bsdRank_of_spectralRealization` with that trivial realization
+(`exists_spectralRealization_of_bsdRank`). So the hypotheses are *equivalent* to `BSDRank W`.
+The real missing input is a construction of `H`, `Θ` and the vectors `v` that does not refer to
+`L` or to `mwRank`. In particular `v` would be the image of a natural Kummer-type map from
+`W(ℚ) ⊗ ℂ`, as in the function-field case, where `H` is étale cohomology and `φ` is Frobenius.
 -/
 
 open Module
@@ -123,6 +130,33 @@ theorem bsdRank_of_spectralRealization (W : WeierstrassCurve ℚ) {f : ℂ → �
   refine ⟨f, hf, hL, le_antisymm ?_ (mwRank_le_analyticOrder W hΘ v hv hfix)⟩
   rw [hΘ.2]
   exact_mod_cast hup
+
+/-- `IsSpectralRealization` is cheap: if `f` has order `n` at `1`, the zero map on `ℂⁿ` is a
+spectral realization. -/
+theorem isSpectralRealization_zero {f : ℂ → ℂ} {n : ℕ} (hn : analyticOrderAt f 1 = n) :
+    IsSpectralRealization f (0 : End ℂ (Fin n → ℂ)) := by
+  have htop : (0 : End ℂ (Fin n → ℂ)).maxGenEigenspace 0 = ⊤ := by
+    refine eq_top_iff.2 (le_trans ?_ End.eigenspace_le_maxGenEigenspace)
+    intro x _
+    exact (End.mem_eigenspace_iff).2 (by simp)
+  refine ⟨inferInstance, ?_⟩
+  rw [hn, htop, finrank_top, Module.finrank_fin_fun]
+
+/-- The converse of `bsdRank_of_spectralRealization`, using the trivial realization. Its
+hypotheses are therefore equivalent to `BSDRank W`, and all the arithmetic content lies in
+constructing `Θ` and `v` naturally. -/
+theorem exists_spectralRealization_of_bsdRank (W : WeierstrassCurve ℚ) (h : BSDRank W) :
+    ∃ f : ℂ → ℂ, Differentiable ℂ f ∧ (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) ∧
+      ∃ Θ : End ℂ (Fin (mwRank W) → ℂ), IsSpectralRealization f Θ ∧
+        ∃ v : Fin (mwRank W) → (Fin (mwRank W) → ℂ), LinearIndependent ℂ v ∧
+          (∀ i, Θ (v i) = 0) ∧ finrank ℂ (Θ.maxGenEigenspace 0) ≤ mwRank W := by
+  obtain ⟨f, hf, hL, hord⟩ := h
+  have hΘ := isSpectralRealization_zero (f := f) hord
+  refine ⟨f, hf, hL, 0, hΘ, Pi.basisFun ℂ (Fin (mwRank W)),
+    (Pi.basisFun ℂ (Fin (mwRank W))).linearIndependent, fun _ => rfl, ?_⟩
+  have := hΘ.2
+  rw [hord] at this
+  exact_mod_cast this.ge
 
 end SpectralRealization
 
