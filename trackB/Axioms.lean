@@ -243,3 +243,6 @@ open BsdB
 #print axioms BsdB.Polarization.rank_eq_ord_of_positive
 #print axioms BsdB.Polarization.no_jordan_of_selfAdjoint
 #print axioms BsdB.Polarization.rank_eq_ord_of_selfAdjoint
+#print axioms BsdB.Polarization.no_jordan_of_nondeg
+#print axioms BsdB.Polarization.rank_eq_ord_of_nondeg
+#print axioms BsdB.Polarization.rank_eq_ord_of_selfAdjoint_nondeg
