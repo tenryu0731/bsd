@@ -63,6 +63,7 @@ Dirichlet's unit theorem, splitting fields, Vieta for cubics.
 - `BSDTrackA/ConditionalGlobal.lean` — 任意ランクの条件付き定理（A95）: `bsdRank_of_global_realization`（L の位数 = φ の固有値の代数的重複度、幾何的重複度 = MW 階数、Bockstein 上の非等方ペアリング ⇒ `BSDRank W`。Track B の Capstone 経由）, `bsd_and_sha_of_global_data`（さらに大域整 Pencil ⇒ 抽象的な Ш が有限で #Ш ∣ |c_m|）。仮定を満たす対象の構成は未解決（O2）.
 - `BSDTrackA/CyclicNoGo.lean` — 巡回的な実現の否定結果（A98）: `finrank_ker_le_one_of_cyclic`（巡回ベクトルをもつ φ の固有空間は 1 次元以下）, `mwRank_le_one_of_cyclic_realization`（Connes–Meyer 型の単一 Jordan 細胞の実現では仮定 (b) から `mwRank W ≤ 1`。ランク ≥2 には使えない）.
 - `BSDTrackA/PolarizedGlobal.lean` — 偏極つき大域実現からの条件付き BSD（A105、Track B の Polarization と接続）: `bsdRank_of_positive_realization`（φ が B の相似変換、中心固有空間で B が正値、ord L = 重複度、固有空間の次元 = MW 階数 ⇒ `BSDRank W`）, `bsdRank_of_selfAdjoint_realization`（自己共役・非退化版）.
+- `BSDTrackA/MultiplicityNoGo.lean` — スペクトル重複度の否定結果（A108）: `finrank_ker_le_of_generated`（k 個のベクトルで生成される φ の固有空間は k 次元以下）, `mwRank_le_of_generated_realization`（重複度 ≤ k の実現では mwRank ≤ k。k×k 正準系・de Branges 型の実現は階数 k までしか扱えない）.
 - `AxiomCheck.lean` — `#print axioms`.
 
 ## Next
