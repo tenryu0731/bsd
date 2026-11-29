@@ -85,4 +85,35 @@ theorem rank_eq_ord_of_selfAdjoint [Module.Finite K M] (B : LinearMap.BilinForm 
     finrank K (φ.eigenspace μ) = φ.charpoly.rootMultiplicity μ :=
   (BsdB.OrdRank.geom_eq_alg_iff_semisimple φ μ).mpr (no_jordan_of_selfAdjoint B φ μ hsa hanis)
 
+/-- Non-degenerate version: it suffices that `B` restricted to the central eigenspace is
+non-degenerate (for `p`-adic heights this is `Reg_p ≠ 0`, Schneider's conjecture). -/
+theorem no_jordan_of_nondeg (B : LinearMap.BilinForm K M) (φ : Module.End K M) (c μ : K)
+    (hμ : μ ≠ 0) (hc : μ * μ = c) (hsim : ∀ x y, B (φ x) (φ y) = c * B x y)
+    (hnd : ∀ y, φ y = μ • y → (∀ z, φ z = μ • z → B y z = 0) → y = 0) (x : M)
+    (hx : (φ - μ • (1 : Module.End K M)) ((φ - μ • (1 : Module.End K M)) x) = 0) :
+    (φ - μ • (1 : Module.End K M)) x = 0 := by
+  have hy : φ ((φ - μ • (1 : Module.End K M)) x) = μ • (φ - μ • (1 : Module.End K M)) x := by
+    have := hx
+    rw [LinearMap.sub_apply, LinearMap.smul_apply, one_apply_eq_self, sub_eq_zero] at this
+    exact this
+  exact hnd _ hy fun z hz => orth_range B φ c μ hμ hc hsim x z hz
+
+theorem rank_eq_ord_of_nondeg [Module.Finite K M] (B : LinearMap.BilinForm K M)
+    (φ : Module.End K M) (c μ : K) (hμ : μ ≠ 0) (hc : μ * μ = c)
+    (hsim : ∀ x y, B (φ x) (φ y) = c * B x y)
+    (hnd : ∀ y, φ y = μ • y → (∀ z, φ z = μ • z → B y z = 0) → y = 0) :
+    finrank K (φ.eigenspace μ) = φ.charpoly.rootMultiplicity μ :=
+  (BsdB.OrdRank.geom_eq_alg_iff_semisimple φ μ).mpr (no_jordan_of_nondeg B φ c μ hμ hc hsim hnd)
+
+/-- Self-adjoint, non-degenerate version. -/
+theorem rank_eq_ord_of_selfAdjoint_nondeg [Module.Finite K M] (B : LinearMap.BilinForm K M)
+    (φ : Module.End K M) (μ : K)
+    (hsa : ∀ x y, B ((φ - μ • (1 : Module.End K M)) x) y =
+      B x ((φ - μ • (1 : Module.End K M)) y))
+    (hnd : ∀ y, (φ - μ • (1 : Module.End K M)) y = 0 →
+      (∀ z, (φ - μ • (1 : Module.End K M)) z = 0 → B y z = 0) → y = 0) :
+    finrank K (φ.eigenspace μ) = φ.charpoly.rootMultiplicity μ :=
+  (BsdB.OrdRank.geom_eq_alg_iff_semisimple φ μ).mpr fun x hx =>
+    hnd _ hx fun z hz => by rw [hsa, hz, map_zero]
+
 end BsdB.Polarization
