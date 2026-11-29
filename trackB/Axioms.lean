@@ -202,3 +202,6 @@ open BsdB
 #print axioms BsdB.CyclicRealization.le_one_of_cyclic
 #print axioms BsdB.Pencil.X_pow_dvd_det_pencil
 #print axioms BsdB.Pencil.X_pow_succ_dvd_det_pencil_iff
+#print axioms BsdB.PencilInt.natAbs_det_eq_card
+#print axioms BsdB.PencilInt.exists_isCompl_ker
+#print axioms BsdB.PencilInt.natAbs_coeff_det_pencilZ
