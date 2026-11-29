@@ -192,3 +192,5 @@ import BSDTrackA
 #print axioms BSDTrackA.bsdRank_of_global_realization_rat
 #print axioms BSDTrackA.finrank_ker_le_one_of_cyclic
 #print axioms BSDTrackA.mwRank_le_one_of_cyclic_realization
+#print axioms BSDTrackA.bsdRank_of_positive_realization
+#print axioms BSDTrackA.bsdRank_of_selfAdjoint_realization

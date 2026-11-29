@@ -69,6 +69,7 @@ import BSDTrackA.ConditionalRank
 import BSDTrackA.ConditionalSelmer2
 import BSDTrackA.ConditionalGlobal
 import BSDTrackA.CyclicNoGo
+import BSDTrackA.PolarizedGlobal
 import BSDTrackA.BSD41
 import BSDTrackA.BSD41Tunnell
 import BSDTrackA.FamilyDeriv2
