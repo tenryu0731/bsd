@@ -256,3 +256,5 @@ open BsdB
 #print axioms BsdB.LeadingTerm.leading_term
 #print axioms BsdB.LeadingTerm.coeff_card_eq_det
 #print axioms BsdB.LeadingTerm.rootMultiplicity_eq
+#print axioms BsdB.DerivedFiltration.rootMultiplicity_eq_sum_derived
+#print axioms BsdB.DerivedFiltration.finrank_eigenspace_eq_rootMultiplicity_iff
