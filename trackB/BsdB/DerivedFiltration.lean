@@ -13,6 +13,7 @@ N が冪零なら右辺は dim V（= 位数・長さ）で、S⁽¹⁾ = ker N �
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Dimension.RankNullity
 import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.LinearAlgebra.Eigenspace.Zero
 
 namespace BsdB.DerivedFiltration
 
@@ -102,5 +103,50 @@ theorem finrank_ker_eq_iff_derived_one_eq_bot (N : V →ₗ[K] V) (m : ℕ) (hN 
         omega
       · have := hstab m; rw [hN, range_zero, finrank_bot] at this; omega
     omega
+
+end BsdB.DerivedFiltration
+
+namespace BsdB.DerivedFiltration
+
+open Module LinearMap
+
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+
+/-- B162：代数的重複度 = 導来フィルトレーションの次元の和。
+`charpoly φ` の `μ` での重複度（解析側の「位数」に当たる）は、
+`N = φ − μ` の導来フィルトレーション `ker N ⊓ range N^k` の次元の和に等しい。
+`k = 0` の項は固有空間（幾何的重複度、「ランク」）である。 -/
+theorem rootMultiplicity_eq_sum_derived (φ : Module.End K V) (μ : K) :
+    (LinearMap.charpoly φ).rootMultiplicity μ =
+      ∑ k ∈ Finset.range (finrank K V), finrank K (derived (φ - μ • 1) k) := by
+  rw [sum_finrank_derived, ← LinearMap.finrank_maxGenEigenspace_eq,
+    Module.End.maxGenEigenspace_eq_genEigenspace_finrank, Module.End.genEigenspace_nat]
+
+omit [FiniteDimensional K V] in
+/-- 1 段目は固有空間。 -/
+theorem derived_zero_eq_eigenspace (φ : Module.End K V) (μ : K) :
+    derived (φ - μ • 1) 0 = Module.End.eigenspace φ μ := by
+  rw [derived_zero, Module.End.eigenspace_def]
+
+/-- 「ランク = 位数」⇔ 2 段目以降がすべて消える（中心の固有値で）。 -/
+theorem finrank_eigenspace_eq_rootMultiplicity_iff (φ : Module.End K V) (μ : K) :
+    finrank K (Module.End.eigenspace φ μ) = (LinearMap.charpoly φ).rootMultiplicity μ ↔
+      ∀ k, 1 ≤ k → k < finrank K V → derived (φ - μ • 1) k = ⊥ := by
+  rw [rootMultiplicity_eq_sum_derived, ← derived_zero_eq_eigenspace]
+  rcases Nat.eq_zero_or_pos (finrank K V) with h0 | hpos
+  · have : finrank K (derived (φ - μ • 1) 0) = 0 :=
+      le_antisymm ((Submodule.finrank_le _).trans h0.le) (Nat.zero_le _)
+    rw [h0, Finset.sum_range_zero, this]
+    exact ⟨fun _ k _ hk => absurd hk (by omega), fun _ => rfl⟩
+  · obtain ⟨n, hn⟩ : ∃ n, finrank K V = n + 1 := ⟨_, (Nat.succ_pred_eq_of_pos hpos).symm⟩
+    rw [hn, Finset.sum_range_succ']
+    have key : ∀ a b : ℕ, (a = b + a ↔ b = 0) := fun a b => ⟨fun h => by omega, fun h => by omega⟩
+    rw [key, Finset.sum_eq_zero_iff]
+    constructor
+    · intro h k hk1 hk
+      obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+      exact Submodule.finrank_eq_zero.1 (h j (Finset.mem_range.2 (by omega)))
+    · intro h j hj
+      rw [h (j + 1) (by omega) (by simp at hj; omega), finrank_bot]
 
 end BsdB.DerivedFiltration
