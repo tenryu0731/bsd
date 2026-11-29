@@ -61,6 +61,7 @@ Dirichlet's unit theorem, splitting fields, Vieta for cubics.
 - `BSDTrackA/ZhaoBessel.lean`, `ZhaoKronecker.lean` — Kronecker 段1: `integral_bessel`（∫x^{-3/2}e^{-A/x-Bx} = √(π/A)e^{-2√(AB)}）, `integral_oddKernel_mul_exp`（∫oddKernel a·e^{-πc²x} = Re cot(π(a+ic))、a∉ℤ）, `Zc_one_eq_integral` と `hasSum_oddEven`（Zc(a,b)(1) = Σ_m Re cot(π(a+i(m+b)))）.
 - `BSDTrackA/ZhaoCotZeta.lean`, `ZhaoLZeta.lean` — Kronecker 段2: `zeta_eq_pi_E`（ℤ[i] の ζ(z) = πE(z) + πz、E は cot の和）, `Zc_one_eq_zeta`（Zc(a,b)(1) = (Re ζ(a+bi) − πa)/π）, `Ln_one_eq_sum_zeta`（L(E_n,1) を ζ の 4n 等分値の有限和で表示）.
 - `BSDTrackA/ConditionalGlobal.lean` — 任意ランクの条件付き定理（A95）: `bsdRank_of_global_realization`（L の位数 = φ の固有値の代数的重複度、幾何的重複度 = MW 階数、Bockstein 上の非等方ペアリング ⇒ `BSDRank W`。Track B の Capstone 経由）, `bsd_and_sha_of_global_data`（さらに大域整 Pencil ⇒ 抽象的な Ш が有限で #Ш ∣ |c_m|）。仮定を満たす対象の構成は未解決（O2）.
+- `BSDTrackA/CyclicNoGo.lean` — 巡回的な実現の否定結果（A98）: `finrank_ker_le_one_of_cyclic`（巡回ベクトルをもつ φ の固有空間は 1 次元以下）, `mwRank_le_one_of_cyclic_realization`（Connes–Meyer 型の単一 Jordan 細胞の実現では仮定 (b) から `mwRank W ≤ 1`。ランク ≥2 には使えない）.
 - `AxiomCheck.lean` — `#print axioms`.
 
 ## Next
