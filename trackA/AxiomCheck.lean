@@ -194,3 +194,5 @@ import BSDTrackA
 #print axioms BSDTrackA.mwRank_le_one_of_cyclic_realization
 #print axioms BSDTrackA.bsdRank_of_positive_realization
 #print axioms BSDTrackA.bsdRank_of_selfAdjoint_realization
+#print axioms BSDTrackA.finrank_ker_le_of_generated
+#print axioms BSDTrackA.mwRank_le_of_generated_realization
