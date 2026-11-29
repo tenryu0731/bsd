@@ -247,3 +247,5 @@ open BsdB
 #print axioms BsdB.Polarization.rank_eq_ord_of_nondeg
 #print axioms BsdB.Polarization.rank_eq_ord_of_selfAdjoint_nondeg
 #print axioms BsdB.DiagRealization.diag_rank_eq_ord
+#print axioms BsdB.SymPencil.not_X_pow_succ_dvd_of_selfAdjoint
+#print axioms BsdB.SymPencil.not_X_pow_succ_dvd_of_definite
