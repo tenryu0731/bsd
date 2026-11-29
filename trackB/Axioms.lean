@@ -196,3 +196,5 @@ open BsdB
 #print axioms BsdB.TateSkeleton.mwRank_le_analyticOrder
 #print axioms BsdB.TateSkeleton.bsdRank_of_spectralRealization
 #print axioms BsdB.TateSkeleton.finrank_quotient_range_le_rootMultiplicity_zero
+#print axioms BsdB.TateSkeleton.isSpectralRealization_zero
+#print axioms BsdB.TateSkeleton.exists_spectralRealization_of_bsdRank
