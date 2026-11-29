@@ -78,3 +78,4 @@ import BsdB.OddTest
 import BsdB.GenExample89
 import BsdB.TateSkeleton
 import BsdB.CyclicRealization
+import BsdB.Pencil

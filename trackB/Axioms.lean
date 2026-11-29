@@ -200,3 +200,5 @@ open BsdB
 #print axioms BsdB.TateSkeleton.exists_spectralRealization_of_bsdRank
 #print axioms BsdB.CyclicRealization.finrank_ker_le_one_of_cyclic
 #print axioms BsdB.CyclicRealization.le_one_of_cyclic
+#print axioms BsdB.Pencil.X_pow_dvd_det_pencil
+#print axioms BsdB.Pencil.X_pow_succ_dvd_det_pencil_iff
