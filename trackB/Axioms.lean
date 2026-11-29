@@ -225,3 +225,6 @@ open BsdB
 #print axioms BsdB.OrdRank.geom_eq_alg_iff
 #print axioms BsdB.OrdRank.eigenspace_eq_max_iff
 #print axioms BsdB.OrdRank.geom_eq_alg_iff_semisimple
+#print axioms BsdB.Capstone.bockstein_id_bijective_iff
+#print axioms BsdB.Capstone.rank_eq_ord_iff_bockstein
+#print axioms BsdB.Capstone.rank_eq_ord_of_anisotropic
