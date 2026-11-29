@@ -17,7 +17,8 @@ methods log, B126):
 * `hord` — (a): the order of `f` at `1` is the algebraic multiplicity of an eigenvalue `μ` of
   an endomorphism `φ` of a finite-dimensional `K`-vector space `V`.
 * `hker` — (b): the geometric multiplicity of `μ` is the Mordell–Weil rank. In the intended
-  construction `ker(φ - μ) ≅ W(ℚ) ⊗ K`; only the dimension is used.
+  construction `ker(φ - μ) ≅ W(ℚ) ⊗ K`; `bsdRank_of_global_realization_rat` takes exactly this
+  isomorphism (over `K = ℚ`) and derives the dimension count via `finrank_rat_tensor`.
 * `δ`, `hδ` — (c): an anisotropic pairing on the Bockstein `ker(φ-μ) → coker(φ-μ)`. In the
   intended construction this is the Néron–Tate height, anisotropic by Faltings–Hriljac.
 * For `Ш`: an integral pencil `A₀ + X A₁` on a lattice `M` with nondegenerate Bockstein, and
@@ -31,7 +32,7 @@ are not defined in Mathlib, so `Sha` is an abstract torsion group and `R_r` appe
 construction is the open problem.
 -/
 
-open Module
+open Module TensorProduct
 
 namespace BSDTrackA
 
@@ -76,5 +77,31 @@ theorem bsd_and_sha_of_global_data (W : WeierstrassCurve ℚ)
       ((BsdB.PencilInt.pencilZ b A₀ A₁).det.coeff (finrank ℤ (LinearMap.ker A₀))).natAbs :=
   ⟨bsdRank_of_global_realization W φ μ f hf hL hord hker δ hδ,
     BsdB.UniformSha.finite_card_dvd_of_pencil b A₀ A₁ hinj hT e he⟩
+
+/-- `dim_ℚ (ℚ ⊗_ℤ M) = rank_ℤ M` for every abelian group `M` (torsion dies after `⊗ ℚ`). -/
+theorem finrank_rat_tensor (M : Type*) [AddCommGroup M] :
+    finrank ℚ (ℚ ⊗[ℤ] M) = finrank ℤ M := by
+  have h1 := IsLocalizedModule.finrank_eq (R := ℤ) (nonZeroDivisors ℤ)
+    (TensorProduct.mk ℤ ℚ M 1) le_rfl
+  have h2 := IsFractionRing.finrank_right_eq ℤ ℚ (ℚ ⊗[ℤ] M)
+  rw [h2]
+  convert h1 using 2
+  exact Subsingleton.elim _ _
+
+/-- **Hypothesis (b) in its intended form.** Over `K = ℚ`, it suffices that the eigenspace is
+isomorphic to `W(ℚ) ⊗ ℚ`; the dimension count `finrank = mwRank` then follows. -/
+theorem bsdRank_of_global_realization_rat (W : WeierstrassCurve ℚ)
+    {V : Type*} [AddCommGroup V] [Module ℚ V] [FiniteDimensional ℚ V]
+    (φ : Module.End ℚ V) (μ : ℚ)
+    (f : ℂ → ℂ) (hf : Differentiable ℂ f) (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s)
+    (hord : analyticOrderAt f 1 = (φ.charpoly.rootMultiplicity μ : ℕ∞))
+    (e : φ.eigenspace μ ≃ₗ[ℚ] ℚ ⊗[ℤ] W.toAffine.Point)
+    (δ : (V ⧸ LinearMap.range (φ - μ • (1 : Module.End ℚ V))) →ₗ[ℚ]
+      Module.Dual ℚ (LinearMap.ker (φ - μ • (1 : Module.End ℚ V))))
+    (hδ : ∀ k : LinearMap.ker (φ - μ • (1 : Module.End ℚ V)), k ≠ 0 →
+      δ (BsdB.Pencil.bockstein _ LinearMap.id k) k ≠ 0) :
+    BSDRank W :=
+  bsdRank_of_global_realization W φ μ f hf hL hord
+    (by rw [e.finrank_eq, finrank_rat_tensor]; rfl) δ hδ
 
 end BSDTrackA
