@@ -217,3 +217,6 @@ open BsdB
 #print axioms BsdB.UniformSha.card_dvd_prime_pow_of_nsmul
 #print axioms BsdB.UniformSha.finite_card_dvd_of_embeddings
 #print axioms BsdB.UniformSha.finite_card_dvd_of_pencil
+#print axioms BsdB.MultiPencil.det_legs
+#print axioms BsdB.MultiPencil.diag_det_legs
+#print axioms BsdB.MultiPencil.diag_order_eq
