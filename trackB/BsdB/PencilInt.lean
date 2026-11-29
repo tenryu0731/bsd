@@ -2,6 +2,7 @@ import BsdB.Pencil
 import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.Algebra.Module.Projective
+import Mathlib.Algebra.Module.Torsion.Basic
 
 /-!
 # The integral pencil: the leading coefficient is an index (B86)
@@ -10,8 +11,10 @@ For a free finitely generated `ℤ`-module `M` and endomorphisms `A₀, A₁`, l
 `m = rank K`. If the Bockstein `K → coker A₀` is injective, the coefficient `c_m` of `X ^ m` in
 `det (A₀ + X A₁)` satisfies `|c_m| = [M : A₀M + A₁K]` (`natAbs_coeff_det_pencilZ`).
 
-The index splits further, by elementary group theory, as `#coker(β̄) · #tors(coker A₀)`. Here
-`β̄ : K → coker A₀ / tors` is the Bockstein modulo torsion (methods log B85; not formalized here).
+When the Bockstein modulo torsion is injective, the index splits as
+`[M : S + A₁K] · #tors(coker A₀)`, where `S` is the saturation of `A₀M`
+(`natAbs_coeff_det_pencilZ_eq_mul`, via `index_sup_eq`). The first factor is the order of the
+cokernel of `β̄ : K → coker A₀ / tors`.
 This is the linear-algebra skeleton of the "Reg · #Ш" part of the leading-term formula. In the
 function-field analogy (from memory), `K` is the Mordell–Weil lattice, `β̄` is the height
 pairing, and the torsion of `coker A₀` is Ш.
@@ -175,5 +178,78 @@ theorem natAbs_coeff_det_pencilZ {ι : Type*} [Fintype ι] [DecidableEq ι] (b :
     change (N.map (Polynomial.eval 0)).det = _
     rw [hN0, LinearMap.det_toMatrix]
   rw [hcoeff, natAbs_det_eq_card Nt hNinj, hrange]
+
+/-- Index splitting: if `R ≤ S` and `S ⊓ B ≤ R`, then `[G : R + B] = [G : S + B] · [S : R]`. -/
+theorem index_sup_eq {G : Type*} [AddCommGroup G] (R S B : AddSubgroup G) (hRS : R ≤ S)
+    (hSB : S ⊓ B ≤ R) : (R ⊔ B).index = (S ⊔ B).index * R.relIndex S := by
+  have hle : R ⊔ B ≤ S ⊔ B := sup_le_sup_right hRS B
+  have hmod : (R ⊔ B) ⊓ S = R := by
+    refine le_antisymm (fun x hx => ?_) (le_inf le_sup_left hRS)
+    obtain ⟨hx1, hx2⟩ := AddSubgroup.mem_inf.1 hx
+    obtain ⟨r, hr, b, hb, rfl⟩ := AddSubgroup.mem_sup.1 hx1
+    have hbS : b ∈ S := by
+      have := S.sub_mem hx2 (hRS hr)
+      simpa using this
+    exact R.add_mem hr (hSB (AddSubgroup.mem_inf.2 ⟨hbS, hb⟩))
+  have hsup : S ⊔ (R ⊔ B) = S ⊔ B := by
+    rw [← sup_assoc, sup_eq_left.2 hRS]
+  have h1 := AddSubgroup.relIndex_mul_index hle
+  rw [← hsup, AddSubgroup.relIndex_sup_right, ← AddSubgroup.inf_relIndex_right, hmod] at h1
+  rw [← h1, hsup, mul_comm]
+
+omit [Module.Free ℤ M] [Module.Finite ℤ M] in
+theorem toAddSubgroup_sup (p q : Submodule ℤ M) :
+    (p ⊔ q).toAddSubgroup = p.toAddSubgroup ⊔ q.toAddSubgroup := by
+  ext x
+  simp only [Submodule.mem_toAddSubgroup, Submodule.mem_sup, AddSubgroup.mem_sup]
+
+/-- **Leading coefficient = `#coker(β̄) · #tors(coker A₀)`.** Here `S` is the saturation of `A₀M`,
+and the first factor `[M : S + A₁(ker A₀)]` is the order of the cokernel of the Bockstein modulo
+torsion. The hypothesis is that the Bockstein modulo torsion is injective. -/
+theorem natAbs_coeff_det_pencilZ_eq_mul {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (b : Basis ι ℤ M) (A₀ A₁ : M →ₗ[ℤ] M)
+    (hinj : ∀ k ∈ LinearMap.ker A₀, ∀ n : ℤ, n ≠ 0 → n • A₁ k ∈ LinearMap.range A₀ → k = 0) :
+    ((pencilZ b A₀ A₁).det.coeff (finrank ℤ (LinearMap.ker A₀))).natAbs =
+      ((Submodule.torsion ℤ (M ⧸ LinearMap.range A₀)).comap (LinearMap.range A₀).mkQ ⊔
+          (LinearMap.ker A₀).map A₁).toAddSubgroup.index *
+        Nat.card (Submodule.torsion ℤ (M ⧸ LinearMap.range A₀)) := by
+  set Q := M ⧸ LinearMap.range A₀
+  set S := (Submodule.torsion ℤ Q).comap (LinearMap.range A₀).mkQ
+  set B := (LinearMap.ker A₀).map A₁
+  have hRS : LinearMap.range A₀ ≤ S := fun x hx => by
+    simp only [S, Submodule.mem_comap, Submodule.mkQ_apply,
+      (Submodule.Quotient.mk_eq_zero _).2 hx]
+    exact Submodule.zero_mem _
+  have hSB : S.toAddSubgroup ⊓ B.toAddSubgroup ≤ (LinearMap.range A₀).toAddSubgroup := by
+    intro x hx
+    obtain ⟨hxS, hxB⟩ := AddSubgroup.mem_inf.1 hx
+    obtain ⟨k, hk, rfl⟩ := hxB
+    obtain ⟨⟨n, hn⟩, hn0⟩ := (Submodule.mem_torsion_iff _).1 hxS
+    have hn' : n ≠ 0 := nonZeroDivisors.ne_zero hn
+    have hmem : n • A₁ k ∈ LinearMap.range A₀ := by
+      rw [← Submodule.Quotient.mk_eq_zero, Submodule.Quotient.mk_smul]
+      simpa using hn0
+    have := hinj k hk n hn' hmem
+    subst this
+    simp
+  rw [natAbs_coeff_det_pencilZ b A₀ A₁ (fun k hk h => hinj k hk 1 one_ne_zero (by simpa using h))]
+  have hidx : Nat.card (M ⧸ (LinearMap.range A₀ ⊔ B)) =
+      (LinearMap.range A₀ ⊔ B).toAddSubgroup.index := rfl
+  rw [hidx, toAddSubgroup_sup, index_sup_eq _ S.toAddSubgroup _ hRS hSB, ← toAddSubgroup_sup]
+  congr 1
+  have hker : (LinearMap.range A₀).toAddSubgroup =
+      ((LinearMap.range A₀).mkQ.toAddMonoidHom).ker := by
+    ext x; simp [Submodule.Quotient.mk_eq_zero]
+  rw [hker, AddSubgroup.relIndex_ker]
+  have hmap : S.toAddSubgroup.map (LinearMap.range A₀).mkQ.toAddMonoidHom =
+      (Submodule.torsion ℤ Q).toAddSubgroup := by
+    ext y
+    constructor
+    · rintro ⟨x, hx, rfl⟩; exact hx
+    · intro hy
+      obtain ⟨x, rfl⟩ := Submodule.mkQ_surjective _ y
+      exact ⟨x, hy, rfl⟩
+  rw [hmap]
+  rfl
 
 end BsdB.PencilInt
