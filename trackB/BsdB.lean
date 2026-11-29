@@ -85,3 +85,4 @@ import BsdB.UniformShaPencil
 import BsdB.MultiPencil
 import BsdB.GroupDet
 import BsdB.OrdRank
+import BsdB.Capstone
