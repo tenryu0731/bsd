@@ -231,3 +231,6 @@ open BsdB
 #print axioms BsdB.BFPartition.Z_eq
 #print axioms BsdB.BFPartition.Z_eq_card_of_nondegenerate
 #print axioms BsdB.BFPartition.radical_card_eq_one_of_Z
+#print axioms BsdB.BFPartition.bilinChar_eq_zero_iff
+#print axioms BsdB.BFPartition.Z_bilin
+#print axioms BsdB.BFPartition.Z_bilin_eq_card_iff
