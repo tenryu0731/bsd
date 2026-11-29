@@ -262,3 +262,6 @@ open BsdB
 #print axioms BsdB.Zolotarev.sign_mul_eq_legendreSym
 #print axioms BsdB.Zolotarev2.sign_matPerm
 #print axioms BsdB.Zolotarev2.sign_affine
+#print axioms BsdB.Augmentation.augIdeal_sq_eq_self
+#print axioms BsdB.Augmentation.augIdeal_sq_ne_self
+#print axioms BsdB.Augmentation.fox_mul
