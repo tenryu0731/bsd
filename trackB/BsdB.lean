@@ -86,3 +86,4 @@ import BsdB.MultiPencil
 import BsdB.GroupDet
 import BsdB.OrdRank
 import BsdB.Capstone
+import BsdB.BFPartition
