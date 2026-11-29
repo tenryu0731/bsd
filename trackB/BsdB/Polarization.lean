@@ -65,4 +65,24 @@ theorem rank_eq_ord_of_positive {M : Type*} [AddCommGroup M] [Module ℝ M] [Mod
   rank_eq_ord_of_polarization B φ c μ hμ hc hsim fun y hy h0 => by
     by_contra hne; exact (hpos y hy hne).ne' h0
 
+/-- Self-adjoint variant (Hecke operators under the Rosati involution, Hilbert–Pólya type
+operators): if `φ - μ` is `B`-self-adjoint and `B` is anisotropic on `ker (φ - μ)`, then
+`φ` has no Jordan block at `μ`. -/
+theorem no_jordan_of_selfAdjoint (B : LinearMap.BilinForm K M) (φ : Module.End K M) (μ : K)
+    (hsa : ∀ x y, B ((φ - μ • (1 : Module.End K M)) x) y =
+      B x ((φ - μ • (1 : Module.End K M)) y))
+    (hanis : ∀ y, (φ - μ • (1 : Module.End K M)) y = 0 → B y y = 0 → y = 0) (x : M)
+    (hx : (φ - μ • (1 : Module.End K M)) ((φ - μ • (1 : Module.End K M)) x) = 0) :
+    (φ - μ • (1 : Module.End K M)) x = 0 :=
+  hanis _ hx (by rw [hsa, hx, map_zero])
+
+/-- Self-adjoint variant of `rank_eq_ord_of_polarization`. -/
+theorem rank_eq_ord_of_selfAdjoint [Module.Finite K M] (B : LinearMap.BilinForm K M)
+    (φ : Module.End K M) (μ : K)
+    (hsa : ∀ x y, B ((φ - μ • (1 : Module.End K M)) x) y =
+      B x ((φ - μ • (1 : Module.End K M)) y))
+    (hanis : ∀ y, (φ - μ • (1 : Module.End K M)) y = 0 → B y y = 0 → y = 0) :
+    finrank K (φ.eigenspace μ) = φ.charpoly.rootMultiplicity μ :=
+  (BsdB.OrdRank.geom_eq_alg_iff_semisimple φ μ).mpr (no_jordan_of_selfAdjoint B φ μ hsa hanis)
+
 end BsdB.Polarization
