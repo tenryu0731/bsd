@@ -228,3 +228,6 @@ open BsdB
 #print axioms BsdB.Capstone.bockstein_id_bijective_iff
 #print axioms BsdB.Capstone.rank_eq_ord_iff_bockstein
 #print axioms BsdB.Capstone.rank_eq_ord_of_anisotropic
+#print axioms BsdB.BFPartition.Z_eq
+#print axioms BsdB.BFPartition.Z_eq_card_of_nondegenerate
+#print axioms BsdB.BFPartition.radical_card_eq_one_of_Z
