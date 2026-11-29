@@ -184,3 +184,7 @@ import BSDTrackA
 #print axioms BSDTrackA.Family.val_powDn_le
 #check @BSDTrackA.Family.le_val_powUp
 #print axioms BSDTrackA.Family.le_val_powUp
+#check @BSDTrackA.bsdRank_of_global_realization
+#print axioms BSDTrackA.bsdRank_of_global_realization
+#check @BSDTrackA.bsd_and_sha_of_global_data
+#print axioms BSDTrackA.bsd_and_sha_of_global_data
