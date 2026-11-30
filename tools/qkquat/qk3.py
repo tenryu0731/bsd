@@ -385,7 +385,11 @@ def eigvec(ss, E, p, k, N, ell, cachefile):
                 K = (K @ Z) % p if Z.size else K[:, :0]
         return h0, K
     sparse = S > int(os.environ.get("DENSE", "15000"))
-    if sparse:
+    part = lambda j: cachefile.replace(".npy", "_part%d.npy" % j)   # checkpoints: g mod p^j
+    have = max([j for j in range(1, k + 1) if os.path.exists(part(j))], default=0)
+    if have:
+        g = np.load(part(have)); print("resume from", part(have), flush=True)
+    elif sparse:
         g = wied_run(rows, Rset, p, S, "%d_%d" % (N, ell), 0)
     else:
         _, K = affine(None)
@@ -393,8 +397,9 @@ def eigvec(ss, E, p, k, N, ell, cachefile):
         g = K[:, 0] % p
     for R in rows: assert np.all((R @ g) % p == 0), "not an eigenvector mod p"
     print("mod p kernel %.1fs" % (time.time() - t0), flush=True)
-    mod = p
-    for step in range(1, k):
+    if not have: np.save(part(1), g); have = 1
+    mod = p**have
+    for step in range(have, k):
         es = []
         for R in rows:
             e = (R @ g) % (mod*p); assert np.all(e % mod == 0); es.append((e//mod) % p)
@@ -403,6 +408,7 @@ def eigvec(ss, E, p, k, N, ell, cachefile):
         g = (g + mod*h0) % (mod*p); mod *= p
         bad = [Rset[t] for t, R in enumerate(rows) if not np.all((R @ g) % mod == 0)]
         assert not bad, ("lift fails for", bad, "mod", mod)
+        np.save(part(step + 1), g)
     print("eigvec mod %d done %.1fs" % (mod, time.time() - t0), flush=True)
     HB = int(os.environ.get("HB", "30"))
     for r in pari.primes(HB):
