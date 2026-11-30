@@ -1,0 +1,94 @@
+# Published results checked by tools/AxiomScan.lean (each must exist, be a theorem of this
+# repository, and use only propext / Classical.choice / Quot.sound).
+# Format: <full name> [tag]. Tags:
+#   [unconditional]  proves the stated BSD-type claim with no open hypothesis
+#   [equivalence]    unconditional, but reduces BSDRank to an analytic statement (L(1) ≠ 0, ...)
+#   [reduction]      conditional: carries hypotheses that are open conjectures or BSD-hard
+#   [infrastructure] general theorem used by the above (Mordell–Weil, descent, ...)
+#   [compat]         comparison with the external standard statement (formal-conjectures)
+
+# --- Mordell–Weil and descent
+BSDTrackA.mordellWeil_rat [infrastructure]
+BSDTrackA.mordellWeil_numberField [infrastructure]
+BSDTrackA.moduleFinite_point [infrastructure]
+BSDTrackA.two_pow_rank_add_two [infrastructure]
+BSDTrackA.rank_le_of_range_subset [infrastructure]
+BSDTrackA.index_two_eq [infrastructure]
+
+# --- BSD rank part for individual curves (no hypotheses)
+BSDTrackA.bsdRank_E₃ [unconditional]
+BSDTrackA.bsdRank_E₁ [unconditional]
+BSDTrackA.bsdRank_E₂ [unconditional]
+BSDTrackA.bsdRank_E₃₆ [unconditional]
+BSDTrackA.bsdRank_ECN_three [unconditional]
+BSDTrackA.bsdRank_ECN_eleven [unconditional]
+BSDTrackA.bsdRank_ECN_19 [unconditional]
+BSDTrackA.bsdRank_ECN_43 [unconditional]
+BSDTrackA.bsdRank_ECN_59 [unconditional]
+BSDTrackA.bsdRank_ECN_67 [unconditional]
+BSDTrackA.bsdRank_ECN_83 [unconditional]
+BSDTrackA.bsdRank_ECN_10 [unconditional]
+BSDTrackA.bsdRank_ECN_26 [unconditional]
+BSDTrackA.bsdRank_ECN_58 [unconditional]
+BSDTrackA.bsdRank_ECN_74 [unconditional]
+BSDTrackA.bsdRank_ECN_106 [unconditional]
+BSDTrackA.bsdRank_ECN_122 [unconditional]
+
+# --- congruent number curves: analytic continuation and equivalences
+BSDTrackA.ECN_analytic [unconditional]
+BSDTrackA.ECN_even_analytic [unconditional]
+BSDTrackA.LnE_one_eq_zero_of_mod_four [unconditional]
+BSDTrackA.bsdRank_ECN_iff [equivalence]
+BSDTrackA.bsdRank_ECN_iff_of_root_number_neg [equivalence]
+BSDTrackA.bsdRank_ECN_two_iff [equivalence]
+BSDTrackA.bsdRank_ECN_two_iff_of_root_number_neg [equivalence]
+BSDTrackA.bsdRank_ECN_iff_order [equivalence]
+BSDTrackA.bsdRank_ECN_two_iff_order [equivalence]
+BSDTrackA.bsdRank_ECN41_iff [equivalence]
+BSDTrackA.bsdRank_ECN41_iff_L_one [equivalence]
+BSDTrackA.bsdRank_ECN_of_order [reduction]
+BSDTrackA.bsdRank_ECN_iff_of_tunnell [reduction]
+BSDTrackA.bsdRank_ECN41_iff_of_tunnell [reduction]
+BSDTrackA.bsdRank_ECN41_of_tunnell [reduction]
+
+# --- conditional theorems for arbitrary rank (reductions)
+BSDTrackA.bsdRank_of_selmer_bound [reduction]
+BSDTrackA.bsdRank_of_selmer2_bound [reduction]
+BSDTrackA.bsdRank_of_global_realization [reduction]
+BSDTrackA.bsdRank_of_global_realization_rat [reduction]
+BSDTrackA.bsd_and_sha_of_global_data [reduction]
+BSDTrackA.bsdRank_of_positive_realization [reduction]
+BSDTrackA.bsdRank_of_selfAdjoint_realization [reduction]
+BSDTrackA.bsdRank_of_rank_two_of_order_le_three [reduction]
+BsdB.Capstone.rank_eq_ord_iff_bockstein [infrastructure]
+BsdB.Capstone.rank_eq_ord_of_anisotropic [infrastructure]
+
+# --- no-go theorems (limits of the realization approach)
+BSDTrackA.mwRank_le_one_of_cyclic_realization [infrastructure]
+BSDTrackA.mwRank_le_of_generated_realization [infrastructure]
+
+# --- comparison with formal-conjectures
+BSDTrackA.weakBSDfc_of_bsdRank [compat]
+BSDTrackA.weakBSDfc_E₃ [compat]
+BSDTrackA.weakBSDfc_E₃₆ [compat]
+BSDTrackA.weakBSD_iff_weakBSDfc [compat]
+BSDTrackA.weakBSD_of_bsdRank [compat]
+BSDTrackA.bsdRank_iff [compat]
+BSDTrackA.weakBSD_of_bsdConjecture [compat]
+BSDTrackA.weakBSD_E₃ [compat]
+BSDTrackA.weakBSD_E₁ [compat]
+BSDTrackA.weakBSD_E₂ [compat]
+BSDTrackA.weakBSD_E₃₆ [compat]
+BSDTrackA.weakBSD_ECN_3 [compat]
+BSDTrackA.weakBSD_ECN_11 [compat]
+BSDTrackA.weakBSD_ECN_19 [compat]
+BSDTrackA.weakBSD_ECN_43 [compat]
+BSDTrackA.weakBSD_ECN_59 [compat]
+BSDTrackA.weakBSD_ECN_67 [compat]
+BSDTrackA.weakBSD_ECN_83 [compat]
+BSDTrackA.weakBSD_ECN_10 [compat]
+BSDTrackA.weakBSD_ECN_26 [compat]
+BSDTrackA.weakBSD_ECN_58 [compat]
+BSDTrackA.weakBSD_ECN_74 [compat]
+BSDTrackA.weakBSD_ECN_106 [compat]
+BSDTrackA.weakBSD_ECN_122 [compat]
