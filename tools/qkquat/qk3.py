@@ -53,6 +53,21 @@ def wied_run(rows, Rset, p, S, tag, mode, es=None, g=None, seed=7):
 
 def lcm(a, b): return a*b//math.gcd(a, b)
 
+def pmat(X):
+    """PARI matrix -> list of rows of strings, via str() (avoids cypari2 child Gens; see D9 double-free)"""
+    t = str(X).replace(' ', '')
+    assert t[0] == '[' and t[-1] == ']', t[:40]
+    t = t[1:-1]
+    if t == ';' or t == '': return []
+    return [r.split(',') for r in t.split(';')]
+def qfmin_cols(G, B):
+    """columns of qfminim(G, B)[3] as lists of ints, parsed from the string"""
+    t = str(pari('qfminim(%s,%d)' % (G, B))).replace(' ', '')
+    t = t[t.index('[', 1):-1]
+    rows = pmat(t)
+    if not rows: return []
+    return [list(c) for c in zip(*[[int(v) for v in r] for r in rows])]
+
 class Alg:
     """B = (a,b) with standard coordinates (1,i,j,k); a fixed maximal order O = alg basis."""
     def __init__(self, ell):
@@ -85,31 +100,29 @@ class Lat:
             for g in gens:
                 for t in g: den = lcm(den, t.denominator)
             M = pari.matrix(4, len(gens), [int(gens[j][i]*den) for i in range(4) for j in range(len(gens))])
-            H = pari.mathnf(M); assert int(pari.matsize(H)[1]) == 4
-            gens = [tuple(Fr(int(H[i, k]), den) for i in range(4)) for k in range(4)]
-            self.key = tuple(int(H[i, k]) for i in range(4) for k in range(4)) + (den,)
+            H = [[int(v) for v in r] for r in pmat(pari.mathnf(M))]; assert len(H[0]) == 4
+            gens = [tuple(Fr(H[i][k], den) for i in range(4)) for k in range(4)]
+            self.key = tuple(H[i][k] for i in range(4) for k in range(4)) + (den,)
         self.B = gens
         Mb = pari.matrix(4, 4, [str(self.B[j][i]) for i in range(4) for j in range(4)])
-        Bi = Mb**-1
-        self.Bif = [[Fr(str(Bi[i, j])) for j in range(4)] for i in range(4)]
+        Bi = pmat(Mb**-1)
+        self.Bif = [[Fr(Bi[i][j]) for j in range(4)] for i in range(4)]
         G = [[2*(self.A.mul(x, self.A.conj(y))[0]) for y in self.B] for x in self.B]  # trd(x ybar)
         den = 1
         for r in G:
             for t in r: den = lcm(den, Fr(t).denominator)
         self.gden = den
-        self.G = pari.matrix(4, 4, [int(G[i][j]*den) for i in range(4) for j in range(4)])
+        self.G = '[' + ';'.join(','.join(str(int(G[i][j]*den)) for j in range(4)) for i in range(4)) + ']'  # string, not a long-lived Gen (D9)
     def disc2(self):  # |det trd-Gram|, = ell^2 for a maximal order
-        return abs(Fr(int(pari.matdet(self.G)), self.gden**4))
+        return abs(Fr(int(pari.matdet(pari(self.G))), self.gden**4))
     def coords(self, x): return [sum(self.Bif[i][j]*x[j] for j in range(4)) for i in range(4)]
     def elt(self, c): return tuple(sum(Fr(c[j])*self.B[j][i] for j in range(4)) for i in range(4))
     def contains(self, x): return all(c.denominator == 1 for c in self.coords(x))
     def vecs_of_norm(self, r, first=False):
         r = Fr(r)
         bound = r*2*self.gden; assert bound.denominator == 1
-        res = pari.qfminim(self.G, int(bound))
-        M = res[2]; out = []
-        for k in range(int(pari.matsize(M)[1])):
-            v = [int(M[i, k]) for i in range(4)]
+        out = []
+        for v in qfmin_cols(self.G, int(bound)):
             x = self.elt(v)
             if self.A.nrd(x) == r:
                 if first: return [x]
@@ -166,10 +179,8 @@ class Classes:
         out = {}; bound = r
         while len(out) < r + 1:
             bound *= 2
-            res = pari.qfminim(Or.G, 2*bound*Or.gden)
-            Mv = res[2]
-            for k in range(int(pari.matsize(Mv)[1])):
-                x = Or.elt([int(Mv[t, k]) for t in range(4)])
+            for v in qfmin_cols(Or.G, 2*bound*Or.gden):
+                x = Or.elt(v)
                 nx = A.nrd(x)
                 if nx % r: continue
                 if Or.contains(A.scal(Fr(1, r), x)): continue
@@ -182,10 +193,9 @@ class Classes:
     def sig(self, L, nL):
         """isometry invariant of the normalised norm form nrd(x)/nrd(L): counts of values 1..SB"""
         bound = Fr(2*self.SB)*nL*L.gden
-        res = pari.qfminim(L.G, int(bound)); Mv = res[2]
         cnt = [0]*(self.SB + 1)
-        for k in range(int(pari.matsize(Mv)[1])):
-            x = L.elt([int(Mv[t, k]) for t in range(4)])
+        for v in qfmin_cols(L.G, int(bound)):
+            x = L.elt(v)
             v = self.A.nrd(x)/nL
             if v.denominator == 1 and v <= self.SB: cnt[int(v)] += 1
         return tuple(cnt)
@@ -440,9 +450,8 @@ def gross_lambda(A, C, ss, g, E, N, p, n, ell, d):
     tried = set()
     while x0 is None and bound < c*4096:
         bound *= 2
-        res = pari.qfminim(Or.G, 2*bound*Or.gden); Mv = res[2]
-        for kk in range(int(pari.matsize(Mv)[1])):
-            beta = Or.elt([int(Mv[t, kk]) for t in range(4)])
+        for vv_ in qfmin_cols(Or.G, 2*bound*Or.gden):
+            beta = Or.elt(vv_)
             nb = A.nrd(beta)
             if nb % c or (nb//c) % p or nb in tried and False: continue
             if all(t % p == 0 for t in Or.coords(beta)): continue
