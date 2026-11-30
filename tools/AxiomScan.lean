@@ -34,25 +34,29 @@ def inRepo (env : Environment) (c : Name) : Bool :=
 
 elab "#axiom_scan" : command => do
   let env ← getEnv
-  let mut n := 0
+  let mut n : Nat := 0
+  let mut mods : Nat := 0
   let mut bad : Array (Name × Array Name) := #[]
-  for (c, _) in env.constants.map₁.toList do
-    unless inRepo env c do continue
-    n := n + 1
-    let axs ← collectAxioms c
-    let extra := axs.filter fun a => !allowed.contains a
-    unless extra.isEmpty do bad := bad.push (c, extra)
+  for h : i in [0:env.header.moduleNames.size] do
+    let m := env.header.moduleNames[i]
+    unless roots.any fun r => r.isPrefixOf m do continue
+    mods := mods + 1
+    for c in env.header.moduleData[i]!.constNames do
+      n := n + 1
+      let axs ← collectAxioms c
+      let extra := axs.filter fun a => !allowed.contains a
+      unless extra.isEmpty do bad := bad.push (c, extra)
   if n == 0 then throwError "axiom scan: no declarations found in {roots}"
   unless bad.isEmpty do
     let lines := bad.toList.map fun (c, a) => m!"  {c}: {a.toList}"
     throwError m!"axiom scan: {bad.size} of {n} declarations use non-standard axioms:\n" ++
       MessageData.joinSep lines "\n"
-  logInfo m!"axiom scan: OK, {n} declarations in {roots} use only {allowed}"
+  logInfo m!"axiom scan: OK, {n} declarations in {mods} modules of {roots} use only {allowed}"
 
 elab "#axiom_targets " path:str : command => do
   let env ← getEnv
   let lines ← IO.FS.lines path.getString
-  let mut n := 0
+  let mut n : Nat := 0
   let mut errs : Array MessageData := #[]
   let mut out : Array MessageData := #[]
   for raw in lines do
