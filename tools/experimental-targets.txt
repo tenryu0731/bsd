@@ -8,6 +8,3 @@
 # the theorem (not only in its conclusion). A result with no assumption belongs in the main line.
 
 BsdExp.parity_of_bsd [assumes: BsdExp.Conj.BSD]
-BsdExp.parity_of_bsd [assumes: BsdExp.Conj.Parity]
-BsdExp.parity_of_bsd
-BsdExp.parity_of_bsd [assumes: BSDTrackA.BSDConjecture]
