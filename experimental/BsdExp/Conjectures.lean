@@ -40,4 +40,20 @@ def Parity : Prop :=
     ∃ f : ℂ → ℂ, Differentiable ℂ f ∧ (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) ∧
       ∃ n : ℕ, analyticOrderAt f 1 = (n : ℕ∞) ∧ n % 2 = BSDTrackA.mwRank W % 2
 
+/-- `n` is a **congruent number**: the area of a right triangle with rational sides
+(`a, b > 0`, `a² + b² = c²`, area `ab/2 = n`). Checked against the classical values in
+`BsdExp.CongruentParity` (`6` is congruent, `1` is not). -/
+def IsCongruent (n : ℕ) : Prop :=
+  ∃ a b c : ℚ, 0 < a ∧ 0 < b ∧ a ^ 2 + b ^ 2 = c ^ 2 ∧ a * b / 2 = n
+
+/-- **[AS-03] The congruent number conjecture in the odd root-number classes**: every squarefree
+`n ≡ 5, 6, 7 (mod 8)` is a congruent number. Classical (see e.g. Tunnell, Invent. Math. 72 (1983);
+Tian, Camb. J. Math. 2 (2014)); known for primes `p ≡ 5, 7 (mod 8)` (Heegner, Stephens, Monsky)
+and for many other `n` (Tian, Smith), open in general. References recalled from memory, not
+re-checked. Squarefree is no restriction: an odd
+square is `≡ 1 (mod 8)`, so `n` and its squarefree part lie in the same class.
+Strength: open, implied by the parity conjecture (`BsdExp.congruent567_of_parity`). -/
+def CongruentNumber567 : Prop :=
+  ∀ n : ℕ, Squarefree n → (n % 8 = 5 ∨ n % 8 = 6 ∨ n % 8 = 7) → IsCongruent n
+
 end BsdExp.Conj
