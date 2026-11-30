@@ -78,7 +78,7 @@ lemma order_odd {n : ℕ} (hn : Squarefree n) (h8 : n % 8 = 5 ∨ n % 8 = 6 ∨ 
 lemma exists_point_of_rank_ne_zero {n : ℕ} (hr : mwRank (BsdB.ECN n) ≠ 0) :
     ∃ x y : ℚ, y ≠ 0 ∧ y ^ 2 = x ^ 3 - (n : ℚ) ^ 2 * x := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   apply hr
   unfold mwRank
   apply Module.finrank_eq_zero_of_rank_eq_zero
@@ -87,10 +87,7 @@ lemma exists_point_of_rank_ne_zero {n : ℕ} (hr : mwRank (BsdB.ECN n) ≠ 0) :
   refine ⟨2, two_ne_zero, ?_⟩
   rcases P with _ | ⟨x, y, h⟩
   · rw [two_zsmul]
-    first
-      | rfl
-      | exact add_zero (0 : (BsdB.ECN n).toAffine.Point)
-      | exact zsmul_zero (2 : ℤ)
+    rfl
   · have hy : y = 0 := by
       by_contra hy0
       have heq := (Affine.equation_iff x y).1 h.1
