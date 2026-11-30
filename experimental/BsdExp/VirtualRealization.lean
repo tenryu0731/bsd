@@ -54,8 +54,8 @@ theorem finrank_span_range_le {M V : Type*} [AddCommGroup M] [Module.Finite ℤ 
     funext x; simp [hm x]
   rw [hcomp] at hliZ
   have hliM : LinearIndependent ℤ m := LinearIndependent.of_comp g.toIntLinearMap hliZ
-  haveI : Finite b := Cardinal.lt_aleph0_iff_finite.mp hliM.lt_aleph0_of_finite
-  haveI : Fintype b := Fintype.ofFinite b
+  have : Finite b := Cardinal.lt_aleph0_iff_finite.mp hliM.lt_aleph0_of_finite
+  have : Fintype b := Fintype.ofFinite b
   have h1 : finrank ℝ (Submodule.span ℝ (Set.range ((↑) : b → V))) = Fintype.card b :=
     finrank_span_eq_card hli
   rw [Subtype.range_coe] at h1
@@ -86,7 +86,7 @@ theorem rank_le_ord (h : IsCentralRealization W f Θ B μ cl) :
 /-- `(Inj)` is an equality: the image of `W(ℚ)` spans exactly `rank W(ℚ)` dimensions. -/
 theorem finrank_span_eq_mwRank [W.IsElliptic] (h : IsCentralRealization W f Θ B μ cl) :
     finrank ℝ (Submodule.span ℝ (Set.range cl)) = mwRank W := by
-  haveI := moduleFinite_point W
+  have := moduleFinite_point W
   exact le_antisymm (finrank_span_range_le cl) h.cl_inj
 
 /-- **`(T)` ⇔ BSD**: for a central realization, the order equals the rank iff the cycle class
@@ -189,8 +189,8 @@ theorem modelCl_lift [W.IsElliptic] (k : ℕ) (i : ModelIdx W) (P : W.toAffine.P
   · by_cases h : i = i'
     · subst h
       simp
-    · simp [Finsupp.single_apply, Pi.single_apply, h, Ne.symm h]
-  · simp [Pi.single_apply]
+    · simp [Finsupp.single_apply, h, Ne.symm h]
+  · simp
 
 /-- **The trivial model.** If `ord f = n ≥ rank W(ℚ)`, then `V = ℝ^(rank) ⊕ ℝ^(n - rank)` with
 `Θ = 1`, `μ = 1`, the dot product and the coordinates of `W(ℚ)/tors` satisfy every axiom of a
@@ -234,7 +234,7 @@ theorem bsd_of_centralRealization (h : Conj.CentralRealization) : Conj.BSD := by
   unfold Conj.CentralRealization at h
   show ∀ W : WeierstrassCurve ℚ, W.IsElliptic → BSDRank W
   intro W hW
-  haveI := hW
+  have := hW
   obtain ⟨f, hf, hL, V, i1, i2, i3, Θ, B, μ, cl, hR, hS⟩ := h W hW
   exact bsdRank_of_clSurj hR hf hL hS
 
@@ -244,7 +244,7 @@ theorem centralRealization_of_bsd (h : Conj.BSD) : Conj.CentralRealization := by
   have h' : ∀ W : WeierstrassCurve ℚ, W.IsElliptic → BSDRank W := h
   unfold Conj.CentralRealization
   intro W hW
-  haveI := hW
+  have := hW
   have hW' := h' W hW
   unfold BSDRank at hW'
   obtain ⟨f, hf, hL, hord⟩ := hW'
@@ -270,7 +270,7 @@ theorem sigmaRealization_of_rankLeOrd (h : Conj.RankLeOrd) : Conj.SigmaRealizati
   unfold Conj.RankLeOrd at h
   unfold Conj.SigmaRealization
   intro W hW
-  haveI := hW
+  have := hW
   obtain ⟨f, hf, hL, n, hord, hr⟩ := h W hW
   exact ⟨f, hf, hL, (ModelIdx W ⊕ Fin (n - mwRank W) → ℝ), inferInstance, inferInstance,
     inferInstance, 1, dotForm _, 1, modelCl W _, model_isCentralRealization W hord hr⟩
