@@ -21,8 +21,8 @@ Run from the repository root (after `lake build`):
 3. **Isolation.** No module of `BSDTrackA` / `BsdB` may import a module of `BsdExp`.
 4. **Experimental targets.** Every line `<name> [assumes: C₁, …]` of
    `tools/experimental-targets.txt` must name a theorem of `BsdExp` with standard axioms only, list
-   at least one assumption, and each `Cᵢ` must be a `BsdExp.Conj.*` definition occurring in the
-   theorem's type (so the dependence on the conjecture is visible in the statement).
+   at least one assumption, and each `Cᵢ` must be a `BsdExp.Conj.*` definition occurring in a
+   hypothesis of the theorem (so the dependence on the conjecture is visible in the statement).
 
 The axiom sets are those computed by Lean's `collectAxioms` (the same as `#print axioms`).
 -/
@@ -50,6 +50,13 @@ def inRoots (rs : List Name) (env : Environment) (c : Name) : Bool :=
 def inRepo (env : Environment) (c : Name) : Bool := inRoots mainRoots env c
 
 def inExp (env : Environment) (c : Name) : Bool := inRoots expRoots env c
+
+/-- Constants occurring in the hypotheses (the domains of the leading `∀`/`→` binders) of a type.
+An assumption that only occurs in the conclusion is not an assumption. -/
+partial def hypConsts : Expr → Array Name
+  | .forallE _ d b _ => d.getUsedConstants ++ hypConsts b
+  | .mdata _ e => hypConsts e
+  | _ => #[]
 
 elab "#axiom_scan" : command => do
   let env ← getEnv
@@ -147,12 +154,12 @@ elab "#experimental_targets " path:str : command => do
       let axs ← collectAxioms c
       let extra := axs.filter fun a => !allowed.contains a
       unless extra.isEmpty do errs := errs.push m!"  {c}: {extra.toList}"
-      let used := ci.type.getUsedConstants
+      let used := hypConsts ci.type
       for a in assumed do
         unless (`BsdExp.Conj).isPrefixOf a && (env.find? a).isSome do
           errs := errs.push m!"  {c}: assumption {a} is not a BsdExp.Conj definition"
         unless used.contains a do
-          errs := errs.push m!"  {c}: assumption {a} does not occur in its type"
+          errs := errs.push m!"  {c}: assumption {a} does not occur in its hypotheses"
       out := out.push m!"  {c}: assumes {assumed}, axioms {axs.toList}"
   logInfo (m!"experimental targets ({n}):\n" ++ MessageData.joinSep out.toList "\n")
   unless errs.isEmpty do

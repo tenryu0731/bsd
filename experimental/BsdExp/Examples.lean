@@ -8,7 +8,7 @@ hypotheses (`hBSD : Conj.BSD`), so the dependence is visible in the type and can
 conjecture is later proved (then substitute the proof and move the result to the main line).
 
 Register each published experimental theorem in `tools/experimental-targets.txt` with the
-conjectures it assumes; the axiom audit checks that each listed conjecture occurs in its type.
+conjectures it assumes; the axiom audit checks that each listed conjecture occurs in a hypothesis.
 -/
 
 namespace BsdExp

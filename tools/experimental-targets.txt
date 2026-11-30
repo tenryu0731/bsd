@@ -4,6 +4,10 @@
 # Format: <full name> [assumes: <Conj name>, <Conj name>, ...]
 # Checks: the theorem exists, lives in BsdExp, uses only propext / Classical.choice / Quot.sound,
 # lists at least one assumption, and every listed assumption is a `BsdExp.Conj.*` definition
-# that occurs in the theorem's type. A result with no assumption belongs in the main line.
+# that occurs in a hypothesis of
+# the theorem (not only in its conclusion). A result with no assumption belongs in the main line.
 
 BsdExp.parity_of_bsd [assumes: BsdExp.Conj.BSD]
+BsdExp.parity_of_bsd [assumes: BsdExp.Conj.Parity]
+BsdExp.parity_of_bsd
+BsdExp.parity_of_bsd [assumes: BSDTrackA.BSDConjecture]

@@ -8,7 +8,7 @@
 2. **公理検査は区画内でも同じ。** `tools/AxiomScan.lean` は `BsdExp` の全宣言も走査し、propext / Classical.choice / Quot.sound 以外（`sorryAx`、`native_decide`、自前の `axiom`）があれば CI が落ちる。
 3. **隔離。** `BsdExp` は本線を import してよいが、本線は `BsdExp` を import しない。`tools/check_isolation.sh`（ビルド前、grep）と `AxiomScan.lean` の `#isolation_check`（ビルド後、import グラフ）の二重で検査する。
 4. **予想の書き方。** 文献どおりに書き、docstring に出典と台帳 ID（`[AS-nn]`）を書く。使いやすく弱めたり形を変えたりしない。自前の作業仮説は `[hypothesis]` と書く。定義は Mathlib と本線のもの（`BSDTrackA.mwRank`、`BSDTrackA.BSDRank`）を使う。
-5. **登録。** 実験定理は `tools/experimental-targets.txt` に `<名前> [assumes: BsdExp.Conj.X, …]` で登録する。CI は、定理が `BsdExp` にあること、仮定が 1 つ以上あること、列挙した各 `Conj.X` が定理の型に現れることを確かめる。本線の公開リスト `tools/axiom-targets.txt` に実験定理を載せると CI が落ちる。
+5. **登録。** 実験定理は `tools/experimental-targets.txt` に `<名前> [assumes: BsdExp.Conj.X, …]` で登録する。CI は、定理が `BsdExp` にあること、仮定が 1 つ以上あること、列挙した各 `Conj.X` が定理の前提（結論ではなく）に現れることを確かめる。本線の公開リスト `tools/axiom-targets.txt` に実験定理を載せると CI が落ちる。
 6. **台帳。** 各予想を `bsd-research/assumptions-ledger.md`（プロジェクトの共有フォルダ）に登録する：強さ（既知・未形式化／未解決／BSD と同程度）、外す見込み、使う実験定理。
 7. **報告。** 実験定理を述べるときは必ず「X を仮定すれば」と付け、本線の成果と混ぜない。実験区画の結果で「既存範囲を超えた」とは言わない。
 8. **本線への昇格。** 仮定がすべて証明された（または既知の定理を本線で形式化した）ら、定理を本線へ移し、`axiom-targets.txt` に区分タグつきで登録する。仮定が残るまま本線に置くときは、従来どおり「帰着」タグで、本線の規則（README の区分）に従う。
