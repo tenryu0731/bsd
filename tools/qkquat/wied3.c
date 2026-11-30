@@ -23,14 +23,15 @@ static void mkctab(ctab*T,i32 lc){ // table for multiplication by constant with 
   for(int j=0;j*3<K;j++) for(int e=0;e<4096;e++){ u64 a=((u64)e)<<(12*j); int ok=1; for(int d=0;d<3;d++) if(((e>>(4*d))&15)>=P) ok=0;
       T->t[j][e]= ok? fexp(lmul(flog(a),lc)) : 0; } }
 static inline u64 cmul(const ctab*T,u64 a){ u64 r=0; for(int j=0;j*3<K;j++) r=padd(r,T->t[j][(a>>(12*j))&0xfff]); return r; }
-static i32 S,R,D,MODE,*ecomb,*gv; static i32 S0,R0_,*deg,*cr,*ar,**tab; static ctab *CT; static ctab CL; // CL: multiply by -lambda
+static i32 S,R,D,MODE,*ecomb,*gv,*rrow; static i32 S0,R0_,*deg,*cr,*ar,**tab; static ctab *CT; static ctab CL; // CL: multiply by -lambda
+static inline i32 ladd(i32 a,i32 b);
 static void matvec(const u64*v,u64*out){
   #pragma omp parallel for schedule(static)
   for(i32 s=0;s<S;s++){ u64 o=cmul(&CL,v[s]);
     for(i32 r=0;r<R;r++){ i32 dg=deg[r]; const i32*row=tab[r]+(int64_t)s*dg; u64 acc=0; for(i32 j=0;j<dg;j++) acc=padd(acc,v[row[j]]); o=padd(o,cmul(&CT[r],acc)); }
     if(MODE==1){ i32 l=flog(v[S]); if(l!=ZERO) o=padd(o,fexp(lmul(ecomb[s],l))); }
     out[s]=o; }
-  if(MODE==1) out[S]=0;
+  if(MODE==1){ i32 acc=ZERO; for(i32 s=0;s<=S;s++){ i32 l=flog(v[s]); if(l!=ZERO) acc=ladd(acc,lmul(rrow[s],l)); } out[S]= acc==ZERO?0:fexp(acc); }
 }
 static uint64_t rs=88172645463325252ULL; static uint64_t rnd(){ rs^=rs<<13; rs^=rs>>7; rs^=rs<<17; return rs; }
 static inline i32 ladd(i32 a,i32 b){ if(a==ZERO) return b; if(b==ZERO) return a; i32 d=b-a; if(d<0) d+=Q1; i32 z=zech[d]; if(z==ZERO) return ZERO; i32 s=a+z; if(s>=Q1) s-=Q1; return s; }
@@ -57,21 +58,36 @@ int main(int argc,char**argv){
   if(MODE==1){ D=S+1; ecomb=malloc(4*S); gv=malloc(4*S); for(i32 s=0;s<S;s++) ecomb[s]=ZERO;
     i32*tmp=malloc(4*S);
     for(i32 r=0;r<R;r++){ if(fread(tmp,4,S,f)!=(size_t)S) return 9; for(i32 s=0;s<S;s++){ i32 e=((tmp[s]%P)+P)%P; if(e) ecomb[s]=ladd(ecomb[s],lmul(cr[r],lg[e])); } }
-    if(fread(tmp,4,S,f)!=(size_t)S) return 9; for(i32 s=0;s<S;s++) gv[s]=((tmp[s]%P)+P)%P; }
+    if(fread(tmp,4,S,f)!=(size_t)S) return 9; for(i32 s=0;s<S;s++) gv[s]=((tmp[s]%P)+P)%P;
+    rrow=malloc(4*(S+1)); for(i32 s=0;s<=S;s++) rrow[s]=rnd()%Q1; }  // random last row: kernel becomes 1-dim with t != 0
   fclose(f); rs^=(uint64_t)seed*2654435761ULL;
   fprintf(stderr,"S=%d R=%d threads=%d\n",S,R,omp_get_max_threads());
   i32 L=2*D+20; i32*seq=malloc(4*L); unsigned char*u=malloc(D); u64*y=malloc(8*D),*v=malloc(8*D),*w=malloc(8*D);
   i32 ucl[256]; for(int m=0;m<256;m++) ucl[m]=rnd()%Q1;   // u = sum_m ucl[m]*1_{A_m}, random partition
   for(i32 s=0;s<D;s++){ u[s]=rnd()%256; y[s]=code2pk[rnd()%Q]; }
   memcpy(v,y,8*D);
-  for(i32 i=0;i<L;i++){ u64 acc[256]; memset(acc,0,sizeof acc); for(i32 s=0;s<D;s++) acc[u[s]]=padd(acc[u[s]],v[s]);
+  // checkpointing (argv[3]): phase 1 = sequence, 2 = Berlekamp-Massey, 3 = Horner
+  const char*ck= argc>3? argv[3] : NULL; i32 ph=0, pi=0; i32 hdr[3]={S,MODE,seed};
+  i32*C=malloc(4*(L+1)),*Bp=malloc(4*(L+1)),*T=malloc(4*(L+1)); for(i32 i=0;i<=L;i++){C[i]=ZERO;Bp[i]=ZERO;} C[0]=0;Bp[0]=0;
+  i32 Ld=0,m=1,lenB=1,lenC=1; i32 b=0;
+  if(ck){ FILE*cf=fopen(ck,"rb"); if(cf){ i32 h2[3]; if(fread(h2,4,3,cf)==3 && h2[0]==S && h2[1]==MODE && h2[2]==seed && fread(&ph,4,1,cf)==1 && fread(&pi,4,1,cf)==1){
+        int ok=1;
+        if(ph>=1) ok&= fread(seq,4,L,cf)==(size_t)L;
+        if(ph==1) ok&= fread(v,8,D,cf)==(size_t)D;
+        if(ph>=2){ i32 st[6]; ok&= fread(st,4,6,cf)==6; Ld=st[0];m=st[1];lenB=st[2];lenC=st[3];b=st[4]; ok&= fread(C,4,L+1,cf)==(size_t)(L+1); ok&= fread(Bp,4,L+1,cf)==(size_t)(L+1); }
+        if(ph==3) ok&= fread(w,8,D,cf)==(size_t)D;
+        if(!ok){ ph=0; pi=0; memcpy(v,y,8*D); Ld=0;m=1;lenB=1;lenC=1;b=0; for(i32 i=0;i<=L;i++){C[i]=ZERO;Bp[i]=ZERO;} C[0]=0;Bp[0]=0; }
+        else fprintf(stderr,"resume phase %d at %d\n",ph,pi); } else { ph=0; pi=0; } fclose(cf); } }
+  #define SAVE(PH,PI) do{ if(ck){ char tmpn[512]; snprintf(tmpn,512,"%s.tmp",ck); FILE*cf=fopen(tmpn,"wb"); i32 a_=PH,b_=PI; fwrite(hdr,4,3,cf); fwrite(&a_,4,1,cf); fwrite(&b_,4,1,cf); \
+      fwrite(seq,4,L,cf); if(a_==1) fwrite(v,8,D,cf); if(a_>=2){ i32 st[6]={Ld,m,lenB,lenC,b,0}; fwrite(st,4,6,cf); fwrite(C,4,L+1,cf); fwrite(Bp,4,L+1,cf);} if(a_==3) fwrite(w,8,D,cf); fclose(cf); rename(tmpn,ck);} }while(0)
+  i32 i0 = (ph==1)? pi : (ph>=2? L : 0);
+  for(i32 i=i0;i<L;i++){ if(ck && i>i0 && i%10000==0) SAVE(1,i); u64 acc[256]; memset(acc,0,sizeof acc); for(i32 s=0;s<D;s++) acc[u[s]]=padd(acc[u[s]],v[s]);
     i32 tot=ZERO; for(int m=0;m<256;m++) tot=ladd(tot,lmul(ucl[m],flog(acc[m])));
     seq[i]=tot; matvec(v,w); u64*tm=v; v=w; w=tm;
     if(i%5000==0){fprintf(stderr,"seq %d/%d %.1fs\n",i,L,omp_get_wtime());} }
   // Berlekamp-Massey in log form
-  i32*C=malloc(4*(L+1)),*Bp=malloc(4*(L+1)),*T=malloc(4*(L+1)); for(i32 i=0;i<=L;i++){C[i]=ZERO;Bp[i]=ZERO;} C[0]=0;Bp[0]=0;
-  i32 Ld=0,m=1,lenB=1,lenC=1; i32 b=0;
-  for(i32 n=0;n<L;n++){ i32 dd=seq[n]; for(i32 i=1;i<=Ld;i++) dd=ladd(dd,lmul(C[i],seq[n-i]));
+  i32 n0 = (ph==2)? pi : (ph==3? L : 0);
+  for(i32 n=n0;n<L;n++){ if(ck && n>n0 && n%10000==0) SAVE(2,n); i32 dd=seq[n]; for(i32 i=1;i<=Ld;i++) dd=ladd(dd,lmul(C[i],seq[n-i]));
     if(dd==ZERO){m++;continue;}
     i32 coef=lmul(lmul(dd,b==0?0:Q1-b),NEG);
     if(2*Ld<=n){ memcpy(T,C,4*(L+1)); int lt=lenC;
@@ -82,9 +98,9 @@ int main(int argc,char**argv){
   fprintf(stderr,"BM degree %d\n",Ld);
   i32 t=0; while(t<=Ld && C[Ld-t]==ZERO) t++;
   fprintf(stderr,"t %d\n",t); if(t==0){ fprintf(stderr,"nonsingular\n"); return 1; }
-  i32 dg=Ld-t; for(i32 s=0;s<D;s++) w[s]=0;
+  i32 dg=Ld-t; i32 h0_=0; if(ph==3) h0_=pi; else for(i32 s=0;s<D;s++) w[s]=0;
   i32*ylog=malloc(4*D); for(i32 s=0;s<D;s++) ylog[s]=flog(y[s]);
-  for(i32 i=0;i<=dg;i++){ matvec(w,v); i32 ci=C[i];
+  for(i32 i=h0_;i<=dg;i++){ if(ck && i>h0_ && i%5000==0) SAVE(3,i); matvec(w,v); i32 ci=C[i];
     #pragma omp parallel for schedule(static)
     for(i32 s=0;s<D;s++) w[s]=padd(v[s],fexp(lmul(ci,ylog[s])));
     if(i%5000==0) fprintf(stderr,"horner %d/%d\n",i,dg); }
@@ -101,7 +117,7 @@ int main(int argc,char**argv){
           i32 hs=ladd(xs, gs==ZERO?ZERO:lmul(gs,NEG)); i32 code= hs==ZERO?0:ex[hs]; if(code>=P) bad++; outv[s]=code; }
         i32 m1=-1; fwrite(&m1,4,1,o); fwrite(outv,4,S,o);
         fprintf(stderr,"lift: non-F_p entries %d\n",bad); if(bad){ fclose(o); return 5; } }
-      fclose(o); fprintf(stderr,"kernel vector found after %d\n",it); return 0; }
+      fclose(o); if(ck) remove(ck); fprintf(stderr,"kernel vector found after %d\n",it); return 0; }
     u64*tm=w; w=v; v=tm; }
   fprintf(stderr,"failed\n"); return 3;
 }

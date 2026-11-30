@@ -36,7 +36,7 @@ def wied_run(rows, Rset, p, S, tag, mode, es=None, g=None, seed=7):
             f.write((g % p).astype("<i4").tobytes())
     out = fn.replace("_in_", "_out_")
     t0 = time.time()
-    subprocess.run([WIED3, fn, out], check=True)
+    subprocess.run([WIED3, fn, out, fn.replace("_in_", "_ck_") + "_m%d_s%d" % (mode, seed)], check=True)
     print("wied3 mode %d %.1fs" % (mode, time.time() - t0), flush=True)
     raw = np.fromfile(out, dtype="<i4")
     if mode == 1:
