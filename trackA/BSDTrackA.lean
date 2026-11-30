@@ -82,3 +82,11 @@ import BSDTrackA.BSD41Rank2
 import BSDTrackA.FamilyDerivR
 import BSDTrackA.FamilyNumK
 import BSDTrackA.FamilyNumT
+import BSDTrackA.WAddition
+import BSDTrackA.WUnif
+import BSDTrackA.WEstar
+import BSDTrackA.WIntegral
+import BSDTrackA.WSum
+import BSDTrackA.WGalois
+import BSDTrackA.WNum
+import BSDTrackA.BSD41Vanish
