@@ -1,4 +1,5 @@
 import BSDTrackA.Statement
+import BsdExp.RealizationAxioms
 
 /-!
 # Conjectures used as hypotheses in the experimental zone
@@ -55,5 +56,41 @@ square is `≡ 1 (mod 8)`, so `n` and its squarefree part lie in the same class.
 Strength: open, implied by the parity conjecture (`BsdExp.congruent567_of_parity`). -/
 def CongruentNumber567 : Prop :=
   ∀ n : ℕ, Squarefree n → (n % 8 = 5 ∨ n % 8 = 6 ∨ n % 8 = 7) → IsCongruent n
+
+/-- **[AS-04] [hypothesis] Every elliptic curve has a central realization with surjective cycle
+class** (X-02): an entire continuation `f` of `L(W, s)` and a finite-dimensional real space `V`
+with `(Θ, B, μ, cl)` satisfying the axioms `(Det) (Sim) (Cl) (Inj) (Ht)` of
+`Virtual.IsCentralRealization` and `(Surj)` `Virtual.ClSurj`. Our own formulation of what a
+hypothetical "characteristic-zero Frobenius" would have to supply at the centre; not a published
+conjecture. Strength: BSD-hard — it is *equivalent* to `[AS-01]`
+(`BsdExp.Virtual.bsd_of_centralRealization`, `BsdExp.Virtual.centralRealization_of_bsd`). -/
+def CentralRealization : Prop :=
+  ∀ (W : WeierstrassCurve ℚ), W.IsElliptic →
+    ∃ f : ℂ → ℂ, Differentiable ℂ f ∧ (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) ∧
+      ∃ (V : Type) (_ : AddCommGroup V) (_ : Module ℝ V) (_ : FiniteDimensional ℝ V)
+        (Θ : Module.End ℝ V) (B : LinearMap.BilinForm ℝ V) (μ : ℝ)
+        (cl : W.toAffine.Point →+ V),
+        Virtual.IsCentralRealization W f Θ B μ cl ∧ Virtual.ClSurj Θ μ cl
+
+/-- **[AS-05] [hypothesis] Every elliptic curve has a central realization** (X-02), without the
+surjectivity axiom `(Surj)`: the "`(Σ)` half" of `[AS-04]`. Strength: equivalent to
+`[AS-06] RankLeOrd` (`BsdExp.Virtual.rankLeOrd_of_sigmaRealization`,
+`BsdExp.Virtual.sigmaRealization_of_rankLeOrd`). -/
+def SigmaRealization : Prop :=
+  ∀ (W : WeierstrassCurve ℚ), W.IsElliptic →
+    ∃ f : ℂ → ℂ, Differentiable ℂ f ∧ (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) ∧
+      ∃ (V : Type) (_ : AddCommGroup V) (_ : Module ℝ V) (_ : FiniteDimensional ℝ V)
+        (Θ : Module.End ℝ V) (B : LinearMap.BilinForm ℝ V) (μ : ℝ)
+        (cl : W.toAffine.Point →+ V),
+        Virtual.IsCentralRealization W f Θ B μ cl
+
+/-- **[AS-06] The rank is at most the analytic rank**: for every elliptic curve `W/ℚ` the
+L-series has an entire continuation whose order of vanishing at `s = 1` is finite and at least the
+Mordell–Weil rank. One half of BSD (rank part). Known when the analytic rank is `≤ 1`
+(Gross–Zagier, Kolyvagin); open in general. Strength: BSD-hard (half of `[AS-01]`). -/
+def RankLeOrd : Prop :=
+  ∀ (W : WeierstrassCurve ℚ), W.IsElliptic →
+    ∃ f : ℂ → ℂ, Differentiable ℂ f ∧ (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) ∧
+      ∃ n : ℕ, analyticOrderAt f 1 = (n : ℕ∞) ∧ BSDTrackA.mwRank W ≤ n
 
 end BsdExp.Conj
