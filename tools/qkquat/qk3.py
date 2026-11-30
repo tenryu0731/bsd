@@ -3,7 +3,7 @@
 # (p^(n-1) | ell+1-a_ell).  No q-expansions.
 # Usage: python3 qk3.py '<ainvs>' p n ell d1 [d2 ...]       (env HB = Hecke bound for verification)
 # Output: RESULT ... Lambda=<mod p^(n-1)>.   Lambda = U * loc_ell(D_n), U a unit depending only on (E, ell, n).
-import sys, os, math, itertools, time
+import sys, os, math, itertools, time, struct, subprocess
 import numpy as np
 from fractions import Fraction as Fr
 import flint
@@ -11,6 +11,45 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from qkquat import pari, normline, act, kerline, P1
 from qkquat import algebra
 HERE = os.path.dirname(os.path.abspath(__file__))
+WIED3 = os.environ.get("WIED3", "/tmp/claude-0/wied3")
+
+def wied_run(rows, Rset, p, S, tag, mode, es=None, g=None, seed=7):
+    """sparse Wiedemann over F_{p^9} (p=5) via wied3.c.  mode 0: kernel vector (F_p); mode 1: h with A h = -e, h[s0]=0."""
+    if not os.path.exists(WIED3):
+        os.makedirs(os.path.dirname(WIED3), exist_ok=True)
+        subprocess.run(["gcc", "-O3", "-fopenmp", "-o", WIED3, os.path.join(HERE, "wied3.c")], check=True, stderr=subprocess.DEVNULL)
+    k = 9
+    a = pari('ffgen(%d^%d,\'a)' % (p, k)); pol = pari.minpoly(pari.ffprimroot(a))
+    co = [int(pari.lift(pari.polcoef(pol, i))) for i in range(k + 1)]
+    q = p**k
+    rng = np.random.default_rng(12345 + seed)
+    fn = "/tmp/claude-0/wied3_in_%s.bin" % tag
+    with open(fn, "wb") as f:
+        f.write(struct.pack("<ii", p, k)); f.write(struct.pack("<%di" % (k + 1), *co))
+        f.write(struct.pack("<ii", S, len(Rset)))
+        for R in rows:
+            f.write(struct.pack("<iii", R.T.shape[1], int(rng.integers(0, q - 1)), R.a % p))
+            f.write(R.T.astype("<i4").tobytes())
+        f.write(struct.pack("<i", seed)); f.write(struct.pack("<i", mode))
+        if mode == 1:
+            for e in es: f.write((e % p).astype("<i4").tobytes())
+            f.write((g % p).astype("<i4").tobytes())
+    out = fn.replace("_in_", "_out_")
+    t0 = time.time()
+    subprocess.run([WIED3, fn, out], check=True)
+    print("wied3 mode %d %.1fs" % (mode, time.time() - t0), flush=True)
+    raw = np.fromfile(out, dtype="<i4")
+    if mode == 1:
+        assert raw[0] == -1; h = raw[1:].astype(np.int64); assert np.all(h < p); return h
+    Q1 = int(raw[0]); w = raw[1:].astype(np.int64)
+    nz = np.nonzero(w != Q1)[0]; base = w[nz[0]]
+    lw = np.where(w == Q1, -1, (w - base) % Q1)
+    step = Q1//(p - 1)
+    assert np.all((lw[lw >= 0] % step) == 0), "kernel vector not F_p-rational"
+    ps = pari.lift(pari.Mod(pari.Mod(1, p)*pari('x'), pari.Mod(1, p)*pari.lift(pol))**step)
+    gfp = int(pari.lift(pari.polcoef(ps, 0)))
+    tbl = [pow(gfp, i, p) for i in range(p - 1)]
+    return np.array([0 if t < 0 else tbl[(t//step) % (p - 1)] for t in lw], dtype=np.int64)
 
 def lcm(a, b): return a*b//math.gcd(a, b)
 
@@ -96,6 +135,8 @@ class Classes:
         self.r0 = r0
         O = A.O
         self.I = [O]; self.nI = [Fr(1)]
+        self.SB = int(2*math.isqrt(A.ell)) + 4
+        self.sigs = [self.sig(O, Fr(1))]
         self.OR = [O]
         self.units = [O.vecs_of_norm(1)]
         mass = Fr(len(self.units[0]), 1)
@@ -118,7 +159,7 @@ class Classes:
         n = J.nrd_lat()
         Or = A.lat([A.scal(Fr(1)/n, A.mul(A.conj(x), y)) for x in J.B for y in J.B])
         assert Or.disc2() == A.ell**2
-        self.I.append(J); self.nI.append(n); self.OR.append(Or); self.units.append(Or.vecs_of_norm(1))
+        self.I.append(J); self.nI.append(n); self.OR.append(Or); self.units.append(Or.vecs_of_norm(1)); self.sigs.append(self.sig(J, n))
     def neighbours(self, i, r):
         """the r+1 left O-ideals J subset I_i, [I_i:J]=r^2:  J = I_i x + r I_i, x in O_R(I_i), r | nrd x"""
         A = self.A; I = self.I[i]; Or = self.OR[i]
@@ -138,10 +179,21 @@ class Classes:
             if bound > 10**6: raise RuntimeError("neighbours")
         assert len(out) == r + 1
         return list(out.values())
+    def sig(self, L, nL):
+        """isometry invariant of the normalised norm form nrd(x)/nrd(L): counts of values 1..SB"""
+        bound = Fr(2*self.SB)*nL*L.gden
+        res = pari.qfminim(L.G, int(bound)); Mv = res[2]
+        cnt = [0]*(self.SB + 1)
+        for k in range(int(pari.matsize(Mv)[1])):
+            x = L.elt([int(Mv[t, k]) for t in range(4)])
+            v = self.A.nrd(x)/nL
+            if v.denominator == 1 and v <= self.SB: cnt[int(v)] += 1
+        return tuple(cnt)
     def find(self, L):
         """return (j, alpha) with L = I_j alpha, or None"""
-        A = self.A; nL = L.nrd_lat()
+        A = self.A; nL = L.nrd_lat(); sg = self.sig(L, nL)
         for j, I in enumerate(self.I):
+            if self.sigs[j] != sg: continue
             P = A.lat([A.mul(A.conj(e), l) for e in I.B for l in L.B])
             t = self.nI[j]*nL
             v = P.vecs_of_norm(t, first=True)
@@ -332,17 +384,22 @@ def eigvec(ss, E, p, k, N, ell, cachefile):
                 Z = np.array([ (Y[:m, c] - Y[m, c]*(Y[:m, piv]*pow(int(Y[m, piv]), -1, p))) % p for c in range(nl) if c != piv], dtype=np.int64).T
                 K = (K @ Z) % p if Z.size else K[:, :0]
         return h0, K
-    _, K = affine(None)
-    assert K.shape[1] == 1, ("eigenspace dim mod p", K.shape[1])
-    g = K[:, 0] % p
-    for R in rows: assert np.all((R @ g) % p == 0)
+    sparse = S > int(os.environ.get("DENSE", "15000"))
+    if sparse:
+        g = wied_run(rows, Rset, p, S, "%d_%d" % (N, ell), 0)
+    else:
+        _, K = affine(None)
+        assert K.shape[1] == 1, ("eigenspace dim mod p", K.shape[1])
+        g = K[:, 0] % p
+    for R in rows: assert np.all((R @ g) % p == 0), "not an eigenvector mod p"
     print("mod p kernel %.1fs" % (time.time() - t0), flush=True)
     mod = p
     for step in range(1, k):
         es = []
         for R in rows:
             e = (R @ g) % (mod*p); assert np.all(e % mod == 0); es.append((e//mod) % p)
-        h0, _ = affine(es)
+        if sparse: h0 = wied_run(rows, Rset, p, S, "%d_%d" % (N, ell), 1, es=es, g=g % p, seed=7 + step)
+        else: h0, _ = affine(es)
         g = (g + mod*h0) % (mod*p); mod *= p
         bad = [Rset[t] for t, R in enumerate(rows) if not np.all((R @ g) % mod == 0)]
         assert not bad, ("lift fails for", bad, "mod", mod)
