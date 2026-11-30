@@ -86,8 +86,11 @@ lemma exists_point_of_rank_ne_zero {n : ℕ} (hr : mwRank (BsdB.ECN n) ≠ 0) :
   intro P
   refine ⟨2, two_ne_zero, ?_⟩
   rcases P with _ | ⟨x, y, h⟩
-  · have h0 : (2 : ℤ) • (0 : (BsdB.ECN n).toAffine.Point) = 0 := by simp
-    exact h0
+  · rw [two_zsmul]
+    first
+      | rfl
+      | exact add_zero (0 : (BsdB.ECN n).toAffine.Point)
+      | exact zsmul_zero (2 : ℤ)
   · have hy : y = 0 := by
       by_contra hy0
       have heq := (Affine.equation_iff x y).1 h.1
