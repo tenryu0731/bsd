@@ -1,0 +1,10 @@
+# Experimental results (library BsdExp, folder experimental/) checked by tools/AxiomScan.lean.
+# These are NOT published results of the main line: each assumes unproven conjectures, stated in
+# experimental/BsdExp/Conjectures.lean and recorded in bsd-research/assumptions-ledger.md.
+# Format: <full name> [assumes: <Conj name>, <Conj name>, ...]
+# Checks: the theorem exists, lives in BsdExp, uses only propext / Classical.choice / Quot.sound,
+# lists at least one assumption, and every listed assumption is a `BsdExp.Conj.*` definition
+# that occurs in a hypothesis of
+# the theorem (not only in its conclusion). A result with no assumption belongs in the main line.
+
+BsdExp.parity_of_bsd [assumes: BsdExp.Conj.BSD]

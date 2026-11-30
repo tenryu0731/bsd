@@ -1,5 +1,5 @@
 name = "bsd"
-defaultTargets = ["BsdB", "BSDTrackA"]
+defaultTargets = ["BsdB", "BSDTrackA", "BsdExp"]
 
 [[require]]
 name = "mathlib"
@@ -16,4 +16,12 @@ allowNonModules = true
 [[lean_lib]]
 name = "BSDTrackA"
 srcDir = "trackA"
+allowNonModules = true
+
+# Experimental zone: results that assume unproven conjectures (as hypotheses, never as `axiom`).
+# May import BSDTrackA / BsdB; BSDTrackA / BsdB must never import it (checked by
+# tools/check_isolation.sh and tools/AxiomScan.lean). See experimental/README.md.
+[[lean_lib]]
+name = "BsdExp"
+srcDir = "experimental"
 allowNonModules = true

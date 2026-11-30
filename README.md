@@ -4,14 +4,15 @@ Lean 4 + Mathlib（rev `2a7a1fb`, toolchain `v4.37.0-rc1`）。
 
 - `trackA/` 既存研究の延長（弱Mordell–Weil など）
 - `trackB/` 非主流・具体計算ルート
-- `tools/` 公理検査（`AxiomScan.lean`, `check_axioms.sh`, `axiom-targets.txt`）
+- `experimental/` 仮定付き実験区画（ライブラリ `BsdExp`）。未証明の予想を定理の前提として使ってよい。本線から import しない。規則は `experimental/README.md`。**ここの結果は本線の成果ではない**（下の「主な結果」には載せない）
+- `tools/` 公理検査（`AxiomScan.lean`, `check_axioms.sh`, `axiom-targets.txt`, `experimental-targets.txt`, `check_isolation.sh`）
 
 ビルド: `lake exe cache get && lake build`、公理検査: `bash tools/check_axioms.sh`。
 GitHub Actions（`.github/workflows/build.yml`）が PR と main への push ごとに両方を実行する。
 
 ## 健全性
 
-- 公理：`tools/AxiomScan.lean` が BSDTrackA・BsdB の**全宣言**を走査し、propext / Classical.choice / Quot.sound 以外（`sorryAx`、`native_decide` の `Lean.ofReduceBool`、自前の `axiom`）があれば失敗する。`tools/axiom-targets.txt` の公開定理が存在することも確かめる。
+- 公理：`tools/AxiomScan.lean` が BSDTrackA・BsdB・BsdExp の**全宣言**を走査し、propext / Classical.choice / Quot.sound 以外（`sorryAx`、`native_decide` の `Lean.ofReduceBool`、自前の `axiom`）があれば失敗する。`tools/axiom-targets.txt` の公開定理が存在することも確かめる。
 - 最終目標の型：`BSDTrackA.BSDRank W`（`trackA/BSDTrackA/Statement.lean`）。L 級数の**整関数**への接続があり、`s=1` での零点の位数が Mordell–Weil ランク `Module.finrank ℤ W(ℚ)` に等しい。
 - 外部の標準命題との照合（`trackA/BSDTrackA/FormalConjecturesCompat.lean`）：formal-conjectures の `WeakBSD`（有理型接続版、クレイ問題 `WeierstrassCurve.Affine.Rat.weakBSD` の型）を逐語的に写し、
   - `BSDTrackA.bsdRank_iff`：`BSDRank W ⇔（W の L 級数の整関数への接続が存在）∧ WeakBSD W`。`BSDRank` は弱めた命題ではなく、WeakBSD に解析版の Hasse–Weil 予想（ℚ 上はモジュラー性から既知、未形式化）を足したもの。
