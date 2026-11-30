@@ -23,13 +23,14 @@ GitHub Actions（`.github/workflows/build.yml`）が PR と main への push ご
 
 ## 主な結果（公理は propext / Classical.choice / Quot.sound のみ）
 
-### 無条件（個別の曲線。いずれも解析的ランク ≤1 の既存範囲内）
+### 無条件（個別の曲線。いずれも既存範囲内：解析的ランク ≤1、または文献で既知の個別のランク 2 曲線）
 - `BSDTrackA.bsdRank_E₃`, `bsdRank_E₁`, `bsdRank_E₃₆`: y²=x³−x, y²=x³+x（ランク0）, y²=x³−36x（ランク1）で BSD ランク部分。
 - `BSDTrackA.bsdRank_ECN_three`: y²=x³−9x（導手 288、ランク0）。核 G の正値性から L(1)≠0（`Family.Ln_one_ne_zero_of_re_pos`, `Family.Kn_re_lower`）。
 - `BSDTrackA.bsdRank_E₂`: y²=x³−4x（導手 64、ランク0）（偶数族の核の正値性、`Family.LnE_one_ne_zero_of_re_pos`）。
 - `BSDTrackA.bsdRank_ECN_eleven`, `bsdRank_ECN_19`, `bsdRank_ECN_10`, `bsdRank_ECN_26`: y²=x³−n²x（n=11, 19, 10, 26、ランク0）。∫₁^∞G を有限箱の格子和と尾の評価で下から抑え、有理数の証明書を `decide +kernel` で検証（`Family.integral_lower`, `Family.tail_le`、生成器 `trackA/tools/gen_num.py`）。
 - `BSDTrackA.bsdRank_ECN_43`, `_59`, `_67`, `_83`, `_58`, `_74`, `_106`, `_122`: 同じ証明書方式で n=43, 59, 67, 83, 58, 74, 106, 122（導手は最大 238144）。
-- 上の全曲線で formal-conjectures の `WeakBSD`（`BSDTrackA.weakBSD_E₃`, …, `weakBSD_ECN_122`）。
+- `BSDTrackA.bsdRank_ECN_41`: y²=x³−41²x（導手 53792、ランク2）で ord_{s=1} L = 2 = ランク。`bsdRank_ECN41_iff_L_one` に `Vanish41.Ln41_one_eq_zero`（L(1)=0）を入れたもの。L(1)=0 は「全共役の絶対値が等しい代数的整数」と数値上界 |∫₁^∞ Re G₄₁| ≤ 10⁻¹⁰ から示し、Tunnell の公式・Waldspurger・志村の相互法則は使わない（`WEstar`, `WIntegral`, `WSum`, `WGalois`, `WNum`, `BSD41Vanish`）。**既存範囲は超えていない**：個別の曲線で、値 L(1)=0 とランク 2 は文献で既知。新しいのは形式的証明であることだけ。
+- 上の全曲線で formal-conjectures の `WeakBSD`（`BSDTrackA.weakBSD_E₃`, …, `weakBSD_ECN_122`, `weakBSD_ECN_41`）。
 
 ### 無条件（族の解析接続と一般定理）
 - `BSDTrackA.mordellWeil_rat`, `mordellWeil_numberField`: Mordell–Weil の定理（ℚ 上と任意の数体上）。

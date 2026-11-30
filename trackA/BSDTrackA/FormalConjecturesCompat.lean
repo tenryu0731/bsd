@@ -30,6 +30,7 @@ import BSDTrackA.FamilyNumE29
 import BSDTrackA.FamilyNumE37
 import BSDTrackA.FamilyNumE53
 import BSDTrackA.FamilyNumE61
+import BSDTrackA.BSD41Vanish
 import Mathlib.Analysis.Meromorphic.RCLike
 
 /-!
@@ -152,5 +153,7 @@ theorem weakBSD_ECN_106 : WeakBSD (BsdB.ECN (2 * 53)).toAffine :=
   weakBSD_of_bsdRank bsdRank_ECN_106
 theorem weakBSD_ECN_122 : WeakBSD (BsdB.ECN (2 * 61)).toAffine :=
   weakBSD_of_bsdRank bsdRank_ECN_122
+/-- The rank-2 curve `y² = x³ - 41²x` (unconditional, `bsdRank_ECN_41`). -/
+theorem weakBSD_ECN_41 : WeakBSD (BsdB.ECN 41).toAffine := weakBSD_of_bsdRank bsdRank_ECN_41
 
 end BSDTrackA
