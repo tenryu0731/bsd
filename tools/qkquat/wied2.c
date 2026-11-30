@@ -1,0 +1,86 @@
+// Wiedemann kernel vector over GF(p^k), p=5, k<=15, nibble-packed additive representation (fast sparse matvec), OpenMP.
+// Same input/output format as wied.c.  Build: gcc -O3 -fopenmp -o wied2 wied2.c
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+#include <omp.h>
+typedef int32_t i32; typedef uint64_t u64;
+static int P, K; static i32 Q, Q1, ZERO; static i32 *lg, *ex, *zech; static u64 *c2p; static u64 M3, M1;
+static u64 *code2pk;            // base-p code -> packed
+static i32 chunkcode[4][4096];  // packed chunk (3 digits, 12 bits) -> partial base-p code
+static inline u64 red(u64 s){ u64 t=s+M3; u64 ge=(t>>3)&M1; return s-ge*5; }   // digits in [0,9] -> [0,4]  (p=5 only)
+static inline u64 padd(u64 a,u64 b){ return red(a+b); }
+static inline i32 pk2code(u64 a){ i32 c=0; for(int j=0;j*3<K;j++) c+=chunkcode[j][(a>>(12*j))&0xfff]; return c; }
+static inline i32 flog(u64 a){ return lg[pk2code(a)]; }
+static inline u64 fexp(i32 l){ return l==ZERO?0:code2pk[ex[l]]; }
+static inline i32 lmul(i32 a,i32 b){ if(a==ZERO||b==ZERO) return ZERO; i32 s=a+b; if(s>=Q1) s-=Q1; return s; }
+static inline u64 gmul(u64 a,u64 b){ return fexp(lmul(flog(a),flog(b))); }
+typedef struct { u64 t[4][4096]; } ctab;
+static void mkctab(ctab*T,i32 lc){ // table for multiplication by constant with log lc
+  for(int j=0;j*3<K;j++) for(int e=0;e<4096;e++){ u64 a=((u64)e)<<(12*j); int ok=1; for(int d=0;d<3;d++) if(((e>>(4*d))&15)>=P) ok=0;
+      T->t[j][e]= ok? fexp(lmul(flog(a),lc)) : 0; } }
+static inline u64 cmul(const ctab*T,u64 a){ u64 r=0; for(int j=0;j*3<K;j++) r=padd(r,T->t[j][(a>>(12*j))&0xfff]); return r; }
+static i32 S,R,*deg,*cr,*ar,**tab; static ctab *CT; static ctab CL; // CL: multiply by -lambda
+static void matvec(const u64*v,u64*out){
+  #pragma omp parallel for schedule(static)
+  for(i32 s=0;s<S;s++){ u64 o=cmul(&CL,v[s]);
+    for(i32 r=0;r<R;r++){ i32 dg=deg[r]; const i32*row=tab[r]+(int64_t)s*dg; u64 acc=0; for(i32 j=0;j<dg;j++) acc=padd(acc,v[row[j]]); o=padd(o,cmul(&CT[r],acc)); }
+    out[s]=o; }
+}
+static uint64_t rs=88172645463325252ULL; static uint64_t rnd(){ rs^=rs<<13; rs^=rs>>7; rs^=rs<<17; return rs; }
+static inline i32 ladd(i32 a,i32 b){ if(a==ZERO) return b; if(b==ZERO) return a; i32 d=b-a; if(d<0) d+=Q1; i32 z=zech[d]; if(z==ZERO) return ZERO; i32 s=a+z; if(s>=Q1) s-=Q1; return s; }
+static i32 NEG;
+int main(int argc,char**argv){
+  FILE*f=fopen(argv[1],"rb"); if(fread(&P,4,1,f)!=1) return 9; if(fread(&K,4,1,f)!=1) return 9; i32*poly=malloc(4*(K+1)); if(fread(poly,4,K+1,f)!=(size_t)(K+1)) return 9;
+  if(P!=5||K>12){fprintf(stderr,"p must be 5, k<=12\n");return 9;}
+  Q=1; for(int i=0;i<K;i++) Q*=P; Q1=Q-1; ZERO=Q1; M3=0; M1=0; for(int i=0;i<K;i++){ M3|=(u64)3<<(4*i); M1|=(u64)1<<(4*i); }
+  lg=malloc(4*(size_t)Q); ex=malloc(4*(size_t)Q); i32*cur=calloc(K,4); cur[0]=1;
+  for(i32 n=0;n<Q1;n++){ i32 code=0; for(int i=K-1;i>=0;i--) code=code*P+cur[i]; ex[n]=code; lg[code]=n;
+    i32 top=cur[K-1]; for(int i=K-1;i>0;i--) cur[i]=cur[i-1]; cur[0]=0; for(int i=0;i<K;i++) cur[i]=((cur[i]-top*poly[i])%P+P)%P; }
+  lg[0]=ZERO; ex[ZERO]=0;
+  zech=malloc(4*(size_t)Q1); for(i32 n=0;n<Q1;n++){ i32 c=ex[n]; i32 d0=c%P; i32 c2=c-d0+((d0+1)%P); zech[n]=(c2==0)?ZERO:lg[c2]; }
+  NEG=lg[P-1];
+  code2pk=malloc(8*(size_t)Q); for(i32 c=0;c<Q;c++){ u64 a=0; i32 x=c; for(int i=0;i<K;i++){ a|=(u64)(x%P)<<(4*i); x/=P; } code2pk[c]=a; }
+  for(int j=0;j<4;j++) for(int e=0;e<4096;e++){ i32 c=0,pw=1; for(int i=0;i<3*j;i++) pw*=P; for(int d=0;d<3;d++){ int dig=(e>>(4*d))&15; if(3*j+d<K) c+=dig*pw; pw*=P; } chunkcode[j][e]=c; }
+  if(fread(&S,4,1,f)!=1) return 9; if(fread(&R,4,1,f)!=1) return 9; deg=malloc(4*R); cr=malloc(4*R); ar=malloc(4*R); tab=malloc(sizeof(i32*)*R); CT=malloc(sizeof(ctab)*R);
+  for(i32 r=0;r<R;r++){ if(fread(&deg[r],4,1,f)!=1||fread(&cr[r],4,1,f)!=1||fread(&ar[r],4,1,f)!=1) return 9; tab[r]=malloc((int64_t)4*S*deg[r]); if(fread(tab[r],4,(int64_t)S*deg[r],f)!=(size_t)S*deg[r]) return 9; mkctab(&CT[r],cr[r]); }
+  i32 lam=ZERO; for(i32 r=0;r<R;r++){ i32 a=((ar[r]%P)+P)%P; lam=ladd(lam,lmul(cr[r],lg[a])); }
+  mkctab(&CL, lmul(lam,NEG));
+  i32 seed; if(fread(&seed,4,1,f)!=1) return 9; fclose(f); rs^=(uint64_t)seed*2654435761ULL;
+  fprintf(stderr,"S=%d R=%d threads=%d\n",S,R,omp_get_max_threads());
+  i32 L=2*S+20; i32*seq=malloc(4*L); unsigned char*u=malloc(S); u64*y=malloc(8*S),*v=malloc(8*S),*w=malloc(8*S);
+  i32 ucl[256]; for(int m=0;m<256;m++) ucl[m]=rnd()%Q1;   // u = sum_m ucl[m]*1_{A_m}, random partition
+  for(i32 s=0;s<S;s++){ u[s]=rnd()%256; y[s]=code2pk[rnd()%Q]; }
+  memcpy(v,y,8*S);
+  for(i32 i=0;i<L;i++){ u64 acc[256]; memset(acc,0,sizeof acc); for(i32 s=0;s<S;s++) acc[u[s]]=padd(acc[u[s]],v[s]);
+    i32 tot=ZERO; for(int m=0;m<256;m++) tot=ladd(tot,lmul(ucl[m],flog(acc[m])));
+    seq[i]=tot; matvec(v,w); u64*tm=v; v=w; w=tm;
+    if(i%5000==0){fprintf(stderr,"seq %d/%d %.1fs\n",i,L,omp_get_wtime());} }
+  // Berlekamp-Massey in log form
+  i32*C=malloc(4*(L+1)),*Bp=malloc(4*(L+1)),*T=malloc(4*(L+1)); for(i32 i=0;i<=L;i++){C[i]=ZERO;Bp[i]=ZERO;} C[0]=0;Bp[0]=0;
+  i32 Ld=0,m=1,lenB=1,lenC=1; i32 b=0;
+  for(i32 n=0;n<L;n++){ i32 dd=seq[n]; for(i32 i=1;i<=Ld;i++) dd=ladd(dd,lmul(C[i],seq[n-i]));
+    if(dd==ZERO){m++;continue;}
+    i32 coef=lmul(lmul(dd,b==0?0:Q1-b),NEG);
+    if(2*Ld<=n){ memcpy(T,C,4*(L+1)); int lt=lenC;
+      for(i32 i=0;i<lenB && i+m<=L;i++) if(Bp[i]!=ZERO) C[i+m]=ladd(C[i+m],lmul(coef,Bp[i]));
+      if(lenB+m>lenC) lenC=lenB+m; Ld=n+1-Ld; memcpy(Bp,T,4*(L+1)); lenB=lt; b=dd; m=1; }
+    else { for(i32 i=0;i<lenB && i+m<=L;i++) if(Bp[i]!=ZERO) C[i+m]=ladd(C[i+m],lmul(coef,Bp[i])); if(lenB+m>lenC) lenC=lenB+m; m++; }
+    if(n%20000==0) fprintf(stderr,"BM %d/%d L=%d\n",n,L,Ld); }
+  fprintf(stderr,"BM degree %d\n",Ld);
+  i32 t=0; while(t<=Ld && C[Ld-t]==ZERO) t++;
+  fprintf(stderr,"t %d\n",t); if(t==0){ fprintf(stderr,"nonsingular\n"); return 1; }
+  i32 dg=Ld-t; for(i32 s=0;s<S;s++) w[s]=0;
+  i32*ylog=malloc(4*S); for(i32 s=0;s<S;s++) ylog[s]=flog(y[s]);
+  for(i32 i=0;i<=dg;i++){ matvec(w,v); i32 ci=C[i];
+    #pragma omp parallel for schedule(static)
+    for(i32 s=0;s<S;s++) w[s]=padd(v[s],fexp(lmul(ci,ylog[s])));
+    if(i%5000==0) fprintf(stderr,"horner %d/%d\n",i,dg); }
+  for(i32 it=0;it<=t+2;it++){ matvec(w,v); int nz=0; for(i32 s=0;s<S;s++) if(v[s]){nz=1;break;}
+    if(!nz){ int wz=0; for(i32 s=0;s<S;s++) if(w[s]){wz=1;break;} if(!wz){fprintf(stderr,"zero vector\n");return 2;}
+      i32*outv=malloc(4*S); for(i32 s=0;s<S;s++) outv[s]=flog(w[s]);
+      FILE*o=fopen(argv[2],"wb"); fwrite(&Q1,4,1,o); fwrite(outv,4,S,o); fclose(o); fprintf(stderr,"kernel vector found after %d\n",it); return 0; }
+    u64*tm=w; w=v; v=tm; }
+  fprintf(stderr,"failed\n"); return 3;
+}
