@@ -79,7 +79,7 @@ theorem addHom_int_eq_zero_of_connected_times_compact {A K : Type*}
     (f : A × K →+ ℤ) (hf : Continuous f) : f = 0 := by
   have h1 : ∀ a : A, f (a, 0) = 0 :=
     eq_zero_of_preconnected (fun a => f (a, 0)) (hf.comp (Continuous.prodMk_left 0))
-      (by simp)
+      (by show f 0 = 0; exact map_zero f)
   have h2 : ∀ k : K, f (0, k) = 0 :=
     eq_zero_of_compact_of_nsmul (fun k => f (0, k)) (hf.comp (Continuous.prodMk_right 0))
       (fun n k => by
