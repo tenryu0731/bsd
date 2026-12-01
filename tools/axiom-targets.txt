@@ -111,3 +111,8 @@ BSDTrackA.SplittingPencil.det_ne_zero_at_transcendental_iff [infrastructure]
 BSDTrackA.SplittingPencil.card_le_rank_add_one_of_transcendental [infrastructure]
 BSDTrackA.SplittingPencil.det_eq_zero_of_rank_add_two_le [infrastructure]
 BSDTrackA.SplittingPencil.det_ne_zero_fin_one_of_transcendental [infrastructure]
+# --- Isotropy of character components under an invariant pairing (A-20 Lemma D, A-22)
+BSDTrackA.TwistIsotropy.eq_zero_of_eigen [infrastructure]
+BSDTrackA.TwistIsotropy.pairing_eq_zero_of_isotypic [infrastructure]
+BSDTrackA.TwistIsotropy.isotropic_of_sq_ne_one [infrastructure]
+BSDTrackA.TwistIsotropy.det_gram_hyperbolic [infrastructure]
