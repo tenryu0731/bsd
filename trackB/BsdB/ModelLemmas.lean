@@ -142,7 +142,7 @@ theorem finrank_span_le_of_nat_combinations {E : ℕ} (ℓ : Fin E → ℝ) (S :
     obtain ⟨n, rfl⟩ := hS s hs
     refine Submodule.sum_mem _ fun i _ => ?_
     rw [← nsmul_eq_mul]
-    exact nsmul_mem (Submodule.subset_span ⟨i, rfl⟩) _
+    exact nsmul_mem (Submodule.subset_span (Set.mem_range_self i)) _
   have : FiniteDimensional ℚ (Submodule.span ℚ (Set.range ℓ)) :=
     FiniteDimensional.span_of_finite ℚ (Set.finite_range ℓ)
   calc finrank ℚ (Submodule.span ℚ S)
