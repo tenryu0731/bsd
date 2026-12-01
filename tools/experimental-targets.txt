@@ -23,3 +23,5 @@ BsdExp.PadicRoute.w2Ord_of_bsdRank [assumes: BsdExp.Conj.IMC, BsdExp.Conj.Schnei
 BsdExp.PadicRoute.sha_schneider_of_padicRankUpper [assumes: BsdExp.Conj.KatoDivisibility, BsdExp.Conj.PadicRankUpper]
 BsdExp.PadicRoute.bsdRank_of_kato_padicRankUpper_w2Ord [assumes: BsdExp.Conj.KatoDivisibility, BsdExp.Conj.PadicRankUpper, BsdExp.Conj.W2Ord]
 BsdExp.PadicRoute.rankLeOrd_of_kato_of_w2OrdGe [assumes: BsdExp.Conj.KatoDivisibility]
+BsdExp.SelbergFamilies.pinned_of_selberg [assumes: BsdExp.Conj.SelbergUniqueFactorization, BsdExp.Conj.SelbergPrimitiveFiniteness]
+BsdExp.SelbergFamilies.centralOrder_pinned_of_selberg [assumes: BsdExp.Conj.SelbergUniqueFactorization, BsdExp.Conj.SelbergPrimitiveFiniteness]
