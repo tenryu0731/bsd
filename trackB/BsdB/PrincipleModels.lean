@@ -119,7 +119,7 @@ theorem pf4_two_legs (θ : ι → ι → R) {o₁ o₂ : ι} (h : θ o₁ o₂ =
 theorem pf4_two_legs_ne_zero :
     pf4 (fun i j : Fin 4 => (!![0, 0, 1, 0; 0, 0, 0, 1; -1, 0, 0, 0; 0, -1, 0, 0] :
       Matrix (Fin 4) (Fin 4) ℤ) i j) 0 1 2 3 = -1 := by
-  first | decide | simp [pf4] | norm_num [pf4]
+  decide
 
 end Torus
 
@@ -167,6 +167,7 @@ theorem mem_of_fixed_by_det_one (U : Submodule K V) {v : V} (hdim : 2 ≤ finran
 
 end Determinant
 
+open Matrix in
 /-- A second (alternating) form in rank `3` determines a line without points: the axis. -/
 theorem skew3_mulVec_axis {R : Type*} [CommRing R] (a b c : R) :
     !![0, a, b; -a, 0, c; -b, -c, 0] *ᵥ ![c, -b, a] = 0 := by
