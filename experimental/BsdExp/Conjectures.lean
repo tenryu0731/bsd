@@ -398,4 +398,32 @@ def SelmerParity (p : ℕ) [Fact p.Prime] (W : WeierstrassCurve ℚ) (Sel : Type
   ∀ f : ℂ → ℂ, Differentiable ℂ f → (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) →
     ∀ m : ℕ, analyticOrderAt f 1 = m → Module.finrank ℚ_[p] Sel % 2 = m % 2
 
+/-! ### The depth ladder of the `(T)` half (L-10)
+
+`[AS-18]` (`W2OrdGe`, `ord_∞ ≤ ord_p`) is cut into rungs by the depth of the derivative at which
+the vanishing is transferred from `s = 1` to `T = 0`. Depth `0` is interpolation `[AS-19]`, depth
+`1` is `[AS-20]` (Perrin-Riou), depth `2` is `[AS-23]` (A-26). The ladder lemma is
+`BsdExp.PadicRoute.kappa_le_order` (file `BsdExp/DepthLadder.lean`). -/
+
+/-- **[AS-31] Depth-`d` transfer of vanishing `∞ → p`** (the rung `D_d` of the depth ladder,
+L-10): for an entire continuation `f` of `L(W,s)` with `ord_{s=1} f = m`, `m ≡ d mod 2` and
+`m ≥ d + 1`, one has `ord_{T=0} L_p ≥ d + 1`. In words: if `L^{(j)}(W,1) = 0` for all `j ≤ d`,
+then `L_p^{(j)}(0) = 0` for all `j ≤ d`. Only the parity `m ≡ d` is stated, i.e. the root number
+`ε = (-1)^d` (`ε = +1` for even `d`, `ε = -1` for odd `d`): for the other parity the conclusion
+follows from depth `d - 1` and the parity `[AS-21]` (and depth `0` from `[AS-19]`).
+Relation to the named inputs (Lean, `BsdExp/DepthLadder.lean`): depth `0` follows from `[AS-19]`
+(`w2OrdDepth_zero_of_interp`); depth `1` follows from `[AS-20]` (`w2OrdDepth_one_of_heegner`),
+known for odd `p`; depth `2` is equivalent to `[AS-23]` given `[AS-21]`
+(`w2OrdDepth_two_iff_geFirstOpen`); every depth follows from `[AS-18]`
+(`w2OrdDepth_of_w2OrdGe`).
+Strength: known for `d ≤ 1` (odd good ordinary `p`); open for every `d ≥ 2` (no case known in
+general; A-26 found no published result at depth `2`). For a single `W` with `ord_∞ = m ≥ 3`,
+the rung `D_{m-2}` alone is equivalent to `[AS-18]` given `[AS-19]` and `[AS-21]`
+(`w2OrdGe_iff_depth`), so the ladder has content only uniformly in `W`. -/
+def W2OrdDepth (d : ℕ) {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ)
+    (Lp : PowerSeries ℤ_[p]) : Prop :=
+  ∀ f : ℂ → ℂ, Differentiable ℂ f → (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) →
+    ∀ m : ℕ, analyticOrderAt f 1 = m → m % 2 = d % 2 → d + 1 ≤ m →
+      ((d + 1 : ℕ) : ℕ∞) ≤ Lp.order
+
 end BsdExp.Conj
