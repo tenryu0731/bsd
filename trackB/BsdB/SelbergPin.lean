@@ -440,9 +440,9 @@ theorem pin_fails_without_uniqueness :
     ((), (0 : ℝ)) ∉ slidingFamily.fac 1 := by
   refine ⟨fun B => show {p : Unit | (2 : ℕ) ≤ B}.Finite from Set.toFinite _, fun τ => rfl,
     ?_, ?_⟩
-  · show (((), (0 : ℝ)) ::ₘ (0 : Multiset (Unit × ℝ))).countP
-      (fun x => x.1 = () ∧ x.2 = 0) % 2 = 1
-    rw [Multiset.countP_cons, Multiset.countP_zero]
+  · rw [show slidingFamily.fac 0 =
+        ((((), (0 : ℝ)) ::ₘ 0 : Multiset (collapsedModel.P × ℝ))) from rfl,
+      Multiset.countP_cons, Multiset.countP_zero]
     simp
   · show ((), (0 : ℝ)) ∉ (((), (1 : ℝ)) ::ₘ (0 : Multiset (Unit × ℝ)))
     simp
