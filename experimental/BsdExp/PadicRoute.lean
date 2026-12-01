@@ -223,9 +223,12 @@ theorem order_C_mul {R : Type*} [CommRing R] [IsDomain R] {c : R} (hc : c ≠ 0)
 
 /-- **The known inputs** for `(W, p)`, `p` good ordinary, as properties of the abstract data
 `V = X_∞ ⊗ ℚ_p` with `T = γ - 1`, `Sel = V_p Sel_{p^∞}(W/ℚ)`, `kummer`, `height`, `charSeries`.
-All fields are theorems in the literature (for odd `p`; citations recalled from memory unless
+All fields are theorems in the literature for odd `p` (citations recalled from memory unless
 marked as checked):
 
+* `p_ne_two`: `p` is odd (L-09, from F-15). The Bockstein description in `bockstein` (Schneider,
+  Perrin-Riou, Howard) and the known theorems `[AS-20]` (Perrin-Riou's `p`-adic Gross–Zagier) and
+  `[AS-27]` (Skinner–Urban) are proved for odd `p` only; `p = 2` is not covered.
 * `char_ne_zero`: `X_∞` is `Λ`-torsion (Kato), so `char_Λ(X_∞) ≠ 0`.
 * `charpoly_eq`: the structure theorem for finitely generated torsion `Λ`-modules: in any
   factorization `char_Λ(X_∞) = u · c · g` (`u ∈ Λ^×`, `c ≠ 0` constant, `g` distinguished), `g` is
@@ -258,6 +261,7 @@ structure IwasawaInputs (W : WeierstrassCurve ℚ) (p : ℕ) [Fact p.Prime]
     {Sel : Type*} [AddCommGroup Sel] [Module ℚ_[p] Sel]
     (kummer : ℚ_[p] ⊗[ℤ] W.toAffine.Point →ₗ[ℚ_[p]] Sel)
     (height : LinearMap.BilinForm ℚ_[p] (ℚ_[p] ⊗[ℤ] W.toAffine.Point)) : Prop where
+  p_ne_two : p ≠ 2
   char_ne_zero : charSeries ≠ 0
   charpoly_eq : ∀ (c : ℤ_[p]) (u : (PowerSeries ℤ_[p])ˣ) (g : Polynomial ℤ_[p]), c ≠ 0 →
     g.IsDistinguishedAt (IsLocalRing.maximalIdeal ℤ_[p]) →
@@ -616,7 +620,8 @@ theorem enat_min_three_le_of_odd {m : ℕ} {b : ℕ∞} (hodd : m % 2 = 1)
       exact_mod_cast this
 
 /-- **Known range of the `(T)` half** (from the known theorems `[AS-19]`–`[AS-21]`):
-`ord_∞ ≤ ord_p` whenever `ord_∞ ≤ 3`. -/
+`ord_∞ ≤ ord_p` whenever `ord_∞ ≤ 3`. `[AS-20]` is known for odd `p` only (Perrin-Riou 1987;
+F-17), so this range is known for odd good ordinary `p`. -/
 theorem w2OrdGe_of_order_le_three (hInt : Conj.W2OrdInterp W Lp)
     (hHeeg : Conj.W2OrdHeegner W Lp) (hPar : Conj.W2OrdParity W Lp) {f : ℂ → ℂ}
     (hf : Differentiable ℂ f) (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) {m : ℕ}
@@ -648,7 +653,8 @@ theorem w2Ord_of_order_zero (hInt : Conj.W2OrdInterp W Lp) {f : ℂ → ℂ}
     (h0 : analyticOrderAt f 1 = 0) : Conj.W2Ord W Lp :=
   ⟨f, hf, hL, by rw [h0, (hInt f hf hL).1 h0]⟩
 
-/-- The first open case `[AS-23]` extends the known range of the `(T)` half to `ord_∞ ≤ 4`. -/
+/-- The first open case `[AS-23]` extends the known range of the `(T)` half to `ord_∞ ≤ 4`.
+(`[AS-20]` is known for odd `p` only.) -/
 theorem w2OrdGe_of_order_le_four (hInt : Conj.W2OrdInterp W Lp)
     (hHeeg : Conj.W2OrdHeegner W Lp) (hPar : Conj.W2OrdParity W Lp)
     (hGe4 : Conj.W2OrdGeFirstOpen W Lp) {f : ℂ → ℂ} (hf : Differentiable ℂ f)
@@ -696,7 +702,8 @@ theorem four_le_mwRank_of_geFirstOpen_of_padicRankUpper (hGe4 : Conj.W2OrdGeFirs
   exact_mod_cast h
 
 /-- **The known `(T)` range with `[AS-16]`** (procedure 22 (iii): a `p`-adic-only input, checkable
-for a given `(W, p)`): `ord_∞ ≤ 3` and `ord_p ≤ rank` give `ord_∞ ≤ rank`. -/
+for a given `(W, p)`): `ord_∞ ≤ 3` and `ord_p ≤ rank` give `ord_∞ ≤ rank`. `[AS-20]` is known for
+odd `p` only. -/
 theorem order_le_mwRank_of_order_le_three (hInt : Conj.W2OrdInterp W Lp)
     (hHeeg : Conj.W2OrdHeegner W Lp) (hPar : Conj.W2OrdParity W Lp)
     (hU : Conj.PadicRankUpper W Lp) {f : ℂ → ℂ} (hf : Differentiable ℂ f)
@@ -705,5 +712,89 @@ theorem order_le_mwRank_of_order_le_three (hInt : Conj.W2OrdInterp W Lp)
   obtain ⟨g, hg, hgL, h⟩ := w2OrdGe_of_order_le_three hInt hHeeg hPar hf hL hm hm3
   obtain rfl := continuation_unique hf hL hg hgL
   exact h.trans hU
+
+/-! ### The Selmer side of the `(T)` half: `X₃⁻` (L-09, from I-09)
+
+I-09 (table row 12) found that `X₃⁻` (`ord_∞ = 3 ⇒ r_p ≥ 3`, `r_p = dim V_p Sel_{p^∞}(W/ℚ)`, the
+`ε = -1` half of problem-map P2-b) does not go through `W2-ord` but through `p`-adic inputs only:
+the known `(T)` range gives `ord_p ≥ 3`; the Skinner–Urban divisibility `[AS-27]` gives
+`ord char ≥ ord_p`; no Jordan block at `T = 0` `[AS-28]` gives `r_p = ord char`. -/
+
+/-- The main conjecture `[AS-12]` implies the Skinner–Urban divisibility `[AS-27]`. -/
+theorem suDivisibility_of_imc (h : Conj.IMC charSeries Lp) : Conj.SUDivisibility charSeries Lp := by
+  obtain ⟨u, hu⟩ := Ideal.span_singleton_eq_span_singleton.1 h
+  exact ⟨0, u, by rw [pow_zero, map_one, one_mul, ← hu]⟩
+
+/-- `[AS-27]` read on orders: `ord_{T=0} L_p ≤ ord_{T=0} char_Λ(X_∞)`. -/
+theorem order_le_order_char_of_su (h : Conj.SUDivisibility charSeries Lp) :
+    Lp.order ≤ charSeries.order := by
+  obtain ⟨k, q, hq⟩ := h
+  rw [← order_C_mul (p_pow_ne_zero k) charSeries, hq, PowerSeries.order_mul]
+  exact le_self_add
+
+omit [FiniteDimensional ℚ_[p] V] [FiniteDimensional ℚ_[p] Sel] in
+/-- `[AS-28]` is the non-degeneracy (trivial left kernel) of the Bockstein pairing on the Selmer
+group, for any identification `(ctrl, ι, hSel)` as in `IwasawaInputs.bockstein`. -/
+theorem selmerNoJordan_iff_sepLeft (ctrl : (V ⧸ LinearMap.range T) ≃ₗ[ℚ_[p]] Module.Dual ℚ_[p] Sel)
+    (ι : Sel ≃ₗ[ℚ_[p]] LinearMap.ker T) (hSel : LinearMap.BilinForm ℚ_[p] Sel)
+    (hb : ∀ x y, ctrl (Submodule.Quotient.mk (ι x : V)) y = hSel x y) :
+    Conj.SelmerNoJordan T ↔ LinearMap.SeparatingLeft hSel :=
+  ⟨sepLeft_of_noJordan T ctrl ι hSel hb, noJordan_of_sepLeft T ctrl ι hSel hb⟩
+
+omit [FiniteDimensional ℚ_[p] Sel] in
+/-- Schneider `[AS-13]` and `Ш[p^∞]` finite `[AS-14]` imply `[AS-28]`. -/
+theorem selmerNoJordan_of_schneider_sha (hI : IwasawaInputs W p T charSeries kummer height)
+    (hSch : Conj.Schneider W height) (hSha : Conj.ShaPrimaryFinite W kummer) :
+    Conj.SelmerNoJordan T := by
+  obtain ⟨ctrl, ι, hSel, hb, hc⟩ := hI.bockstein
+  have hSch' : LinearMap.SeparatingLeft height :=
+    (show LinearMap.SeparatingLeft height ∧ LinearMap.SeparatingRight height from hSch).1
+  exact noJordan_of_sepLeft T ctrl ι hSel hb (sepLeft_of_height kummer hSha hSel height hc hSch')
+
+omit [FiniteDimensional ℚ_[p] Sel] in
+/-- Under `[AS-28]`, `r_p = dim V_p Sel = ord_{T=0} char_Λ(X_∞)`. -/
+theorem finrank_sel_eq_order_char (hI : IwasawaInputs W p T charSeries kummer height)
+    (hJ : Conj.SelmerNoJordan T) :
+    (finrank ℚ_[p] Sel : ℕ∞) = charSeries.order := by
+  obtain ⟨ctrl, _, _, _, _⟩ := hI.bockstein
+  have heq := (finrank_quot_eq_iff_noJordan T).2 hJ
+  rw [order_charSeries hI, ← heq, ctrl.finrank_eq, Subspace.dual_finrank_eq]
+
+omit [FiniteDimensional ℚ_[p] Sel] in
+/-- `[AS-27] ∧ [AS-28] ⇒ ord_{T=0} L_p ≤ r_p`. -/
+theorem order_le_finrank_sel (hI : IwasawaInputs W p T charSeries kummer height)
+    (hSU : Conj.SUDivisibility charSeries Lp) (hJ : Conj.SelmerNoJordan T) :
+    Lp.order ≤ (finrank ℚ_[p] Sel : ℕ∞) := by
+  rw [finrank_sel_eq_order_char hI hJ]
+  exact order_le_order_char_of_su hSU
+
+omit [FiniteDimensional ℚ_[p] Sel] in
+/-- **The Selmer form of the known `(T)` range.** `ord_∞ = m ≤ 3` gives `m ≤ r_p` from the known
+theorems `[AS-19]`–`[AS-21]` (`[AS-20]` for odd `p`), the Skinner–Urban divisibility `[AS-27]`
+and no Jordan block at `T = 0` `[AS-28]`. -/
+theorem order_le_finrank_sel_of_order_le_three (hI : IwasawaInputs W p T charSeries kummer height)
+    (hSU : Conj.SUDivisibility charSeries Lp) (hJ : Conj.SelmerNoJordan T)
+    (hInt : Conj.W2OrdInterp W Lp) (hHeeg : Conj.W2OrdHeegner W Lp)
+    (hPar : Conj.W2OrdParity W Lp) {f : ℂ → ℂ} (hf : Differentiable ℂ f)
+    (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) {m : ℕ} (hm : analyticOrderAt f 1 = m)
+    (hm3 : m ≤ 3) : m ≤ finrank ℚ_[p] Sel := by
+  obtain ⟨g, hg, hgL, h⟩ := w2OrdGe_of_order_le_three hInt hHeeg hPar hf hL hm hm3
+  obtain rfl := continuation_unique hf hL hg hgL
+  rw [hm] at h
+  have h' := h.trans (order_le_finrank_sel hI hSU hJ)
+  exact_mod_cast h'
+
+omit [FiniteDimensional ℚ_[p] Sel] in
+/-- **`X₃⁻`** (I-09 table row 12, the `ε = -1` half of problem-map P2-b): if `ord_{s=1} L(W,s) = 3`
+then the `p^∞`-Selmer corank `r_p = dim V_p Sel_{p^∞}(W/ℚ)` is at least `3`. Assumes the known
+theorems `[AS-19]`–`[AS-21]`, `[AS-27]` (known under Skinner–Urban's hypotheses) and the open
+`p`-adic-only input `[AS-28]`; it does not use `W2-ord` or `Ш[p^∞]` finite. -/
+theorem three_le_finrank_sel_of_order_three (hI : IwasawaInputs W p T charSeries kummer height)
+    (hSU : Conj.SUDivisibility charSeries Lp) (hJ : Conj.SelmerNoJordan T)
+    (hInt : Conj.W2OrdInterp W Lp) (hHeeg : Conj.W2OrdHeegner W Lp)
+    (hPar : Conj.W2OrdParity W Lp) {f : ℂ → ℂ} (hf : Differentiable ℂ f)
+    (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) (h3 : analyticOrderAt f 1 = 3) :
+    3 ≤ finrank ℚ_[p] Sel :=
+  order_le_finrank_sel_of_order_le_three hI hSU hJ hInt hHeeg hPar hf hL h3 le_rfl
 
 end BsdExp.PadicRoute
