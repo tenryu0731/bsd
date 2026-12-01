@@ -68,3 +68,5 @@ BsdExp.PadicRoute.order_eq_of_order_padic_le_one [assumes: BsdExp.Conj.W2OrdHeeg
 BsdExp.LeopoldtG.schneider_det_of_leopoldtG [assumes: BsdExp.Conj.LeopoldtG, BsdExp.Conj.UnitRootTransverse]
 BsdExp.LeopoldtG.schneider_det_of_leopoldtG_of_transcendental [assumes: BsdExp.Conj.LeopoldtG]
 BsdExp.LeopoldtG.det_ne_zero_of_ne_badSlope [assumes: BsdExp.Conj.LeopoldtG]
+BsdExp.Supersingular.leopoldtG_map [assumes: BsdExp.Conj.LeopoldtG]
+BsdExp.Supersingular.det_ne_zero_of_conj [assumes: BsdExp.Conj.LeopoldtG]
