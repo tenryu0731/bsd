@@ -1,0 +1,49 @@
+11197a1   p=5 n=2 c=1 pairs=15 Q2={1: 14, 'z': 1} single={'z': 2, 1: 4} Q0bad=0 Q1={'nz': 35, '0': 37} euler_nz=0 OK
+11197a1   p=7 n=1 c=z pairs=20 Q2={5: 17, 'z': 3} single={5: 6, 'z': 1} Q0bad=0 Q1={'nz': 45, '0': 49} euler_nz=0 CHECK
+11642a1   p=5 n=2 c=2 pairs=15 Q2={2: 6, 'z': 9} single={2: 6} Q0bad=0 Q1={'nz': 32, '0': 40} euler_nz=0 OK
+11642a1   p=7 n=1 c=5 pairs=0 Q2={} single={5: 7} Q0bad=0 Q1={'nz': 13, '0': 1} euler_nz=0 OK
+12279a1   p=7 n=1 c=z pairs=21 Q2={5: 21} single={5: 7} Q0bad=0 Q1={'nz': 51, '0': 47} euler_nz=0 CHECK
+13766a1   p=7 n=1 c=6 pairs=19 Q2={6: 15, 'z': 4} single={6: 6, 'z': 1} Q0bad=0 Q1={'nz': 44, '0': 46} euler_nz=0 OK
+16811a1   p=5 n=1 c=1 pairs=21 Q2={1: 19, 'z': 2} single={1: 6, 'z': 1} Q0bad=0 Q1={'nz': 48, '0': 50} euler_nz=0 OK
+16811a1   p=7 n=1 c=3 pairs=20 Q2={3: 10, 'z': 10} single={3: 5, 'z': 2} Q0bad=0 Q1={'0': 61, 'nz': 33} euler_nz=0 OK
+18097b1   p=3 n=2 c=2 pairs=21 Q2={2: 18, 'z': 3} single={'z': 3, 2: 4} Q0bad=0 Q1={'nz': 36, '0': 13} euler_nz=0 OK
+18097b1   p=7 n=1 c=6 pairs=20 Q2={6: 17, 'z': 3} single={'z': 2, 6: 5} Q0bad=0 Q1={'nz': 45, '0': 49} euler_nz=0 OK
+18562c1   p=5 n=1 c=1 pairs=21 Q2={1: 19, 'z': 2} single={1: 7} Q0bad=0 Q1={'0': 61, 'nz': 37} euler_nz=0 OK
+18562c1   p=7 n=1 c=5 pairs=21 Q2={5: 16, 'z': 5} single={5: 7} Q0bad=0 Q1={'nz': 53, '0': 45} euler_nz=0 OK
+18745a1   p=7 n=1 c=5 pairs=21 Q2={'z': 3, 5: 18} single={5: 6, 'z': 1} Q0bad=0 Q1={'nz': 49, '0': 49} euler_nz=0 OK
+21443a1   p=3 n=2 c=1 pairs=21 Q2={1: 15, 'z': 6} single={'z': 6, 1: 1} Q0bad=0 Q1={'nz': 30, '0': 19} euler_nz=0 OK
+21443a1   p=7 n=1 c=z pairs=20 Q2={5: 15, 'z': 5} single={5: 6, 'z': 1} Q0bad=0 Q1={'nz': 48, '0': 46} euler_nz=0 CHECK
+21858a1   p=7 n=1 c=z pairs=21 Q2={3: 14, 'z': 7} single={3: 6, 'z': 1} Q0bad=0 Q1={'0': 51, 'nz': 47} euler_nz=0 CHECK
+22481a1   p=5 n=1 c=4 pairs=21 Q2={4: 18, 'z': 3} single={4: 6, 'z': 1} Q0bad=0 Q1={'nz': 51, '0': 47} euler_nz=0 OK
+22481a1   p=7 n=1 c=3 pairs=16 Q2={3: 14, 'z': 2} single={3: 6, 'z': 1} Q0bad=0 Q1={'nz': 43, '0': 35} euler_nz=0 OK
+24301a1   p=5 n=1 c=z pairs=21 Q2={1: 19, 'z': 2} single={'z': 1, 1: 6} Q0bad=0 Q1={'nz': 46, '0': 52} euler_nz=0 CHECK
+24301a1   p=7 n=1 c=3 pairs=20 Q2={3: 19, 'z': 1} single={3: 7} Q0bad=0 Q1={'nz': 47, '0': 47} euler_nz=0 OK
+24546a1   p=5 n=1 c=z pairs=21 Q2={1: 17, 'z': 4} single={1: 7} Q0bad=0 Q1={'nz': 46, '0': 52} euler_nz=0 CHECK
+24546a1   p=7 n=1 c=3 pairs=18 Q2={3: 13, 'z': 5} single={3: 7} Q0bad=0 Q1={'nz': 42, '0': 44} euler_nz=0 OK
+25071a1   p=5 n=1 c=4 pairs=21 Q2={'z': 5, 4: 16} single={4: 4, 'z': 3} Q0bad=0 Q1={'0': 55, 'nz': 43} euler_nz=0 OK
+25071a1   p=7 n=1 c=5 pairs=15 Q2={5: 13, 'z': 2} single={5: 7} Q0bad=0 Q1={'nz': 26, '0': 48} euler_nz=0 OK
+25383a1   p=5 n=1 c=1 pairs=21 Q2={1: 16, 'z': 5} single={1: 5, 'z': 2} Q0bad=0 Q1={'nz': 43, '0': 55} euler_nz=0 OK
+25383a1   p=7 n=1 c=5 pairs=21 Q2={5: 20, 'z': 1} single={5: 5, 'z': 2} Q0bad=0 Q1={'nz': 46, '0': 52} euler_nz=0 OK
+25451a1   p=3 n=2 c=2 pairs=21 Q2={2: 17, 'z': 4} single={2: 6, 'z': 1} Q0bad=0 Q1={'0': 22, 'nz': 27} euler_nz=0 OK
+25451a1   p=5 n=1 c=2 pairs=21 Q2={'z': 4, 2: 17} single={2: 6, 'z': 1} Q0bad=0 Q1={'nz': 45, '0': 53} euler_nz=0 OK
+25451a1   p=7 n=1 c=6 pairs=21 Q2={6: 17, 'z': 4} single={6: 5, 'z': 2} Q0bad=0 Q1={'nz': 46, '0': 52} euler_nz=0 OK
+25751a1   p=5 n=1 c=2 pairs=21 Q2={2: 20, 'z': 1} single={2: 5, 'z': 2} Q0bad=0 Q1={'nz': 47, '0': 51} euler_nz=0 OK
+25751a1   p=7 n=1 c=3 pairs=15 Q2={3: 14, 'z': 1} single={3: 7} Q0bad=0 Q1={'nz': 34, '0': 40} euler_nz=0 OK
+26171a1   p=5 n=1 c=4 pairs=21 Q2={4: 15, 'z': 6} single={4: 6, 'z': 1} Q0bad=0 Q1={'nz': 46, '0': 52} euler_nz=0 OK
+26171a1   p=7 n=1 c=3 pairs=20 Q2={3: 20} single={3: 6, 'z': 1} Q0bad=0 Q1={'nz': 54, '0': 40} euler_nz=0 OK
+26743a1   p=5 n=1 c=1 pairs=21 Q2={'z': 4, 1: 17} single={1: 5, 'z': 2} Q0bad=0 Q1={'0': 54, 'nz': 44} euler_nz=0 OK
+26743a1   p=7 n=1 c=6 pairs=21 Q2={6: 17, 'z': 4} single={6: 7} Q0bad=0 Q1={'nz': 44, '0': 54} euler_nz=0 OK
+27262c1   p=7 n=1 c=2 pairs=21 Q2={2: 17, 'z': 4} single={'z': 3, 2: 4} Q0bad=0 Q1={'nz': 45, '0': 53} euler_nz=0 OK
+27382a1   p=5 n=1 c=1 pairs=21 Q2={'z': 5, 1: 16} single={1: 2, 'z': 5} Q0bad=0 Q1={'0': 57, 'nz': 41} euler_nz=0 OK
+27382a1   p=7 n=1 c=6 pairs=21 Q2={6: 16, 'z': 5} single={6: 7} Q0bad=0 Q1={'0': 59, 'nz': 39} euler_nz=0 OK
+27746a1   p=5 n=1 c=z pairs=21 Q2={2: 19, 'z': 2} single={2: 5, 'z': 2} Q0bad=0 Q1={'nz': 48, '0': 50} euler_nz=0 CHECK
+27746a1   p=7 n=1 c=6 pairs=21 Q2={6: 15, 'z': 6} single={6: 6, 'z': 1} Q0bad=0 Q1={'nz': 47, '0': 51} euler_nz=0 OK
+27773a1   p=5 n=1 c=z pairs=21 Q2={'z': 3, 1: 18} single={1: 5, 'z': 2} Q0bad=0 Q1={'0': 57, 'nz': 41} euler_nz=0 CHECK
+27773a1   p=7 n=1 c=3 pairs=21 Q2={3: 21} single={3: 6, 'z': 1} Q0bad=0 Q1={'nz': 52, '0': 46} euler_nz=0 OK
+28498a1   p=5 n=1 c=2 pairs=21 Q2={2: 15, 'z': 6} single={2: 7} Q0bad=0 Q1={'nz': 49, '0': 49} euler_nz=0 OK
+28498a1   p=7 n=1 c=3 pairs=14 Q2={3: 9, 'z': 5} single={3: 5, 'z': 2} Q0bad=0 Q1={'nz': 42, '0': 28} euler_nz=0 OK
+28571a1   p=3 n=2 c=1 pairs=21 Q2={1: 12, 'z': 9} single={'z': 1, 1: 6} Q0bad=0 Q1={'nz': 35, '0': 14} euler_nz=0 OK
+28571a1   p=5 n=1 c=1 pairs=21 Q2={1: 19, 'z': 2} single={1: 6, 'z': 1} Q0bad=0 Q1={'nz': 40, '0': 58} euler_nz=0 OK
+28571a1   p=7 n=1 c=3 pairs=21 Q2={3: 17, 'z': 4} single={3: 7} Q0bad=0 Q1={'nz': 42, '0': 56} euler_nz=0 OK
+5077a1    p=7 n=2 c=4 pairs=10 Q2={4: 8, 'z': 2} single={4: 5} Q0bad=0 Q1={'0': 23, 'nz': 27} euler_nz=0 OK
+{'curves': 48, 'pairs': 929, 'pairs_nz': 755, 'pairs_z': 174, 'Zbang': 0, 'Q2ok': 48, 'Q2c_ok': 40, 'single_ok': 40, 'q0bad': 0, 'q1nz': 2014, 'q1z': 2170, 'euler_nz': 0}
