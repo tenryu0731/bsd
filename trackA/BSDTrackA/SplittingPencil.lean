@@ -62,7 +62,7 @@ theorem det_pencil_eq_aeval {L : Type*} [CommRing L] [Algebra K L] (A B : Matrix
   rw [pencilPoly, AlgHom.map_det]
   congr 1
   ext i j
-  simp [AlgHom.mapMatrix_apply, Matrix.map_apply, Matrix.add_apply, Matrix.smul_apply]
+  simp [AlgHom.mapMatrix_apply, Matrix.map_apply, Matrix.add_apply, Matrix.smul_apply] <;> ring
 
 /-- Evaluating the pencil polynomial at `t ∈ K` gives `det (A + t • B)`. -/
 theorem det_pencil_eq_eval (A B : Matrix n n K) (t : K) :
@@ -70,7 +70,7 @@ theorem det_pencil_eq_eval (A B : Matrix n n K) (t : K) :
   rw [pencilPoly, ← Polynomial.coe_evalRingHom, RingHom.map_det]
   congr 1
   ext i j
-  simp [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.add_apply, Matrix.smul_apply]
+  simp [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.add_apply, Matrix.smul_apply] <;> ring
 
 /-- At a parameter transcendental over `K`, the pencil is nondegenerate iff its determinant
 polynomial is nonzero. -/
@@ -91,7 +91,7 @@ theorem pencilPoly_ne_zero_iff [Infinite K] (A B : Matrix n n K) :
   constructor
   · intro hp
     by_contra hcon
-    push_neg at hcon
+    simp only [not_exists, ne_eq, not_not] at hcon
     apply hp
     apply Polynomial.funext
     intro t
@@ -110,6 +110,7 @@ theorem det_ne_zero_at_transcendental_iff [Infinite K] {L : Type*} [CommRing L] 
       ∃ t : K, (A + t • B).det ≠ 0 :=
   (det_ne_zero_iff_of_transcendental A B he).trans (pencilPoly_ne_zero_iff A B)
 
+omit [DecidableEq n] in
 /-- Subadditivity of the rank of square matrices over a field. -/
 theorem rank_add_le (A B : Matrix n n K) : (A + B).rank ≤ A.rank + B.rank := by
   rw [← Matrix.finrank_range_mulVecLin, ← Matrix.finrank_range_mulVecLin,
@@ -117,6 +118,7 @@ theorem rank_add_le (A B : Matrix n n K) : (A + B).rank ≤ A.rank + B.rank := b
   exact (Submodule.finrank_mono (LinearMap.range_add_le _ _)).trans
     (Submodule.finrank_add_le_finrank_add_finrank _ _)
 
+omit [DecidableEq n] in
 /-- A rank-one perturbation raises the rank by at most one. -/
 theorem rank_add_rankOne_le (A : Matrix n n K) (u v : n → K) (t : K) :
     (A + t • Matrix.vecMulVec u v).rank ≤ A.rank + 1 := by
