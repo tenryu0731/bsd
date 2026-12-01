@@ -1,5 +1,3 @@
-import Mathlib.Tactic.SplitIfs
-import Mathlib.Order.MinMax
 
 /-!
 # The factorization lemma for depth transfer (A-26, F-18)
@@ -28,7 +26,8 @@ particular `ord_p N = n` (the best case) gives nothing either (`factorDepth_simp
 Consequence used in A-26: going through `K` (`L_p(E/K) = L_p(E) L_p(E^K)`) raises the depth
 needed for `[AS-23]` from `2` to `3`, since the forced zero of `E^K` uses up the first derivative.
 
-These are lemmas about natural numbers only. They carry no hypothesis, so they are not registered
+These are lemmas about natural numbers only (Lean core, no Mathlib import; `omega` after naming
+the three `min`s). They carry no hypothesis, so they are not registered
 in `tools/experimental-targets.txt`; they live in the experimental zone because their reading is
 about conjectural depth transfers (A-26, ledger `[AS-23]`).
 -/
@@ -36,42 +35,55 @@ about conjectural depth transfers (A-26, ledger `[AS-23]`).
 namespace BsdExp.FactorDepth
 
 /-- Round `x` up to the parity `par ∈ {0, 1}`. -/
-def roundUp (x par : ℕ) : ℕ := if x % 2 = par then x else x + 1
+def roundUp (x par : Nat) : Nat := if x % 2 = par then x else x + 1
 
 /-- `κ_d(k, par)`: the lower bound for `ord_p M` from `ord_∞ M = k` when the `∞ → p` transfer is
 known to depth `d`: `min(k, d+1)` rounded up to the parity `par`, capped at `k`. -/
-def κ (d k par : ℕ) : ℕ :=
+def κ (d k par : Nat) : Nat :=
   min (if min k (d + 1) % 2 = par then min k (d + 1) else min k (d + 1) + 1) k
 
 /-- Depth `1`, even parity (`ε = +1`): `κ_1(k, 0) = min(k, 2)`. -/
-theorem kappa_one_even (k : ℕ) (hk : k % 2 = 0) : κ 1 k 0 = min k 2 := by
+theorem kappa_one_even (k : Nat) (hk : k % 2 = 0) : κ 1 k 0 = min k 2 := by
   simp only [κ]
-  split_ifs <;> omega
+  split <;> omega
 
 /-- Depth `1`, odd parity (`ε = -1`): `κ_1(k, 1) = min(k, 3)`. -/
-theorem kappa_one_odd (k : ℕ) (hk : k % 2 = 1) : κ 1 k 1 = min k 3 := by
+theorem kappa_one_odd (k : Nat) (hk : k % 2 = 1) : κ 1 k 1 = min k 3 := by
   simp only [κ]
-  split_ifs <;> omega
+  split <;> omega
 
 /-- `κ_d(k, par) ≤ k`: the bound never exceeds the analytic order. -/
-theorem kappa_le (d k par : ℕ) : κ d k par ≤ k :=
-  min_le_right _ _
+theorem kappa_le (d k par : Nat) : κ d k par ≤ k :=
+  Nat.min_le_right _ _
 
 /-- **The factorization lemma** (A-26 §2 in the form fixed by F-18 §2). For `ord_∞ E = m` with
 parity `pe` (`m ≡ pe`), `ord_∞ N = n`, any value `x` of `ord_p N` at least its known bound
 `κ_d(n, n mod 2)`, the bound `κ_d(m+n, pe+n) - x` for `ord_p E`, rounded up to `pe`, is at most
 the direct bound `κ_d(m, pe)`. -/
-theorem factorDepth (d m n x pe : ℕ) (hpe : pe < 2) (hm : m % 2 = pe)
+theorem factorDepth (d m n x pe : Nat) (hpe : pe < 2) (hm : m % 2 = pe)
     (hx : κ d n (n % 2) ≤ x) :
     roundUp (κ d (m + n) ((pe + n) % 2) - x) pe ≤ κ d m pe := by
-  simp only [κ, roundUp] at *
-  split_ifs at * <;> omega
+  simp only [κ] at hx ⊢
+  generalize hb1 : min (m + n) (d + 1) = b1 at *
+  generalize hb2 : min m (d + 1) = b2 at *
+  generalize hb3 : min n (d + 1) = b3 at *
+  have h1 : b1 ≤ m + n ∧ b1 ≤ d + 1 ∧ (b1 = m + n ∨ b1 = d + 1) := by omega
+  have h2 : b2 ≤ m ∧ b2 ≤ d + 1 ∧ (b2 = m ∨ b2 = d + 1) := by omega
+  have h3 : b3 ≤ n ∧ b3 ≤ d + 1 ∧ (b3 = n ∨ b3 = d + 1) := by omega
+  clear hb1 hb2 hb3
+  split at hx <;> split <;> split <;> simp only [roundUp] <;> split <;> omega
 
-/-- The form of the S-22 ticket (`ord_p N = n`, no rounding, no parity hypothesis on `m`). -/
-theorem factorDepth_simple (d m n pe : ℕ) (hpe : pe < 2) :
+/-- The form of the S-22 ticket (`ord_p N = n`, no rounding, no parity hypothesis on `m`; it holds
+for every `pe`). -/
+theorem factorDepth_simple (d m n pe : Nat) :
     κ d (m + n) ((pe + n) % 2) - n ≤ κ d m pe := by
   simp only [κ]
-  split_ifs <;> omega
+  generalize hb1 : min (m + n) (d + 1) = b1
+  generalize hb2 : min m (d + 1) = b2
+  have h1 : b1 ≤ m + n ∧ b1 ≤ d + 1 ∧ (b1 = m + n ∨ b1 = d + 1) := by omega
+  have h2 : b2 ≤ m ∧ b2 ≤ d + 1 ∧ (b2 = m ∨ b2 = d + 1) := by omega
+  clear hb1 hb2
+  split <;> split <;> omega
 
 /-- The parity hypothesis `m % 2 = pe` of `factorDepth` cannot be dropped (F-18 §2, item 4):
 for `d = m = n = x = 0` and `pe = 1` the rounded bound is `1 > 0 = κ_0(0, 1)`. -/
