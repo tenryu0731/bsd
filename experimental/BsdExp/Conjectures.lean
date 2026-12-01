@@ -161,8 +161,11 @@ are collected in `BsdExp.PadicRoute.IwasawaInputs`. Ledger IDs `[AS-11]`–`[AS-
 /-- **[AS-11] Kato's divisibility** `char_Λ(X_∞) ∣ L_p` in `Λ[1/p] = Λ ⊗_{ℤ_p} ℚ_p` (one
 inclusion of the main conjecture, up to a power of `p`): `p^k · L_p = char_Λ(X_∞) · q` for some
 `k : ℕ` and `q ∈ Λ`. Kato, *p-adic Hodge theory and values of zeta functions of modular forms*,
-Astérisque 295 (2004), Thm 17.4 (the divisibility holds in `Λ ⊗ ℚ_p` for every good ordinary `p`,
-and in `Λ` itself under a large-image hypothesis on `E[p]`; recalled from memory, not re-checked).
+Astérisque 295 (2004), Thm 17.4, checked against the original by F-15: (1) `X_∞` is `Λ`-torsion;
+(2) `L_p ∈ Λ ⊗ ℚ` and `length_P X_∞ ≤ ord_P L_p` for every height-one prime `P ∌ p` (this is the
+divisibility in `Λ[1/p]`, the form stated here); (3) for `p ≠ 2`, good `ω, γ` and the large-image
+condition (12.5.2) (the image of `Gal(ℚ̄/ℚ(ζ_{p^∞}))` contains `SL₂(ℤ_p)` for some basis),
+`L_p ∈ Λ` and the inequality holds at every height-one prime (the divisibility in `Λ`).
 Strength: known theorem, not formalised.
 
 L-08: until L-08 this was the integral divisibility `charSeries ∣ Lp`, which is stronger than

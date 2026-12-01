@@ -223,7 +223,8 @@ theorem order_C_mul {R : Type*} [CommRing R] [IsDomain R] {c : R} (hc : c ≠ 0)
 
 /-- **The known inputs** for `(W, p)`, `p` good ordinary, as properties of the abstract data
 `V = X_∞ ⊗ ℚ_p` with `T = γ - 1`, `Sel = V_p Sel_{p^∞}(W/ℚ)`, `kummer`, `height`, `charSeries`.
-All fields are theorems in the literature (citations recalled from memory, not re-checked):
+All fields are theorems in the literature (for odd `p`; citations recalled from memory unless
+marked as checked):
 
 * `char_ne_zero`: `X_∞` is `Λ`-torsion (Kato), so `char_Λ(X_∞) ≠ 0`.
 * `charpoly_eq`: the structure theorem for finitely generated torsion `Λ`-modules: in any
@@ -242,7 +243,14 @@ All fields are theorems in the literature (citations recalled from memory, not r
   `ord_{T=0} char = rank`, the consequence used in `padicBSD_of_imc_schneider_sha`. The Bockstein
   form of the identification, used in both directions (also in
   `sha_schneider_of_padicRankUpper`), is Perrin-Riou's semisimplicity description (generalized in
-  Howard arXiv:1202.6343 §4); its exact published form was **not** re-checked.
+  Howard arXiv:1202.6343 §4). F-15 checked the sources: Schneider, Invent. Math. 79 (1985) §1
+  p. 335 defines the height through the map induced by the identity from `Γ`-invariants to
+  `Γ`-coinvariants and proves "non-degenerate ⇔ that map is a pseudo-isomorphism"; Perrin-Riou,
+  Invent. Math. 109 (1992) §0.2 lemma (`ord char ≥ dim M_Γ`, equality ⇔ `M^Γ → M_Γ` is an
+  isomorphism after `⊗ ℚ_p`), Thms 3.3.4 / 3.4.2 (both directions) and 3.4.3 (the restriction to
+  `ℚ_p ⊗ W(ℚ)` is the Schneider / Mazur–Tate height); Howard arXiv:1202.6343 Cor 4.3(a).
+  All three assume `p` odd and use that `X_∞` is `Λ`-torsion (Kato 17.4(1)); Schneider's height is
+  normalised by `log_p κ(γ)`, which does not affect non-degeneracy.
 * `height_symm`: the cyclotomic `p`-adic height is symmetric. -/
 structure IwasawaInputs (W : WeierstrassCurve ℚ) (p : ℕ) [Fact p.Prime]
     {V : Type*} [AddCommGroup V] [Module ℚ_[p] V] [FiniteDimensional ℚ_[p] V]
