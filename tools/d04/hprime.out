@@ -1,0 +1,3 @@
+g fresh Sha9 n=19 mean e=0.74 | Sha1 n=4240 mean e=0.56 | MWU(less) p=0.882
+i fresh Sha9 n=10 mean e=0.30 | Sha1 n=263 mean e=0.61 | MWU(less) p=0.191
+both fresh MWU(less) p=0.663
