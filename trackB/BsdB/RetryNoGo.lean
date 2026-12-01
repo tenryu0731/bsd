@@ -217,14 +217,16 @@ theorem pow_succ_le_span_pow_sup {I : Ideal R} {x : R} (hx : x ∈ I)
             exact le_sup_left
           · refine le_trans ?_ le_sup_right
             calc Ideal.span {x} * I ^ (k + 2) ≤ I * I ^ (k + 2) := Ideal.mul_mono_left hxI
-              _ = I ^ (k + 1 + 2) := by rw [show k + 1 + 2 = (k + 2) + 1 by omega, pow_succ']
+              _ = I ^ (k + 1 + 2) := (pow_succ' I (k + 2)).symm.trans (congrArg (I ^ ·) (by omega))
           · refine le_trans ?_ le_sup_right
             calc I ^ 2 * Ideal.span {x ^ (k + 1)} ≤ I ^ 2 * I ^ (k + 1) :=
                   Ideal.mul_mono_right hxk
-              _ = I ^ (k + 1 + 2) := by rw [← pow_add, show 2 + (k + 1) = k + 1 + 2 by omega]
+              _ = I ^ (k + 1 + 2) := (pow_add I 2 (k + 1)).symm.trans (congrArg (I ^ ·) (by omega))
           · refine le_trans ?_ le_sup_right
-            calc I ^ 2 * I ^ (k + 2) = I ^ (k + 1 + 2) * I := by
-                  rw [← pow_add, ← pow_succ, show 2 + (k + 2) = k + 1 + 2 + 1 by omega]
+            calc I ^ 2 * I ^ (k + 2) = I ^ (k + 1 + 2) * I := 
+                  (pow_add I 2 (k + 2)).symm.trans
+                    ((congrArg (I ^ ·) (by omega : 2 + (k + 2) = k + 1 + 2 + 1)).trans
+                      (pow_succ I (k + 1 + 2)))
               _ ≤ I ^ (k + 1 + 2) := Ideal.mul_le_right
 
 end OneLeg
