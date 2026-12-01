@@ -79,7 +79,7 @@ theorem not_linear_transport {S ι : Type*} (ord : S → ℕ) (e : S)
   intro heq
   have hcoef : ∑ i ∈ s, c i * (N i e : ℤ) = 1 := by
     have := congrArg (fun f : S →₀ ℤ => f e) heq
-    simpa [Finsupp.finset_sum_apply, Finsupp.smul_apply, Finsupp.mapRange_apply] using this.symm
+    simpa [Finsupp.coe_finset_sum, Finset.sum_apply, Finsupp.smul_apply, Finsupp.mapRange_apply] using this.symm
   obtain ⟨i, hi, -, hle⟩ := exists_coeff_pos_ord_le ord e s c N hcoef
   have := hN i hi
   omega
