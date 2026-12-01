@@ -14,3 +14,4 @@ import BsdExp.KnownClosure
 import BsdExp.ShaJordan
 import BsdExp.LeopoldtG
 import BsdExp.Supersingular
+import BsdExp.SupersingularRoute
