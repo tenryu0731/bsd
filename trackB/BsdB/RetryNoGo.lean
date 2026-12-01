@@ -227,7 +227,7 @@ theorem pow_succ_le_span_pow_sup {I : Ideal R} {x : R} (hx : x ∈ I)
                   (pow_add I 2 (k + 2)).symm.trans
                     ((congrArg (I ^ ·) (by omega : 2 + (k + 2) = k + 1 + 2 + 1)).trans
                       (pow_succ I (k + 1 + 2)))
-              _ ≤ I ^ (k + 1 + 2) := Ideal.mul_le_right
+              _ ≤ I ^ (k + 1 + 2) := Ideal.mul_le_left
 
 end OneLeg
 
