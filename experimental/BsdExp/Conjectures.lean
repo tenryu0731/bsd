@@ -155,7 +155,8 @@ The objects below are not in Mathlib: `Λ = ℤ_p[[T]]` is `PowerSeries ℤ_[p]`
   (Mazur–Tate, Schneider).
 Lean checks the deductions made from these statements, **not** that the data are the true
 Iwasawa-theoretic objects (as for `[AS-10]`). The known theorems that tie the data together
-are collected in `BsdExp.PadicRoute.IwasawaInputs`. Ledger IDs `[AS-11]`–`[AS-24]`.
+are collected in `BsdExp.PadicRoute.IwasawaInputs`. Ledger IDs `[AS-11]`–`[AS-24]`, `[AS-27]`,
+`[AS-28]`.
 -/
 
 /-- **[AS-11] Kato's divisibility** `char_Λ(X_∞) ∣ L_p` in `Λ[1/p] = Λ ⊗_{ℤ_p} ℚ_p` (one
@@ -178,8 +179,9 @@ def KatoDivisibility {p : ℕ} [Fact p.Prime] (charSeries Lp : PowerSeries ℤ_[
 
 /-- **[AS-12] The cyclotomic Iwasawa main conjecture** for a good ordinary `p`:
 `char_Λ(X_∞) = (L_p)` as ideals of `Λ = ℤ_p[[T]]`. Kato (one divisibility) and Skinner–Urban,
-Invent. Math. 195 (2014), Thm 1 (the other, under: `E[p]` irreducible, a prime `q ‖ N` with
-`E[p]` ramified at `q`; recalled from memory). Strength: known in many cases (for a given
+Invent. Math. 195 (2014), Thm 1 (the other, `[AS-27]`, under: `p` odd, good ordinary, `E[p]`
+irreducible, a prime `q ‖ N` with `E[p]` ramified at `q`; hypotheses checked by F-18 through
+Jetchev–Skinner–Wan arXiv:1512.06894 Thm 7.2.1, the paper itself not read). Strength: known in many cases (for a given
 `(W, p)` the hypotheses of Skinner–Urban can be checked), open in general. -/
 def IMC {p : ℕ} [Fact p.Prime] (charSeries Lp : PowerSeries ℤ_[p]) : Prop :=
   Ideal.span {Lp} = Ideal.span {charSeries}
@@ -260,7 +262,8 @@ def W2OrdGe {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) (Lp : PowerSerie
 /-- **[AS-19] Interpolation at `T = 0`**: `ord_∞ = 0 ↔ ord_p = 0`. From the interpolation
 formula `L_p(0) = (1 - 1/α)^2 · L(W,1)/Ω⁺` with `(1 - 1/α)^2 ≠ 0` (`α` the unit root of
 `X^2 - a_p X + p`, `α ≠ 1` by the Hasse bound). Mazur–Tate–Teitelbaum, Invent. Math. 84 (1986)
-(recalled from memory). Strength: known theorem, not formalised. -/
+§14 (the `p`-adic multiplier; checked against the original by F-17). Strength: known theorem, not
+formalised. -/
 def W2OrdInterp {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) (Lp : PowerSeries ℤ_[p]) : Prop :=
   ∀ f : ℂ → ℂ, Differentiable ℂ f → (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) →
     (analyticOrderAt f 1 = 0 ↔ Lp.order = 0)
@@ -268,9 +271,14 @@ def W2OrdInterp {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) (Lp : PowerS
 /-- **[AS-20] First derivative**: `2 ≤ ord_∞ → 2 ≤ ord_p`. For `ε = +1` it follows from `[AS-19]`
 and `[AS-21]`. For `ε = -1`: `L'(W,1) = 0` makes the Heegner point torsion (Gross–Zagier,
 Invent. Math. 84 (1986)), and Perrin-Riou's `p`-adic Gross–Zagier formula (Invent. Math. 89
-(1987)) then gives `L_p'(0) = 0` (for an imaginary quadratic `K` with `L(W^K,1) ≠ 0`, which exists
-by Bump–Friedberg–Hoffstein / Murty–Murty). Recalled from memory. Strength: known theorem, not
-formalised. -/
+(1987), Thm 1.3, Cor 1.7, formula (1.1) `L_p(W/K) = L_p(W) L_p(W^K)`; hypotheses: `p` odd,
+`p ∤ N`, `p` ordinary, every prime dividing `Np` split in `K`, `disc K` odd) then gives
+`L_p'(0) = 0`, for an imaginary quadratic `K` with `L(W^K,1) ≠ 0`. Such a `K` exists by
+Waldspurger (as cited by Perrin-Riou, p.463) / Friedberg–Hoffstein, Ann. of Math. 142 (1995),
+Thm B. Perrin-Riou makes the same argument herself (p.463–464). Checked against the original by
+F-17.
+Strength: known theorem for `p` odd, not formalised; `p = 2` not checked (outside Perrin-Riou's
+hypotheses). -/
 def W2OrdHeegner {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) (Lp : PowerSeries ℤ_[p]) :
     Prop :=
   ∀ f : ℂ → ℂ, Differentiable ℂ f → (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) →
@@ -278,8 +286,10 @@ def W2OrdHeegner {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) (Lp : Power
 
 /-- **[AS-21] Parity**: `ord_∞ ≡ ord_p mod 2` (when both are finite). Both have the parity of
 `(1 - ε)/2`: for `L(W,s)` by the functional equation (modularity), for `L_p` by its functional
-equation under `T ↦ (1+T)^{-1} - 1` with the same sign (Mazur–Tate–Teitelbaum 1986, §I.17;
-recalled from memory). Strength: known theorem, not formalised. -/
+equation under `T ↦ (1+T)^{-1} - 1` with the same sign (Mazur–Tate–Teitelbaum, Invent. Math. 84
+(1986), §17 Cor. 2 and the Proposition of §18: the `p`-adic sign equals the classical sign iff the
+`p`-adic multiplier is nonzero, which holds at good ordinary `p`; checked against the original by
+F-17). Strength: known theorem, not formalised. -/
 def W2OrdParity {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) (Lp : PowerSeries ℤ_[p]) :
     Prop :=
   ∀ f : ℂ → ℂ, Differentiable ℂ f → (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) →
@@ -305,12 +315,51 @@ def W2OrdGeFirstOpen {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) (Lp : P
 /-- **[AS-24] The `(Σ)` half in analytic rank one** (`ε = -1`): `ord_∞ = 1 → ord_p ≤ 1`.
 Given Gross–Zagier–Kolyvagin (`rank = 1`, `Ш` finite), it is equivalent to the non-vanishing of
 the cyclotomic `p`-adic height of a generator (Perrin-Riou's `p`-adic Gross–Zagier formula and
-Kato), i.e. Schneider's conjecture in rank one. Known for CM curves (Bertrand's transcendence
-theorem; recalled from memory). It does not bound the rank (the rank is already known to be
+Kato), i.e. Schneider's conjecture in rank one. Known for CM curves at good ordinary odd `p`:
+Perrin-Riou 1987 (remark after Cor. 1.7, p.463–464), using Bertrand, LNM 1068 (1984) (checked
+against Perrin-Riou's text by F-17; Bertrand's paper itself not read). It does not bound the rank (the rank is already known to be
 `1`): it is a `p`-adic-only input in the sense of procedure 22 (iii). Strength: open in general. -/
 def W2OrdLeRankOne {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) (Lp : PowerSeries ℤ_[p]) :
     Prop :=
   ∀ f : ℂ → ℂ, Differentiable ℂ f → (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) →
     analyticOrderAt f 1 = 1 → Lp.order ≤ 1
+
+/-! ### The Selmer side of the `(T)` half (L-09, from I-09)
+
+`[AS-18]` bounds `ord_p` from below. To turn a lower bound for `ord_{T=0} L_p` into a lower bound for
+the Selmer corank `r_p = dim_{ℚ_p} V_p Sel_{p^∞}(W/ℚ)` without `Ш[p^∞]` finite, one needs the
+other divisibility of the main conjecture (`L_p ∣ char`, Skinner–Urban, `[AS-27]`) and the absence
+of a Jordan block at `T = 0` (`[AS-28]`), which is the non-degeneracy of the Bockstein (`p`-adic
+height) pairing on the whole Selmer group, not only on `W(ℚ)`. -/
+
+/-- **[AS-27] The Skinner–Urban divisibility** `L_p ∣ char_Λ(X_∞)` in `Λ[1/p]`: `p^k · char_Λ(X_∞)
+= L_p · q` for some `k : ℕ` and `q ∈ Λ` (the direction `char_Λ(X_∞) ⊂ (L_p)`, opposite to Kato's
+`[AS-11]`). Skinner–Urban, Invent. Math. 195 (2014), Thm 1 / Thm 3.29, under: `p` odd, `p` good
+ordinary, `E[p]` irreducible, a prime `q ‖ N` with `E[p]` ramified at `q` (hypotheses checked by
+F-18 through Jetchev–Skinner–Wan arXiv:1512.06894 Thm 7.2.1; the paper itself not read). Stated
+in `Λ[1/p]` (weaker than the integral form) since only `ord_{T=0}` is used.
+Strength: known theorem under the hypotheses above, not formalised; open in general (e.g. for
+Eisenstein `p`). Implied by `[AS-12]` (`BsdExp.PadicRoute.suDivisibility_of_imc`). -/
+def SUDivisibility {p : ℕ} [Fact p.Prime] (charSeries Lp : PowerSeries ℤ_[p]) : Prop :=
+  ∃ (k : ℕ) (q : PowerSeries ℤ_[p]), PowerSeries.C ((p : ℤ_[p]) ^ k) * charSeries = Lp * q
+
+/-- **[AS-28] [hypothesis] No Jordan block at `T = 0` on `X_∞ ⊗ ℚ_p`** (semisimplicity of `γ - 1` at `0`): for
+`T = γ - 1` acting on `V = X_∞ ⊗ ℚ_p`, `T² v = 0 → T v = 0`. Under the known inputs
+(`BsdExp.PadicRoute.IwasawaInputs`, field `bockstein`: Schneider 1985 §1, Perrin-Riou 1992 §0.2,
+Thms 3.3.4 / 3.4.2) it is equivalent to the non-degeneracy of the Bockstein (`p`-adic height)
+pairing on the whole Selmer group `V_p Sel_{p^∞}(W/ℚ)`
+(`BsdExp.PadicRoute.selmerNoJordan_iff_sepLeft`), and then `dim V_p Sel = ord_{T=0} char_Λ(X_∞)`.
+It is implied by Schneider `[AS-13]` and `Ш[p^∞]` finite `[AS-14]`
+(`BsdExp.PadicRoute.selmerNoJordan_of_schneider_sha`) but does not need `Ш[p^∞]` finite.
+I-09 named it as the input of `X₃⁻`. `[hypothesis]`: we know no published conjecture stated
+exactly in this form (the non-degeneracy of Perrin-Riou's height on the Selmer group is part of
+the usual expectations, recalled from memory, not checked). No falsification test: it holds
+whenever `[AS-13] ∧ [AS-14]` hold, e.g. for every `(W, p)` where `ord_{T=0} L_p = rank` has been
+certified (`BsdExp.PadicRoute.sha_schneider_of_padicRankUpper`).
+Strength: open (a `p`-adic-only statement, checkable for a given `(W, p)` by computing the
+Selmer height to finite precision; procedure 22 (iii)). -/
+def SelmerNoJordan {p : ℕ} [Fact p.Prime] {V : Type*} [AddCommGroup V] [Module ℚ_[p] V]
+    (T : Module.End ℚ_[p] V) : Prop :=
+  ∀ v : V, T (T v) = 0 → T v = 0
 
 end BsdExp.Conj
