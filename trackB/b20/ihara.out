@@ -1,0 +1,6 @@
+ r= 3 ord= 3 lead= 256 kappa= 16 ratio= 16 pred (-1)^(r+1)2^r(r-1)= 16
+ r= 6 ord= 6 lead= -40000 kappa= 125 ratio= -320 pred (-1)^(r+1)2^r(r-1)= -320
+Petersen Graph r= 6 ord= 6 lead= -640000 kappa= 2000 ratio= -320 pred (-1)^(r+1)2^r(r-1)= -320
+ r= 1 ord= 2 lead= 25 kappa= 5 ratio= 5 pred (-1)^(r+1)2^r(r-1)= 0
+complete_bipartite_graph(3, 3) r= 4 ord= 4 lead= -3888 kappa= 81 ratio= -48 pred (-1)^(r+1)2^r(r-1)= -48
+ r= 5 ord= 5 lead= 15488 kappa= 121 ratio= 128 pred (-1)^(r+1)2^r(r-1)= 128
