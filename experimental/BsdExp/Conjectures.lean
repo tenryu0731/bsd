@@ -483,4 +483,30 @@ def UnitRootTransverse {K : Type*} [Field K] {ι : Type*} (ℓ : ι → K) (X : 
     (c : ι → K) : Prop :=
   ((1 : K), c) ∉ Submodule.span K (Set.range fun i => (ℓ i, X i))
 
+/-! ### The supersingular `p`-adic route (L-13, from A-40) -/
+
+/-- **[AS-34] Main conjecture at a supersingular prime, order at `T = 0`**: the `D_p`-valued
+`p`-adic `L`-function of Perrin-Riou (Amice–Vélu, Vishik; `ordLp` is its order at `T = 0`) and the
+`D_p`-valued characteristic series `f_E` of the Selmer group (Stein–Wuthrich, Math. Comp. 82 (2013)
+§6; `ordChar` is its order at `T = 0`) vanish to the same order. This is the order consequence of
+Perrin-Riou's `D_p`-valued main conjecture, equivalently of Kobayashi's `±` (Sprung's `♯/♭`) main
+conjectures; only the consequence is assumed here. Abstract data: `ordLp`, `ordChar` are not
+computed from Mathlib objects (Mathlib has neither). Strength: known in many cases (Kobayashi's
+divisibility and its converse by Wan and others, for good supersingular `p` under hypotheses;
+recalled from memory, A-40 §3, not checked), open in general. -/
+def MainConjSSOrder (ordChar ordLp : ℕ∞) : Prop :=
+  ordLp = ordChar
+
+/-- **[AS-35] `W2-ord` at a supersingular prime** (`W2_ss`): `L(W, s)` has an entire continuation
+whose order of vanishing at `s = 1` equals the order of vanishing at `T = 0` of the `D_p`-valued
+`p`-adic `L`-function (`ordLp`). The supersingular analogue of `[AS-15]`
+(`Conj.W2Ord`); not stated separately in the literature that we know of: it is the conjunction of
+the rank part of BSD and the rank part of the supersingular `p`-adic BSD conjecture
+(Bernardi–Perrin-Riou, CRAS 317 (1993); Stein–Wuthrich §6; recalled via A-40). Strength: open;
+modulo `[AS-34]`, `[AS-14]`, `[AS-32]` it is equivalent to `BSDTrackA.BSDRank W`
+(`BsdExp.SupersingularRoute.bsdRank_iff_of_supersingular`), so BSD-hard. -/
+def W2OrdSS (W : WeierstrassCurve ℚ) (ordLp : ℕ∞) : Prop :=
+  ∃ f : ℂ → ℂ, Differentiable ℂ f ∧ (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) ∧
+    analyticOrderAt f 1 = ordLp
+
 end BsdExp.Conj
