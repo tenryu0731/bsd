@@ -292,8 +292,9 @@ theorem exists_C_pow_mul_map_ne_zero {f : PowerSeries ℤ_[p]} (hf : f ≠ 0) :
   have hex : ∃ k : ℕ, ∃ n, ¬ (p : ℤ_[p]) ^ (k + 1) ∣ PowerSeries.coeff n f := by
     obtain ⟨n, hn⟩ : ∃ n, PowerSeries.coeff n f ≠ 0 := by
       by_contra h
-      push_neg at h
-      exact hf (PowerSeries.ext fun n => by rw [h n, map_zero])
+      exact hf (PowerSeries.ext fun n => by
+        rw [map_zero]
+        exact not_not.1 fun hn => h ⟨n, hn⟩)
     obtain ⟨k, hk⟩ := exists_not_pow_dvd hn
     exact ⟨k, n, fun h => hk ((pow_dvd_pow _ (Nat.le_succ k)).trans h)⟩
   set μ := Nat.find hex with hμ
@@ -304,12 +305,12 @@ theorem exists_C_pow_mul_map_ne_zero {f : PowerSeries ℤ_[p]} (hf : f ≠ 0) :
       exact one_dvd _
     · have hlt : μ - 1 < μ := Nat.sub_lt hpos one_pos
       have hmin := Nat.find_min hex hlt
-      push_neg at hmin
-      have h' := hmin n
+      have h' : (p : ℤ_[p]) ^ (μ - 1 + 1) ∣ PowerSeries.coeff n f :=
+        not_not.1 fun hn => hmin ⟨n, hn⟩
       rwa [Nat.sub_add_cancel hpos] at h'
   obtain ⟨n0, hn0⟩ := Nat.find_spec hex
   refine ⟨μ, PowerSeries.mk fun n => (hdiv n).choose, ?_, ?_⟩
-  · ext n
+  · refine PowerSeries.ext fun n => ?_
     rw [PowerSeries.coeff_C_mul, PowerSeries.coeff_mk]
     exact (hdiv n).choose_spec
   · intro h0
@@ -332,8 +333,9 @@ theorem exists_unit_C_distinguished {f : PowerSeries ℤ_[p]} (hf : f ≠ 0) :
       f = (u : PowerSeries ℤ_[p]) * PowerSeries.C c * (g : PowerSeries ℤ_[p]) := by
   obtain ⟨μ, f', rfl, hf'⟩ := exists_C_pow_mul_map_ne_zero hf
   obtain ⟨g, h, H⟩ := PowerSeries.exists_isWeierstrassFactorization hf'
-  refine ⟨_, H.isUnit.unit, g, p_pow_ne_zero μ, H.isDistinguishedAt, ?_⟩
-  rw [H.eq_mul, IsUnit.unit_spec]
+  obtain ⟨u, hu⟩ := H.isUnit
+  refine ⟨_, u, g, p_pow_ne_zero μ, H.isDistinguishedAt, ?_⟩
+  rw [hu, H.eq_mul]
   ring
 
 omit [FiniteDimensional ℚ_[p] Sel] in
@@ -411,6 +413,7 @@ theorem padicBSD_of_imc_schneider_sha (hI : IwasawaInputs W p T charSeries kumme
     exact (LinearEquiv.ofBijective kummer ⟨hI.kummer_injective, hSha⟩).finrank_eq.symm
   rw [order_eq_of_imc hIMC, order_charSeries hI, ← heq, hdim]
 
+omit [FiniteDimensional ℚ_[p] Sel] in
 /-- **Main theorem (X-08).** If the Iwasawa main conjecture `[AS-12]`, Schneider's conjecture
 `[AS-13]`, finiteness of `Ш[p^∞]` `[AS-14]` and `W2-ord` `[AS-15]` hold for `(W, p)` (with the known
 inputs `IwasawaInputs`), then the rank part of BSD holds for `W`, for any rank. -/
@@ -421,6 +424,7 @@ theorem bsdRank_of_padic (hI : IwasawaInputs W p T charSeries kummer height)
   obtain ⟨f, hf, hL, hord⟩ := hW2
   exact ⟨f, hf, hL, by rw [hord, padicBSD_of_imc_schneider_sha hI hIMC hSch hSha]⟩
 
+omit [FiniteDimensional ℚ_[p] Sel] in
 /-- **Converse.** Modulo the three `p`-adic conjectures, `BSDRank W` gives `W2-ord`. With
 `bsdRank_of_padic`: `W2-ord ⇔ BSDRank W` under `[AS-12] ∧ [AS-13] ∧ [AS-14]`. -/
 theorem w2Ord_of_bsdRank (hI : IwasawaInputs W p T charSeries kummer height)
