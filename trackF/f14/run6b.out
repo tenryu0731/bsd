@@ -1,0 +1,8 @@
+[0, "rank mod ell", 6, "rows", 802, "gcd#E(Fp)", 1]
+[0, "rank mod ell", 6, "rows", 802, "gcd#E(Fp)", 1]  <- 7 pts, expect rank 6
+[1, "rank mod ell", 6, "rows", 777, "gcd#E(Fp)", 1]
+[-1, "rank mod ell", 6, "rows", 791, "gcd#E(Fp)", 1]
+[2, "rank mod ell", 6, "rows", 793, "gcd#E(Fp)", 1]
+[1/2, "rank mod ell", 6, "rows", 766, "gcd#E(Fp)", 1]
+[-3, "rank mod ell", 6, "rows", 791, "gcd#E(Fp)", 1]
+[7/5, "rank mod ell", 6, "rows", 764, "gcd#E(Fp)", 1]

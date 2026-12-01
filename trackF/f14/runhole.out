@@ -1,0 +1,4 @@
+hole demo: fibres [[12, "I1"]]  Sigma=0 Euler=12 geometric rank=8
+   [0, "rank mod ell", 6, "rows", 802, "gcd#E(Fp)", 1]
+   [1, "rank mod ell", 7, "rows", 800, "gcd#E(Fp)", 1]
+   [-1, "rank mod ell", 7, "rows", 751, "gcd#E(Fp)", 1]
