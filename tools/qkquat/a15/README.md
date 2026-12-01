@@ -6,7 +6,7 @@ qk2/qk3 の Λ = Σ w·g_tool(Gross 点) は loc_ℓ(κ_n) の単数倍 u だっ
 ## 手順
 1. `python3 findD.py N ℓ 上限`：Heegner 判別式（N の素因子が分解、ℓ が惰性）と類数。
 2. `python3 red2.py '<ainvs>' N ℓ p k 桁数 D′1 D′2 …`：Gal(H/ℚ) の軌道 2h 点の φ_E(τ) を q 級数で計算し、x, y, x+cy の最小多項式を認識（err は 1e-200 程度になるはず）、ℓ で還元して E(F_{ℓ²})/p^k の dlog の多重集合を出す（真の側）。
-3. `python3 quat.py '<ainvs>' p k ℓ D′1 …`：O_{D′} の最適埋め込みの超特異点（qk3 の SS の番号付け）での g_tool の多重集合（4 通りの向きは ± しか変えない）。g は ../cache/g3_N_ℓ_p_k.npy（qk3 で先に作る）。
+3. `python3 quat.py '<ainvs>' p k ℓ D′1 …`：O_{D′} の最適埋め込みの超特異点（qk3 の SS の番号付け）での g_tool の多重集合（4 通りの向きは ± しか変えない）。g は ../cache/g3_N_<md5>_ℓ_p_k.npy（qk3 で先に作る。この曲線の Hecke 固有値で検査を通ったものだけ使う、L-05）。
 4. 多重集合の比 {真} = u·{tool} から u を ± を除いて決める。全ての D′ で同じ u になることが検査（A199〜A202 で全て一致）。
 5. `python3 locR.py '<ainvs>' p k ℓ '<[P1,P2]>'`：λ′_i = log_p(2(p+1)P_i)/p と dlog_ℓ(R)、R = λ′₂P₁ − λ′₁P₂。
 6. c ≡ ±u·Λ/dlog_ℓ(R)（mod p^k）。H★（＝C-I＋数値 BSD）の予測は c²·4|d|·u_T²·v_p(Δ) ≡ X（X = C∞·v′_d、a134/predK.py）。同じことだが T := Λ²|d|/X ≡ dlog(R)²/(4u²u_T²v_p(Δ))。

@@ -1,9 +1,10 @@
 # D-02: qk2.py generalised to (i) definite quaternion algebras B_{ell,inf} of class number > 1 and
 # (ii) level n >= 3 (g modulo p^(n-1), Hensel-lifted), so that kappa_n can be localised at an n-admissible prime ell
 # (p^(n-1) | ell+1-a_ell).  No q-expansions.
+# Cache: cache/g3_<N>_<curve md5>_<ell>_<p>_<k>.npy; a cached g is re-verified against a_r(E) before use (L-05).
 # Usage: python3 qk3.py '<ainvs>' p n ell d1 [d2 ...]       (env HB = Hecke bound for verification)
 # Output: RESULT ... Lambda=<mod p^(n-1)>.   Lambda = U * loc_ell(D_n), U a unit depending only on (E, ell, n).
-import sys, os, math, itertools, time, struct, subprocess
+import sys, os, re, math, itertools, time, struct, subprocess
 import numpy as np
 from fractions import Fraction as Fr
 import flint
@@ -333,11 +334,49 @@ class HOp:
         A[np.arange(S), np.arange(S)] -= self.a
         return A.astype(np.int64)
 
+def curve_tag(E):
+    """8 hex digits of md5 of the minimal model: cache keys must name the curve, not only N (L-05, B-15)."""
+    import hashlib
+    m = pari.ellminimalmodel(E)
+    return hashlib.md5(",".join(str(int(m[i])) for i in range(5)).encode()).hexdigest()[:8]
+
+def tagged(cachefile, E):
+    """g3_<N>_<ell>_... -> g3_<N>_<tag>_<ell>_... (idempotent)"""
+    d, b = os.path.split(cachefile); t = curve_tag(E)
+    if ("_%s_" % t) in b: return cachefile
+    return os.path.join(d, re.sub(r"^(g3?_\d+)_", r"\g<1>_%s_" % t, b, count=1))
+
+def verify_g(ss, E, g, mod, excl, HB, skip=()):
+    """primes r < HB-th prime (r not dividing excl, not in skip) for which T_r g != a_r(E) g mod `mod`"""
+    bad = []
+    for r in pari.primes(HB):
+        r = int(r)
+        if excl % r == 0 or r in skip: continue
+        T = ss.hecke_table(r)
+        if not np.all(g[T].sum(axis=1) % mod == (int(pari.ellap(E, r))*g) % mod): bad.append(r)
+    return bad
+
+def load_verified(ss, E, mod, excl, cachefile, legacy=None):
+    """load a cached g only if it is a Hecke eigenvector for THIS curve mod `mod` (L-05); legacy = untagged name.
+    Checks the first HBLOAD primes (default 12); congruent forms mod `mod` share g, which is then still valid."""
+    HB = int(os.environ.get("HBLOAD", "12"))
+    for fn in [cachefile] + ([legacy] if legacy and legacy != cachefile else []):
+        if not os.path.exists(fn): continue
+        g = np.load(fn)
+        if len(g) != ss.S: print("cache size mismatch, ignored:", fn, flush=True); continue
+        bad = verify_g(ss, E, g, mod, excl, HB)
+        if bad: print("cache is not an eigenvector for this curve, ignored:", fn, "bad r", bad, flush=True); continue
+        print("g from cache", fn, "(verified on the first", HB, "primes)", flush=True)
+        if fn != cachefile: np.save(cachefile, g)
+        return g
+    return None
+
 def eigvec(ss, E, p, k, N, ell, cachefile):
     """g : SS -> Z/p^k, Hecke eigen with a_r(E) mod p^k (k = n-1)"""
-    if os.path.exists(cachefile):
-        g = np.load(cachefile); print("g from cache", cachefile); return g
     excl = N*ell*p
+    legacy = cachefile; cachefile = tagged(cachefile, E)
+    g = load_verified(ss, E, p**k, excl, cachefile, legacy)
+    if g is not None: return g
     Rset = [int(r) for r in pari.primes(40) if excl % int(r)][:4]
     S = ss.S
     tabs = {r: ss.hecke_table(r) for r in Rset}
@@ -400,7 +439,7 @@ def eigvec(ss, E, p, k, N, ell, cachefile):
     if have:
         g = np.load(part(have)); print("resume from", part(have), flush=True)
     elif sparse:
-        g = wied_run(rows, Rset, p, S, "%d_%d" % (N, ell), 0)
+        g = wied_run(rows, Rset, p, S, "%d_%s_%d" % (N, curve_tag(E), ell), 0)
     else:
         _, K = affine(None)
         assert K.shape[1] == 1, ("eigenspace dim mod p", K.shape[1])
@@ -413,7 +452,7 @@ def eigvec(ss, E, p, k, N, ell, cachefile):
         es = []
         for R in rows:
             e = (R @ g) % (mod*p); assert np.all(e % mod == 0); es.append((e//mod) % p)
-        if sparse: h0 = wied_run(rows, Rset, p, S, "%d_%d" % (N, ell), 1, es=es, g=g % p, seed=7 + step)
+        if sparse: h0 = wied_run(rows, Rset, p, S, "%d_%s_%d" % (N, curve_tag(E), ell), 1, es=es, g=g % p, seed=7 + step)
         else: h0, _ = affine(es)
         g = (g + mod*h0) % (mod*p); mod *= p
         bad = [Rset[t] for t, R in enumerate(rows) if not np.all((R @ g) % mod == 0)]
@@ -421,12 +460,8 @@ def eigvec(ss, E, p, k, N, ell, cachefile):
         np.save(part(step + 1), g)
     print("eigvec mod %d done %.1fs" % (mod, time.time() - t0), flush=True)
     HB = int(os.environ.get("HB", "30"))
-    for r in pari.primes(HB):
-        r = int(r)
-        if excl % r == 0 or r in Rset: continue
-        T = ss.hecke_table(r)
-        lhs = g[T].sum(axis=1) % mod; rhs = (int(pari.ellap(E, r))*g) % mod
-        assert np.all(lhs == rhs), ("eigen check failed", r)
+    bad = verify_g(ss, E, g, mod, excl, HB, skip=Rset)
+    assert not bad, ("eigen check failed", bad)
     print("g verified for r <", HB, "mod", mod, "nonzero mod p:", int(np.count_nonzero(g % p)), flush=True)
     np.save(cachefile, g)
     return g

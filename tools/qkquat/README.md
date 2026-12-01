@@ -23,7 +23,7 @@ cd /mnt/project-files/bsd-research/trackD
 OMP_NUM_THREADS=4 HB=20 python3 qk2.py '<ainvs>' p n ell d1 [d2 ...]
 ```
 - 出力 `RESULT ... Lambda=<mod p>` と検査（points=target、conflicts=0、sumg=0）。
-- g は cache/g_<N>_<ell>_<p>.npy に保存され、同じ (E,ℓ) の別の K では再計算しない。
+- g は cache/g_<N>_<曲線の md5>_<ell>_<p>.npy に保存され、同じ (E,ℓ) の別の K では再計算しない。読み込むときは最初の 12 個の素数（HBLOAD）で a_r(E) の固有ベクトルかを検査し、合わなければ捨てて作り直す（L-05。同じ導手の別の曲線の g を使う事故を防ぐ。旧名 g_<N>_<ell>_<p>.npy も検査に通れば使う）。
 - wied2.c はプロジェクトの mount が実行不可なので /tmp/claude-0/wied2 に自動ビルドされる（p=5 専用。他の p は wied.c、遅い）。S ≤ 1500 は PARI の密な核。
 
 ## 使う前の点検（必須、D3 の教訓）
@@ -38,7 +38,7 @@ OMP_NUM_THREADS=4 HB=20 python3 qk2.py '<ainvs>' p n ell d1 [d2 ...]
 ## qk3.py（D-02）：類数 > 1 の環と n ≥ 3
 - 任意の ℓ ≢ 1 (mod 8) で動く（B_{ℓ,∞} の左イデアル類を 2-近傍で列挙し、Eichler の質量公式 Σ1/|O_i^×| = (ℓ−1)/24 で完全性を検査）。SS 点は ⊔_i O_i^×\P¹(ℤ/N)、Gross 点は (類, 埋め込み)。類の同値は Ī_j L のノルム最小元で判定。
 - n ≥ 3：ℓ は n-許容（p^{n−1} | ℓ+1−a_ℓ）でなければならない。g は flint で mod p の核を取り、Hensel で mod p^{n−1} に持ち上げる（持ち上げが存在しなければ assert で止まる）。Λ は mod p^{n−1}。
-- `python3 qk3.py '<ainvs>' p n ell d1 [d2 ...]`（`pip install cypari2 numpy python-flint`）。g は cache/g3_<N>_<ell>_<p>_<n−1>.npy。
+- `python3 qk3.py '<ainvs>' p n ell d1 [d2 ...]`（`pip install cypari2 numpy python-flint`）。g は cache/g3_<N>_<曲線の md5>_<ell>_<p>_<n−1>.npy（読み込み時に mod p^{n−1} で Hecke 検査、L-05）。
 - 固有ベクトル：S ≤ 15000（環境変数 DENSE）は密な flint、それより大きいと wied3.c（wied2.c に拡大列を足した疎な Wiedemann。A h = −e を解いて持ち上げる）。S=2.6 万の密な経路は核 10 分・持ち上げ込み 21 分。
 - 類の同値判定は、正規化ノルム形式 nrd(x)/nrd(L) の短いベクトル数で候補の類を絞ってから行う。
 - 検証：ℓ=2・n=2 で qk2 と単数倍で一致（655a の 4 個の K）。655a・ℓ=47（類数 5）・197（17）・293（25）で n=3。

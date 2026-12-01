@@ -1,6 +1,6 @@
 # D-01 scalable driver.  loc_ell of the plectic Kolyvagin class D_n, via Gross points on B_{ell,inf} and the mod p eigenfunction g.
 # Usage: python3 qk2.py '<ainvs>' p n ell d1 [d2 ...]        (env: HB=hecke bound for verification, RSET=primes for Wiedemann)
-# g is cached in trackD/cache/g_<N>_<ell>_<p>.npy
+# g is cached in trackD/cache/g_<N>_<curve md5>_<ell>_<p>.npy and re-verified against a_r(E) before use (L-05)
 import sys, os, math, itertools, struct, subprocess, time
 import numpy as np
 from fractions import Fraction as Fr
@@ -103,10 +103,33 @@ class SSdata:
             for j, R in enumerate(Rr): T[s, j] = self.index(self.actpt(R, P))
         return T
 
-def eigvec(ss, E, p, N, ell, cachefile):
-    if os.path.exists(cachefile):
-        g = np.load(cachefile); print("g from cache", cachefile); return g
+def curve_tag(E):
+    """8 hex digits of md5 of the minimal model: cache keys must name the curve, not only N (L-05, B-15)."""
+    import hashlib
+    m = pari.ellminimalmodel(E)
+    return hashlib.md5(",".join(str(int(m[i])) for i in range(5)).encode()).hexdigest()[:8]
+
+def verify_g(ss, E, g, p, excl, HB, skip=()):
+    bad = []
+    for r in pari.primes(HB):
+        r = int(r)
+        if excl % r == 0 or r in skip: continue
+        T = ss.hecke_table(r)
+        if not np.all(g[T].sum(axis=1) % p == (int(pari.ellap(E, r))*g) % p): bad.append(r)
+    return bad
+
+def eigvec(ss, E, p, N, ell, cachefile, legacy=None):
     excl = N*ell*p
+    HB0 = int(os.environ.get("HBLOAD", "12"))  # first HBLOAD primes (L-05)
+    for fn in [cachefile] + ([legacy] if legacy and legacy != cachefile else []):
+        if not os.path.exists(fn): continue
+        g = np.load(fn)
+        if len(g) != ss.S: print("cache size mismatch, ignored:", fn, flush=True); continue
+        bad = verify_g(ss, E, g, p, excl, HB0)
+        if bad: print("cache is not an eigenvector for this curve, ignored:", fn, "bad r", bad, flush=True); continue
+        print("g from cache", fn, "(verified)", flush=True)
+        if fn != cachefile: np.save(cachefile, g)
+        return g
     Rset = [int(r) for r in os.environ.get("RSET", "").split(",") if r] or [int(r) for r in pari.primes(30) if excl % int(r)][:4]
     tabs = {}
     for r in Rset: tabs[r] = ss.hecke_table(r)
@@ -129,7 +152,7 @@ def eigvec(ss, E, p, N, ell, cachefile):
         co = [int(pari.lift(pari.polcoef(pol, i))) for i in range(k + 1)]
         q = p**k
         rng = np.random.default_rng(12345)
-        fn = os.path.join(HERE, "cache", "wied_in_%d_%d.bin" % (N, ell))
+        fn = os.path.join(HERE, "cache", "wied_in_%d_%s_%d.bin" % (N, curve_tag(E), ell))
         with open(fn, "wb") as f:
             f.write(struct.pack("<ii", p, k)); f.write(struct.pack("<%di" % (k + 1), *co))
             f.write(struct.pack("<ii", S, len(Rset)))
@@ -155,13 +178,8 @@ def eigvec(ss, E, p, N, ell, cachefile):
         del tabs
     # verification with more Hecke operators
     HB = int(os.environ.get("HB", "60"))
-    for r in pari.primes(HB):
-        r = int(r)
-        if excl % r:
-            T = ss.hecke_table(r) if r not in Rset else None
-            if T is None: continue
-            lhs = g[T].sum(axis=1) % p; rhs = (int(pari.ellap(E, r))*g) % p
-            assert np.all(lhs == rhs), ("eigen check failed", r)
+    bad = verify_g(ss, E, g, p, excl, HB, skip=Rset)
+    assert not bad, ("eigen check failed", bad)
     print("g verified for r <", HB, "nonzero entries", int(np.count_nonzero(g)), flush=True)
     np.save(cachefile, g)
     return g
@@ -272,7 +290,8 @@ if __name__ == "__main__":
     primes = [int(t) for t in pari.factor(N)[0]]
     ss = SSdata(Q, N, primes)
     os.makedirs(os.path.join(HERE, "cache"), exist_ok=True)
-    g = eigvec(ss, E, p, N, ell, os.path.join(HERE, "cache", "g_%d_%d_%d.npy" % (N, ell, p)))
+    g = eigvec(ss, E, p, N, ell, os.path.join(HERE, "cache", "g_%d_%s_%d_%d.npy" % (N, curve_tag(E), ell, p)),
+               legacy=os.path.join(HERE, "cache", "g_%d_%d_%d.npy" % (N, ell, p)))
     for d in ds:
         if pari.kronecker(d, ell) != -1: print("d", d, "skip: ell not inert"); continue
         t0 = time.time()
