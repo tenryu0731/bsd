@@ -62,3 +62,6 @@ BsdExp.PadicRoute.w2OrdGe_iff_depth [assumes: BsdExp.Conj.W2OrdInterp, BsdExp.Co
 BsdExp.PadicRoute.kappa_le_finrank_sel [assumes: BsdExp.Conj.SUDivisibility, BsdExp.Conj.SelmerNoJordan, BsdExp.Conj.W2OrdInterp, BsdExp.Conj.W2OrdParity, BsdExp.Conj.W2OrdDepth]
 BsdExp.PadicRoute.order_le_finrank_sel_of_depth_ladder [assumes: BsdExp.Conj.SUDivisibility, BsdExp.Conj.SelmerNoJordan, BsdExp.Conj.W2OrdInterp, BsdExp.Conj.W2OrdParity, BsdExp.Conj.W2OrdDepth]
 BsdExp.PadicRoute.order_le_finrank_sel_of_depth [assumes: BsdExp.Conj.SUDivisibility, BsdExp.Conj.SelmerNoJordan, BsdExp.Conj.W2OrdInterp, BsdExp.Conj.W2OrdParity, BsdExp.Conj.W2OrdDepth]
+BsdExp.PadicRoute.schneider_of_selmerNoJordan_sha [assumes: BsdExp.Conj.SelmerNoJordan, BsdExp.Conj.ShaPrimaryFinite]
+BsdExp.PadicRoute.selmerNoJordan_iff_schneider_of_sha [assumes: BsdExp.Conj.ShaPrimaryFinite]
+BsdExp.PadicRoute.order_eq_of_order_padic_le_one [assumes: BsdExp.Conj.W2OrdHeegner, BsdExp.Conj.W2OrdParity]

@@ -179,10 +179,17 @@ def KatoDivisibility {p : ℕ} [Fact p.Prime] (charSeries Lp : PowerSeries ℤ_[
 
 /-- **[AS-12] The cyclotomic Iwasawa main conjecture** for a good ordinary `p`:
 `char_Λ(X_∞) = (L_p)` as ideals of `Λ = ℤ_p[[T]]`. Kato (one divisibility) and Skinner–Urban,
-Invent. Math. 195 (2014), Thm 1 (the other, `[AS-27]`, under: `p` odd, good ordinary, `E[p]`
-irreducible, a prime `q ‖ N` with `E[p]` ramified at `q`; hypotheses checked by F-18 through
-Jetchev–Skinner–Wan arXiv:1512.06894 Thm 7.2.1, the paper itself not read). Strength: known in many cases (for a given
-`(W, p)` the hypotheses of Skinner–Urban can be checked), open in general. -/
+Invent. Math. 195 (2014), Thm 3.33 (elliptic curves; manuscript Thm 3.6.9), a corollary of
+Thm 3.29 = Thm 1 (for `f`; manuscript Thm 3.6.4): equality in `Λ ⊗ ℚ_p` under `p` odd, good
+ordinary, `E[p]` irreducible, a prime `q ‖ N` with `E[p]` ramified at `q` (the other divisibility
+is `[AS-27]`). Without `q ‖ N`: Yan–Zhu, Thm 5.2 (J. Algebra, DOI
+10.1016/j.jalgebra.2026.01.016; `p` odd, good ordinary, `E[p]` irreducible), also in
+`Λ ⊗ ℚ_p`. The integral equality needs in addition `(Im)` or an image containing `SL₂(ℤ_p)`.
+Hypotheses first checked by F-18 through Jetchev–Skinner–Wan arXiv:1512.06894 Thm 7.2.1; the
+Skinner–Urban manuscript read (A-32), published text not seen; the manuscript ↔ published
+numbering is in `bsd-research/review/A-32-selmer-inputs.md` §1 (3.33 ↔ 3.6.9 inferred by
+counting). Strength: known in many cases (for a given `(W, p)` the hypotheses can be checked),
+open in general. -/
 def IMC {p : ℕ} [Fact p.Prime] (charSeries Lp : PowerSeries ℤ_[p]) : Prop :=
   Ideal.span {Lp} = Ideal.span {charSeries}
 
@@ -334,16 +341,21 @@ height) pairing on the whole Selmer group, not only on `W(ℚ)`. -/
 
 /-- **[AS-27] The Skinner–Urban divisibility** `L_p ∣ char_Λ(X_∞)` in `Λ[1/p]`: `p^k · char_Λ(X_∞)
 = L_p · q` for some `k : ℕ` and `q ∈ Λ` (the direction `char_Λ(X_∞) ⊂ (L_p)`, opposite to Kato's
-`[AS-11]`). Skinner–Urban, Invent. Math. 195 (2014), Thm 1 / Thm 3.29, under: `p` odd, `p` good
-ordinary, `E[p]` irreducible, a prime `q ‖ N` with `E[p]` ramified at `q` (hypotheses checked by
-F-18 through Jetchev–Skinner–Wan arXiv:1512.06894 Thm 7.2.1; the paper itself not read). Stated
-in `Λ[1/p]` (weaker than the integral form) since only `ord_{T=0}` is used.
-Strength: known theorem under the hypotheses above, not formalised; open in general (e.g. for
-Eisenstein `p`). Implied by `[AS-12]` (`BsdExp.PadicRoute.suDivisibility_of_imc`). -/
+`[AS-11]`). Skinner–Urban, Invent. Math. 195 (2014), Thm 3.33 (elliptic curves; manuscript
+Thm 3.6.9), a corollary of Thm 3.29 = Thm 1 (for `f`; manuscript Thm 3.6.4), under: `p` odd, `p`
+good ordinary, `E[p]` irreducible, a prime `q ‖ N` with `E[p]` ramified at `q`. Skinner–Urban do
+not state `L_p ∣ char` for `E` alone: it comes with the equality, from the product divisibility
+(Cor. 3.28) and Kato. Without `q ‖ N`: Yan–Zhu, Thm 5.2 (J. Algebra, DOI
+10.1016/j.jalgebra.2026.01.016; `p` odd, good ordinary, `E[p]` irreducible). Hypotheses first
+checked by F-18 through Jetchev–Skinner–Wan arXiv:1512.06894 Thm 7.2.1; manuscript read (A-32);
+published text not seen (numbering ↔ manuscript: `bsd-research/review/A-32-selmer-inputs.md` §1).
+Stated in `Λ[1/p]` (weaker than the integral form) since only `ord_{T=0}` is used.
+Strength: known theorem under the hypotheses above (refereed), not formalised; open in general
+(e.g. for Eisenstein `p`). Implied by `[AS-12]` (`BsdExp.PadicRoute.suDivisibility_of_imc`). -/
 def SUDivisibility {p : ℕ} [Fact p.Prime] (charSeries Lp : PowerSeries ℤ_[p]) : Prop :=
   ∃ (k : ℕ) (q : PowerSeries ℤ_[p]), PowerSeries.C ((p : ℤ_[p]) ^ k) * charSeries = Lp * q
 
-/-- **[AS-28] [hypothesis] No Jordan block at `T = 0` on `X_∞ ⊗ ℚ_p`** (semisimplicity of `γ - 1` at `0`): for
+/-- **[AS-28] No Jordan block at `T = 0` on `X_∞ ⊗ ℚ_p`** (the Selmer-form Schneider conjecture) (semisimplicity of `γ - 1` at `0`): for
 `T = γ - 1` acting on `V = X_∞ ⊗ ℚ_p`, `T² v = 0 → T v = 0`. Under the known inputs
 (`BsdExp.PadicRoute.IwasawaInputs`, field `bockstein`: Schneider 1985 §1, Perrin-Riou 1992 §0.2,
 Thms 3.3.4 / 3.4.2) it is equivalent to the non-degeneracy of the Bockstein (`p`-adic height)
@@ -351,9 +363,14 @@ pairing on the whole Selmer group `V_p Sel_{p^∞}(W/ℚ)`
 (`BsdExp.PadicRoute.selmerNoJordan_iff_sepLeft`), and then `dim V_p Sel = ord_{T=0} char_Λ(X_∞)`.
 It is implied by Schneider `[AS-13]` and `Ш[p^∞]` finite `[AS-14]`
 (`BsdExp.PadicRoute.selmerNoJordan_of_schneider_sha`) but does not need `Ш[p^∞]` finite.
-I-09 named it as the input of `X₃⁻`. `[hypothesis]`: we know no published conjecture stated
-exactly in this form (the non-degeneracy of Perrin-Riou's height on the Selmer group is part of
-the usual expectations, recalled from memory, not checked). No falsification test: it holds
+Conversely `[AS-28] ∧ [AS-14] ⇒ [AS-13]` (`BsdExp.PadicRoute.schneider_of_selmerNoJordan_sha`);
+without `[AS-14]` the two are independent (`BsdExp.PadicRoute.schneider_selmer_independent`, models
+M1/M2 of A-32), so `[AS-28]` is a statement about logarithms of points only modulo `Ш[p^∞]` finite.
+I-09 named it as the input of `X₃⁻`. Conjectured (Howard arXiv:1202.6343 §4, after Cor. 4.3: for
+the cyclotomic `ℤ_p`-extension the height `h^{(1)}` on the Selmer group is conjectured to be
+non-degenerate; Cor. 4.3(a), attributed to Perrin-Riou 1992, is the equivalence with the absence
+of Jordan blocks): the Selmer-form Schneider conjecture. Until L-11 it was marked
+`[hypothesis]`; A-32 found the published statement. No falsification test: it holds
 whenever `[AS-13] ∧ [AS-14]` hold, e.g. for every `(W, p)` where `ord_{T=0} L_p = rank` has been
 certified (`BsdExp.PadicRoute.sha_schneider_of_padicRankUpper`).
 Strength: open (a `p`-adic-only statement, checkable for a given `(W, p)` by computing the
@@ -374,12 +391,15 @@ as in `BsdExp.PadicRoute`. -/
 `r_p = dim_{ℚ_p} V_p Sel_{p^∞}(W/ℚ) ≤ 1`, then `ord_{s=1} L(W,s) = r_p` for every entire
 continuation. Here `Sel` stands for `V_p Sel_{p^∞}(W/ℚ)`. No finiteness of `Ш[p^∞]` and no
 rank hypothesis is assumed. References: Yan–Zhu, arXiv:2412.20078 (v4), Cor. 1.4 (`r ≤ 1`, `p ∤ 2N`
-good ordinary, `E[p]` irreducible; it rests on Burungale–Skinner–Tian–Wan and Wan's Heegner
-point main conjecture). X-12 read the statement of Cor. 1.4 but not its proof, so hypotheses
-hidden in the proof are not checked. CM: Burungale–Castella–Skinner–Tian, Theorem A (rank `1`,
+good ordinary, `E[p]` irreducible; the irreducibility is not in the statement of Cor. 1.4 but is
+used in its proof, §5.1–5.2; it rests on Burungale–Skinner–Tian–Wan and Wan's Heegner point main
+conjecture); published in J. Algebra. Proof structure checked (F-20); the Skinner–Urban inputs
+Thm 7.7 / Prop. 13.6(1) checked in the manuscript (A-32); the two-variable equivalence (Yan–Zhu
+Thm 4.7) cites Burungale–Skinner–Tian–Wan arXiv:2409.01350 §9.3.2 (preprint) via
+Burungale–Castella–Skinner BCS25 Thm 4.1.3. CM: Burungale–Castella–Skinner–Tian, Theorem A (rank `1`,
 good ordinary, a conductor condition). Kim, arXiv:2109.12344, Cor. 1.2 gives rank `1` for
 `p > 3` under the extra hypothesis `(res)`, which holds when `Ш[p^∞]` is finite.
-Strength: known theorem under these hypotheses, from a preprint, not formalised. It is not
+Strength: known theorem under these hypotheses (refereed), not formalised. It is not
 known for every `p` (for example Eisenstein or supersingular `p` in general). -/
 def PConverseSelmer (p : ℕ) [Fact p.Prime] (W : WeierstrassCurve ℚ) (Sel : Type*)
     [AddCommGroup Sel] [Module ℚ_[p] Sel] : Prop :=

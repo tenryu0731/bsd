@@ -5,6 +5,8 @@ import BsdB.TateSkeleton
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.RingTheory.PowerSeries.WeierstrassPreparation
+import Mathlib.Tactic.FinCases
+import Mathlib.Data.Fin.VecNotation
 
 /-!
 # X-08: the `p`-adic route to the rank part of BSD, with every hypothesis named
@@ -164,6 +166,66 @@ theorem nondegenerate_of_sepLeft (κ : P →ₗ[K] S) (hκi : Function.Injective
     exact ha b
   show LinearMap.SeparatingLeft h ∧ LinearMap.SeparatingRight h
   exact ⟨hl, fun b hb => hl b fun a => by rw [hsymm]; exact hb a⟩
+
+/-- The embedding `t ↦ (t, 0)` of `K` into `K²` (models M1, M2 below). -/
+def lineInPlane : K →ₗ[K] (Fin 2 → K) where
+  toFun t := ![t, 0]
+  map_add' a b := by
+    ext i
+    fin_cases i <;> simp
+  map_smul' c a := by
+    ext i
+    fin_cases i <;> simp
+
+/-- **Independence of `[AS-13]` and `[AS-28]` without `[AS-14]`** (A-32 §4, models M1 and M2;
+L-11). Take `Sel = K²`, `W(ℚ) ⊗ K = K` and the Kummer map `κ t = (t, 0)` (injective, not
+surjective: `Ш[p^∞]` infinite). Through `selmerNoJordan_iff_sepLeft`, `[AS-28]` is "the Bockstein
+form `hS` on `Sel` has trivial left kernel", and `[AS-13]` is "the height `hS (κ ·) (κ ·)` is
+non-degenerate" (field `bockstein` of `IwasawaInputs`).
+* M1, `hS = [[0,1],[1,0]]`: `[AS-28]` holds, `[AS-13]` fails.
+* M2, `hS = diag(1,0)`: `[AS-28]` fails, `[AS-13]` holds.
+With `κ` surjective (`[AS-14]`) the two are equivalent (`selmerNoJordan_iff_schneider_of_sha`).
+A model of linear algebra, not a statement about a curve. -/
+theorem schneider_selmer_independent :
+    Function.Injective (lineInPlane (K := K)) ∧ ¬ Function.Surjective (lineInPlane (K := K)) ∧
+      (∃ hS : LinearMap.BilinForm K (Fin 2 → K), LinearMap.SeparatingLeft hS ∧
+          ¬ LinearMap.BilinForm.Nondegenerate (hS.compl₁₂ lineInPlane lineInPlane)) ∧
+      (∃ hS : LinearMap.BilinForm K (Fin 2 → K), ¬ LinearMap.SeparatingLeft hS ∧
+          LinearMap.BilinForm.Nondegenerate (hS.compl₁₂ lineInPlane lineInPlane)) := by
+  have hκ : ∀ t : K, lineInPlane t = ![t, 0] := fun _ => rfl
+  refine ⟨fun a b h => by simpa [hκ] using congrFun h 0, fun hs => ?_, ?_, ?_⟩
+  · obtain ⟨t, ht⟩ := hs ![0, 1]
+    have := congrFun ht 1
+    simp [hκ] at this
+  · refine ⟨LinearMap.mk₂ K (fun x y : Fin 2 → K => x 0 * y 1 + x 1 * y 0)
+      (fun _ _ _ => by simp only [Pi.add_apply]; ring)
+      (fun _ _ _ => by simp only [Pi.smul_apply, smul_eq_mul]; ring)
+      (fun _ _ _ => by simp only [Pi.add_apply]; ring)
+      (fun _ _ _ => by simp only [Pi.smul_apply, smul_eq_mul]; ring), ?_, ?_⟩
+    · intro x hx
+      have h0 := hx ![0, 1]
+      have h1 := hx ![1, 0]
+      simp only [LinearMap.mk₂_apply] at h0 h1
+      simp at h0 h1
+      ext i
+      fin_cases i <;> simp [h0, h1]
+    · intro hnd
+      have hl := (show LinearMap.SeparatingLeft _ ∧ LinearMap.SeparatingRight _ from hnd).1
+      have := hl 1 fun y => by simp [LinearMap.compl₁₂_apply, LinearMap.mk₂_apply, hκ]
+      exact one_ne_zero this
+  · refine ⟨LinearMap.mk₂ K (fun x y : Fin 2 → K => x 0 * y 0)
+      (fun _ _ _ => by simp only [Pi.add_apply]; ring)
+      (fun _ _ _ => by simp only [Pi.smul_apply, smul_eq_mul]; ring)
+      (fun _ _ _ => by simp only [Pi.add_apply]; ring)
+      (fun _ _ _ => by simp only [Pi.smul_apply, smul_eq_mul]; ring), ?_, ?_⟩
+    · intro hl
+      have := hl ![0, 1] fun y => by simp [LinearMap.mk₂_apply]
+      have h1 := congrFun this 1
+      simp at h1
+    · show LinearMap.SeparatingLeft _ ∧ LinearMap.SeparatingRight _
+      refine ⟨fun a ha => ?_, fun b hb => ?_⟩
+      · simpa [LinearMap.compl₁₂_apply, LinearMap.mk₂_apply, hκ] using ha 1
+      · simpa [LinearMap.compl₁₂_apply, LinearMap.mk₂_apply, hκ] using hb 1
 
 /-- Dimension count `dim P ≤ dim coker T ≤ mult_0 charpoly T` from an injective Kummer map and
 the control isomorphism `coker T ≃ S^*` (the Iwasawa form of Tate's inequality). -/
@@ -653,6 +715,37 @@ theorem w2Ord_of_order_zero (hInt : Conj.W2OrdInterp W Lp) {f : ℂ → ℂ}
     (h0 : analyticOrderAt f 1 = 0) : Conj.W2Ord W Lp :=
   ⟨f, hf, hL, by rw [h0, (hInt f hf hL).1 h0]⟩
 
+/-- **The `p`-adic side at depth `≤ 1`** (X-13 §3, auxiliary row; L-11): if `ord_{T=0} L_p ≤ 1`
+then `ord_{s=1} L(W,s) = ord_{T=0} L_p`. Uses only `[AS-20]` (`ord_∞ ≥ 2 ⇒ ord_p ≥ 2`, known for
+odd `p`) and the parity `[AS-21]`; interpolation `[AS-19]` is not needed. In the integer model
+this is `BsdExp.KnownClosure.aux_op_le_one`. -/
+theorem order_eq_of_order_padic_le_one (hHeeg : Conj.W2OrdHeegner W Lp)
+    (hPar : Conj.W2OrdParity W Lp) {f : ℂ → ℂ} (hf : Differentiable ℂ f)
+    (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) (h1 : Lp.order ≤ 1) :
+    analyticOrderAt f 1 = Lp.order := by
+  have h2 := hHeeg f hf hL
+  have hp := hPar f hf hL
+  generalize Lp.order = b at h1 h2 hp ⊢
+  generalize analyticOrderAt f 1 = a at h2 hp ⊢
+  induction b using ENat.recTopCoe with
+  | top => simp at h1
+  | coe n =>
+    have hn : n ≤ 1 := by exact_mod_cast h1
+    induction a using ENat.recTopCoe with
+    | top =>
+      have h2n : (2 : ℕ∞) ≤ n := h2 le_top
+      have : 2 ≤ n := by exact_mod_cast h2n
+      omega
+    | coe m =>
+      have h2' : 2 ≤ m → 2 ≤ n := fun hm => by exact_mod_cast h2 (by exact_mod_cast hm)
+      have hpar := hp m n rfl rfl
+      have hm : m < 2 := by
+        by_contra h
+        have := h2' (by omega)
+        omega
+      have : m = n := by omega
+      rw [this]
+
 /-- The first open case `[AS-23]` extends the known range of the `(T)` half to `ord_∞ ≤ 4`.
 (`[AS-20]` is known for odd `p` only.) -/
 theorem w2OrdGe_of_order_le_four (hInt : Conj.W2OrdInterp W Lp)
@@ -750,6 +843,26 @@ theorem selmerNoJordan_of_schneider_sha (hI : IwasawaInputs W p T charSeries kum
   have hSch' : LinearMap.SeparatingLeft height :=
     (show LinearMap.SeparatingLeft height ∧ LinearMap.SeparatingRight height from hSch).1
   exact noJordan_of_sepLeft T ctrl ι hSel hb (sepLeft_of_height kummer hSha hSel height hc hSch')
+
+omit [FiniteDimensional ℚ_[p] Sel] in
+/-- **`[AS-28] ∧ [AS-14] ⇒ [AS-13]`** (A-32 §4 (2), L-11): no Jordan block at `T = 0` (the
+Selmer-form Schneider conjecture) and `Ш[p^∞]` finite give the classical Schneider conjecture. -/
+theorem schneider_of_selmerNoJordan_sha (hI : IwasawaInputs W p T charSeries kummer height)
+    (hJ : Conj.SelmerNoJordan T) (hSha : Conj.ShaPrimaryFinite W kummer) :
+    Conj.Schneider W height := by
+  obtain ⟨ctrl, ι, hSel, hb, hc⟩ := hI.bockstein
+  exact nondegenerate_of_sepLeft kummer hI.kummer_injective hSel height hc hI.height_symm hSha
+    (sepLeft_of_noJordan T ctrl ι hSel hb hJ)
+
+omit [FiniteDimensional ℚ_[p] Sel] in
+/-- Modulo `Ш[p^∞]` finite `[AS-14]`, the Selmer-form Schneider conjecture `[AS-28]` and the
+classical one `[AS-13]` are equivalent. Without `[AS-14]` they are independent
+(`schneider_selmer_independent`). -/
+theorem selmerNoJordan_iff_schneider_of_sha (hI : IwasawaInputs W p T charSeries kummer height)
+    (hSha : Conj.ShaPrimaryFinite W kummer) :
+    Conj.SelmerNoJordan T ↔ Conj.Schneider W height :=
+  ⟨fun hJ => schneider_of_selmerNoJordan_sha hI hJ hSha,
+    fun hSch => selmerNoJordan_of_schneider_sha hI hSch hSha⟩
 
 omit [FiniteDimensional ℚ_[p] Sel] in
 /-- Under `[AS-28]`, `r_p = dim V_p Sel = ord_{T=0} char_Λ(X_∞)`. -/
