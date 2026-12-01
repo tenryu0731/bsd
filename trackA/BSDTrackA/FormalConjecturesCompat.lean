@@ -2,8 +2,10 @@
 The definitions `HasMeromorphicContinuation` and `WeakBSD` in the namespace
 `BSDTrackA.FormalConjectures` below are copied verbatim (only the namespace and these comments
 differ) from google-deepmind/formal-conjectures,
-  FormalConjectures/Wikipedia/HasseWeil.lean (main, sha256 90d8e027…, fetched 2026-11-30)
-  FormalConjectures/Millennium/BSD.lean      (commit 9097e2f, sha256 f0920e84…)
+  FormalConjectures/Wikipedia/HasseWeil.lean (namespace `HasseWeil`; main, sha256 90d8e027…,
+    fetched 2026-11-30, re-fetched 2026-12-01 with the same sha256)
+  FormalConjectures/Millennium/BSD.lean      (namespace `WeierstrassCurve.Affine.NumberField`;
+    commit 9097e2f, sha256 f0920e84…, re-fetched from main 2026-12-01 with the same sha256)
 Copyright 2026 The Formal Conjectures Authors.
 Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except
 in compliance with the License. You may obtain a copy of the License at
@@ -37,8 +39,9 @@ import Mathlib.Analysis.Meromorphic.RCLike
 # Comparison with the `formal-conjectures` statement of weak BSD
 
 The reference Lean statement of the Clay problem is `WeierstrassCurve.Affine.Rat.weakBSD` in
-`google-deepmind/formal-conjectures`, whose type is `NumberField.WeakBSD E` for `E : Affine ℚ`
-elliptic. We copy its two definitions verbatim (namespace `BSDTrackA.FormalConjectures`; the
+`google-deepmind/formal-conjectures` (file `FormalConjectures/Millennium/BSD.lean`), whose type is
+`NumberField.WeakBSD E` for `E : Affine ℚ` elliptic; `WeakBSD` uses
+`HasseWeil.HasMeromorphicContinuation` from `FormalConjectures/Wikipedia/HasseWeil.lean`. We copy its two definitions verbatim (namespace `BSDTrackA.FormalConjectures`; the
 underlying Mathlib definitions `WeierstrassCurve.LSeries`, `LFunction`, `meromorphicOrderAt` are
 textually identical between their Mathlib `0df444a` and ours `2a7a1fb`, checked by `diff`).
 
