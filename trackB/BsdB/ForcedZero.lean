@@ -206,7 +206,7 @@ def forcedOrder (m : ι → ℕ) (ε : ι → R) : ℕ :=
 /-- The model `F = (∏ i, P i ^ m i) * ∏ j, (Q j * Q' j) ^ n j`: self-dual components `P i` with
 multiplicities `m i` and pairs `(Q j, Q' j)` of mutually dual components with multiplicities
 `n j`. A polynomial model only (see the section docstring). -/
-def model (P : ι → R[X]) (m : ι → ℕ) (Q Q' : κ → R[X]) (n : κ → ℕ) : R[X] :=
+noncomputable def model (P : ι → R[X]) (m : ι → ℕ) (Q Q' : κ → R[X]) (n : κ → ℕ) : R[X] :=
   (∏ i, P i ^ m i) * ∏ j, (Q j * Q' j) ^ n j
 
 /-- **Lemma F (model).** If every self-dual component satisfies `P i (-s) = ε i · P i (s)` and
@@ -263,7 +263,7 @@ theorem forcedOrder_le {P : ι → R[X]} {m : ι → ℕ} {ε : ι → R} {Q Q' 
 def signOf (neg : ι → Bool) (i : ι) : R := (-1) ^ (neg i).toNat
 
 /-- The realizing self-dual component `s ^ ([neg i] + 2 k i)`. -/
-def realP (neg : ι → Bool) (k : ι → ℕ) (i : ι) : R[X] := X ^ ((neg i).toNat + 2 * k i)
+noncomputable def realP (neg : ι → Bool) (k : ι → ℕ) (i : ι) : R[X] := X ^ ((neg i).toNat + 2 * k i)
 
 /-- `s + 1` is not self-dual: `1 - s` is not a constant multiple of `s + 1`
 (characteristic `≠ 2`). -/
@@ -271,8 +271,8 @@ theorem not_selfDual_X_add_one (h2 : (-1 : R) ≠ 1) :
     ¬ ∃ c : R, (X + 1 : R[X]).comp (-X) = C c * (X + 1) := by
   rintro ⟨c, hc⟩
   rw [add_comp, X_comp, one_comp] at hc
-  have h0 := congrArg (coeff · 0) hc
-  have h1 := congrArg (coeff · 1) hc
+  have h0 := congrArg (fun p : R[X] => p.coeff 0) hc
+  have h1 := congrArg (fun p : R[X] => p.coeff 1) hc
   simp only [coeff_add, coeff_neg, coeff_X_zero, coeff_X_one, coeff_one_zero, coeff_C_mul,
     coeff_one, neg_zero, zero_add, add_zero, mul_one, one_ne_zero, if_false, ↓reduceIte] at h0 h1
   apply h2
@@ -290,7 +290,7 @@ attained; with `k ≠ 0` any even excess occurs for the same symmetry data. -/
 theorem lemmaF_sharp (h2 : (-1 : R) ≠ 1) (neg : ι → Bool) (m : ι → ℕ) (n : κ → ℕ)
     (k : ι → ℕ) :
     (∀ i, realP (R := R) neg k i ≠ 0) ∧
-    (∀ i, (realP neg k i).comp (-X) = C (signOf neg i) * realP neg k i) ∧
+    (∀ i, (realP (R := R) neg k i).comp (-X) = C (signOf neg i) * realP neg k i) ∧
     (¬ ∃ c : R, (X + 1 : R[X]).comp (-X) = C c * (X + 1)) ∧
     (model (realP neg k) m (fun _ : κ => (X + 1 : R[X])) (fun _ => C 1 * (X + 1 : R[X]).comp (-X))
         n).rootMultiplicity 0 = forcedOrder m (signOf (R := R) neg) + 2 * ∑ i, m i * k i := by
