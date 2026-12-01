@@ -4,6 +4,7 @@ import BsdB.OrdRank
 import BsdB.TateSkeleton
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.TensorProduct.Tower
+import Mathlib.RingTheory.PowerSeries.WeierstrassPreparation
 
 /-!
 # X-08: the `p`-adic route to the rank part of BSD, with every hypothesis named
@@ -224,10 +225,13 @@ theorem order_C_mul {R : Type*} [CommRing R] [IsDomain R] {c : R} (hc : c ≠ 0)
 `V = X_∞ ⊗ ℚ_p` with `T = γ - 1`, `Sel = V_p Sel_{p^∞}(W/ℚ)`, `kummer`, `height`, `charSeries`.
 All fields are theorems in the literature (citations recalled from memory, not re-checked):
 
-* `structure_thm`: the structure theorem for finitely generated torsion `Λ`-modules (`X_∞` is
-  `Λ`-torsion by Kato): `char_Λ(X_∞) = (p^μ · g)` with `g ∈ ℤ_p[T]` the characteristic polynomial of
-  `T` on `X_∞ ⊗ ℚ_p` (a product of distinguished polynomials). We allow any nonzero constant
-  `c` (`= p^μ`) and any unit `u` of `Λ`.
+* `char_ne_zero`: `X_∞` is `Λ`-torsion (Kato), so `char_Λ(X_∞) ≠ 0`.
+* `charpoly_eq`: the structure theorem for finitely generated torsion `Λ`-modules: in any
+  factorization `char_Λ(X_∞) = u · c · g` (`u ∈ Λ^×`, `c ≠ 0` constant, `g` distinguished), `g` is
+  the characteristic polynomial of `T` on `X_∞ ⊗ ℚ_p`. (The distinguished factor is unique.)
+  L-08: until L-08 the field was the existence statement `structure_thm`; the existence of the
+  factorization is now proved from Mathlib's Weierstrass preparation theorem
+  (`exists_unit_C_distinguished`), and `IwasawaInputs.structure_thm` is a theorem.
 * `kummer_injective`: `W(ℚ) ⊗ ℚ_p/ℤ_p ↪ Sel_{p^∞}(W/ℚ)`, hence injectivity after `V_p`.
 * `bockstein`: Mazur's control theorem gives `ctrl : (X_∞)_Γ ⊗ ℚ_p ≃ (V_p Sel)^*`; Schneider
   (Invent. Math. 79 (1985)) and Perrin-Riou (Invent. Math. 109 (1992)) describe the `p`-adic height
@@ -246,8 +250,10 @@ structure IwasawaInputs (W : WeierstrassCurve ℚ) (p : ℕ) [Fact p.Prime]
     {Sel : Type*} [AddCommGroup Sel] [Module ℚ_[p] Sel]
     (kummer : ℚ_[p] ⊗[ℤ] W.toAffine.Point →ₗ[ℚ_[p]] Sel)
     (height : LinearMap.BilinForm ℚ_[p] (ℚ_[p] ⊗[ℤ] W.toAffine.Point)) : Prop where
-  structure_thm : ∃ (c : ℤ_[p]) (u : (PowerSeries ℤ_[p])ˣ) (g : Polynomial ℤ_[p]),
-    c ≠ 0 ∧ charSeries = (u : PowerSeries ℤ_[p]) * PowerSeries.C c * (g : PowerSeries ℤ_[p]) ∧
+  char_ne_zero : charSeries ≠ 0
+  charpoly_eq : ∀ (c : ℤ_[p]) (u : (PowerSeries ℤ_[p])ˣ) (g : Polynomial ℤ_[p]), c ≠ 0 →
+    g.IsDistinguishedAt (IsLocalRing.maximalIdeal ℤ_[p]) →
+    charSeries = (u : PowerSeries ℤ_[p]) * PowerSeries.C c * (g : PowerSeries ℤ_[p]) →
       g.map (algebraMap ℤ_[p] ℚ_[p]) = T.charpoly
   kummer_injective : Function.Injective kummer
   bockstein : ∃ (ctrl : (V ⧸ LinearMap.range T) ≃ₗ[ℚ_[p]] Module.Dual ℚ_[p] Sel)
@@ -262,6 +268,83 @@ variable {p : ℕ} [Fact p.Prime] {W : WeierstrassCurve ℚ}
   {T : Module.End ℚ_[p] V} {charSeries Lp : PowerSeries ℤ_[p]}
   {kummer : ℚ_[p] ⊗[ℤ] W.toAffine.Point →ₗ[ℚ_[p]] Sel}
   {height : LinearMap.BilinForm ℚ_[p] (ℚ_[p] ⊗[ℤ] W.toAffine.Point)}
+
+/-! ### Weierstrass preparation: the algebraic half of the structure theorem (L-08) -/
+
+/-- `p^k ≠ 0` in `ℤ_p`. -/
+theorem p_pow_ne_zero (k : ℕ) : ((p : ℤ_[p]) ^ k) ≠ 0 :=
+  pow_ne_zero k (Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero)
+
+/-- In `ℤ_p`, a nonzero element is not divisible by every power of `p`. -/
+theorem exists_not_pow_dvd {a : ℤ_[p]} (ha : a ≠ 0) : ∃ k : ℕ, ¬ (p : ℤ_[p]) ^ k ∣ a := by
+  obtain ⟨n, u, rfl⟩ :=
+    IsDiscreteValuationRing.eq_unit_mul_pow_irreducible ha (PadicInt.irreducible_p (p := p))
+  refine ⟨n + 1, fun h => ?_⟩
+  rw [pow_succ, mul_comm (u : ℤ_[p])] at h
+  have hd : (p : ℤ_[p]) ∣ u := (mul_dvd_mul_iff_left (p_pow_ne_zero n)).1 h
+  exact (PadicInt.irreducible_p (p := p)).not_isUnit (isUnit_of_dvd_unit hd u.isUnit)
+
+/-- **The `μ`-part.** A nonzero `f ∈ ℤ_p⟦T⟧` is `p^μ · f'` with `f' mod p ≠ 0`. -/
+theorem exists_C_pow_mul_map_ne_zero {f : PowerSeries ℤ_[p]} (hf : f ≠ 0) :
+    ∃ (μ : ℕ) (f' : PowerSeries ℤ_[p]), f = PowerSeries.C ((p : ℤ_[p]) ^ μ) * f' ∧
+      f'.map (IsLocalRing.residue ℤ_[p]) ≠ 0 := by
+  classical
+  have hex : ∃ k : ℕ, ∃ n, ¬ (p : ℤ_[p]) ^ (k + 1) ∣ PowerSeries.coeff n f := by
+    obtain ⟨n, hn⟩ : ∃ n, PowerSeries.coeff n f ≠ 0 := by
+      by_contra h
+      push_neg at h
+      exact hf (PowerSeries.ext fun n => by rw [h n, map_zero])
+    obtain ⟨k, hk⟩ := exists_not_pow_dvd hn
+    exact ⟨k, n, fun h => hk ((pow_dvd_pow _ (Nat.le_succ k)).trans h)⟩
+  set μ := Nat.find hex with hμ
+  have hdiv : ∀ n, (p : ℤ_[p]) ^ μ ∣ PowerSeries.coeff n f := by
+    intro n
+    rcases Nat.eq_zero_or_pos μ with h0 | hpos
+    · rw [h0, pow_zero]
+      exact one_dvd _
+    · have hlt : μ - 1 < μ := Nat.sub_lt hpos one_pos
+      have hmin := Nat.find_min hex hlt
+      push_neg at hmin
+      have h' := hmin n
+      rwa [Nat.sub_add_cancel hpos] at h'
+  obtain ⟨n0, hn0⟩ := Nat.find_spec hex
+  refine ⟨μ, PowerSeries.mk fun n => (hdiv n).choose, ?_, ?_⟩
+  · ext n
+    rw [PowerSeries.coeff_C_mul, PowerSeries.coeff_mk]
+    exact (hdiv n).choose_spec
+  · intro h0
+    apply hn0
+    have hc := congrArg (PowerSeries.coeff n0) h0
+    rw [PowerSeries.coeff_map, PowerSeries.coeff_mk, map_zero,
+      IsLocalRing.residue_eq_zero_iff, PadicInt.maximalIdeal_eq_span_p,
+      Ideal.mem_span_singleton] at hc
+    refine (?_ : (p : ℤ_[p]) ^ (μ + 1) ∣ (p : ℤ_[p]) ^ μ * (hdiv n0).choose).trans
+      (dvd_of_eq (hdiv n0).choose_spec.symm)
+    rw [pow_succ]
+    exact mul_dvd_mul_left _ hc
+
+/-- **The algebraic half of the structure theorem**, from Mathlib's Weierstrass preparation
+theorem (`PowerSeries.exists_isWeierstrassFactorization`): every nonzero `f ∈ Λ = ℤ_p⟦T⟧` is
+`u · p^μ · g` with `u ∈ Λ^×` and `g` a distinguished polynomial. -/
+theorem exists_unit_C_distinguished {f : PowerSeries ℤ_[p]} (hf : f ≠ 0) :
+    ∃ (c : ℤ_[p]) (u : (PowerSeries ℤ_[p])ˣ) (g : Polynomial ℤ_[p]), c ≠ 0 ∧
+      g.IsDistinguishedAt (IsLocalRing.maximalIdeal ℤ_[p]) ∧
+      f = (u : PowerSeries ℤ_[p]) * PowerSeries.C c * (g : PowerSeries ℤ_[p]) := by
+  obtain ⟨μ, f', rfl, hf'⟩ := exists_C_pow_mul_map_ne_zero hf
+  obtain ⟨g, h, H⟩ := PowerSeries.exists_isWeierstrassFactorization hf'
+  refine ⟨_, H.isUnit.unit, g, p_pow_ne_zero μ, H.isDistinguishedAt, ?_⟩
+  rw [H.eq_mul, IsUnit.unit_spec]
+  ring
+
+omit [FiniteDimensional ℚ_[p] Sel] in
+/-- The structure theorem in the form used below (X-08's former field `structure_thm`): proved
+from `char_ne_zero`, `charpoly_eq` and Weierstrass preparation. -/
+theorem IwasawaInputs.structure_thm (hI : IwasawaInputs W p T charSeries kummer height) :
+    ∃ (c : ℤ_[p]) (u : (PowerSeries ℤ_[p])ˣ) (g : Polynomial ℤ_[p]),
+      c ≠ 0 ∧ charSeries = (u : PowerSeries ℤ_[p]) * PowerSeries.C c * (g : PowerSeries ℤ_[p]) ∧
+        g.map (algebraMap ℤ_[p] ℚ_[p]) = T.charpoly := by
+  obtain ⟨c, u, g, hc, hd, he⟩ := exists_unit_C_distinguished hI.char_ne_zero
+  exact ⟨c, u, g, hc, he, hI.charpoly_eq c u g hc hd he⟩
 
 omit [FiniteDimensional ℚ_[p] Sel] in
 /-- `ord_{T=0} char_Λ(X_∞)` is the multiplicity of `0` in the characteristic polynomial of `T`. -/
@@ -289,10 +372,6 @@ theorem order_eq_of_imc (h : Conj.IMC charSeries Lp) : Lp.order = charSeries.ord
   obtain ⟨u, hu⟩ := Ideal.span_singleton_eq_span_singleton.1 h
   rw [← hu, PowerSeries.order_mul, PowerSeries.order_zero_of_isUnit u.isUnit, add_zero]
 
-/-- `p^k ≠ 0` in `ℤ_p`. -/
-theorem p_pow_ne_zero (k : ℕ) : ((p : ℤ_[p]) ^ k) ≠ 0 :=
-  pow_ne_zero k (Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero)
-
 /-- The integral divisibility `char_Λ(X_∞) ∣ L_p` implies the `Λ[1/p]` form `[AS-11]` (take
 `k = 0`). So the L-08 form of `KatoDivisibility` is weaker than the X-08 form. -/
 theorem katoDivisibility_of_dvd (h : charSeries ∣ Lp) : Conj.KatoDivisibility charSeries Lp := by
@@ -315,6 +394,7 @@ theorem mwRank_le_order_of_kato (hI : IwasawaInputs W p T charSeries kummer heig
   rw [hq, order_charSeries hI]
   exact le_trans (by exact_mod_cast h1.trans h2) le_self_add
 
+omit [FiniteDimensional ℚ_[p] Sel] in
 /-- **`p`-adic BSD, rank part**: `[AS-12] ∧ [AS-13] ∧ [AS-14] ⇒ ord_{T=0} L_p = rank`. -/
 theorem padicBSD_of_imc_schneider_sha (hI : IwasawaInputs W p T charSeries kummer height)
     (hIMC : Conj.IMC charSeries Lp) (hSch : Conj.Schneider W height)
