@@ -1,0 +1,27 @@
+curves 5855 Sha counts {1: 5583, 4: 272} s counts {0: 5583, 2: 272}
+== raw (Q2): lsy mean by Sha>1: {'mean': {0: 0.2594, 1: 0.138}, 'std': {0: 0.2602, 1: 0.1564}, 'count': {0: 5583, 1: 272}}
+   effect size (sd units) -0.471  MWU p 1.1756062767177878e-13
+   sx by Sha>1: {0: 0.2635, 1: 0.2511} KS p 0.21799521928859975
+== target lsy
+  B0 size                R2=0.1324  +Sha=0.1350  inc=+0.0027 ± 0.0014
+  B1 +local+internal     R2=0.1855  +Sha=0.1862  inc=+0.0007 ± 0.0008
+  B2 +reduction          R2=0.2893  +Sha=0.2887  inc=-0.0006 ± 0.0008
+  residual Sha>1 vs =1: mean +0.0009 vs -0.0005 (sd 0.2157), effect +0.007, MWU p=0.251, KS p=1.48e-05; Spearman(res,logSha)=+0.0150
+== target sx
+  B0 size                R2=-0.0446  +Sha=-0.0436  inc=+0.0010 ± 0.0027
+  B1 +local+internal     R2=-0.0396  +Sha=-0.0364  inc=+0.0033 ± 0.0016
+  B2 +reduction          R2=-0.0269  +Sha=-0.0281  inc=-0.0012 ± 0.0042
+  residual Sha>1 vs =1: mean -0.0120 vs +0.0012 (sd 0.1451), effect -0.091, MWU p=0.122, KS p=0.138; Spearman(res,logSha)=-0.0202
+  p=3 Sha=1   n=  615 degenerate= 186 rate=0.3024 (uniform 0.3333) binom p=0.113
+  p=3 Sha>1   n=   33 degenerate=   8 rate=0.2424 (uniform 0.3333) binom p=0.356
+  p=3 3|Sha   n=    0 degenerate=   0 rate=0.0000 (uniform 0.3333) binom p=nan
+  p=5 Sha=1   n= 2268 degenerate= 450 rate=0.1984 (uniform 0.2000) binom p=0.875
+  p=5 Sha>1   n=  141 degenerate=  21 rate=0.1489 (uniform 0.2000) binom p=0.141
+  p=5 5|Sha   n=    0 degenerate=   0 rate=0.0000 (uniform 0.2000) binom p=nan
+  p=7 Sha=1   n= 3126 degenerate= 457 rate=0.1462 (uniform 0.1429) binom p=0.591
+  p=7 Sha>1   n=  181 degenerate=  36 rate=0.1989 (uniform 0.1429) binom p=0.0426
+  p=7 7|Sha   n=    0 degenerate=   0 rate=0.0000 (uniform 0.1429) binom p=nan
+  [low N] lsy: nSha>1=89 effect -0.066 MWU p=0.8
+  [low N] sx: nSha>1=89 effect -0.058 MWU p=0.671
+  [high N] lsy: nSha>1=183 effect +0.036 MWU p=0.218
+  [high N] sx: nSha>1=183 effect -0.164 MWU p=0.0286

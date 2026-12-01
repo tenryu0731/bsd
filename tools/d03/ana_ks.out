@@ -1,0 +1,5 @@
+raw residual sd: Sha>1 0.1257 Sha=1 0.2191  KS p 1.4807294409956335e-05
+scaled residual: KS p 0.5672953911995237  MWU p 0.5675901853106213  sd 1.152 1.271
+matched (lsy): Sha>1 mean +0.1380 sd 0.1564 | matched Sha=1 mean +0.1633 sd 0.1884 | KS p 0.0993 MWU p 0.163
+matched (sx): Sha>1 mean +0.2511 sd 0.1438 | matched Sha=1 mean +0.2602 sd 0.1428 | KS p 0.629 MWU p 0.343
+matched (res): Sha>1 mean +0.0009 sd 0.1257 | matched Sha=1 mean -0.0027 sd 0.1423 | KS p 0.451 MWU p 0.431
