@@ -71,7 +71,7 @@ theorem finite_degenerate_of_det_ne_zero {n : Type*} [Fintype n] [DecidableEq n]
     rw [← Polynomial.coe_evalRingHom, RingHom.map_det]
     congr 1
     ext i j
-    simp [hPdef, RingHom.mapMatrix_apply, mul_comm]
+    simp [hPdef, RingHom.mapMatrix_apply] <;> ring
   have hne : P.det ≠ 0 := by
     intro h0
     apply hA
