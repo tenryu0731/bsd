@@ -62,7 +62,8 @@ theorem det_pencil_eq_aeval {L : Type*} [CommRing L] [Algebra K L] (A B : Matrix
   rw [pencilPoly, AlgHom.map_det]
   congr 1
   ext i j
-  simp [AlgHom.mapMatrix_apply, Matrix.map_apply, Matrix.add_apply, Matrix.smul_apply] <;> ring
+  simp [AlgHom.mapMatrix_apply, Matrix.map_apply, Matrix.add_apply, Matrix.smul_apply]
+  ring
 
 /-- Evaluating the pencil polynomial at `t ∈ K` gives `det (A + t • B)`. -/
 theorem det_pencil_eq_eval (A B : Matrix n n K) (t : K) :
@@ -70,7 +71,8 @@ theorem det_pencil_eq_eval (A B : Matrix n n K) (t : K) :
   rw [pencilPoly, ← Polynomial.coe_evalRingHom, RingHom.map_det]
   congr 1
   ext i j
-  simp [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.add_apply, Matrix.smul_apply] <;> ring
+  simp [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.add_apply, Matrix.smul_apply]
+  ring
 
 /-- At a parameter transcendental over `K`, the pencil is nondegenerate iff its determinant
 polynomial is nonzero. -/
