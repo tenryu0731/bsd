@@ -92,3 +92,4 @@ import BSDTrackA.WSum
 import BSDTrackA.WGalois
 import BSDTrackA.WNum
 import BSDTrackA.BSD41Vanish
+import BSDTrackA.SplittingPencil

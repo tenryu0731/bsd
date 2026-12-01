@@ -105,3 +105,9 @@ BSDTrackA.weakBSD_ECN_74 [compat]
 BSDTrackA.weakBSD_ECN_106 [compat]
 BSDTrackA.weakBSD_ECN_122 [compat]
 BSDTrackA.weakBSD_ECN_41 [compat]
+
+# --- Splitting pencils of p-adic heights: transcendence buys one dimension (X-06)
+BSDTrackA.SplittingPencil.det_ne_zero_at_transcendental_iff [infrastructure]
+BSDTrackA.SplittingPencil.card_le_rank_add_one_of_transcendental [infrastructure]
+BSDTrackA.SplittingPencil.det_eq_zero_of_rank_add_two_le [infrastructure]
+BSDTrackA.SplittingPencil.det_ne_zero_fin_one_of_transcendental [infrastructure]
