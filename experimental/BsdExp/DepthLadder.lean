@@ -34,7 +34,7 @@ Selmer form needs nothing beyond `[AS-27] ∧ [AS-28]` on top of the `p`-adic `(
 
 namespace BsdExp.PadicRoute
 
-open Module
+open Module TensorProduct
 
 variable {p : ℕ} [Fact p.Prime] {W : WeierstrassCurve ℚ}
   {V : Type*} [AddCommGroup V] [Module ℚ_[p] V] [FiniteDimensional ℚ_[p] V]
