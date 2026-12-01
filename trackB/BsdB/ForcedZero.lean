@@ -147,6 +147,7 @@ theorem rootMultiplicity_prod_pow_zero {ι : Type*} (s : Finset ι) (f : ι → 
       rootMultiplicity_mul (mul_ne_zero (pow_ne_zero _ hfa) hprod),
       rootMultiplicity_pow_zero hfa, ih hfs]
 
+omit [IsDomain R] in
 /-- `s ↦ -s` is an involution. -/
 theorem comp_neg_X_comp_neg_X (Q : R[X]) : (Q.comp (-X)).comp (-X) = Q := by
   rw [comp_assoc, neg_comp, X_comp, neg_neg, comp_X]
@@ -188,12 +189,12 @@ theorem exists_rootMultiplicity_eq_forced {P : R[X]} (hP : P ≠ 0) {ε : R}
     have hne : ε ≠ -1 := by
       rw [hs, Even.neg_one_pow ⟨e, he⟩]
       exact h2.symm
-    rw [if_neg hne]
+    rw [ite_eq_right hne]
     omega
   · refine ⟨e, ?_⟩
     have heq : ε = -1 := by
       rw [hs, Odd.neg_one_pow ⟨e, he⟩]
-    rw [if_pos heq]
+    rw [ite_eq_left heq]
     omega
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
@@ -265,6 +266,7 @@ def signOf (neg : ι → Bool) (i : ι) : R := (-1) ^ (neg i).toNat
 /-- The realizing self-dual component `s ^ ([neg i] + 2 k i)`. -/
 noncomputable def realP (neg : ι → Bool) (k : ι → ℕ) (i : ι) : R[X] := X ^ ((neg i).toNat + 2 * k i)
 
+omit [IsDomain R] [DecidableEq R] in
 /-- `s + 1` is not self-dual: `1 - s` is not a constant multiple of `s + 1`
 (characteristic `≠ 2`). -/
 theorem not_selfDual_X_add_one (h2 : (-1 : R) ≠ 1) :
@@ -276,11 +278,7 @@ theorem not_selfDual_X_add_one (h2 : (-1 : R) ≠ 1) :
   simp only [coeff_add, coeff_neg, coeff_X_zero, coeff_X_one, coeff_C_mul,
     coeff_one, neg_zero, zero_add, add_zero, mul_one, one_ne_zero, ↓reduceIte] at h0 h1
   apply h2
-  first
-  | linear_combination h1 - h0
-  | linear_combination h0 - h1
-  | linear_combination h0 + h1
-  | linear_combination -h0 - h1
+  linear_combination h1 - h0
 
 /-- **Lemma F is sharp (model).** For any signs `neg`, multiplicities `m`, pair multiplicities
 `n` and excesses `k`, the model with self-dual components `s ^ ([neg i] + 2 k i)` (sign
@@ -325,10 +323,10 @@ theorem lemmaF_sharp (h2 : (-1 : R) ≠ 1) (neg : ι → Bool) (m : ι → ℕ) 
       · have h1 : (-1 : R) ^ (false.toNat) ≠ -1 := by
           rw [Bool.toNat_false, pow_zero]
           exact h2.symm
-        rw [if_neg h1, Bool.toNat_false, mul_zero]
+        rw [ite_eq_right h1, Bool.toNat_false, mul_zero]
       · have h1 : (-1 : R) ^ (true.toNat) = -1 := by
           rw [Bool.toNat_true, pow_one]
-        rw [if_pos h1, Bool.toNat_true, mul_one]
+        rw [ite_eq_left h1, Bool.toNat_true, mul_one]
   unfold model forcedOrder
   rw [rootMultiplicity_mul (mul_ne_zero hA hB),
     rootMultiplicity_prod_pow_zero _ _ _ (fun i _ => hP i),
