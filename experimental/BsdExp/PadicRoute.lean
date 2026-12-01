@@ -150,7 +150,7 @@ theorem nondegenerate_of_sepLeft (κ : P →ₗ[K] S) (hκi : Function.Injective
 
 /-- Dimension count `dim P ≤ dim coker T ≤ mult_0 charpoly T` from an injective Kummer map and
 the control isomorphism `coker T ≃ S^*` (the Iwasawa form of Tate's inequality). -/
-theorem finrank_le_rootMultiplicity [FiniteDimensional K P] (T : Module.End K V)
+theorem finrank_le_rootMultiplicity (T : Module.End K V)
     (ctrl : (V ⧸ LinearMap.range T) ≃ₗ[K] Module.Dual K S) (κ : P →ₗ[K] S)
     (hκi : Function.Injective κ) :
     finrank K P ≤ finrank K (V ⧸ LinearMap.range T) ∧
@@ -212,8 +212,8 @@ All fields are theorems in the literature (citations recalled from memory, not r
   re-checked; only the existence of such `ctrl, ι, hSel` is used.)
 * `height_symm`: the cyclotomic `p`-adic height is symmetric. -/
 structure IwasawaInputs (W : WeierstrassCurve ℚ) (p : ℕ) [Fact p.Prime]
-    {V : Type*} [AddCommGroup V] [Module ℚ_[p] V] (T : Module.End ℚ_[p] V)
-    (charSeries : PowerSeries ℤ_[p])
+    {V : Type*} [AddCommGroup V] [Module ℚ_[p] V] [FiniteDimensional ℚ_[p] V]
+    (T : Module.End ℚ_[p] V) (charSeries : PowerSeries ℤ_[p])
     {Sel : Type*} [AddCommGroup Sel] [Module ℚ_[p] Sel]
     (kummer : ℚ_[p] ⊗[ℤ] W.toAffine.Point →ₗ[ℚ_[p]] Sel)
     (height : LinearMap.BilinForm ℚ_[p] (ℚ_[p] ⊗[ℤ] W.toAffine.Point)) : Prop where
@@ -325,7 +325,7 @@ theorem sha_schneider_of_padicRankUpper (hI : IwasawaInputs W p T charSeries kum
   have hSelDim : finrank ℚ_[p] (ℚ_[p] ⊗[ℤ] W.toAffine.Point) = finrank ℚ_[p] Sel := by
     rw [finrank_tensor_point, ← Subspace.dual_finrank_eq, ← ctrl.finrank_eq]
     omega
-  haveI : FiniteDimensional ℚ_[p] (ℚ_[p] ⊗[ℤ] W.toAffine.Point) :=
+  have : FiniteDimensional ℚ_[p] (ℚ_[p] ⊗[ℤ] W.toAffine.Point) :=
     Module.Finite.of_injective kummer hI.kummer_injective
   have hsurj : Function.Surjective kummer :=
     (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hSelDim).1 hI.kummer_injective
