@@ -27,7 +27,8 @@ theorem eq_zero_of_eigen (B : V →ₗ[K] V →ₗ[K] K) (T : V →ₗ[K] V)
     (hT : ∀ x y, B (T x) (T y) = B x y) {v w : V} {a b : K}
     (hv : T v = a • v) (hw : T w = b • w) (hab : a * b ≠ 1) : B v w = 0 := by
   have h := hT v w
-  rw [hv, hw, map_smul, LinearMap.smul_apply, map_smul, smul_eq_mul, smul_eq_mul] at h
+  rw [hv, hw] at h
+  simp only [map_smul, LinearMap.smul_apply, smul_eq_mul] at h
   have h' : (a * b - 1) * B v w = 0 := by linear_combination h
   rcases mul_eq_zero.1 h' with h1 | h1
   · exact absurd (sub_eq_zero.1 h1) hab
