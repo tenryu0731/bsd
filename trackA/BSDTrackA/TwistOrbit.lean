@@ -21,8 +21,10 @@ This file is the algebraic skeleton (no arithmetic input, no hypothesis left ope
   (`coeffAction_component`), hence `e_χ z ≠ 0 ↔ e_{σ∘χ} z ≠ 0` (`component_ne_zero_iff`).
 * The full-orbit hypothesis appears as: the global Galois element `τ` of the field of values `E`
   (`ℚ(ζ_m)`), embedded by `ι : E → L`, is realized by some `σ` with `σ ∘ ι = ι ∘ τ`
-  (`component_ne_zero_iff_of_orbit`). For a prime that splits in `ℚ(ζ_m)` such a `σ` exists only
-  for `τ` in the decomposition group, which is why Lemma K needs the full orbit.
+  (`component_ne_zero_iff_of_orbit`). Such a `σ` exists exactly for `τ` in the decomposition group
+  of `p`. A prime with full decomposition group (fully inert, `p ∤ m`) exists only when `(ℤ/m)ˣ`
+  is cyclic (F-12); the conditional chain therefore also has a several-primes form (Lemma K′,
+  `BsdExp.TwistGIAO.giao_depth_one_of_perrinRiou_primes`).
 * `component_map`: a `G`-equivariant `K`-linear map `r` (in use: the restriction to `p`) commutes
   with taking components, `(r z)_χ = r(z_χ)`.
 
@@ -131,6 +133,21 @@ same convention as `BSDTrackA.BSDRank`). -/
 def IsTwistContinuation (W : WeierstrassCurve ℚ) {m : ℕ} (χ : DirichletCharacter ℂ m)
     (f : ℂ → ℂ) : Prop :=
   Differentiable ℂ f ∧ ∀ s : ℂ, 3 / 2 < s.re → f s = twistLSeries W χ s
+
+/-- Uniqueness of the continuation (identity theorem): two entire functions that agree with
+`L(W, χ, s)` for `Re s > 3/2` are equal. So "the order of vanishing of `L(W, χ, s)` at `s = 1`"
+does not depend on the continuation chosen. -/
+theorem IsTwistContinuation.eq {W : WeierstrassCurve ℚ} {m : ℕ} {χ : DirichletCharacter ℂ m}
+    {f g : ℂ → ℂ} (hf : IsTwistContinuation W χ f) (hg : IsTwistContinuation W χ g) : f = g := by
+  have hfa : AnalyticOnNhd ℂ f Set.univ := fun s _ => hf.1.analyticAt s
+  have hga : AnalyticOnNhd ℂ g Set.univ := fun s _ => hg.1.analyticAt s
+  have hopen : IsOpen {s : ℂ | 3 / 2 < s.re} := isOpen_lt continuous_const Complex.continuous_re
+  have h2 : (2 : ℂ) ∈ {s : ℂ | 3 / 2 < s.re} := by
+    show (3 : ℝ) / 2 < (2 : ℂ).re
+    norm_num
+  refine hfa.eq_of_eventuallyEq hga (z₀ := 2) ?_
+  filter_upwards [hopen.mem_nhds h2] with s hs
+  rw [hf.2 s hs, hg.2 s hs]
 
 end TwistLSeries
 
