@@ -36,6 +36,18 @@ This file proves the chain in Lean with each open input a separate hypothesis
 * `rankLeOrd_of_kato_of_w2OrdGe`: Kato and the half `ord_{T=0} L_p ≤ ord_{s=1} L` of `W2-ord` give
   `rank ≤ ord_{s=1} L` (the BSD-hard half `[AS-06]` for `W`).
 
+L-08 (insertion points for procedure 22 of the walls map):
+* `[AS-11]` is now Kato's divisibility in `Λ[1/p]` (`p^k L_p = char · q`), the form Kato proves for
+  every good ordinary `p`; all results above go through (`order_eq_of_kato`).
+* `w2Ord_iff_w2OrdLe_and_w2OrdGe`: `W2-ord` splits into the `(Σ)` half `ord_p ≤ ord_∞`
+  (`rankLeOrd_of_kato_of_w2OrdLe`: with Kato, `rank ≤ ord_∞`) and the `(T)` half `ord_∞ ≤ ord_p`
+  (`ordLeRank_of_w2OrdGe_of_padicRankUpper`: with `[AS-16]`, `ord_∞ ≤ rank`).
+* Known range from the known theorems `[AS-19]`–`[AS-21]`: the `(Σ)` half for `ord_∞ = 0`
+  (`w2OrdLe_of_order_zero`), the `(T)` half for `ord_∞ ≤ 3` (`w2OrdGe_of_order_le_three`).
+* First open cases `[AS-22]`–`[AS-24]` and what they buy: `mwRank_le_two_of_kato_of_leFirstOpen`,
+  `four_le_mwRank_of_geFirstOpen_of_padicRankUpper`, `w2OrdLe_of_order_le_two`,
+  `w2OrdGe_of_order_le_four`.
+
 **What Lean checks and what it does not.** Mathlib has no Selmer groups, Iwasawa modules or
 `p`-adic L-functions. The data `(V, T, Sel, kummer, height, charSeries, Lp)` are abstract and
 stand for `(X_∞ ⊗ ℚ_p, γ - 1, V_p Sel_{p^∞}(W/ℚ), Kummer map, cyclotomic p-adic height,
@@ -74,6 +86,7 @@ theorem finrank_quot_eq_iff_noJordan (T : Module.End K V) :
     BsdB.OrdRank.geom_eq_alg_iff_semisimple]
   simp
 
+omit [FiniteDimensional K V] [FiniteDimensional K S] in
 /-- **Schneider's mechanism.** If the Bockstein `ker T → coker T` is identified (through
 `ι : S ≃ ker T` and `ctrl : coker T ≃ S^*`) with a bilinear form `hS` on `S`, and `hS` has trivial
 left kernel, then `T` has no Jordan block at `0`. -/
@@ -97,6 +110,7 @@ theorem noJordan_of_sepLeft (T : Module.End K V)
     rwa [LinearEquiv.apply_symm_apply, map_zero] at this
   simpa using congrArg Subtype.val hk0
 
+omit [FiniteDimensional K V] [FiniteDimensional K S] in
 /-- Converse of `noJordan_of_sepLeft`: no Jordan block at `0` makes the Bockstein form
 left-separating. -/
 theorem sepLeft_of_noJordan (T : Module.End K V)
@@ -119,6 +133,7 @@ theorem sepLeft_of_noJordan (T : Module.End K V)
   have h0' : ι x = 0 := Subtype.ext h0
   simpa using congrArg ι.symm h0'
 
+omit [FiniteDimensional K S] in
 /-- The height on `P` and the Bockstein form on `S` agree through `κ : P → S`; if `κ` is
 surjective and the height has trivial left kernel, so has the Bockstein form. -/
 theorem sepLeft_of_height (κ : P →ₗ[K] S) (hκs : Function.Surjective κ)
@@ -130,6 +145,7 @@ theorem sepLeft_of_height (κ : P →ₗ[K] S) (hκs : Function.Surjective κ)
   have : a = 0 := hnd a fun b => by rw [← hc]; exact hx _
   rw [this, map_zero]
 
+omit [FiniteDimensional K S] in
 /-- Conversely, a left-separating Bockstein form and an injective `κ` make a symmetric height
 non-degenerate (if `κ` is also surjective). -/
 theorem nondegenerate_of_sepLeft (κ : P →ₗ[K] S) (hκi : Function.Injective κ)
@@ -193,6 +209,15 @@ theorem order_unit_mul_C_mul {R : Type*} [CommRing R] [IsDomain R] (u : (PowerSe
     hC, order_coe_polynomial g hg]
   simp
 
+/-- Multiplying by a nonzero constant does not change the order at `0`. -/
+theorem order_C_mul {R : Type*} [CommRing R] [IsDomain R] {c : R} (hc : c ≠ 0)
+    (f : PowerSeries R) : (PowerSeries.C c * f).order = f.order := by
+  have hC : PowerSeries.order (PowerSeries.C c : PowerSeries R) = ((0 : ℕ) : ℕ∞) :=
+    PowerSeries.order_eq_nat.2
+      ⟨by rw [PowerSeries.coeff_zero_C]; exact hc, fun i hi => absurd hi (Nat.not_lt_zero i)⟩
+  rw [PowerSeries.order_mul, hC]
+  simp
+
 /-! ### The known theorems of Iwasawa theory, as one predicate on the data -/
 
 /-- **The known inputs** for `(W, p)`, `p` good ordinary, as properties of the abstract data
@@ -238,6 +263,7 @@ variable {p : ℕ} [Fact p.Prime] {W : WeierstrassCurve ℚ}
   {kummer : ℚ_[p] ⊗[ℤ] W.toAffine.Point →ₗ[ℚ_[p]] Sel}
   {height : LinearMap.BilinForm ℚ_[p] (ℚ_[p] ⊗[ℤ] W.toAffine.Point)}
 
+omit [FiniteDimensional ℚ_[p] Sel] in
 /-- `ord_{T=0} char_Λ(X_∞)` is the multiplicity of `0` in the characteristic polynomial of `T`. -/
 theorem order_charSeries (hI : IwasawaInputs W p T charSeries kummer height) :
     charSeries.order = (T.charpoly.rootMultiplicity 0 : ℕ∞) := by
@@ -263,13 +289,30 @@ theorem order_eq_of_imc (h : Conj.IMC charSeries Lp) : Lp.order = charSeries.ord
   obtain ⟨u, hu⟩ := Ideal.span_singleton_eq_span_singleton.1 h
   rw [← hu, PowerSeries.order_mul, PowerSeries.order_zero_of_isUnit u.isUnit, add_zero]
 
+/-- `p^k ≠ 0` in `ℤ_p`. -/
+theorem p_pow_ne_zero (k : ℕ) : ((p : ℤ_[p]) ^ k) ≠ 0 :=
+  pow_ne_zero k (Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero)
+
+/-- The integral divisibility `char_Λ(X_∞) ∣ L_p` implies the `Λ[1/p]` form `[AS-11]` (take
+`k = 0`). So the L-08 form of `KatoDivisibility` is weaker than the X-08 form. -/
+theorem katoDivisibility_of_dvd (h : charSeries ∣ Lp) : Conj.KatoDivisibility charSeries Lp := by
+  obtain ⟨q, hq⟩ := h
+  exact ⟨0, q, by rw [pow_zero, map_one, one_mul, hq]⟩
+
+/-- Kato's divisibility in `Λ[1/p]` read on orders: `ord L_p = ord char + ord q` for some `q ∈ Λ`
+(the factor `p^k` does not change the order). -/
+theorem order_eq_of_kato (hK : Conj.KatoDivisibility charSeries Lp) :
+    ∃ q : PowerSeries ℤ_[p], Lp.order = charSeries.order + q.order := by
+  obtain ⟨k, q, h⟩ := hK
+  exact ⟨q, by rw [← order_C_mul (p_pow_ne_zero k) Lp, h, PowerSeries.order_mul]⟩
+
 /-- **Kato ⇒ `rank ≤ ord_{T=0} L_p`** (a known theorem; sanity check of the data). -/
 theorem mwRank_le_order_of_kato (hI : IwasawaInputs W p T charSeries kummer height)
     (hK : Conj.KatoDivisibility charSeries Lp) :
     (BSDTrackA.mwRank W : ℕ∞) ≤ Lp.order := by
   obtain ⟨h1, h2⟩ := mwRank_le_finrank_quot_le hI
-  obtain ⟨q, rfl⟩ := hK
-  rw [PowerSeries.order_mul, order_charSeries hI]
+  obtain ⟨q, hq⟩ := order_eq_of_kato hK
+  rw [hq, order_charSeries hI]
   exact le_trans (by exact_mod_cast h1.trans h2) le_self_add
 
 /-- **`p`-adic BSD, rank part**: `[AS-12] ∧ [AS-13] ∧ [AS-14] ⇒ ord_{T=0} L_p = rank`. -/
@@ -318,8 +361,7 @@ theorem sha_schneider_of_padicRankUpper (hI : IwasawaInputs W p T charSeries kum
   have hlow := mwRank_le_order_of_kato hI hK
   have hEq : Lp.order = (BSDTrackA.mwRank W : ℕ∞) := le_antisymm hU hlow
   -- the chain `rank ≤ dim Sel = dim coker T ≤ mult_0 = ord char ≤ ord L_p = rank` collapses
-  obtain ⟨q, rfl⟩ := hK
-  have hmul : (charSeries * q).order = charSeries.order + q.order := PowerSeries.order_mul _ _
+  obtain ⟨q, hmul⟩ := order_eq_of_kato hK
   have hchar : (T.charpoly.rootMultiplicity 0 : ℕ∞) ≤ BSDTrackA.mwRank W := by
     rw [← order_charSeries hI, ← hEq, hmul]
     exact le_self_add
@@ -347,12 +389,229 @@ theorem bsdRank_of_kato_padicRankUpper_w2Ord (hI : IwasawaInputs W p T charSerie
   obtain ⟨f, hf, hL, hord⟩ := hW2
   exact ⟨f, hf, hL, by rw [hord, (sha_schneider_of_padicRankUpper hI hK hU).2.2]⟩
 
-/-- **The `≥` half of `W2-ord` is as strong as the BSD-hard half `rank ≤ ord`.** With Kato's
-divisibility (known), `ord_{T=0} L_p ≤ ord_{s=1} L(W,s)` gives `rank ≤ ord_{s=1} L(W,s)`. -/
+/-- **The `(Σ)` half of `W2-ord` is as strong as the BSD-hard half `rank ≤ ord`.** With Kato's
+divisibility (known), `ord_{T=0} L_p ≤ ord_{s=1} L(W,s)` gives `rank ≤ ord_{s=1} L(W,s)`.
+(Name from X-08, where "Ge" read `ord_∞ ≥ ord_p`; since L-08 this half is `Conj.W2OrdLe`, and the
+same statement for it is `rankLeOrd_of_kato_of_w2OrdLe`.) -/
 theorem rankLeOrd_of_kato_of_w2OrdGe (hI : IwasawaInputs W p T charSeries kummer height)
     (hK : Conj.KatoDivisibility charSeries Lp) (f : ℂ → ℂ)
     (hge : Lp.order ≤ analyticOrderAt f 1) :
     (BSDTrackA.mwRank W : ℕ∞) ≤ analyticOrderAt f 1 :=
   (mwRank_le_order_of_kato hI hK).trans hge
+
+/-! ### The two halves of `W2-ord` and their known range (L-08)
+
+Procedure 22 of the walls map asks, for a new `W2` idea, which half of `W2-ord` it would give.
+The halves are `Conj.W2OrdLe` (`ord_p ≤ ord_∞`, `(Σ)` side) and `Conj.W2OrdGe`
+(`ord_∞ ≤ ord_p`, `(T)` side), with `W2-ord ⇔ both` (`w2Ord_iff_w2OrdLe_and_w2OrdGe`).
+* `(Σ)` side: with Kato, `W2OrdLe` gives `rank ≤ ord_∞` (`rankLeOrd_of_kato_of_w2OrdLe`). Known
+  only for `ord_∞ = 0` (`w2OrdLe_of_order_zero`). The first open case beyond Heegner points,
+  `[AS-22]`, already gives `rank ≤ 2` in analytic rank `2` (`mwRank_le_two_of_kato_of_leFirstOpen`).
+* `(T)` side: with `[AS-16]`, `W2OrdGe` gives `ord_∞ ≤ rank`
+  (`ordLeRank_of_w2OrdGe_of_padicRankUpper`). Known for `ord_∞ ≤ 3` from the known theorems
+  `[AS-19]`–`[AS-21]` (`w2OrdGe_of_order_le_three`): `ord_p ≥ min(ord_∞, 2)` in general and
+  `ord_p ≥ min(ord_∞, 3)` for odd `ord_∞` (`enat_min_two_le`, `enat_min_three_le_of_odd`). The
+  first open case `[AS-23]` extends it to `ord_∞ ≤ 4` and gives `4 ≤ rank` in analytic rank `4`
+  with `[AS-16]` (`four_le_mwRank_of_geFirstOpen_of_padicRankUpper`).
+-/
+
+/-- An entire continuation of `L(W,s)` from `Re s > 3/2` is unique (identity theorem). -/
+theorem continuation_unique {f g : ℂ → ℂ} (hf : Differentiable ℂ f)
+    (hfL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) (hg : Differentiable ℂ g)
+    (hgL : ∀ s : ℂ, 3 / 2 < s.re → g s = W.LSeries s) : f = g := by
+  have hfa : AnalyticOnNhd ℂ f Set.univ := fun s _ => hf.analyticAt s
+  have hga : AnalyticOnNhd ℂ g Set.univ := fun s _ => hg.analyticAt s
+  have hopen : IsOpen {s : ℂ | 3 / 2 < s.re} := isOpen_lt continuous_const Complex.continuous_re
+  have h2 : (2 : ℂ) ∈ {s : ℂ | 3 / 2 < s.re} := by
+    show (3 : ℝ) / 2 < (2 : ℂ).re
+    norm_num
+  refine hfa.eq_of_eventuallyEq hga (z₀ := 2) ?_
+  filter_upwards [hopen.mem_nhds h2] with s hs
+  rw [hfL s hs, hgL s hs]
+
+/-- **`W2-ord` is the conjunction of its two halves** (the continuation is unique). -/
+theorem w2Ord_iff_w2OrdLe_and_w2OrdGe :
+    Conj.W2Ord W Lp ↔ Conj.W2OrdLe W Lp ∧ Conj.W2OrdGe W Lp := by
+  constructor
+  · rintro ⟨f, hf, hL, h⟩
+    exact ⟨⟨f, hf, hL, h.ge⟩, ⟨f, hf, hL, h.le⟩⟩
+  · rintro ⟨⟨f, hf, hL, h1⟩, ⟨g, hg, hgL, h2⟩⟩
+    obtain rfl := continuation_unique hf hL hg hgL
+    exact ⟨f, hf, hL, le_antisymm h2 h1⟩
+
+/-- The two halves give `W2-ord`. -/
+theorem w2Ord_of_w2OrdLe_of_w2OrdGe (hLe : Conj.W2OrdLe W Lp) (hGe : Conj.W2OrdGe W Lp) :
+    Conj.W2Ord W Lp :=
+  w2Ord_iff_w2OrdLe_and_w2OrdGe.2 ⟨hLe, hGe⟩
+
+/-- **Procedure 22 (i), `(Σ)` side.** Kato and the half `ord_p ≤ ord_∞` give `rank ≤ ord_∞`
+(the BSD-hard half `[AS-06]` for `W`). -/
+theorem rankLeOrd_of_kato_of_w2OrdLe (hI : IwasawaInputs W p T charSeries kummer height)
+    (hK : Conj.KatoDivisibility charSeries Lp) (hLe : Conj.W2OrdLe W Lp) :
+    ∃ f : ℂ → ℂ, Differentiable ℂ f ∧ (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) ∧
+      (BSDTrackA.mwRank W : ℕ∞) ≤ analyticOrderAt f 1 := by
+  obtain ⟨f, hf, hL, h⟩ := hLe
+  exact ⟨f, hf, hL, rankLeOrd_of_kato_of_w2OrdGe hI hK f h⟩
+
+/-- **Procedure 22 (ii), `(T)` side.** The half `ord_∞ ≤ ord_p` and `[AS-16]` give
+`ord_∞ ≤ rank`. -/
+theorem ordLeRank_of_w2OrdGe_of_padicRankUpper (hGe : Conj.W2OrdGe W Lp)
+    (hU : Conj.PadicRankUpper W Lp) :
+    ∃ f : ℂ → ℂ, Differentiable ℂ f ∧ (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) ∧
+      analyticOrderAt f 1 ≤ (BSDTrackA.mwRank W : ℕ∞) := by
+  obtain ⟨f, hf, hL, h⟩ := hGe
+  exact ⟨f, hf, hL, h.trans hU⟩
+
+/-- Both halves, Kato and `[AS-16]` give `BSDRank W`. -/
+theorem bsdRank_of_halves (hI : IwasawaInputs W p T charSeries kummer height)
+    (hK : Conj.KatoDivisibility charSeries Lp) (hU : Conj.PadicRankUpper W Lp)
+    (hLe : Conj.W2OrdLe W Lp) (hGe : Conj.W2OrdGe W Lp) : BSDTrackA.BSDRank W :=
+  bsdRank_of_kato_padicRankUpper_w2Ord hI hK hU (w2Ord_of_w2OrdLe_of_w2OrdGe hLe hGe)
+
+/-- Order arithmetic: `ord_∞ = 0 ↔ ord_p = 0` and `2 ≤ ord_∞ → 2 ≤ ord_p` give
+`min(ord_∞, 2) ≤ ord_p`. -/
+theorem enat_min_two_le {a b : ℕ∞} (h0 : a = 0 ↔ b = 0) (h2 : 2 ≤ a → 2 ≤ b) :
+    min a 2 ≤ b := by
+  induction a using ENat.recTopCoe with
+  | top =>
+    rw [min_eq_right le_top]
+    exact h2 le_top
+  | coe m =>
+    induction b using ENat.recTopCoe with
+    | top => exact le_top
+    | coe n =>
+      have h0' : n = 0 → m = 0 := fun hn => by exact_mod_cast h0.2 (by exact_mod_cast hn)
+      have h2' : 2 ≤ m → 2 ≤ n := fun hm => by exact_mod_cast h2 (by exact_mod_cast hm)
+      rcases le_total m 2 with hm | hm
+      · have hle : (m : ℕ∞) ≤ 2 := by exact_mod_cast hm
+        rw [min_eq_left hle]
+        have : m ≤ n := by
+          rcases Nat.lt_or_ge m 2 with hm2 | hm2
+          · rcases Nat.eq_zero_or_pos n with hn | hn
+            · have := h0' hn
+              omega
+            · omega
+          · have := h2' hm2
+            omega
+        exact_mod_cast this
+      · have hle : (2 : ℕ∞) ≤ m := by exact_mod_cast hm
+        rw [min_eq_right hle]
+        exact_mod_cast h2' hm
+
+/-- Order arithmetic with parity: for odd `ord_∞ = m`, `2 ≤ m → 2 ≤ ord_p` and
+`ord_p ≡ m mod 2` give `min(m, 3) ≤ ord_p`. -/
+theorem enat_min_three_le_of_odd {m : ℕ} {b : ℕ∞} (hodd : m % 2 = 1)
+    (hpar : ∀ n : ℕ, b = n → m % 2 = n % 2) (h2 : 2 ≤ (m : ℕ∞) → 2 ≤ b) :
+    min (m : ℕ∞) 3 ≤ b := by
+  induction b using ENat.recTopCoe with
+  | top => exact le_top
+  | coe n =>
+    have hp := hpar n rfl
+    have h2' : 2 ≤ m → 2 ≤ n := fun hm => by exact_mod_cast h2 (by exact_mod_cast hm)
+    rcases le_total m 3 with hm | hm
+    · have hle : (m : ℕ∞) ≤ 3 := by exact_mod_cast hm
+      rw [min_eq_left hle]
+      have : m ≤ n := by
+        rcases Nat.lt_or_ge m 2 with hm2 | hm2
+        · omega
+        · have := h2' hm2
+          omega
+      exact_mod_cast this
+    · have hle : (3 : ℕ∞) ≤ m := by exact_mod_cast hm
+      rw [min_eq_right hle]
+      have h2n := h2' (by omega)
+      have : 3 ≤ n := by omega
+      exact_mod_cast this
+
+/-- **Known range of the `(T)` half** (from the known theorems `[AS-19]`–`[AS-21]`):
+`ord_∞ ≤ ord_p` whenever `ord_∞ ≤ 3`. -/
+theorem w2OrdGe_of_order_le_three (hInt : Conj.W2OrdInterp W Lp)
+    (hHeeg : Conj.W2OrdHeegner W Lp) (hPar : Conj.W2OrdParity W Lp) {f : ℂ → ℂ}
+    (hf : Differentiable ℂ f) (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) {m : ℕ}
+    (hm : analyticOrderAt f 1 = m) (hm3 : m ≤ 3) : Conj.W2OrdGe W Lp := by
+  refine ⟨f, hf, hL, ?_⟩
+  rw [hm]
+  rcases Nat.even_or_odd m with he | ho
+  · have h := enat_min_two_le (a := (m : ℕ∞)) (b := Lp.order)
+      (by rw [← hm]; exact hInt f hf hL) (by rw [← hm]; exact hHeeg f hf hL)
+    have hm2 : m ≤ 2 := by
+      obtain ⟨k, hk⟩ := he
+      omega
+    have hle : (m : ℕ∞) ≤ 2 := by exact_mod_cast hm2
+    rwa [min_eq_left hle] at h
+  · have h := enat_min_three_le_of_odd (b := Lp.order) (Nat.odd_iff.1 ho)
+      (fun n hn => hPar f hf hL m n hm hn) (by rw [← hm]; exact hHeeg f hf hL)
+    have hle : (m : ℕ∞) ≤ 3 := by exact_mod_cast hm3
+    rwa [min_eq_left hle] at h
+
+/-- **Known range of the `(Σ)` half**: `ord_∞ = 0 ⇒ ord_p ≤ ord_∞` (interpolation `[AS-19]`). -/
+theorem w2OrdLe_of_order_zero (hInt : Conj.W2OrdInterp W Lp) {f : ℂ → ℂ}
+    (hf : Differentiable ℂ f) (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s)
+    (h0 : analyticOrderAt f 1 = 0) : Conj.W2OrdLe W Lp :=
+  ⟨f, hf, hL, le_of_eq (by rw [h0, (hInt f hf hL).1 h0])⟩
+
+/-- `W2-ord` holds in analytic rank `0` (interpolation `[AS-19]`, a known theorem). -/
+theorem w2Ord_of_order_zero (hInt : Conj.W2OrdInterp W Lp) {f : ℂ → ℂ}
+    (hf : Differentiable ℂ f) (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s)
+    (h0 : analyticOrderAt f 1 = 0) : Conj.W2Ord W Lp :=
+  ⟨f, hf, hL, by rw [h0, (hInt f hf hL).1 h0]⟩
+
+/-- The first open case `[AS-23]` extends the known range of the `(T)` half to `ord_∞ ≤ 4`. -/
+theorem w2OrdGe_of_order_le_four (hInt : Conj.W2OrdInterp W Lp)
+    (hHeeg : Conj.W2OrdHeegner W Lp) (hPar : Conj.W2OrdParity W Lp)
+    (hGe4 : Conj.W2OrdGeFirstOpen W Lp) {f : ℂ → ℂ} (hf : Differentiable ℂ f)
+    (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) {m : ℕ} (hm : analyticOrderAt f 1 = m)
+    (hm4 : m ≤ 4) : Conj.W2OrdGe W Lp := by
+  rcases Nat.lt_or_ge m 4 with h3 | h4
+  · exact w2OrdGe_of_order_le_three hInt hHeeg hPar hf hL hm (by omega)
+  · have hm4' : m = 4 := by omega
+    have h := hGe4 f hf hL m hm (by omega) h4
+    refine ⟨f, hf, hL, ?_⟩
+    rw [hm, hm4']
+    exact_mod_cast h
+
+/-- `[AS-19]`, `[AS-24]` and the first open case `[AS-22]` give the `(Σ)` half for
+`ord_∞ ≤ 2`. -/
+theorem w2OrdLe_of_order_le_two (hInt : Conj.W2OrdInterp W Lp)
+    (hR1 : Conj.W2OrdLeRankOne W Lp) (hLe2 : Conj.W2OrdLeFirstOpen W Lp) {f : ℂ → ℂ}
+    (hf : Differentiable ℂ f) (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) {m : ℕ}
+    (hm : analyticOrderAt f 1 = m) (hm2 : m ≤ 2) : Conj.W2OrdLe W Lp := by
+  rcases (by omega : m = 0 ∨ m = 1 ∨ m = 2) with h | h | h <;> subst h
+  · exact w2OrdLe_of_order_zero hInt hf hL (by exact_mod_cast hm)
+  · refine ⟨f, hf, hL, ?_⟩
+    rw [hm]
+    exact_mod_cast hR1 f hf hL (by exact_mod_cast hm)
+  · refine ⟨f, hf, hL, ?_⟩
+    rw [hm]
+    exact_mod_cast hLe2 f hf hL (by exact_mod_cast hm)
+
+/-- **What the first open `(Σ)` case buys** (procedure 22 (i)): Kato and `[AS-22]` give
+`rank ≤ 2` for a curve of analytic rank `2`, which is open. -/
+theorem mwRank_le_two_of_kato_of_leFirstOpen (hI : IwasawaInputs W p T charSeries kummer height)
+    (hK : Conj.KatoDivisibility charSeries Lp) (hLe2 : Conj.W2OrdLeFirstOpen W Lp) {f : ℂ → ℂ}
+    (hf : Differentiable ℂ f) (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s)
+    (h2 : analyticOrderAt f 1 = 2) : BSDTrackA.mwRank W ≤ 2 := by
+  have h := (mwRank_le_order_of_kato hI hK).trans (hLe2 f hf hL h2)
+  exact_mod_cast h
+
+/-- **What the first open `(T)` case buys** (procedure 22 (ii)): `[AS-23]` and `[AS-16]` give
+`4 ≤ rank` for a curve of analytic rank `4`. -/
+theorem four_le_mwRank_of_geFirstOpen_of_padicRankUpper (hGe4 : Conj.W2OrdGeFirstOpen W Lp)
+    (hU : Conj.PadicRankUpper W Lp) {f : ℂ → ℂ} (hf : Differentiable ℂ f)
+    (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) (h4 : analyticOrderAt f 1 = 4) :
+    4 ≤ BSDTrackA.mwRank W := by
+  have h := (hGe4 f hf hL 4 (by exact_mod_cast h4) (by norm_num) le_rfl).trans hU
+  exact_mod_cast h
+
+/-- **The known `(T)` range with `[AS-16]`** (procedure 22 (iii): a `p`-adic-only input, checkable
+for a given `(W, p)`): `ord_∞ ≤ 3` and `ord_p ≤ rank` give `ord_∞ ≤ rank`. -/
+theorem order_le_mwRank_of_order_le_three (hInt : Conj.W2OrdInterp W Lp)
+    (hHeeg : Conj.W2OrdHeegner W Lp) (hPar : Conj.W2OrdParity W Lp)
+    (hU : Conj.PadicRankUpper W Lp) {f : ℂ → ℂ} (hf : Differentiable ℂ f)
+    (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) {m : ℕ} (hm : analyticOrderAt f 1 = m)
+    (hm3 : m ≤ 3) : analyticOrderAt f 1 ≤ (BSDTrackA.mwRank W : ℕ∞) := by
+  obtain ⟨g, hg, hgL, h⟩ := w2OrdGe_of_order_le_three hInt hHeeg hPar hf hL hm hm3
+  obtain rfl := continuation_unique hf hL hg hgL
+  exact h.trans hU
 
 end BsdExp.PadicRoute

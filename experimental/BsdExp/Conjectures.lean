@@ -155,15 +155,23 @@ The objects below are not in Mathlib: `Λ = ℤ_p[[T]]` is `PowerSeries ℤ_[p]`
   (Mazur–Tate, Schneider).
 Lean checks the deductions made from these statements, **not** that the data are the true
 Iwasawa-theoretic objects (as for `[AS-10]`). The known theorems that tie the data together
-are collected in `BsdExp.PadicRoute.IwasawaInputs`. Ledger IDs `[AS-11]`–`[AS-16]`.
+are collected in `BsdExp.PadicRoute.IwasawaInputs`. Ledger IDs `[AS-11]`–`[AS-24]`.
 -/
 
-/-- **[AS-11] Kato's divisibility** `char_Λ(X_∞) ∣ L_p` (one inclusion of the main conjecture).
-Kato, *p-adic Hodge theory and values of zeta functions of modular forms*, Astérisque 295 (2004),
-Thm 17.4 (in `Λ ⊗ ℚ_p` in general, in `Λ` under residual conditions; recalled from memory, not
-re-checked). Strength: known theorem, not formalised. -/
+/-- **[AS-11] Kato's divisibility** `char_Λ(X_∞) ∣ L_p` in `Λ[1/p] = Λ ⊗_{ℤ_p} ℚ_p` (one
+inclusion of the main conjecture, up to a power of `p`): `p^k · L_p = char_Λ(X_∞) · q` for some
+`k : ℕ` and `q ∈ Λ`. Kato, *p-adic Hodge theory and values of zeta functions of modular forms*,
+Astérisque 295 (2004), Thm 17.4 (the divisibility holds in `Λ ⊗ ℚ_p` for every good ordinary `p`,
+and in `Λ` itself under a large-image hypothesis on `E[p]`; recalled from memory, not re-checked).
+Strength: known theorem, not formalised.
+
+L-08: until L-08 this was the integral divisibility `charSeries ∣ Lp`, which is stronger than
+what Kato proves for a general `(W, p)` (walls map, literature notes, S-19). The `Λ[1/p]` form is
+enough for every use: the factor `p^k` is a unit of `ℚ_p` and does not change `ord_{T=0}`
+(`BsdExp.PadicRoute.order_C_mul`). The integral form implies it
+(`BsdExp.PadicRoute.katoDivisibility_of_dvd`). -/
 def KatoDivisibility {p : ℕ} [Fact p.Prime] (charSeries Lp : PowerSeries ℤ_[p]) : Prop :=
-  charSeries ∣ Lp
+  ∃ (k : ℕ) (q : PowerSeries ℤ_[p]), PowerSeries.C ((p : ℤ_[p]) ^ k) * Lp = charSeries * q
 
 /-- **[AS-12] The cyclotomic Iwasawa main conjecture** for a good ordinary `p`:
 `char_Λ(X_∞) = (L_p)` as ideals of `Λ = ℤ_p[[T]]`. Kato (one divisibility) and Skinner–Urban,
@@ -196,7 +204,10 @@ def ShaPrimaryFinite {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) {Sel : 
 `s = 1` equals the order of vanishing of `L_p` at `T = 0`. Not stated as a separate conjecture in
 the literature that we know of: it is the conjunction of BSD (rank part) and the rank part of the
 `p`-adic BSD conjecture of Mazur–Tate–Teitelbaum (`ord L_p = rank`). Known when
-`ord_{s=1} L(W,s) ≤ 1` (Gross–Zagier, Kolyvagin, Perrin-Riou, Kato; recalled from memory).
+`ord_{s=1} L(W,s) = 0` (interpolation, `[AS-19]`). (L-08 correction: X-08 wrote "known when
+`ord ≤ 1`"; for `ord_{s=1} = 1` the half `ord_p ≥ 1` is known but `ord_p ≤ 1` is the non-vanishing
+of the `p`-adic height of a Heegner point, `[AS-24]`, open in general.) It splits into the halves
+`[AS-17]` and `[AS-18]` (`BsdExp.PadicRoute.w2Ord_iff_w2OrdLe_and_w2OrdGe`).
 Strength: open; modulo `[AS-12]`–`[AS-14]` it is *equivalent* to `BSDTrackA.BSDRank W`
 (`BsdExp.PadicRoute.bsdRank_of_padic`, `BsdExp.PadicRoute.w2Ord_of_bsdRank`), so BSD-hard. -/
 def W2Ord {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) (Lp : PowerSeries ℤ_[p]) : Prop :=
@@ -212,5 +223,91 @@ checked by exhibiting `rank` independent points and a nonzero coefficient of `T^
 def PadicRankUpper {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) (Lp : PowerSeries ℤ_[p]) :
     Prop :=
   Lp.order ≤ (BSDTrackA.mwRank W : ℕ∞)
+
+/-! ### The two halves of `W2-ord` (L-08)
+
+`W2-ord` (`[AS-15]`) is split into the half `ord_p ≤ ord_∞` (`[AS-17]`, the `(Σ)` side: with
+Kato it gives `rank ≤ ord_∞`, the BSD-hard half) and the half `ord_∞ ≤ ord_p` (`[AS-18]`, the
+`(T)` side: with `[AS-16]` it gives `ord_∞ ≤ rank`). The known range of each half is recorded as
+three known theorems `[AS-19]`–`[AS-21]`, stated for every entire continuation of `L(W,s)` (there
+is at most one: `BsdExp.PadicRoute.continuation_unique`). The root number `ε` is not in Mathlib;
+"`ε = +1`" is written as "`ord_∞` is even" (equivalent by the functional equation, which is known
+by modularity). `[AS-22]`–`[AS-24]` name the first open cases (walls map, principle 19 (2)).
+Here `ord_∞ = analyticOrderAt f 1` and `ord_p = Lp.order`.
+-/
+
+/-- **[AS-17] The `(Σ)` half of `W2-ord`**: `ord_{T=0} L_p ≤ ord_{s=1} L(W,s)` for an entire
+continuation. With Kato `[AS-11]` it gives `rank ≤ ord_{s=1} L(W,s)`
+(`BsdExp.PadicRoute.rankLeOrd_of_kato_of_w2OrdLe`). Known only when `ord_∞ = 0` (`[AS-19]`); for
+`ord_∞ = 1` it is the non-vanishing of the `p`-adic height of a Heegner point (`[AS-24]`).
+Strength: BSD-hard (it gives the BSD-hard half `rank ≤ ord`). -/
+def W2OrdLe {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) (Lp : PowerSeries ℤ_[p]) : Prop :=
+  ∃ f : ℂ → ℂ, Differentiable ℂ f ∧ (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) ∧
+    Lp.order ≤ analyticOrderAt f 1
+
+/-- **[AS-18] The `(T)` half of `W2-ord`**: `ord_{s=1} L(W,s) ≤ ord_{T=0} L_p` for an entire
+continuation. With `[AS-16]` it gives `ord_{s=1} L(W,s) ≤ rank`
+(`BsdExp.PadicRoute.ordLeRank_of_w2OrdGe_of_padicRankUpper`). Known when `ord_∞ ≤ 3`
+(`BsdExp.PadicRoute.w2OrdGe_of_order_le_three`, from `[AS-19]`–`[AS-21]`). Strength: open; the
+first open case is `[AS-23]`. -/
+def W2OrdGe {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) (Lp : PowerSeries ℤ_[p]) : Prop :=
+  ∃ f : ℂ → ℂ, Differentiable ℂ f ∧ (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) ∧
+    analyticOrderAt f 1 ≤ Lp.order
+
+/-- **[AS-19] Interpolation at `T = 0`**: `ord_∞ = 0 ↔ ord_p = 0`. From the interpolation
+formula `L_p(0) = (1 - 1/α)^2 · L(W,1)/Ω⁺` with `(1 - 1/α)^2 ≠ 0` (`α` the unit root of
+`X^2 - a_p X + p`, `α ≠ 1` by the Hasse bound). Mazur–Tate–Teitelbaum, Invent. Math. 84 (1986)
+(recalled from memory). Strength: known theorem, not formalised. -/
+def W2OrdInterp {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) (Lp : PowerSeries ℤ_[p]) : Prop :=
+  ∀ f : ℂ → ℂ, Differentiable ℂ f → (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) →
+    (analyticOrderAt f 1 = 0 ↔ Lp.order = 0)
+
+/-- **[AS-20] First derivative**: `2 ≤ ord_∞ → 2 ≤ ord_p`. For `ε = +1` it follows from `[AS-19]`
+and `[AS-21]`. For `ε = -1`: `L'(W,1) = 0` makes the Heegner point torsion (Gross–Zagier,
+Invent. Math. 84 (1986)), and Perrin-Riou's `p`-adic Gross–Zagier formula (Invent. Math. 89
+(1987)) then gives `L_p'(0) = 0` (for an imaginary quadratic `K` with `L(W^K,1) ≠ 0`, which exists
+by Bump–Friedberg–Hoffstein / Murty–Murty). Recalled from memory. Strength: known theorem, not
+formalised. -/
+def W2OrdHeegner {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) (Lp : PowerSeries ℤ_[p]) :
+    Prop :=
+  ∀ f : ℂ → ℂ, Differentiable ℂ f → (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) →
+    2 ≤ analyticOrderAt f 1 → 2 ≤ Lp.order
+
+/-- **[AS-21] Parity**: `ord_∞ ≡ ord_p mod 2` (when both are finite). Both have the parity of
+`(1 - ε)/2`: for `L(W,s)` by the functional equation (modularity), for `L_p` by its functional
+equation under `T ↦ (1+T)^{-1} - 1` with the same sign (Mazur–Tate–Teitelbaum 1986, §I.17;
+recalled from memory). Strength: known theorem, not formalised. -/
+def W2OrdParity {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) (Lp : PowerSeries ℤ_[p]) :
+    Prop :=
+  ∀ f : ℂ → ℂ, Differentiable ℂ f → (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) →
+    ∀ m n : ℕ, analyticOrderAt f 1 = m → Lp.order = n → m % 2 = n % 2
+
+/-- **[AS-22] First open case of the `(Σ)` half beyond Heegner points** (`ε = +1`):
+`ord_∞ = 2 → ord_p ≤ 2`. With Kato it gives `rank ≤ 2` for every `W` of analytic rank `2`
+(`BsdExp.PadicRoute.mwRank_le_two_of_kato_of_leFirstOpen`), which is open. Walls map,
+principle 19 (2). Strength: open (no case known in general; BSD-hard in analytic rank 2). -/
+def W2OrdLeFirstOpen {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) (Lp : PowerSeries ℤ_[p]) :
+    Prop :=
+  ∀ f : ℂ → ℂ, Differentiable ℂ f → (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) →
+    analyticOrderAt f 1 = 2 → Lp.order ≤ 2
+
+/-- **[AS-23] First open case of the `(T)` half** (`ε = +1`): for even `m ≥ 4`,
+`ord_∞ = m → 4 ≤ ord_p`. With `[AS-19]`–`[AS-21]` it extends `[AS-18]` to `ord_∞ ≤ 4`
+(`BsdExp.PadicRoute.w2OrdGe_of_order_le_four`). Walls map, principle 19 (2). Strength: open. -/
+def W2OrdGeFirstOpen {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) (Lp : PowerSeries ℤ_[p]) :
+    Prop :=
+  ∀ f : ℂ → ℂ, Differentiable ℂ f → (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) →
+    ∀ m : ℕ, analyticOrderAt f 1 = m → m % 2 = 0 → 4 ≤ m → 4 ≤ Lp.order
+
+/-- **[AS-24] The `(Σ)` half in analytic rank one** (`ε = -1`): `ord_∞ = 1 → ord_p ≤ 1`.
+Given Gross–Zagier–Kolyvagin (`rank = 1`, `Ш` finite), it is equivalent to the non-vanishing of
+the cyclotomic `p`-adic height of a generator (Perrin-Riou's `p`-adic Gross–Zagier formula and
+Kato), i.e. Schneider's conjecture in rank one. Known for CM curves (Bertrand's transcendence
+theorem; recalled from memory). It does not bound the rank (the rank is already known to be
+`1`): it is a `p`-adic-only input in the sense of procedure 22 (iii). Strength: open in general. -/
+def W2OrdLeRankOne {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) (Lp : PowerSeries ℤ_[p]) :
+    Prop :=
+  ∀ f : ℂ → ℂ, Differentiable ℂ f → (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) →
+    analyticOrderAt f 1 = 1 → Lp.order ≤ 1
 
 end BsdExp.Conj
