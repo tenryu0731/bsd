@@ -65,3 +65,6 @@ BsdExp.PadicRoute.order_le_finrank_sel_of_depth [assumes: BsdExp.Conj.SUDivisibi
 BsdExp.PadicRoute.schneider_of_selmerNoJordan_sha [assumes: BsdExp.Conj.SelmerNoJordan, BsdExp.Conj.ShaPrimaryFinite]
 BsdExp.PadicRoute.selmerNoJordan_iff_schneider_of_sha [assumes: BsdExp.Conj.ShaPrimaryFinite]
 BsdExp.PadicRoute.order_eq_of_order_padic_le_one [assumes: BsdExp.Conj.W2OrdHeegner, BsdExp.Conj.W2OrdParity]
+BsdExp.LeopoldtG.schneider_det_of_leopoldtG [assumes: BsdExp.Conj.LeopoldtG, BsdExp.Conj.UnitRootTransverse]
+BsdExp.LeopoldtG.schneider_det_of_leopoldtG_of_transcendental [assumes: BsdExp.Conj.LeopoldtG]
+BsdExp.LeopoldtG.det_ne_zero_of_ne_badSlope [assumes: BsdExp.Conj.LeopoldtG]

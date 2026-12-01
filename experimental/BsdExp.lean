@@ -12,3 +12,4 @@ import BsdExp.SelmerConverse
 import BsdExp.DepthLadder
 import BsdExp.KnownClosure
 import BsdExp.ShaJordan
+import BsdExp.LeopoldtG

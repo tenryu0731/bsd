@@ -1,3 +1,4 @@
+import Mathlib
 import BSDTrackA.Statement
 import BSDTrackA.TwistOrbit
 import BsdExp.RealizationAxioms
@@ -445,5 +446,41 @@ def W2OrdDepth (d : ℕ) {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ)
   ∀ f : ℂ → ℂ, Differentiable ℂ f → (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) →
     ∀ m : ℕ, analyticOrderAt f 1 = m → m % 2 = d % 2 → d + 1 ≤ m →
       ((d + 1 : ℕ) : ℕ∞) ≤ Lp.order
+
+/-! ### Leopoldt_G and the unit-root bit (X-17)
+
+A-36 (proposition A) split Schneider's conjecture `[AS-13]` into two `ℚ_p`-linear statements about
+the `p`-adic logarithms of the points on the extension `G` of `E` by `G_m^r` whose extension classes
+are a basis `P_1, …, P_r` of `E(ℚ) ⊗ ℚ`. Mathlib has no `p`-adic logarithm on `G`, so both are
+stated on abstract data (as `[AS-28]` is): a field `K` (standing for `ℚ_p`), the elliptic logarithms
+`ℓ_i = log_E P_i`, and the matrix `X` whose row `i` is the `G_m^r`-part of `log_G P̃_i` read in a
+`ℚ`-rational splitting of `Lie G` (equivalently: the Coleman–Gross height matrix computed with the
+`ℚ`-rational complement `⟨[x dx/y]⟩` instead of the unit-root subspace; `P̃_i` is the lift that is
+Néron-integral at every prime). The unit-root splitting differs from the rational one by
+`c ∈ K^r` (`c = κ ℓ`, `κ` the unit-root slope, the value of Katz's `p`-adic `E₂`), and the
+cyclotomic height matrix is `h = X - ℓ cᵀ`. The identity `det h ≠ 0 ↔ [AS-32] ∧ [AS-33]` is
+`BsdExp.LeopoldtG.det_ne_zero_iff` (no hypotheses). -/
+
+/-- **[AS-32] Leopoldt_G** `[hypothesis]`: the vectors `log_G P̃_i = (ℓ_i, X_i) ∈ K × K^r` are
+`K`-linearly independent, i.e. the `p`-adic closure of `Γ = ⟨P̃_1, …, P̃_r⟩ ⊂ G(ℚ_p)` has dimension
+`r` (the `p`-adic logarithm is injective on `Γ ⊗ ℤ_p`), the shape of Leopoldt's conjecture.
+Our formulation (A-36, X-17); not a published conjecture. Nearest published statements
+(X-17, `bsd-research/review/X-17-leopoldtG.md`): Waldschmidt, arXiv:1012.4823, Conj. 1 (simple
+abelian varieties only, trivial for `g = 1`); Poonen's bound `dim Γ̄ ≤ d(Γ)` (an inequality only;
+equality fails in general, Waldschmidt §7.3); Roy's structural rank (stated for linear groups).
+It follows from `AU_p` (X-15) and implies nothing about `L(E,s)`. For `r = 1` it holds whenever
+`ℓ_1 ≠ 0` (`BsdExp.LeopoldtG.leopoldtG_of_unique`). Strength: open for `r ≥ 2`. -/
+def LeopoldtG {K : Type*} [Field K] {ι : Type*} (ℓ : ι → K) (X : Matrix ι ι K) : Prop :=
+  LinearIndependent K (fun i => (ℓ i, X i))
+
+/-- **[AS-33] The unit-root bit** `[hypothesis]`: the unit-root lift of `Lie E` in `Lie G`, the
+vector `(1, c)`, does not lie in the `K`-span of the logarithms `(ℓ_i, X_i)` of the points, i.e. the
+Lie algebra of the `p`-adic closure of `Γ` is transverse to the unit-root splitting. Given
+`[AS-32]` and `c = κ ℓ` with `X` symmetric it excludes exactly one value of `κ`
+(`BsdExp.LeopoldtG.bad_slope_subsingleton`). Our formulation (A-36, X-17). Strength: open; for
+`r = 1` it is the whole of `[AS-13]` (known for CM curves by Bertrand, recalled from memory). -/
+def UnitRootTransverse {K : Type*} [Field K] {ι : Type*} (ℓ : ι → K) (X : Matrix ι ι K)
+    (c : ι → K) : Prop :=
+  ((1 : K), c) ∉ Submodule.span K (Set.range fun i => (ℓ i, X i))
 
 end BsdExp.Conj
