@@ -23,7 +23,7 @@ Rules (see `experimental/README.md`):
   Do not weaken or reshape a conjecture to make it easier to use.
 -/
 
-open WeierstrassCurve
+open WeierstrassCurve TensorProduct
 
 namespace BsdExp.Conj
 
