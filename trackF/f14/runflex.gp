@@ -1,0 +1,20 @@
+read("lib.gp"); read("common.gp");
+a=[1,1,0,-2582,48720];
+P=[[-59, 35], [-58, 116], [-57, 150], [-53, 227], [-40, 320], [-32, 332]];
+S=shortW(a,P); Es=S[1]; Q=S[2];
+C0=Y^2*Z-X^3-Es.a4*X*Z^2-Es.a6*Z^3; Ob=[0,1,0];
+lineof(p1,p2)=my(v=[p1[2]*p2[3]-p1[3]*p2[2],p1[3]*p2[1]-p1[1]*p2[3],p1[1]*p2[2]-p1[2]*p2[1]]); v*[X,Y,Z]~;
+doflex(r)={my(k=8-r,Rpt=[0],pl,Rp,conds,G,Kd);
+ for(i=1,r,Rpt=elladd(Es,Rpt,Q[i])); Rpt=ellneg(Es,Rpt);
+ pl=vector(r,i,[Q[i][1],Q[i][2],1]); Rp=[Rpt[1],Rpt[2],1];
+ conds=concat([[Ob,k]],concat(vector(r,i,[pl[i],1]),[[Rp,1]]));
+ G=pencil(C0,conds);
+ Kd=kodaira(C0+t*G);
+ print("r=",r," k=",k,": fibres ",[[if(type(z[1])=="t_POL",poldegree(z[1]),z[1]),z[2]] | z<-Kd[1]]);
+ print("   Sigma(m_v-1) = ",Kd[2],"  Euler = ",Kd[3],"  geometric rank = ",8-Kd[2]);
+ \\ which t: flex tangent Z=0 in fibre; fibre singular at O
+ my(rest=ev(C0+t*G,[uu,1,0]), gl=gcd(vector(4,d,polcoeff(rest,d-1,uu))), gs=gcd(grad(C0+t*G,Ob)));
+ print("   t with flex tangent in fibre: ",gl,"   t with fibre singular at O: ",gs);
+ for(j=1,5, my(t0=[0,1,-1,2,1/2][j]); print("   ",specialI(C0,G,t0,Ob,pl,5)));
+ };
+doflex(5); doflex(4); doflex(3);
