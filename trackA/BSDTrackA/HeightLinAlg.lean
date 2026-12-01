@@ -237,11 +237,11 @@ def shear (c : ι → K) : (K × (ι → K)) ≃ₗ[K] (K × (ι → K)) where
   left_inv x := by simp
   right_inv x := by simp
 
-omit [DecidableEq ι] in
+omit [Fintype ι] [DecidableEq ι] in
 @[simp] theorem shear_apply (c : ι → K) (x : K × (ι → K)) :
     shear c x = (x.1, x.2 - x.1 • c) := rfl
 
-omit [DecidableEq ι] in
+omit [Fintype ι] [DecidableEq ι] in
 /-- **`rank [ℓ | h] = n`** (A-36 proposition A, first half): replacing `X` by `h = X - ℓ cᵀ` is a
 column operation on `[ℓ | X]` and does not change the dimension of the row span. -/
 theorem finrank_span_shear (ℓ c : ι → K) (X : Matrix ι ι K) :
@@ -256,6 +256,7 @@ theorem finrank_span_shear (ℓ c : ι → K) (X : Matrix ι ι K) :
   rw [hcomp, Set.range_comp, ← Submodule.map_span]
   exact LinearEquiv.finrank_map_eq (shear c) _
 
+omit [DecidableEq ι] in
 /-- **`rank h ≤ n`** (A-36 proposition A): the rows of `h` are the projections of the
 `(ℓ_i, X_i)` along the unit-root line. -/
 theorem rank_sub_le (ℓ c : ι → K) (X : Matrix ι ι K) :
@@ -266,6 +267,7 @@ theorem rank_sub_le (ℓ c : ι → K) (X : Matrix ι ι K) :
   rw [hrow, Set.range_comp, ← Submodule.map_span]
   exact Submodule.finrank_map_le _ _
 
+omit [DecidableEq ι] in
 /-- **`n ≤ rank h + 1`** (A-36 proposition A): the rows `(ℓ_i, h_i)` of `[ℓ | h]` lie in
 `K·(1, 0) + (0 × rowspan h)`. With `finrank_span_shear`: `corank h ∈ {r - n, r - n + 1}`. -/
 theorem le_rank_sub_add_one (ℓ c : ι → K) (X : Matrix ι ι K) :
@@ -396,7 +398,7 @@ theorem det_add_ne_zero_of_algebraicIndependent {L : Type*} [CommRing L] [Algebr
     rw [AlgHom.map_det]
     congr 1
     ext i j
-    simp [hM, MvPolynomial.aeval_X, MvPolynomial.aeval_C]
+    simp [hM, MvPolynomial.aeval_X]
   have hQ1 : ∀ i j, (1 - Q) i j = (1 - Q) j i := fun i j => by
     by_cases h : i = j
     · subst h; rfl
@@ -466,20 +468,13 @@ theorem nondegOn_iff_restrict {Q : LinearMap.BilinForm K V} (hQ : Q.IsRefl)
     refine ⟨fun x hx => ?_, fun y hy => ?_⟩
     · refine (Submodule.coe_eq_zero).1 (h x x.2 fun w' hw' => ?_)
       have := hx ⟨w', hw'⟩
-      first
-        | exact this
-        | simpa [LinearMap.BilinForm.restrict_apply, LinearMap.domRestrict₁₂_apply] using this
+      exact this
     · refine (Submodule.coe_eq_zero).1 (h y y.2 fun w' hw' => ?_)
       have := hy ⟨w', hw'⟩
       refine hQ _ _ ?_
-      first
-        | exact this
-        | simpa [LinearMap.BilinForm.restrict_apply, LinearMap.domRestrict₁₂_apply] using this
+      exact this
   · intro h w hw hw'
-    have := h.1 ⟨w, hw⟩ (fun y => by
-      first
-        | exact hw' y y.2
-        | simpa [LinearMap.BilinForm.restrict_apply, LinearMap.domRestrict₁₂_apply] using hw' y y.2)
+    have := h.1 ⟨w, hw⟩ (fun y => hw' y y.2)
     exact congrArg Subtype.val this
 
 /-- For a `Q`-skew endomorphism `N`, `ker N ∩ im N` lies in the radical of `Q|ker N`:
@@ -547,8 +542,7 @@ theorem nondegOn_inf_orthogonal_iff (hQ : Q.IsRefl) {U W : Submodule K V} (hUW :
     have hU : NondegOn Q U := by
       intro u hu hu'
       refine hS u ⟨hUW hu, ?_⟩ fun y hy => ?_
-      · rw [LinearMap.BilinForm.mem_orthogonal_iff]
-        exact fun n hn => hQ _ _ (hu' n hn)
+      · exact LinearMap.BilinForm.mem_orthogonal_iff.2 fun n hn => hQ _ _ (hu' n hn)
       · exact (LinearMap.BilinForm.mem_orthogonal_iff.1 hy.2) u hu
     refine ⟨hU, fun x hx hx' => ?_⟩
     obtain ⟨u, hu, hz⟩ := exists_sub_mem_orthogonal hQ hU x
