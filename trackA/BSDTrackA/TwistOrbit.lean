@@ -62,7 +62,7 @@ noncomputable def coeffAction (σ : L ≃ₐ[K] L) : (L ⊗[K] M) ≃ₗ[K] (L �
 /-- `σ ⊗ id` is `σ`-semilinear for the `L`-module structure. -/
 theorem coeffAction_smul (σ : L ≃ₐ[K] L) (c : L) (x : L ⊗[K] M) :
     coeffAction σ (c • x) = σ c • coeffAction σ x := by
-  induction x using TensorProduct.induction_on with
+  induction x using TensorProduct.inductionOn with
   | zero => simp only [smul_zero, map_zero]
   | tmul a m =>
     rw [smul_tmul', coeffAction_tmul, coeffAction_tmul, smul_tmul', smul_eq_mul, smul_eq_mul,
@@ -120,7 +120,7 @@ noncomputable def twistLSeries (W : WeierstrassCurve ℚ) {m : ℕ} (χ : Dirich
 theorem twistLSeries_one (W : WeierstrassCurve ℚ) :
     twistLSeries W (1 : DirichletCharacter ℂ 1) = W.LSeries := by
   funext s
-  haveI : Subsingleton (ZMod 1) := ZMod.subsingleton_iff.2 rfl
+  have : Subsingleton (ZMod 1) := ZMod.subsingleton_iff.2 rfl
   have h : ∀ n : ℕ, (1 : DirichletCharacter ℂ 1) (n : ZMod 1) = 1 := fun n =>
     MulChar.one_apply (isUnit_of_subsingleton _)
   simp only [twistLSeries, WeierstrassCurve.LSeries, h, one_mul]
