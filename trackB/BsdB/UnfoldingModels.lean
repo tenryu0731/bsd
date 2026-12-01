@@ -63,9 +63,9 @@ theorem X_pow_dvd_det_of_cols (M : Matrix n n R[X]) (S : Finset n)
       exact ⟨c, by rw [if_pos hj, hc]⟩
     · exact ⟨M i j, by rw [if_neg hj, one_mul]⟩
   choose N hN using h'
-  have hM : M = N * Matrix.diagonal (fun j => if j ∈ S then (X : R[X]) else 1) := by
+  have hM : M = Matrix.of N * Matrix.diagonal (fun j => if j ∈ S then (X : R[X]) else 1) := by
     ext i j
-    rw [Matrix.mul_diagonal, hN i j, mul_comm]
+    rw [Matrix.mul_diagonal, Matrix.of_apply, hN i j, mul_comm]
   have hprod : (∏ j, (if j ∈ S then (X : R[X]) else 1)) = (X : R[X]) ^ S.card := by
     rw [Finset.prod_ite_mem, Finset.univ_inter, Finset.prod_const]
   rw [hM, Matrix.det_mul, Matrix.det_diagonal, hprod]
@@ -87,12 +87,16 @@ end Unfolding
 
 /-- Protected zero: a common kernel vector of `A` and `B` makes every member `A + t • B` of the
 family singular. -/
+open Matrix in
 theorem det_add_smul_eq_zero_of_common_kernel {n K : Type*} [Fintype n] [DecidableEq n]
     [Field K] (A B : Matrix n n K) (v : n → K) (hv : v ≠ 0) (hA : A *ᵥ v = 0)
     (hB : B *ᵥ v = 0) (t : K) : (A + t • B).det = 0 := by
   rw [← Matrix.exists_mulVec_eq_zero_iff]
   refine ⟨v, hv, ?_⟩
-  rw [Matrix.add_mulVec, Matrix.smul_mulVec_assoc, hA, hB, smul_zero, add_zero]
+  first
+    | simp [Matrix.add_mulVec, Matrix.smul_mulVec, hA, hB]
+    | simp [Matrix.add_mulVec, Matrix.smul_mulVec_assoc, hA, hB]
+    | simp [Matrix.add_mulVec, hA, hB]
 
 section EulerClass
 
@@ -113,13 +117,17 @@ theorem rootMultiplicity_multiplicative_char_zero {K : Type*} [Field K] [CharZer
     rw [add_sub_cancel_right] at this
     rw [← this, mul_comm]
   have hg : ¬ (∑ i ∈ Finset.range m, ((X : K[X]) + 1) ^ i).IsRoot 0 := by
-    simp [Polynomial.IsRoot, Polynomial.eval_finset_sum, hm]
+    first
+      | simp [Polynomial.IsRoot, Polynomial.eval_finsetSum, Nat.cast_ne_zero, hm]
+      | simp [Polynomial.IsRoot, Polynomial.eval_finset_sum, Nat.cast_ne_zero, hm]
+      | simp [Polynomial.IsRoot, Nat.cast_ne_zero, hm]
   have hg0 : (∑ i ∈ Finset.range m, ((X : K[X]) + 1) ^ i) ≠ 0 := by
     intro h
-    exact hg (by rw [h]; exact Polynomial.root_zero)
+    exact hg (by rw [h]; simp [Polynomial.IsRoot])
   rw [hc, Polynomial.rootMultiplicity_mul (mul_ne_zero Polynomial.X_ne_zero hg0),
     Polynomial.rootMultiplicity_eq_zero hg]
-  simpa using Polynomial.rootMultiplicity_X_sub_C_self (a := (0 : K))
+  simpa using (Polynomial.rootMultiplicity_X_sub_C_self :
+    Polynomial.rootMultiplicity (0 : K) (X - C 0) = 1)
 
 /-- Height-one Morava K-theory: in characteristic `p` the `p ^ k`-series of the multiplicative
 formal group, `(1 + u)^{p^k} - 1 = ω_k(u)`, has order `p ^ k` at `0`. -/
