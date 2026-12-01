@@ -107,3 +107,4 @@ import BsdB.GlobalTowers
 import BsdB.UnfoldingModels
 import BsdB.AccidentalReading
 import BsdB.ModelLemmas
+import BsdB.DirectionFreedom
