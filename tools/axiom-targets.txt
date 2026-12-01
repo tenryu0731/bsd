@@ -68,6 +68,16 @@ BsdB.Capstone.rank_eq_ord_of_anisotropic [infrastructure]
 # --- no-go theorems (limits of the realization approach)
 BSDTrackA.mwRank_le_one_of_cyclic_realization [infrastructure]
 BSDTrackA.mwRank_le_of_generated_realization [infrastructure]
+BSDTrackA.FormNoGo.finrank_add_finrank_le_of_isotropic [infrastructure]
+BSDTrackA.FormNoGo.linearIndependent_jordan_chain [infrastructure]
+BSDTrackA.FormNoGo.isotropic_span_jordan_chain [infrastructure]
+BSDTrackA.FormNoGo.finrank_add_half_le_of_jordan_chain [infrastructure]
+BSDTrackA.FormNoGo.no_isometry_of_jordan_chain [infrastructure]
+BSDTrackA.FormNoGo.finrank_le_ceil_half_of_jordan_block [infrastructure]
+BSDTrackA.FormNoGo.no_isometry_truncated [infrastructure]
+BSDTrackA.FormNoGo.finrank_add_half_le_truncated [infrastructure]
+BSDTrackA.TransportNoGo.not_linear_transport [infrastructure]
+BSDTrackA.TransportNoGo.eq_zero_of_residual_criterion [infrastructure]
 
 # --- comparison with formal-conjectures
 BSDTrackA.weakBSDfc_of_bsdRank [compat]
