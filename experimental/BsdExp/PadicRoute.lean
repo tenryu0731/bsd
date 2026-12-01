@@ -208,8 +208,12 @@ All fields are theorems in the literature (citations recalled from memory, not r
   (Invent. Math. 79 (1985)) and Perrin-Riou (Invent. Math. 109 (1992)) describe the `p`-adic height
   on the Selmer group as the Bockstein `X_∞^Γ → (X_∞)_Γ`, i.e. a form `hSel` on `Sel` with
   `ctrl [ι x] = hSel x ·` for an identification `ι : Sel ≃ ker T`, and `hSel` restricts to the
-  height on `W(ℚ)` through `kummer`. (Which side is dualized in the published statements was not
-  re-checked; only the existence of such `ctrl, ι, hSel` is used.)
+  height on `W(ℚ)` through `kummer`. Checked (X-08, via Ray arXiv:2206.06296 Thm 3.4): Schneider,
+  Invent. Math. 79 (1985) Thm 2′ proves that `Ш[p^∞]` finite and `R_p ≠ 0` give
+  `ord_{T=0} char = rank`, the consequence used in `padicBSD_of_imc_schneider_sha`. The Bockstein
+  form of the identification, used in both directions (also in
+  `sha_schneider_of_padicRankUpper`), is Perrin-Riou's semisimplicity description (generalized in
+  Howard arXiv:1202.6343 §4); its exact published form was **not** re-checked.
 * `height_symm`: the cyclotomic `p`-adic height is symmetric. -/
 structure IwasawaInputs (W : WeierstrassCurve ℚ) (p : ℕ) [Fact p.Prime]
     {V : Type*} [AddCommGroup V] [Module ℚ_[p] V] [FiniteDimensional ℚ_[p] V]
