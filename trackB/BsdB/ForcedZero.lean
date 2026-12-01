@@ -273,8 +273,8 @@ theorem not_selfDual_X_add_one (h2 : (-1 : R) ≠ 1) :
   rw [add_comp, X_comp, one_comp] at hc
   have h0 := congrArg (fun p : R[X] => p.coeff 0) hc
   have h1 := congrArg (fun p : R[X] => p.coeff 1) hc
-  simp only [coeff_add, coeff_neg, coeff_X_zero, coeff_X_one, coeff_one_zero, coeff_C_mul,
-    coeff_one, neg_zero, zero_add, add_zero, mul_one, one_ne_zero, if_false, ↓reduceIte] at h0 h1
+  simp only [coeff_add, coeff_neg, coeff_X_zero, coeff_X_one, coeff_C_mul,
+    coeff_one, neg_zero, zero_add, add_zero, mul_one, one_ne_zero, ↓reduceIte] at h0 h1
   apply h2
   first
   | linear_combination h1 - h0
