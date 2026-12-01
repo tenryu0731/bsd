@@ -62,7 +62,7 @@ noncomputable def coeffAction (σ : L ≃ₐ[K] L) : (L ⊗[K] M) ≃ₗ[K] (L �
 /-- `σ ⊗ id` is `σ`-semilinear for the `L`-module structure. -/
 theorem coeffAction_smul (σ : L ≃ₐ[K] L) (c : L) (x : L ⊗[K] M) :
     coeffAction σ (c • x) = σ c • coeffAction σ x := by
-  induction x using TensorProduct.inductionOn with
+  induction x using TensorProduct.induction_on with
   | zero => simp only [smul_zero, map_zero]
   | tmul a m =>
     rw [smul_tmul', coeffAction_tmul, coeffAction_tmul, smul_tmul', smul_eq_mul, smul_eq_mul,
