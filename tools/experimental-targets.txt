@@ -35,3 +35,5 @@ BsdExp.PadicRoute.w2OrdLe_of_order_le_two [assumes: BsdExp.Conj.W2OrdInterp, Bsd
 BsdExp.PadicRoute.mwRank_le_two_of_kato_of_leFirstOpen [assumes: BsdExp.Conj.KatoDivisibility, BsdExp.Conj.W2OrdLeFirstOpen]
 BsdExp.PadicRoute.four_le_mwRank_of_geFirstOpen_of_padicRankUpper [assumes: BsdExp.Conj.W2OrdGeFirstOpen, BsdExp.Conj.PadicRankUpper]
 BsdExp.PadicRoute.order_le_mwRank_of_order_le_three [assumes: BsdExp.Conj.W2OrdInterp, BsdExp.Conj.W2OrdHeegner, BsdExp.Conj.W2OrdParity, BsdExp.Conj.PadicRankUpper]
+BsdExp.SelbergFamilies.pinned_of_selberg [assumes: BsdExp.Conj.SelbergUniqueFactorization, BsdExp.Conj.SelbergPrimitiveFiniteness]
+BsdExp.SelbergFamilies.centralOrder_pinned_of_selberg [assumes: BsdExp.Conj.SelbergUniqueFactorization, BsdExp.Conj.SelbergPrimitiveFiniteness]
