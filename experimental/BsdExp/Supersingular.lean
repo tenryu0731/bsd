@@ -42,13 +42,13 @@ theorem leopoldtG_map {L : Type*} [Field L] [Algebra F L] (ℓ : ι → F) (X : 
     Conj.LeopoldtG (fun i => algebraMap F L (ℓ i)) (X.map (algebraMap F L)) := by
   obtain ⟨t, ht⟩ := (LeopoldtG.leopoldtG_iff_exists_slope ℓ X hX).1 hG
   have hXL : (X.map (algebraMap F L))ᵀ = X.map (algebraMap F L) := by
-    rw [Matrix.transpose_map, hX]
+    rw [← Matrix.transpose_map, hX]
   refine (LeopoldtG.leopoldtG_iff_exists_slope _ _ hXL).2 ⟨algebraMap F L t, ?_⟩
   have key : X.map (algebraMap F L) - algebraMap F L t •
       vecMulVec (fun i => algebraMap F L (ℓ i)) (fun i => algebraMap F L (ℓ i)) =
       (algebraMap F L).mapMatrix (X - t • vecMulVec ℓ ℓ) := by
     ext i j
-    simp [vecMulVec_apply, map_sub, map_mul]
+    simp [vecMulVec_apply, map_sub, map_mul, Algebra.smul_def]
   rw [key, ← RingHom.map_det]
   exact (map_ne_zero_iff _ (algebraMap F L).injective).2 ht
 
@@ -61,7 +61,7 @@ theorem det_ne_zero_of_conj {L : Type*} [Field L] [Algebra F L] (ℓ : ι → F)
     (X.map (algebraMap F L) - κ •
       vecMulVec (fun i => algebraMap F L (ℓ i)) (fun i => algebraMap F L (ℓ i))).det ≠ 0 := by
   have hXL : (X.map (algebraMap F L))ᵀ = X.map (algebraMap F L) := by
-    rw [Matrix.transpose_map, hX]
+    rw [← Matrix.transpose_map, hX]
   have hGL := leopoldtG_map (L := L) ℓ X hX hG
   have hconj : (X.map (algebraMap F L) - σ κ •
       vecMulVec (fun i => algebraMap F L (ℓ i)) (fun i => algebraMap F L (ℓ i))).det =
