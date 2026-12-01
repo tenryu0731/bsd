@@ -85,9 +85,9 @@ theorem X_pow_dvd_det_line (A C' : Matrix n n R) (S : Finset n)
 
 end Unfolding
 
+open Matrix in
 /-- Protected zero: a common kernel vector of `A` and `B` makes every member `A + t • B` of the
 family singular. -/
-open Matrix in
 theorem det_add_smul_eq_zero_of_common_kernel {n K : Type*} [Fintype n] [DecidableEq n]
     [Field K] (A B : Matrix n n K) (v : n → K) (hv : v ≠ 0) (hA : A *ᵥ v = 0)
     (hB : B *ᵥ v = 0) (t : K) : (A + t • B).det = 0 := by
