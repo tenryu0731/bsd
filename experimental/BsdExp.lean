@@ -8,4 +8,5 @@ import BsdExp.PadicRoute
 import BsdExp.ConjecturesSelberg
 import BsdExp.SelbergFamilies
 import BsdExp.FactorDepth
+import BsdExp.SelmerConverse
 import BsdExp.DepthLadder

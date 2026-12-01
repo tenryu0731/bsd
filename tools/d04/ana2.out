@@ -1,0 +1,8 @@
+g lo Sha9 n=8 deg=0.125 | Sha1 n=4380 deg=0.316 | Fisher p=0.449 | v(det)-2k mean 0.25 vs 0.47 MWU p=0.312 | k>1: 0/8 vs 156/4380
+g hi Sha9 n=25 deg=0.440 | Sha1 n=4070 deg=0.308 | Fisher p=0.191 | v(det)-2k mean 0.64 vs 0.47 MWU p=0.162 | k>1: 0/25 vs 150/4070
+g pooled MH OR=1.27 p=0.507
+g Sha9 kernel lines <v1>,<v2>,<v1+v2>,<v1+2v2>: [3, 4, 2, 3] chi2 p=0.881
+i lo Sha9 n=14 deg=0.214 | Sha1 n=702 deg=0.291 | Fisher p=0.767 | v(det)-2k mean 0.29 vs 0.47 MWU p=0.509 | k>1: 0/14 vs 64/702
+i hi Sha9 n=28 deg=0.250 | Sha1 n=610 deg=0.285 | Fisher p=0.831 | v(det)-2k mean 0.29 vs 0.46 MWU p=0.518 | k>1: 1/28 vs 57/610
+i pooled MH OR=0.78 p=0.489
+i Sha9 kernel lines <v1>,<v2>,<v1+v2>,<v1+2v2>: [3, 2, 3, 2] chi2 p=0.94
