@@ -56,7 +56,7 @@ theorem exists_mem_ker_mem_range (N : Module.End K V) (hN : IsNilpotent N) (hN0 
   have hne : N ^ (j + 1) ≠ 0 := Nat.find_min hex (by omega)
   obtain ⟨v, hv⟩ : ∃ v, (N ^ (j + 1)) v ≠ 0 := by
     by_contra h
-    push_neg at h
+    push Not at h
     exact hne (LinearMap.ext h)
   refine ⟨(N ^ (j + 1)) v, hv, ?_, (N ^ j) v, ?_⟩
   · have hs := Nat.find_spec hex
@@ -142,11 +142,13 @@ theorem finrank_span_le_of_nat_combinations {E : ℕ} (ℓ : Fin E → ℝ) (S :
     obtain ⟨n, rfl⟩ := hS s hs
     refine Submodule.sum_mem _ fun i _ => ?_
     rw [← nsmul_eq_mul]
-    exact Submodule.nsmul_mem _ (Submodule.subset_span ⟨i, rfl⟩) _
-  haveI : FiniteDimensional ℚ (Submodule.span ℚ (Set.range ℓ)) :=
+    exact nsmul_mem (Submodule.subset_span ⟨i, rfl⟩) _
+  have : FiniteDimensional ℚ (Submodule.span ℚ (Set.range ℓ)) :=
     FiniteDimensional.span_of_finite ℚ (Set.finite_range ℓ)
   calc finrank ℚ (Submodule.span ℚ S)
-      ≤ finrank ℚ (Submodule.span ℚ (Set.range ℓ)) := Submodule.finrank_le_finrank_of_le hle
+      ≤ finrank ℚ (Submodule.span ℚ (Set.range ℓ)) :=
+        LinearMap.finrank_le_finrank_of_injective (f := Submodule.inclusion hle)
+          (Submodule.inclusion_injective hle)
     _ ≤ Fintype.card (Fin E) := finrank_range_le_card ℓ
     _ = E := Fintype.card_fin E
 
