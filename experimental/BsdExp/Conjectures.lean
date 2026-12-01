@@ -1,4 +1,5 @@
 import BSDTrackA.Statement
+import BSDTrackA.TwistOrbit
 import BsdExp.RealizationAxioms
 
 /-!
@@ -92,5 +93,50 @@ def RankLeOrd : Prop :=
   ∀ (W : WeierstrassCurve ℚ), W.IsElliptic →
     ∃ f : ℂ → ℂ, Differentiable ℂ f ∧ (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) ∧
       ∃ n : ℕ, analyticOrderAt f 1 = (n : ℕ∞) ∧ BSDTrackA.mwRank W ≤ n
+
+/-- **[AS-09] Galois invariance of central vanishing for twists (depth 0)**: for a Dirichlet
+character `χ` with values in a field `E`, an embedding `j : E → ℂ` and a field endomorphism `τ`
+of `E`, and entire continuations `f` of `L(W, j∘χ, s)` and `g` of `L(W, j∘τ∘χ, s)`:
+`L(W, χ, 1) = 0 ↔ L(W, χ^τ, 1) = 0`. Known: Shimura's algebraicity of
+`L(f, χ, 1)/(G(χ) Ω^±)` and its `Aut(ℂ)`-equivariance (Shimura; modular symbols, Manin;
+citation details recalled from memory). Stated explicitly for twists of `E/ℚ` in
+Fearnley–Kisilevsky–Kuwata arXiv:0711.1771 §1, §3 and David–Fearnley–Kisilevsky
+arXiv:math/0406012 Lemma 3.1 (read in A-18, `bsd-research/review/A-18-giao-twist.md`). The
+extension to imprimitive `χ` (extra Euler factors at `p ∣ m`, Galois-equivariant) is our own
+remark.
+Strength: known theorem, not formalised (Mathlib has neither modular symbols nor the continuation
+of `L(W, χ, s)`). -/
+def TwistCentralVanishingGalois (W : WeierstrassCurve ℚ) (m : ℕ) {E : Type*} [Field E]
+    (j : E →+* ℂ) : Prop :=
+  ∀ (χ : DirichletCharacter E m) (τ : E →+* E) (f g : ℂ → ℂ),
+    BSDTrackA.TwistOrbit.IsTwistContinuation W (χ.ringHomComp j) f →
+    BSDTrackA.TwistOrbit.IsTwistContinuation W ((χ.ringHomComp τ).ringHomComp j) g →
+    (analyticOrderAt f 1 = 0 ↔ analyticOrderAt g 1 = 0)
+
+/-- **[AS-10] Perrin-Riou's conjecture for a Dirichlet twist (`PR_χ`)**, relative to given local
+data: if `L(W, χ, 1) = 0`, then the `χ`-component of the localized Kato element is nonzero iff
+`L′(W, χ, 1) ≠ 0`, i.e. iff the order of vanishing at `s = 1` is exactly `1`.
+
+The data `(K, L, M, ρ, z, ι)` stand for: `K = ℚ_p`, `L = ℚ_p(ζ_m)`, `M = H¹(ℚ_p, V_p W ⊗ ℚ_p[G])`
+with the `G = (ℤ/m)ˣ`-action `ρ`, `z = res_p` of Kato's element, `ι : E → L` an embedding of the
+field of values (`p ∤ m`, `p` good ordinary for `W`). Mathlib has no Galois cohomology and no
+Kato element, so this identification is **not checked by Lean**: the statement is the conjecture
+only when the data are the right ones. "Non-torsion" is "nonzero" since `M` is a vector space.
+
+Source: Perrin-Riou, *Fonctions L p-adiques d'une courbe elliptique et points rationnels*,
+Ann. Inst. Fourier 43 (1993) §3.3.2, for `χ = 1`; stated as Conj. 1.1 in Büyükboduk
+arXiv:1511.06131. For `χ = 1` both directions are known through Gross–Zagier (Kato, Skinner–Urban,
+Wan for "if"; Skinner, Skinner–Zhang, Venerucci for "only if": Büyükboduk Thm 1.2, 1.3). The
+`χ`-version with `χ² ≠ 1` is our formulation (A-20); no reference states it (A-20, A-22).
+Strength: open for `χ² ≠ 1` (no Gross–Zagier formula for non-self-dual twists, A-22, principle 37).
+-/
+def PerrinRiouChi (W : WeierstrassCurve ℚ) {m : ℕ} [NeZero m] {E : Type*} [Field E]
+    (j : E →+* ℂ) {K L M : Type*} [Field K] [Field L] [Algebra K L] [AddCommGroup M]
+    [Module K M] (ρ : (ZMod m)ˣ → M →ₗ[K] M) (z : M) (ι : E →+* L)
+    (χ : DirichletCharacter E m) : Prop :=
+  ∀ f : ℂ → ℂ, BSDTrackA.TwistOrbit.IsTwistContinuation W (χ.ringHomComp j) f →
+    1 ≤ analyticOrderAt f 1 →
+      (BSDTrackA.TwistOrbit.component ρ (fun g => ι (χ (g : ZMod m))) z ≠ 0 ↔
+        analyticOrderAt f 1 = 1)
 
 end BsdExp.Conj

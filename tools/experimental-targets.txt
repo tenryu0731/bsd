@@ -13,3 +13,6 @@ BsdExp.Virtual.bsd_of_centralRealization [assumes: BsdExp.Conj.CentralRealizatio
 BsdExp.Virtual.centralRealization_of_bsd [assumes: BsdExp.Conj.BSD]
 BsdExp.Virtual.rankLeOrd_of_sigmaRealization [assumes: BsdExp.Conj.SigmaRealization]
 BsdExp.Virtual.sigmaRealization_of_rankLeOrd [assumes: BsdExp.Conj.RankLeOrd]
+BsdExp.TwistGIAO.ordOne_ringHomComp_of_perrinRiou [assumes: BsdExp.Conj.PerrinRiouChi, BsdExp.Conj.TwistCentralVanishingGalois]
+BsdExp.TwistGIAO.giao_depth_one_of_perrinRiou [assumes: BsdExp.Conj.PerrinRiouChi, BsdExp.Conj.TwistCentralVanishingGalois]
+BsdExp.TwistGIAO.giao_depth_one_of_perrinRiou_primes [assumes: BsdExp.Conj.PerrinRiouChi, BsdExp.Conj.TwistCentralVanishingGalois]
