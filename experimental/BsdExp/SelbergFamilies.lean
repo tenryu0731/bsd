@@ -3,8 +3,8 @@ import BsdExp.ConjecturesSelberg
 /-!
 # Self-dual families in the Selberg class do not move `L(E, s)` (X-09)
 
-**Assuming [AS-20] unique factorisation and [AS-21] finiteness of primitives of bounded
-conductor** (both consequences of the automorphy conjecture for the Selberg class; [AS-20] also
+**Assuming [AS-25] unique factorisation and [AS-26] finiteness of primitives of bounded
+conductor** (both consequences of the automorphy conjecture for the Selberg class; [AS-25] also
 of Selberg's orthogonality conjecture), every regular continuous family `τ ↦ F_τ` of self-dual
 elements of the Selberg class (`F̄_τ = F_τ`), over a preconnected parameter space, keeps a
 self-dual primitive `q` occurring at the centre with odd multiplicity at one parameter as a
@@ -15,7 +15,7 @@ self-dual continuous motion is that of pairs `q(s + i t) q̄(s - i t)` (the Eise
 B-19 K2, closed by principles 20/30).
 
 This makes the retry condition of principle 8 (b) / 37 (7) (after B-19 K1, K2) empty modulo
-[AS-20] ∧ [AS-21]. It does not touch any wall: both conjectures are independent of BSD as far as
+[AS-25] ∧ [AS-26]. It does not touch any wall: both conjectures are independent of BSD as far as
 is known (principle 22).
 
 What is *not* in Lean: that the data are the Selberg class (`SelbergData`), and the analytic
@@ -28,7 +28,7 @@ namespace BsdExp.SelbergFamilies
 
 open BsdB.SelbergPin
 
-/-- **Assuming [AS-20] and [AS-21]**: along a regular continuous family of self-dual elements of
+/-- **Assuming [AS-25] and [AS-26]**: along a regular continuous family of self-dual elements of
 the Selberg class over a preconnected space, a self-dual primitive at the centre with odd
 multiplicity at `τ₀` stays at the centre for every `τ`. -/
 theorem pinned_of_selberg (D : SelbergData) (hUF : Conj.SelbergUniqueFactorization D)
@@ -39,7 +39,7 @@ theorem pinned_of_selberg (D : SelbergData) (hUF : Conj.SelbergUniqueFactorizati
     (q, 0) ∈ fam.fac τ :=
   pinned_of_injective_finite D hUF hfin fam hsd q hq τ₀ hodd τ
 
-/-- **Assuming [AS-20] and [AS-21]**: the central order of the family (the sum of the central
+/-- **Assuming [AS-25] and [AS-26]**: the central order of the family (the sum of the central
 orders `ord : D.P × ℝ → ℕ` of its factors) is `ord q + ord(rest)` at every parameter, i.e. the
 family sees the centred factor `q` only as a constant summand. -/
 theorem centralOrder_pinned_of_selberg (D : SelbergData)

@@ -14,7 +14,7 @@ known properties it is required to have are the fields of `SelbergData`.
 
 namespace BsdExp.Conj
 
-/-- **[AS-20] Unique factorisation in the Selberg class**: every element is a product of
+/-- **[AS-25] Unique factorisation in the Selberg class**: every element is a product of
 shifted normalised primitive functions `P(s + i t)` in exactly one way (as a multiset of pairs
 `(P, t)`). Consequence of Selberg's orthogonality conjecture (Conrey–Ghosh, Duke Math. J. 72
 (1993), Prop. 4.4, which assumes Selberg's conjectures; checked against the arXiv version
@@ -27,7 +27,7 @@ Cor. 3.3; uniqueness is not). -/
 def SelbergUniqueFactorization (D : BsdB.SelbergPin.SelbergData) : Prop :=
   Function.Injective D.realize
 
-/-- **[AS-21] Finiteness of primitives of bounded conductor**: for every `B` only finitely many
+/-- **[AS-26] Finiteness of primitives of bounded conductor**: for every `B` only finitely many
 normalised primitive functions have (integer part of the) analytic conductor at the centre
 `≤ B`. Consequence of the automorphy conjecture for the Selberg class together with the
 finiteness of cuspidal automorphic representations of `GL_n(𝔸_ℚ)` of bounded analytic conductor

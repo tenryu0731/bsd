@@ -96,6 +96,12 @@ theorem countP_congr' {α : Type*} (s : Multiset α) (p p' : α → Prop) [Decid
     · have hp' : ¬ p' a := fun h' => hp ((h a).mpr h')
       simp [hp, hp']
 
+theorem countP_map' {α β : Type*} (f : α → β) (s : Multiset α) (p : β → Prop)
+    [DecidablePred p] : (s.map f).countP p = s.countP (fun a => p (f a)) := by
+  induction s using Multiset.induction_on with
+  | empty => simp
+  | cons a s ih => rw [Multiset.map_cons, Multiset.countP_cons, Multiset.countP_cons, ih]
+
 variable [DecidableEq P]
 
 /-- In a `bar`-invariant multiset of factors, for a self-dual primitive `q`, the number of
@@ -128,7 +134,7 @@ theorem countP_zero_mod_two (dual : P → P) (hdual : ∀ p, dual (dual p) = p) 
     calc m.countP (fun x => x.1 = q ∧ x.2 < 0)
         = (m.map (bar dual)).countP (fun x => x.1 = q ∧ x.2 < 0) := by rw [hm]
       _ = m.countP (fun x => (bar dual x).1 = q ∧ (bar dual x).2 < 0) :=
-          Multiset.countP_map _ _ _
+          countP_map' _ _ _
       _ = m.countP (fun x => x.1 = q ∧ 0 < x.2) := by
           apply countP_congr'
           intro x
@@ -151,9 +157,8 @@ theorem pinned_of_type_const {T : Type*} (dual : P → P) (hdual : ∀ p, dual (
     (τ₀ : T) (hodd : (m τ₀).countP (fun x => x.1 = q ∧ x.2 = 0) % 2 = 1) (τ : T) :
     (q, 0) ∈ m τ := by
   have key : ∀ σ, (m σ).countP (fun x => x.1 = q) =
-      ((m σ).map Prod.fst).countP (fun y => y = q) := fun σ => by
-    rw [Multiset.countP_map]
-    try rfl
+      ((m σ).map Prod.fst).countP (fun y => y = q) := fun σ =>
+    (countP_map' Prod.fst (m σ) (fun y => y = q)).symm
   have hpar : (m τ).countP (fun x => x.1 = q ∧ x.2 = 0) % 2 = 1 := by
     rw [countP_zero_mod_two dual hdual q hq (m τ) (hsd τ), key, htype τ τ₀, ← key,
       ← countP_zero_mod_two dual hdual q hq (m τ₀) (hsd τ₀)]
@@ -219,7 +224,7 @@ theorem finite_prod_le (cond : P → ℕ) (h2 : ∀ p, 2 ≤ cond p)
   set A : Finset P := (hfin B).toFinset with hA
   apply (Multiset.finite_toSet (Multiset.powerset (B • A.val))).subset
   intro c hc
-  simp only [Set.mem_setOf_eq] at hc ⊢
+  simp only [Set.mem_ofPred_eq] at hc ⊢
   rw [Multiset.mem_powerset, Multiset.le_iff_count]
   have hall : ∀ x ∈ c.map cond, 2 ≤ x := by
     intro x hx
@@ -314,7 +319,7 @@ theorem type_locallyFinite {D : SelbergData} (hfin : ∀ B : ℕ, {p : D.P | D.c
   refine ⟨U, hU, (finite_prod_le D.cond D.two_le_cond hfin B).subset ?_⟩
   rintro c ⟨σ, hσc, hσU⟩
   simp only [Set.mem_preimage, Set.mem_singleton_iff] at hσc
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   rw [← hσc]
   exact hB σ hσU
 
@@ -359,7 +364,7 @@ noncomputable def movingFamily : RegularFamily continuumModel ℝ where
     intro c
     apply Set.Subsingleton.isClosed
     intro x hx y hy
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, Multiset.map_singleton] at hx hy
+    simp only [Set.mem_preimage, Set.mem_singleton_iff] at hx hy
     have : ({x} : Multiset ℝ) = {y} := hx.trans hy.symm
     exact Multiset.singleton_inj.mp this
   cond_locBdd := by
@@ -368,6 +373,7 @@ noncomputable def movingFamily : RegularFamily continuumModel ℝ where
     show ((({(σ, 0)} : Multiset (ℝ × ℝ)).map Prod.fst).map (fun _ : ℝ => (2 : ℕ))).prod ≤ 2
     simp
 
+open Classical in
 /-- Without finiteness the pinned factor can move: in `continuumModel`, the self-dual family
 `τ ↦ P_τ` has `(0, 0)` at `τ = 0` (odd multiplicity) but not at `τ = 1`. -/
 theorem pin_fails_without_finiteness :
@@ -380,9 +386,10 @@ theorem pin_fails_without_finiteness :
     simp [bar]
   · show (((0 : ℝ), (0 : ℝ)) ::ₘ (0 : Multiset (ℝ × ℝ))).countP
       (fun x => x.1 = (0 : ℝ) ∧ x.2 = 0) % 2 = 1
-    simp [Multiset.countP_cons]
+    rw [Multiset.countP_cons, Multiset.countP_zero]
+    simp
   · show ((0 : ℝ), (0 : ℝ)) ∉ (((1 : ℝ), (0 : ℝ)) ::ₘ (0 : Multiset (ℝ × ℝ)))
-    simp [Multiset.mem_cons]
+    simp
 
 /-- A model with one self-dual primitive in which factorisations are not unique (every
 factorisation realises the same element): finiteness holds, unique factorisation fails. -/
@@ -409,11 +416,11 @@ noncomputable def slidingFamily : RegularFamily collapsedModel ℝ where
     · subst hc
       convert isClosed_univ
       ext τ
-      simp
+      simp only [Set.mem_preimage, Set.mem_univ, iff_true]
+      exact Multiset.map_singleton Prod.fst ((), τ)
     · convert isClosed_empty
       ext τ
-      simp only [Set.mem_preimage, Set.mem_singleton_iff, Multiset.map_singleton,
-        Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_empty_iff_false, iff_false]
       exact fun h => hc h.symm
   cond_locBdd := by
     intro τ
@@ -422,6 +429,7 @@ noncomputable def slidingFamily : RegularFamily collapsedModel ℝ where
       ≤ 2
     simp
 
+open Classical in
 /-- Without unique factorisation the pinned factor can slide off the centre: in
 `collapsedModel` the family `τ ↦ P(s + i τ)` is "self-dual" (the conjugation is trivial on the
 collapsed elements), finiteness holds, `(P, 0)` occurs at `τ = 0` but not at `τ = 1`. -/
@@ -434,8 +442,9 @@ theorem pin_fails_without_uniqueness :
     ?_, ?_⟩
   · show (((), (0 : ℝ)) ::ₘ (0 : Multiset (Unit × ℝ))).countP
       (fun x => x.1 = () ∧ x.2 = 0) % 2 = 1
-    simp [Multiset.countP_cons]
+    rw [Multiset.countP_cons, Multiset.countP_zero]
+    simp
   · show ((), (0 : ℝ)) ∉ (((), (1 : ℝ)) ::ₘ (0 : Multiset (Unit × ℝ)))
-    simp [Multiset.mem_cons]
+    simp
 
 end BsdB.SelbergPin
