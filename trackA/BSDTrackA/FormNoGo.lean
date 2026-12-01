@@ -153,10 +153,9 @@ theorem bilin_eq_zero_of_mem_span (β : LinearMap.BilinForm K V) {S : Set V}
       exact hS s hs t ht
   have h2 : Submodule.span K S ≤ LinearMap.ker (β.flip y) :=
     Submodule.span_le.2 fun s hs => by
-      rw [SetLike.mem_coe, LinearMap.mem_ker, LinearMap.flip_apply]
+      rw [SetLike.mem_coe, LinearMap.mem_ker]
       exact LinearMap.mem_ker.1 (h1 s hs hy)
-  have := h2 hx
-  rwa [LinearMap.mem_ker, LinearMap.flip_apply] at this
+  exact LinearMap.mem_ker.1 (h2 hx)
 
 /-- **The second half of a Jordan chain is totally isotropic.** If `N^r v = 0`,
 `β (N x) y = ε β x (N y)` and `w = N^k v` with `2 k ≥ r`, then `β` vanishes on the span of
