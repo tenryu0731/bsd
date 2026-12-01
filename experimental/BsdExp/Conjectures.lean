@@ -1,6 +1,8 @@
 import BSDTrackA.Statement
 import BSDTrackA.TwistOrbit
 import BsdExp.RealizationAxioms
+import Mathlib.NumberTheory.Padics.PadicIntegers
+import Mathlib.RingTheory.PowerSeries.Order
 
 /-!
 # Conjectures used as hypotheses in the experimental zone
@@ -21,7 +23,7 @@ Rules (see `experimental/README.md`):
   Do not weaken or reshape a conjecture to make it easier to use.
 -/
 
-open WeierstrassCurve
+open WeierstrassCurve TensorProduct
 
 namespace BsdExp.Conj
 
@@ -138,5 +140,77 @@ def PerrinRiouChi (W : WeierstrassCurve ℚ) {m : ℕ} [NeZero m] {E : Type*} [F
     1 ≤ analyticOrderAt f 1 →
       (BSDTrackA.TwistOrbit.component ρ (fun g => ι (χ (g : ZMod m))) z ≠ 0 ↔
         analyticOrderAt f 1 = 1)
+
+/-! ### The `p`-adic route (X-08): Iwasawa main conjecture, Schneider, `Ш[p^∞]`, `ord_p = ord_∞`
+
+The objects below are not in Mathlib: `Λ = ℤ_p[[T]]` is `PowerSeries ℤ_[p]`, and the data are
+* `Lp : PowerSeries ℤ_[p]`: the Mazur–Swinnerton-Dyer `p`-adic L-function of `W` at a good
+  ordinary prime `p`, in the variable `T = γ - 1` (`γ = 1 + p` a topological generator of
+  `Γ = Gal(ℚ_∞/ℚ)`), so that `s = 1` corresponds to `T = 0`;
+* `charSeries : PowerSeries ℤ_[p]`: a generator of the characteristic ideal of the Pontryagin
+  dual `X_∞` of the `p^∞`-Selmer group of `W` over the cyclotomic `ℤ_p`-extension `ℚ_∞`;
+* `kummer : ℚ_p ⊗ W(ℚ) → Sel`: the Kummer map into `Sel = V_p Sel_{p^∞}(W/ℚ)`
+  (`= T_p Sel_{p^∞} ⊗ ℚ_p`);
+* `height`: the `ℚ_p`-bilinear extension of the cyclotomic `p`-adic height on `W(ℚ)`
+  (Mazur–Tate, Schneider).
+Lean checks the deductions made from these statements, **not** that the data are the true
+Iwasawa-theoretic objects (as for `[AS-10]`). The known theorems that tie the data together
+are collected in `BsdExp.PadicRoute.IwasawaInputs`. Ledger IDs `[AS-11]`–`[AS-16]`.
+-/
+
+/-- **[AS-11] Kato's divisibility** `char_Λ(X_∞) ∣ L_p` (one inclusion of the main conjecture).
+Kato, *p-adic Hodge theory and values of zeta functions of modular forms*, Astérisque 295 (2004),
+Thm 17.4 (in `Λ ⊗ ℚ_p` in general, in `Λ` under residual conditions; recalled from memory, not
+re-checked). Strength: known theorem, not formalised. -/
+def KatoDivisibility {p : ℕ} [Fact p.Prime] (charSeries Lp : PowerSeries ℤ_[p]) : Prop :=
+  charSeries ∣ Lp
+
+/-- **[AS-12] The cyclotomic Iwasawa main conjecture** for a good ordinary `p`:
+`char_Λ(X_∞) = (L_p)` as ideals of `Λ = ℤ_p[[T]]`. Kato (one divisibility) and Skinner–Urban,
+Invent. Math. 195 (2014), Thm 1 (the other, under: `E[p]` irreducible, a prime `q ‖ N` with
+`E[p]` ramified at `q`; recalled from memory). Strength: known in many cases (for a given
+`(W, p)` the hypotheses of Skinner–Urban can be checked), open in general. -/
+def IMC {p : ℕ} [Fact p.Prime] (charSeries Lp : PowerSeries ℤ_[p]) : Prop :=
+  Ideal.span {Lp} = Ideal.span {charSeries}
+
+/-- **[AS-13] Schneider's conjecture**: the cyclotomic `p`-adic height pairing on `W(ℚ)` is
+non-degenerate (equivalently the `p`-adic regulator, the Gram determinant on a basis of
+`W(ℚ)/tors`, is nonzero). Schneider, Invent. Math. 79 (1985); Mazur–Tate–Teitelbaum,
+Invent. Math. 84 (1986) §II (recalled from memory). Strength: open (no case of rank `≥ 2` is known
+unconditionally in general; for a given `(W, p)` it is checked by computing the regulator to
+finite precision). -/
+def Schneider {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ)
+    (height : LinearMap.BilinForm ℚ_[p] (ℚ_[p] ⊗[ℤ] W.toAffine.Point)) : Prop :=
+  LinearMap.BilinForm.Nondegenerate height
+
+/-- **[AS-14] Finiteness of `Ш(W/ℚ)[p^∞]`** (O1 at `p`), in its `ℚ_p`-linear form: the Kummer map
+`ℚ_p ⊗ W(ℚ) → V_p Sel_{p^∞}(W/ℚ)` is surjective. Its cokernel is `V_p Ш[p^∞]`, which vanishes iff
+the cofinitely generated `ℤ_p`-module `Ш[p^∞]` is finite. Strength: open in rank `≥ 2` (for a given
+`(W, p)` it can be checked by Iwasawa theory: `BsdExp.PadicRoute.sha_schneider_of_padicRankUpper`). -/
+def ShaPrimaryFinite {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) {Sel : Type*}
+    [AddCommGroup Sel] [Module ℚ_[p] Sel]
+    (kummer : ℚ_[p] ⊗[ℤ] W.toAffine.Point →ₗ[ℚ_[p]] Sel) : Prop :=
+  Function.Surjective kummer
+
+/-- **[AS-15] `W2-ord` at `p`**: `L(W, s)` has an entire continuation whose order of vanishing at
+`s = 1` equals the order of vanishing of `L_p` at `T = 0`. Not stated as a separate conjecture in
+the literature that we know of: it is the conjunction of BSD (rank part) and the rank part of the
+`p`-adic BSD conjecture of Mazur–Tate–Teitelbaum (`ord L_p = rank`). Known when
+`ord_{s=1} L(W,s) ≤ 1` (Gross–Zagier, Kolyvagin, Perrin-Riou, Kato; recalled from memory).
+Strength: open; modulo `[AS-12]`–`[AS-14]` it is *equivalent* to `BSDTrackA.BSDRank W`
+(`BsdExp.PadicRoute.bsdRank_of_padic`, `BsdExp.PadicRoute.w2Ord_of_bsdRank`), so BSD-hard. -/
+def W2Ord {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) (Lp : PowerSeries ℤ_[p]) : Prop :=
+  ∃ f : ℂ → ℂ, Differentiable ℂ f ∧ (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) ∧
+    analyticOrderAt f 1 = Lp.order
+
+/-- **[AS-16] Upper half of the rank part of the `p`-adic BSD conjecture**: `ord_{T=0} L_p ≤ rank`.
+Mazur–Tate–Teitelbaum, Invent. Math. 84 (1986) (`ord L_p = rank`; recalled from memory). The other
+half, `rank ≤ ord L_p`, is a theorem (Kato; `BsdExp.PadicRoute.mwRank_le_order_of_kato`).
+Strength: open in general; implied by `[AS-12] ∧ [AS-13] ∧ [AS-14]`; for a given `(W, p)` it is
+checked by exhibiting `rank` independent points and a nonzero coefficient of `T^rank` in `L_p`
+(the method of Stein–Wuthrich, Math. Comp. 82 (2013), recalled from memory). -/
+def PadicRankUpper {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) (Lp : PowerSeries ℤ_[p]) :
+    Prop :=
+  Lp.order ≤ (BSDTrackA.mwRank W : ℕ∞)
 
 end BsdExp.Conj
