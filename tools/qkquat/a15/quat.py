@@ -13,7 +13,8 @@ def setup(ainv, p, k, ell):
     A=Alg(ell); primes=[int(t) for t in pari.factor(N)[0]]
     C=Classes(A,N*p); ss=SS(A,C,N,primes)
     cf=os.path.join(TD,'cache','g3_%d_%d_%d_%d.npy'%(N,ell,p,k))
-    g=np.load(cf); assert len(g)==ss.S
+    g=qk3.load_verified(ss,E,p**k,N*ell*p,qk3.tagged(cf,E),cf)   # L-05: only a g verified for THIS curve
+    assert g is not None, ("no verified cache for this curve; run qk3.py first", cf)
     return E,N,A,C,ss,g,primes
 def embeddings(A,C,D):
     out=[]
