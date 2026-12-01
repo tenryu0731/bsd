@@ -35,12 +35,12 @@ finite-dimensional space is not contained in any line. -/
 theorem exists_mem_ker_not_mem_span [FiniteDimensional k M] (hV : ¬ FiniteDimensional k V)
     (h : V →ₗ[k] M) (d : V) : ∃ ψ : V, h ψ = 0 ∧ ψ ∉ Submodule.span k {d} := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hle : LinearMap.ker h ≤ Submodule.span k {d} := fun ψ hψ =>
     hcon ψ (LinearMap.mem_ker.mp hψ)
-  haveI : FiniteDimensional k (Submodule.span k {d}) :=
+  have : FiniteDimensional k (Submodule.span k {d}) :=
     (Submodule.fg_iff_finiteDimensional _).1 (Submodule.fg_span_singleton d)
-  haveI : FiniteDimensional k (LinearMap.ker h) := Submodule.finiteDimensional_of_le hle
+  have : FiniteDimensional k (LinearMap.ker h) := Submodule.finiteDimensional_of_le hle
   apply hV
   have h1 : ((⊤ : Submodule k V).map h).FG := by
     rw [Submodule.map_top]
@@ -57,7 +57,7 @@ theorem exists_direction_pairing_eq_zero {W : Type*} [AddCommGroup W] [Module k 
     [FiniteDimensional k W] (hV : ¬ FiniteDimensional k V)
     (B : V →ₗ[k] W →ₗ[k] W →ₗ[k] k) (d : V) :
     ∃ ψ : V, ψ ∉ Submodule.span k {d} ∧ ∀ x y : W, B ψ x y = 0 := by
-  obtain ⟨ψ, hψ, hnot⟩ := exists_mem_ker_not_mem_span hV B d
+  obtain ⟨ψ, hψ, hnot⟩ := exists_mem_ker_not_mem_span (M := W →ₗ[k] W →ₗ[k] k) hV B d
   exact ⟨ψ, hnot, fun x y => by simp [hψ]⟩
 
 open Polynomial in
@@ -71,16 +71,16 @@ theorem finite_degenerate_of_det_ne_zero {n : Type*} [Fintype n] [DecidableEq n]
     rw [← Polynomial.coe_evalRingHom, RingHom.map_det]
     congr 1
     ext i j
-    simp [hPdef, RingHom.mapMatrix_apply]
+    simp [hPdef, RingHom.mapMatrix_apply, mul_comm]
   have hne : P.det ≠ 0 := by
     intro h0
     apply hA
     have h := heval 0
     rw [h0] at h
     simpa using h.symm
-  refine (Polynomial.finite_setOf_isRoot hne).subset ?_
+  refine (Polynomial.finite_setOfPred_isRoot hne).subset ?_
   intro t ht
-  simp only [Set.mem_setOf_eq] at ht ⊢
+  simp only [Set.mem_ofPred_eq] at ht ⊢
   rw [Polynomial.IsRoot, heval]
   exact ht
 
