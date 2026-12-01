@@ -65,9 +65,8 @@ theorem det_ne_zero_iff (ℓ c : ι → K) (X : Matrix ι ι K) :
     (X - vecMulVec ℓ c).det ≠ 0 ↔ Conj.LeopoldtG ℓ X ∧ Conj.UnitRootTransverse ℓ X c := by
   have hrows : (X - vecMulVec ℓ c).det ≠ 0 ↔
       LinearIndependent K (fun i => (X - vecMulVec ℓ c) i) := by
-    have h := (Matrix.linearIndependent_row_iff_isUnit (A := X - vecMulVec ℓ c) :
-      LinearIndependent K (fun i => (X - vecMulVec ℓ c) i) ↔ IsUnit (X - vecMulVec ℓ c))
-    rw [h, Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero]
+    rw [← isUnit_iff_ne_zero, ← Matrix.isUnit_iff_isUnit_det]
+    exact (Matrix.linearIndependent_row_iff_isUnit (A := X - vecMulVec ℓ c)).symm
   rw [hrows, row_eq]
   set v : ι → K × (ι → K) := fun i => (ℓ i, X i) with hv_def
   constructor
@@ -240,6 +239,7 @@ theorem not_leopoldtG_of_weightOne (ℓ x : ι → K) (κ : K) (h3 : 3 ≤ Finty
       · simp [w]
       · simp [w, X, vecMulVec_apply]
         ring
+    show (ℓ i, X i) ∈ (Submodule.span K (Set.range w) : Set (K × (ι → K)))
     rw [this]
     exact Submodule.add_mem _ (Submodule.smul_mem _ _ (Submodule.subset_span ⟨0, rfl⟩))
       (Submodule.smul_mem _ _ (Submodule.subset_span ⟨1, rfl⟩))
