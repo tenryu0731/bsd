@@ -64,6 +64,8 @@ Dirichlet's unit theorem, splitting fields, Vieta for cubics.
 - `BSDTrackA/CyclicNoGo.lean` — 巡回的な実現の否定結果（A98）: `finrank_ker_le_one_of_cyclic`（巡回ベクトルをもつ φ の固有空間は 1 次元以下）, `mwRank_le_one_of_cyclic_realization`（Connes–Meyer 型の単一 Jordan 細胞の実現では仮定 (b) から `mwRank W ≤ 1`。ランク ≥2 には使えない）.
 - `BSDTrackA/PolarizedGlobal.lean` — 偏極つき大域実現からの条件付き BSD（A105、Track B の Polarization と接続）: `bsdRank_of_positive_realization`（φ が B の相似変換、中心固有空間で B が正値、ord L = 重複度、固有空間の次元 = MW 階数 ⇒ `BSDRank W`）, `bsdRank_of_selfAdjoint_realization`（自己共役・非退化版）.
 - `BSDTrackA/MultiplicityNoGo.lean` — スペクトル重複度の否定結果（A108）: `finrank_ker_le_of_generated`（k 個のベクトルで生成される φ の固有空間は k 次元以下）, `mwRank_le_of_generated_realization`（重複度 ≤ k の実現では mwRank ≤ k。k×k 正準系・de Branges 型の実現は階数 k までしか扱えない）.
+- `BSDTrackA/FormNoGo.lean` — 形式の比較の否定結果（X-04 を L-04 で一般化して本線へ）: `finrank_add_half_le_of_jordan_chain`（作用素 N が形式 β に対して β(Nx,y) = ε·β(x,Ny)（自己随伴・反自己随伴）で、長さ r の Jordan 鎖をもつなら、正定値空間 W からの形式を保つ写像は dim W + ⌊r/2⌋ ≤ dim V。可換性は不要）, `no_isometry_of_jordan_chain`（rank = ord かつ r ≥ 2 では不可能）, `finrank_le_ceil_half_of_jordan_block`（単一の Jordan 細胞なら rank ≤ ⌈ord/2⌉）, `finrank_add_half_le_truncated`（ℝ[X]/(X^n) の全ての跡形式で rank ≤ ⌈ord/2⌉、X-04 では紙の上だけだった鋭い形）, `no_isometry_truncated`（X-04 の元の主張）.
+- `BSDTrackA/TransportNoGo.lean` — 間接証明の否定結果（X-03 から本線へ移動、証明は不変）: `not_linear_transport`（ord ≥ 2 の単純対象は ord ≤ 1 の有効対象の ℤ 結合で書けない）, `eq_zero_of_residual_criterion`（剰余表現だけの判定法は反例が無いときしか存在しない）.
 - `BSDTrackA/RankTwoReduction.lean` — ランク 2 の帰着（A109）: `bsdRank_of_rank_two_of_order_le_three`（GZK と偶奇を仮定に、mwRank = 2 なら ord ≤ 3（= L''(1) ≠ 0）で `BSDRank W`）, `order_eq_two_of_rank_two`。Zywina のランク 2 無限族に適用すると、「BSD を満たすランク 2 曲線が無限個」は族の L''≠0 に帰着する.
 - `AxiomCheck.lean` — `#print axioms`.
 

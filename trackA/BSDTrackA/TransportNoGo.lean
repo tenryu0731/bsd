@@ -1,7 +1,10 @@
 import Mathlib
 
 /-!
-# X-03: indirect ("transport" / Frey-type) arguments cannot reach the known region
+# Transport no-go: indirect ("transport" / Frey-type) arguments cannot reach the known region
+
+Promoted to the main line by L-04 from `experimental/BsdExp/Transport.lean` (X-03, PR #108);
+statements and proofs unchanged, namespace `BSDTrackA.TransportNoGo`.
 
 All principles 1–28 of `walls-map.md` obstruct *direct* constructions (an object attached to `E`
 that carries both `ord` and `rank`). Campaign X-03 breaks that premise and studies *indirect*
@@ -24,11 +27,10 @@ This file records the two abstract no-go statements behind the verdict (log `X10
   counterexample at all. So a Frey-type argument ("counterexample ⇒ exotic residual
   representation ⇒ contradiction") has no residual input.
 
-Both statements are assumption-free abstract lemmas (no conjecture of the ledger is used), kept
-here as the formal part of an experimental campaign; candidates for promotion to the main line.
+Both statements are assumption-free abstract lemmas (no conjecture of the ledger is used).
 -/
 
-namespace BsdExp.Transport
+namespace BSDTrackA.TransportNoGo
 
 open Finsupp
 
@@ -100,4 +102,4 @@ theorem eq_zero_of_residual_criterion {X R : Type*} (δ : X → ℤ) (ρ : X →
   have hCy : C (ρ y) := by rw [hy]; exact hcomplete x hx
   exact hsound y hCy hy0
 
-end BsdExp.Transport
+end BSDTrackA.TransportNoGo
