@@ -48,7 +48,8 @@ theorem leopoldtG_map {L : Type*} [Field L] [Algebra F L] (ℓ : ι → F) (X : 
       vecMulVec (fun i => algebraMap F L (ℓ i)) (fun i => algebraMap F L (ℓ i)) =
       (algebraMap F L).mapMatrix (X - t • vecMulVec ℓ ℓ) := by
     ext i j
-    simp [vecMulVec_apply, map_sub, map_mul, Algebra.smul_def]
+    simp only [Matrix.sub_apply, Matrix.smul_apply, vecMulVec_apply, smul_eq_mul,
+      RingHom.mapMatrix_apply, Matrix.map_apply, map_sub, map_mul]
   rw [key, ← RingHom.map_det]
   exact (map_ne_zero_iff _ (algebraMap F L).injective).2 ht
 
