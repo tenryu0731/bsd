@@ -362,4 +362,40 @@ def SelmerNoJordan {p : ℕ} [Fact p.Prime] {V : Type*} [AddCommGroup V] [Module
     (T : Module.End ℚ_[p] V) : Prop :=
   ∀ v : V, T (T v) = 0 → T v = 0
 
+/-! ### The `p`-converse route to `X₃⁻` (X-12)
+
+X-12 found that `X₃⁻` (`ord_∞ = 3 ⇒ r_p ≥ 3`) does not need `[AS-27]` or `[AS-28]`: the
+`p`-parity theorem `[AS-30]` makes `r_p` odd, and the `p`-converse in Selmer form `[AS-29]` rules
+out `r_p = 1`. This is the route "through `∞` at depth `≤ 1`" of I-09 §3.4 (b). The Selmer group
+is abstract data here (a finite-dimensional `ℚ_p`-space `Sel` standing for `V_p Sel_{p^∞}(W/ℚ)`),
+as in `BsdExp.PadicRoute`. -/
+
+/-- **[AS-29] The `p`-converse in Selmer form, ranks `0` and `1`**: if
+`r_p = dim_{ℚ_p} V_p Sel_{p^∞}(W/ℚ) ≤ 1`, then `ord_{s=1} L(W,s) = r_p` for every entire
+continuation. Here `Sel` stands for `V_p Sel_{p^∞}(W/ℚ)`. No finiteness of `Ш[p^∞]` and no
+rank hypothesis is assumed. References: Yan–Zhu, arXiv:2412.20078 (v4), Cor. 1.4 (`r ≤ 1`, `p ∤ 2N`
+good ordinary, `E[p]` irreducible; it rests on Burungale–Skinner–Tian–Wan and Wan's Heegner
+point main conjecture). X-12 read the statement of Cor. 1.4 but not its proof, so hypotheses
+hidden in the proof are not checked. CM: Burungale–Castella–Skinner–Tian, Theorem A (rank `1`,
+good ordinary, a conductor condition). Kim, arXiv:2109.12344, Cor. 1.2 gives rank `1` for
+`p > 3` under the extra hypothesis `(res)`, which holds when `Ш[p^∞]` is finite.
+Strength: known theorem under these hypotheses, from a preprint, not formalised. It is not
+known for every `p` (for example Eisenstein or supersingular `p` in general). -/
+def PConverseSelmer (p : ℕ) [Fact p.Prime] (W : WeierstrassCurve ℚ) (Sel : Type*)
+    [AddCommGroup Sel] [Module ℚ_[p] Sel] : Prop :=
+  Module.finrank ℚ_[p] Sel ≤ 1 → ∀ f : ℂ → ℂ, Differentiable ℂ f →
+    (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) →
+      analyticOrderAt f 1 = (Module.finrank ℚ_[p] Sel : ℕ∞)
+
+/-- **[AS-30] `p`-parity against the analytic order**: `r_p ≡ ord_{s=1} L(W,s) mod 2`, where `Sel`
+stands for `V_p Sel_{p^∞}(W/ℚ)`. This combines the `p`-parity theorem
+`(-1)^{r_p} = w(W/ℚ)` (Dokchitser–Dokchitser, Ann. of Math. 172 (2010) 567–596, abstract:
+"the `p`-parity conjecture for all elliptic curves over `ℚ` and all primes `p`") with
+`w(W/ℚ) = (-1)^{ord_{s=1} L(W,s)}` (the functional equation, by modularity).
+Strength: known theorem for every `W/ℚ` and every `p`, not formalised. -/
+def SelmerParity (p : ℕ) [Fact p.Prime] (W : WeierstrassCurve ℚ) (Sel : Type*)
+    [AddCommGroup Sel] [Module ℚ_[p] Sel] : Prop :=
+  ∀ f : ℂ → ℂ, Differentiable ℂ f → (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) →
+    ∀ m : ℕ, analyticOrderAt f 1 = m → Module.finrank ℚ_[p] Sel % 2 = m % 2
+
 end BsdExp.Conj
