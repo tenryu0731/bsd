@@ -1,0 +1,16 @@
+PARI stack size set to 200000000 bytes, maximum size set to 200003584
+OK  M1 11a1 twisted relations ok, a_l!=0 at l=[2, 3, 5] so eigensystems differ
+OK  M1 37a1 twisted relations ok, a_l!=0 at l=[2, 3, 5] so eigensystems differ
+OK  M1 389a1 twisted relations ok, a_l!=0 at l=[2, 3, 5] so eigensystems differ
+OK  M1 5077a1 twisted relations ok, a_l!=0 at l=[2, 3, 5] so eigensystems differ
+OK  M2 Jordan block length 2, off-diagonal 2*log(a)*a^2 (independent of E and of r)
+OK  M3a L_{k+2} R_k f = -k f on holomorphic f (scalar)
+OK  M3b i=0:-k; i=1:-2*(k - 1); i=2:-3*(k - 2); i=3:-4*(k - 3)
+OK  M3c collisions [(0, 1, [2]), (0, 2, [3]), (0, 3, [4]), (1, 2, [4]), (1, 3, [5]), (2, 3, [6])] all satisfy (k-2i)+(k-2j)=2
+OK  M4 residue at 0 = [[0, 1], [0, 0]] (nilpotent, nonzero)
+OK  M5 37a1 p=5 charpoly ok, unit-root slope has no small rational reconstruction
+OK  M5 37a1 p=7 charpoly ok, unit-root slope has no small rational reconstruction
+OK  M5 389a1 p=5 charpoly ok, unit-root slope has no small rational reconstruction
+OK  M5 389a1 p=7 charpoly ok, unit-root slope has no small rational reconstruction
+OK  M5 5077a1 p=5 charpoly ok, unit-root slope has no small rational reconstruction
+FAILS 0
