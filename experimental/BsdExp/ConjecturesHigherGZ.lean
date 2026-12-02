@@ -15,8 +15,11 @@ higher Siegel–Weil: Feng–Howard–Mkrtchyan, arXiv:2507.13473, per F-29). So
 data here: `z : ℕ → Prop`, `z d` standing for "the `d`-legged class `z_d` is nonzero". Lean does not
 know what `z_d` is; the conjectures below are the *relations* a higher Gross–Zagier package would
 give between `z`, `ord_{s=1} L(W,s)` and `r_p = dim V_p Sel_{p^∞}(W/ℚ)` (`Sel`, abstract as in
-`BsdExp.PadicRoute`). Each relation alone is satisfied by `z d := (ord_∞ = d)`; only couplings of
-two relations carry content (`BsdExp.HigherGZRoute`).
+`BsdExp.PadicRoute`). Each relation alone is satisfiable for every `Sel`: `[AS-38]`, `[AS-41]` by
+`z ≡ True`, `[AS-39]`, `[AS-40]`, `[AS-42]` by `z ≡ False`
+(`BsdExp.Witnesses.higherGZ_each_relation_satisfiable`; L-19 corrected "by `z d := (ord_∞ = d)`",
+which gives `[AS-38]`, `[AS-39]` for every `Sel` but `[AS-40]`–`[AS-42]` only when `r_p = ord_∞`).
+Only couplings of two relations carry content (`BsdExp.HigherGZRoute`).
 
 The class is defined when the lower derivatives vanish: every relation carries the guard
 `ord_∞ ≡ d mod 2` (root number `(-1)^d`) and `ord_∞ ≥ d`.
