@@ -256,3 +256,10 @@ BsdB.LemmaW.exists_eigenvalue_norm_eq_of_det_eq_zero [infrastructure]
 BsdB.LemmaW.det_one_sub_cpow_smul_ne_zero [infrastructure]
 BsdB.LemmaW.prod_det_one_sub_cpow_smul_ne_zero [infrastructure]
 BsdB.LemmaW.det_one_sub_smul_companion [infrastructure]
+
+# --- L-24: arithmetic core of lemma U1 (H-30): log of the primes is linearly independent
+BsdB.LogPrimes.linearIndependent_int_logPrime [infrastructure]
+BsdB.LogPrimes.linearIndependent_logPrime [infrastructure]
+BsdB.LogPrimes.finite_setOf_logPrime_mem [infrastructure]
+BsdB.LogPrimes.card_setOf_logPrime_mem_le [infrastructure]
+BsdB.LogPrimes.not_fg_of_infinite [infrastructure]

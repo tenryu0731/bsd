@@ -206,7 +206,9 @@ Kato with `W2-ord` gives `ord char ≤ ord L_p = m`. So `dim coker T = mult_0 ch
 `[AS-28]`.
 
 The bound `m ≤ 3` is sharp for these hypotheses: `Witnesses.arrowA2_world` is a world with
-`m = 4` (rank `2`, Jordan type `(3,1)`) satisfying all of them and `[AS-14]` but not `[AS-28]`. -/
+`m = 4` (rank `2`, Jordan type `(3,1)`) satisfying all of them and `[AS-14]` but not `[AS-28]`.
+`[AS-29]` cannot be dropped at `m = 3`: `Witnesses.pconverse_needed_world` (rank `1`, Jordan type
+`(3)`, L-24) satisfies every other hypothesis and `[AS-14]` but not `[AS-28]`. -/
 theorem selmerNoJordan_of_w2Ord_of_order_le_three (S : SelmerSide W p)
     (hI : PadicRoute.IwasawaInputs W p T charSeries S.kummer height)
     (hK : Conj.KatoDivisibility charSeries Lp) (hC : Conj.PConverseSelmer p W S.Sel)
