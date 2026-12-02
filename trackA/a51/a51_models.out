@@ -1,0 +1,5 @@
+models: 644
+Sch-type (tI ⊆ I^2) with e>=2: 0
+violations of lemma P (principal & Sch-type & e>=2): 0
+e>d among Sch-type: 0
+counts (d,e,sch,mu): [((2, 1, True, 1), 36), ((2, 1, True, 2), 71), ((2, 2, False, 1), 35), ((2, 2, False, 2), 71), ((2, 3, False, 1), 36), ((2, 3, False, 2), 71), ((3, 1, True, 1), 36), ((3, 1, True, 2), 72), ((3, 2, False, 1), 36), ((3, 2, False, 2), 72), ((3, 3, False, 1), 36), ((3, 3, False, 2), 72)]
