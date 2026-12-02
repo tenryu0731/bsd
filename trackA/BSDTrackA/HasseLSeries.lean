@@ -946,7 +946,7 @@ private lemma intDegree_add_le_of_le {x y : RatFunc F} {m : ℤ}
   · simp [hxy, hm]
   by_cases hy0 : y = 0
   · simpa [hy0] using hx
-  exact (RatFunc.intDegree_add_le hxy) -- L-14: new signature.trans (max_le hx hy)
+  exact (RatFunc.intDegree_add_le hxy).trans (max_le hx hy) -- L-14: new signature
 
 private lemma intDegree_add_sub_le_of_le {x y z : RatFunc F} {m : ℤ}
     (hm : 0 ≤ m) (hx : x.intDegree ≤ m) (hy : y.intDegree ≤ m)
@@ -3135,7 +3135,7 @@ private lemma intDegree_add_le_of_le {x y : RatFunc F} {m : ℤ}
   · simp [hxy, hm]
   by_cases hy0 : y = 0
   · simpa [hy0] using hx
-  exact (RatFunc.intDegree_add_le hxy) -- L-14: new signature.trans (max_le hx hy)
+  exact (RatFunc.intDegree_add_le hxy).trans (max_le hx hy) -- L-14: new signature
 
 private lemma intDegree_mul_le_of_le {x y : RatFunc F} {m n : ℤ}
     (hmn : 0 ≤ m + n) (hx : x.intDegree ≤ m) (hy : y.intDegree ≤ n) :
@@ -3159,7 +3159,7 @@ private lemma intDegree_add_eq_left_of_lt {x y : RatFunc F}
     rw [RatFunc.intDegree_neg] at hdegrees
     omega
   apply le_antisymm
-  · exact (RatFunc.intDegree_add_le hsum0) -- L-14: new signature.trans
+  · exact (RatFunc.intDegree_add_le hsum0).trans -- L-14: new signature
       (max_le le_rfl hdegree.le)
   · have hneg : -y ≠ 0 := neg_ne_zero.mpr hy0
     have hrecover : (x + y) + -y = x := by ring
