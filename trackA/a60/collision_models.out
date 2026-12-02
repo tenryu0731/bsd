@@ -1,0 +1,26 @@
+[ok] alpha: B-selfadjoint family: A(s)=[[0, 1], [s, 0]], eig=[-sqrt(s), sqrt(s)], Jordan at s=0 [2]
+[ok] lemma C(ii): isotropic u -> nonzero nilpotent self-adjoint u(Bu)^T: 200 random forms
+[ok] lemma C(ii): image of nilpotent self-adjoint is isotropic: 
+[ok] Kostant-Rallis r=2: dim nilcone = 1 (codim of 0 in it = 1)
+[ok] Kostant-Rallis r=3: dim nilcone = 3 (codim of 0 in it = 3)
+[ok] Kostant-Rallis r=4: dim nilcone = 6 (codim of 0 in it = 6)
+[ok] Kostant-Rallis r=5: dim nilcone = 10 (codim of 0 in it = 10)
+[ok] Kostant-Rallis r=6: dim nilcone = 15 (codim of 0 in it = 15)
+[ok] beta: commutant multiplicity m=1: nilcone of gl_m has dim 0; semisimple forced iff m=1
+[ok] beta: commutant multiplicity m=2: nilcone of gl_m has dim 2; semisimple forced iff m=1
+[ok] beta: commutant multiplicity m=3: nilcone of gl_m has dim 6; semisimple forced iff m=1
+[ok] beta: commutant multiplicity m=4: nilcone of gl_m has dim 12; semisimple forced iff m=1
+[ok] gamma: isospectral: Jordan type [2] for all s
+[ok] delta: unbounded projector -> Jordan: P_0(s)=[[1, -1/s], [0, 0]]
+[ok] delta: bounded projector -> semisimple: P_0(s)=[[1, -s], [0, 0]]
+[ok] delta: s^k off-diagonal, Jordan iff k=0 (angle of eigenlines ~ s^{1-k}): 
+[ok] zeta: positive matrix with Jordan block: M=[[4, 4, 1], [2, 2, 5], [3, 3, 3]], eig={9: 1, 0: 2}
+[ok] eta: Jacobson-Morozov: N determined by weights; N=0 iff pure (W)
+[ok] iota: Lambda-adic duality form on Q[T]/T^2 nondegenerate: Gram=[[0, -1], [1, 0]]
+[ok] iota: PT-symmetric EP at s=1: eig=[-sqrt((s - 1)*(s + 1)), sqrt((s - 1)*(s + 1))]
+[ok] codim r=2: Jordan collision codim 1, semisimple collision codim 3, gap 2
+[ok] codim r=3: Jordan collision codim 2, semisimple collision codim 8, gap 6
+[ok] codim r=4: Jordan collision codim 3, semisimple collision codim 15, gap 12
+[ok] codim r=5: Jordan collision codim 4, semisimple collision codim 24, gap 20
+[ok] length criterion (Kim 1.16 / X-20 P): 
+total 25 fail 0
