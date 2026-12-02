@@ -1,0 +1,19 @@
+T1 bound |m| <= n-1 over all string unions n<=12: violations 0
+T2 minimal pair {1+2t, -1-2t}, t in [-50,50], string-union: t = [-1, 0]
+T3 configs with distinct strings, n<=12: moves tested 5347, non-trivial recombinations 96
+   [6] move pair +-5 by t=-3 -> [4, 2]
+   [6] move pair +-5 by t=-2 -> [4, 2]
+   [4, 2] move pair +-1 by t=-3 -> [6]
+   [4, 2] move pair +-1 by t=2 -> [6]
+   [6, 1] move pair +-5 by t=-3 -> [4, 2, 1]
+   [6, 1] move pair +-5 by t=-2 -> [4, 2, 1]
+   [4, 2, 1] move pair +-1 by t=-3 -> [6, 1]
+   [4, 2, 1] move pair +-1 by t=2 -> [6, 1]
+   [8] move pair +-7 by t=-4 -> [6, 2]
+   [8] move pair +-7 by t=-3 -> [6, 2]
+   [7, 1] move pair +-6 by t=-4 -> [5, 3]
+   [7, 1] move pair +-6 by t=-2 -> [5, 3]
+   smallest total size with a recombination: n = 6
+   max |t| among recombinations: 6 (bound from T1: |m+2t| <= n-1)
+T4 t in p^N Z, p^N > n (p=2,3,5,7, |k|<=3): string unions found 0
+TOTAL violations 0
