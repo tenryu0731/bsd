@@ -1,0 +1,13 @@
+[A product gamma=1] dim=3 signature=(2, 1) det(B)=-2 nilpotency order of N=1
+   dim ker N=3  B|kerN=[[0, 1, 0], [1, 0, 0], [0, 0, 2]]  rank(B|kerN)=3
+   rank(ker N -> W/NW)=3  N==0: True  derived pairing nondegenerate: True
+   gamma_B = [[1, -1, -2], [0, 1, 0], [0, 1, 1]]
+[B type III, U+<2>] dim=3 signature=(2, 1) det(B)=-2 nilpotency order of N=3
+   dim ker N=1  B|kerN=[[0]]  rank(B|kerN)=0
+   rank(ker N -> W/NW)=0  N==0: False  derived pairing nondegenerate: False
+[C Kummer twist J(x)J, 1(x)Tate] dim=4 signature=(2, 2) det(B)=1 nilpotency order of N=2
+   dim ker N=2  B|kerN=[[0, 0], [0, 0]]  rank(B|kerN)=0
+   rank(ker N -> W/NW)=0  N==0: False  derived pairing nondegenerate: False
+[E definite B=I] nonzero skew nilpotent N with entries in [-2,2]: 0
+[E definite B=diag(1,2,3)] nonzero skew nilpotent N: 0
+done

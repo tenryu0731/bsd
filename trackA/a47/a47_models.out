@@ -1,0 +1,8 @@
+M1 [e,f]=f: f nilpotent, V_lam -> V_lam+1, intertwines nilpotent parts (30 cases): ok
+M2 models (a) ss+f!=0, (b) Jordan+f!=0, (c) Jordan+f=0 are aff_1-reps: ok
+M2' in (b) every solution kills the radical a = e b (f n = n' f with V_1 semisimple): ok
+M3 generic spectrum: every first-order extension splits: ok
+M3 twist coincidence (root chi(gamma) or chi(gamma)^-1): non-split classes exist: ok
+M4 Kummer pairing omega^i x omega^(1-i): no self-dual piece; cyclotomic: i = 0, (p-1)/2 (p < 200): ok
+M5 chi-twisted forms vanish on invariants, untwisted do not (6 cases, p = 5, 7, 11): ok
+failures: 0
