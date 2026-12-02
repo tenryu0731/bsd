@@ -116,7 +116,9 @@ theorem linearIndependent_polyW : LinearIndependent ℚ (polyW r) := by
   rw [Fintype.linearIndependent_iff]
   intro g hg a
   have h := congrArg (fun P : ℚ[X] => P.coeff (expW r a)) hg
-  simpa [Polynomial.finset_sum_coeff, coeff_polyW] using h
+  simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_smul, smul_eq_mul, coeff_polyW, mul_ite,
+    mul_one, mul_zero, Finset.sum_ite_eq', Polynomial.coeff_zero] at h
+  simpa using h
 
 variable {K : Type*} [Field K] [CharZero K] (φ : ℚ[X] →+* K)
 
@@ -134,8 +136,8 @@ noncomputable def matW : Matrix (Fin r) (Fin r) K := fun i j => φ (polyW r (.in
 theorem symm_W : (matW r φ - vecMulVec (ellW r φ) (cW r φ))ᵀ =
     matW r φ - vecMulVec (ellW r φ) (cW r φ) := by
   ext i j
-  simp only [transpose_apply, sub_apply, vecMulVec_apply, matW, ellW, cW, polyW, map_add,
-    map_mul, add_sub_cancel_right]
+  show matW r φ j i - ellW r φ j * cW r φ i = matW r φ i j - ellW r φ i * cW r φ j
+  simp only [matW, ellW, cW, polyW, map_add, map_mul, add_sub_cancel_right]
   rw [min_comm, max_comm]
 
 /-- Brumer_G holds in the model whenever `φ : ℚ[t] → K` is injective. -/
@@ -187,7 +189,7 @@ theorem notMem_vars_X {q i : Fin 4 × Fin 4} (h : q ≠ i) : i ∉ (X q : R16).v
 
 theorem notMem_vars_sub {P Q : R16} {i : Fin 4 × Fin 4} (hP : i ∉ P.vars) (hQ : i ∉ Q.vars) :
     i ∉ (P - Q).vars := fun h => by
-  rcases Finset.mem_union.1 (vars_sub_subset h) with h | h
+  rcases Finset.mem_union.1 (Finset.mem_of_subset (vars_sub_subset (p := P) (q := Q)) h) with h | h
   exacts [hP h, hQ h]
 
 theorem notMem_vars_add {P Q : R16} {i : Fin 4 × Fin 4} (hP : i ∉ P.vars) (hQ : i ∉ Q.vars) :
@@ -294,7 +296,7 @@ relations. -/
 theorem forcedRelationsPf4_satisfiable :
     ∃ (K : Type) (_ : Field K) (_ : CharZero K) (X : Matrix (Fin 4) (Fin 4) K),
       Conj.ForcedRelationsPf4 X := by
-  letI : CharZero (FractionRing PfQuot) :=
+  have : CharZero (FractionRing PfQuot) :=
     charZero_of_injective_ringHom (phiPf.comp MvPolynomial.C).injective
   exact ⟨FractionRing PfQuot, inferInstance, inferInstance, _,
     forcedRelationsPf4_of_ker phiPf phiPf_eq_zero_iff⟩
