@@ -1,5 +1,6 @@
 import BsdExp.HigherGZRoute
 import BsdExp.SelmerConverse
+import BsdExp.RemainingForm
 
 /-!
 # L-19: satisfiability and anti-vacuity witnesses for the Selmer / Iwasawa hypotheses
@@ -416,6 +417,96 @@ theorem sha_world [W.IsElliptic] (hp : p ≠ 2) {k : ℕ} (hk : 1 ≤ k) {f : �
     rw [order_eq_of_continuation hf hL hg hgL, hm] at hgm
     have : BSDTrackA.mwRank W + k = BSDTrackA.mwRank W := by exact_mod_cast hgm
     omega
+
+/-! ### L-21: `W2-ord ∧ Sch^Ш` does not give `BSDRank` (I-15's counterexample world)
+
+I-15 (`bsd-research/review/I-15-first-open-v3.md` §2 (c), project files) found in the integer
+closure the world `(R, m, g, a, o, η, n, j) = (0, 2, 2, 2, 2, 0, 0, 0)`: rank `0`, `ord_∞ = 2`,
+`V_p Ш[p^∞]` of dimension `2` with non-degenerate Bockstein. In Lean it is the world of excess `k`
+(here for every `k ≥ 1`, and for `R = 0`, `k = 2` in `i15_world`). -/
+
+/-- The Selmer side of the world of excess `k`, bundled (`RemainingForm.SelmerSide`). -/
+noncomputable abbrev selmerSideW [W.IsElliptic] (k : ℕ) : RemainingForm.SelmerSide W p where
+  Sel := SelW p W k
+  kummer := kummerW p W k
+  kummer_injective := kummerW_injective p W k
+
+/-- The world of excess `k` satisfies `[AS-17(3)]` if `L(W,s)` has an entire continuation of
+order `R + k` (satisfiability of the new name, manual §5.5). -/
+theorem w2OrdLeRankThree_world (k : ℕ) {f : ℂ → ℂ} (hf : Differentiable ℂ f)
+    (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s)
+    (hm : analyticOrderAt f 1 = ((BSDTrackA.mwRank W + k : ℕ) : ℕ∞)) :
+    Conj.W2OrdLeRankThree W (charW p W k) := fun _ hg hgL h3 =>
+  ((order_charW p W k).trans
+    (hm.symm.trans ((order_eq_of_continuation hf hL hg hgL).symm.trans h3))).le
+
+/-- The world of excess `k` satisfies the Selmer-corank form `[AS-46]` if `L(W,s)` has an entire
+continuation of order `R + k` (satisfiability of `[AS-46]`, manual §5.5). -/
+theorem selmerRankBSD_world (k : ℕ) {f : ℂ → ℂ} (hf : Differentiable ℂ f)
+    (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s)
+    (hm : analyticOrderAt f 1 = ((BSDTrackA.mwRank W + k : ℕ) : ℕ∞)) :
+    Conj.SelmerRankBSD p W (SelW p W k) :=
+  ⟨f, hf, hL, by rw [hm, finrank_selW]⟩
+
+/-- **`W2-ord ∧ Sch^Ш ⊬ BSDRank`** (L-21, the Lean form of I-15 §2 (c)). If `L(W,s)` had an entire
+continuation of order `R + k` with `k ≥ 1`, the world of excess `k` would satisfy the known inputs
+`IwasawaInputs`, the main conjecture `[AS-12]`, Schneider's conjecture `[AS-13]` on `W(ℚ)`, the
+Selmer-form Schneider conjecture `[AS-28]` (the Bockstein form on `Sel` is the dot product, which is
+non-degenerate), `W2-ord` `[AS-15]`, the row W3 `[AS-17(3)]` and the Selmer-corank form `[AS-46]`
+of BSD (which `RemainingForm.selmerRankBSD_of_w2Ord_selmerNoJordan` derives), while `O1_p` `[AS-14]`
+and `BSDRank W` fail. So `[AS-14]` is used in `RemainingForm.bsdRank_of_w2Ord_selmerNoJordan_sha`
+and `PadicRoute.bsdRank_of_padic`, and `Sch^Ш = [AS-13] ∧ [AS-28]` cannot replace it.
+
+**This is a world of abstract data, not a real curve.** The Selmer space, Kummer map, Bockstein
+form and `L_p` are built from `W(ℚ)` by hand, and the hypothesis on the order of `L(W,s)` is one
+that BSD predicts is never satisfied. The theorem says that the listed hypotheses do not contain
+`[AS-14]`; it does not say BSD fails for any `W`. -/
+theorem remaining_world [W.IsElliptic] (hp : p ≠ 2) {k : ℕ} (hk : 1 ≤ k) {f : ℂ → ℂ}
+    (hf : Differentiable ℂ f) (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s)
+    (hm : analyticOrderAt f 1 = ((BSDTrackA.mwRank W + k : ℕ) : ℕ∞)) :
+    PadicRoute.IwasawaInputs W p (0 : Module.End ℚ_[p] (SelW p W k)) (charW p W k)
+        (selmerSideW p W k).kummer (heightW p W k) ∧
+      Conj.IMC (charW p W k) (charW p W k) ∧ Conj.Schneider W (heightW p W k) ∧
+      Conj.SelmerNoJordan (0 : Module.End ℚ_[p] (SelW p W k)) ∧
+      (dot ℚ_[p] (Fin (BSDTrackA.mwRank W) ⊕ Fin k)).Nondegenerate ∧
+      Conj.W2Ord W (charW p W k) ∧ Conj.W2OrdLeRankThree W (charW p W k) ∧
+      Conj.SelmerRankBSD p W (selmerSideW p W k).Sel ∧
+      ¬ Conj.ShaPrimaryFinite W (selmerSideW p W k).kummer ∧ ¬ BSDTrackA.BSDRank W := by
+  classical
+  have hI : PadicRoute.IwasawaInputs W p (0 : Module.End ℚ_[p] (SelW p W k)) (charW p W k)
+      (selmerSideW p W k).kummer (heightW p W k) := iwasawaInputs_world p W hp k
+  obtain ⟨-, hIMC, -, hSch, hJ⟩ := padic_world p W k
+  have hW2 : Conj.W2Ord W (charW p W k) := (world_satisfies (p := p) k hf hL hm).1
+  refine ⟨hI, hIMC, hSch, hJ, dot_nondegenerate _ _, hW2, w2OrdLeRankThree_world p W k hf hL hm,
+    RemainingForm.selmerRankBSD_of_w2Ord_selmerNoJordan (selmerSideW p W k) hI hIMC hJ hW2,
+    fun h => ?_, fun hB => ?_⟩
+  · have := (sha_world_iff p W k).1 h
+    omega
+  · obtain ⟨g, hg, hgL, hgm⟩ := hB
+    rw [order_eq_of_continuation hf hL hg hgL, hm] at hgm
+    have : BSDTrackA.mwRank W + k = BSDTrackA.mwRank W := by exact_mod_cast hgm
+    omega
+
+/-- **I-15's world exactly**: rank `0`, `ord_∞ = 2`, `r_p = 2` (so `V_p Ш[p^∞]` has dimension
+`2`), non-degenerate Bockstein form; `W2-ord`, `[AS-12]`, `[AS-13]`, `[AS-28]` and `[AS-46]` hold,
+`[AS-14]` and `BSDRank W` fail. Abstract data, conditional on a continuation of order `2` for a
+curve of rank `0` (which BSD predicts does not exist); see `remaining_world`. -/
+theorem i15_world [W.IsElliptic] (hp : p ≠ 2) (h0 : BSDTrackA.mwRank W = 0) {f : ℂ → ℂ}
+    (hf : Differentiable ℂ f) (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s)
+    (h2 : analyticOrderAt f 1 = 2) :
+    finrank ℚ_[p] (SelW p W 2) = 2 ∧
+      PadicRoute.IwasawaInputs W p (0 : Module.End ℚ_[p] (SelW p W 2)) (charW p W 2)
+        (selmerSideW p W 2).kummer (heightW p W 2) ∧
+      Conj.IMC (charW p W 2) (charW p W 2) ∧ Conj.Schneider W (heightW p W 2) ∧
+      Conj.SelmerNoJordan (0 : Module.End ℚ_[p] (SelW p W 2)) ∧
+      (dot ℚ_[p] (Fin (BSDTrackA.mwRank W) ⊕ Fin 2)).Nondegenerate ∧
+      Conj.W2Ord W (charW p W 2) ∧ Conj.SelmerRankBSD p W (selmerSideW p W 2).Sel ∧
+      ¬ Conj.ShaPrimaryFinite W (selmerSideW p W 2).kummer ∧ ¬ BSDTrackA.BSDRank W := by
+  have hm : analyticOrderAt f 1 = ((BSDTrackA.mwRank W + 2 : ℕ) : ℕ∞) := by
+    simp [h2, h0]
+  obtain ⟨a1, a2, a3, a4, a5, a6, -, a8, a9, a10⟩ := remaining_world p W hp (k := 2) (by norm_num)
+    hf hL hm
+  exact ⟨by simp [h0], a1, a2, a3, a4, a5, a6, a8, a9, a10⟩
 
 end World
 

@@ -342,6 +342,35 @@ def W2OrdLeRankOne {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) (Lp : Pow
   ∀ f : ℂ → ℂ, Differentiable ℂ f → (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) →
     analyticOrderAt f 1 = 1 → Lp.order ≤ 1
 
+/-- **[AS-17(3)] The `(Σ)` half in analytic rank three** (`ε = -1`): `ord_∞ = 3 → ord_p ≤ 3`.
+The specialisation of `[AS-17]` (`W2OrdLe`) to `ord_∞ = 3` (`BsdExp.RemainingForm.
+w2OrdLeRankThree_of_w2OrdLe`); row W3 of the table v3 of I-15 (`bsd-research/review/
+I-15-first-open-v3.md` §1), whose rows W1 and W2 are `[AS-24]` (`W2OrdLeRankOne`) and `[AS-22]`
+(`W2OrdLeFirstOpen`). With Kato it gives `rank ≤ 3` for every `W` of analytic rank `3`
+(`BsdExp.RemainingForm.mwRank_le_three_of_kato_of_leRankThree`), which is open. Not a separate
+ledger entry (L-21 named it so that the rows W1–W3 have Lean names). The opposite direction
+`X₃⁻` (`ord_∞ = 3 ⇒ r_p ≥ 3`) is known (F-20). Strength: open (BSD-hard in analytic rank `3`). -/
+def W2OrdLeRankThree {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) (Lp : PowerSeries ℤ_[p]) :
+    Prop :=
+  ∀ f : ℂ → ℂ, Differentiable ℂ f → (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) →
+    analyticOrderAt f 1 = 3 → Lp.order ≤ 3
+
+/-- **[AS-46] The Selmer-corank form of the rank part of BSD** at `p` (L-21, from I-15):
+`L(W,s)` has an entire continuation whose order of vanishing at `s = 1` is the `p^∞`-Selmer corank
+`r_p = dim_{ℚ_p} V_p Sel_{p^∞}(W/ℚ)`. `Sel` stands for `V_p Sel_{p^∞}(W/ℚ)` (abstract data, as in
+`PConverseSelmer`; the theorems that use it tie `Sel` to `W` by an injective Kummer map,
+`BsdExp.RemainingForm.SelmerSide`). It is the rank part of BSD with the rank replaced by `r_p`
+(the two differ by `dim V_p Ш[p^∞]`); this form is standard in the `p`-converse literature
+(recalled from memory, no single reference checked). Relations (Lean, `BsdExp/RemainingForm.lean`):
+`W2-ord ∧ [AS-12] ∧ [AS-28] ⇒ [AS-46]` (`selmerRankBSD_of_w2Ord_selmerNoJordan`); given `[AS-46]`,
+`BSDRank W ⇔ [AS-14]` (`bsdRank_iff_sha_of_selmerRankBSD`). Known when `r_p ≤ 1` under the
+hypotheses of `[AS-29]`. Strength: BSD-hard (with `[AS-14]` it is `BSDRank W`); used only as a
+hypothesis of the equivalence with `BSDRank`. -/
+def SelmerRankBSD (p : ℕ) [Fact p.Prime] (W : WeierstrassCurve ℚ) (Sel : Type*)
+    [AddCommGroup Sel] [Module ℚ_[p] Sel] : Prop :=
+  ∃ f : ℂ → ℂ, Differentiable ℂ f ∧ (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) ∧
+    analyticOrderAt f 1 = (Module.finrank ℚ_[p] Sel : ℕ∞)
+
 /-! ### The Selmer side of the `(T)` half (L-09, from I-09)
 
 `[AS-18]` bounds `ord_p` from below. To turn a lower bound for `ord_{T=0} L_p` into a lower bound for
