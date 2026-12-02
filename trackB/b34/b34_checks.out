@@ -1,0 +1,24 @@
+(i) p=3: max coefficient ring Z/p^s for chi_l (s <= v_p(l-1)), first primes l < 200
+  l=   7  v_p(l-1)=1  R <= Z/3^1  (a <= 2 when R = A)
+  l=  13  v_p(l-1)=1  R <= Z/3^1  (a <= 2 when R = A)
+  l=  19  v_p(l-1)=2  R <= Z/3^2  (a <= 2 when R = A)
+  l=  31  v_p(l-1)=1  R <= Z/3^1  (a <= 2 when R = A)
+  l=  37  v_p(l-1)=2  R <= Z/3^2  (a <= 2 when R = A)
+  l=  43  v_p(l-1)=1  R <= Z/3^1  (a <= 2 when R = A)
+  l=  61  v_p(l-1)=1  R <= Z/3^1  (a <= 2 when R = A)
+  l=  67  v_p(l-1)=1  R <= Z/3^1  (a <= 2 when R = A)
+  l=  73  v_p(l-1)=2  R <= Z/3^2  (a <= 2 when R = A)
+  l=  79  v_p(l-1)=1  R <= Z/3^1  (a <= 2 when R = A)
+  l=  97  v_p(l-1)=1  R <= Z/3^1  (a <= 2 when R = A)
+  l= 103  v_p(l-1)=1  R <= Z/3^1  (a <= 2 when R = A)
+  no l gives R = Z_p: the l-direction is finite; Q has a unique Z_p-extension.
+
+(ii) BBD Lemma 4.9 bound and the rank-2 count of section 4.3 as functions of R = r + t
+   R   C(R+3,3)+1 (Lemma 4.9, S-units term 0)   C(R+2,3)+1 (cubic part, 4.3)   < 8 ?
+   1            5                                     2                   True
+   2           11                                     5                   True
+   3           21                                    11                   False
+   4           36                                    21                   False
+   5           57                                    36                   False
+  r = 2, t = 0: 5 < 8 (BBD).  r = 2, t = 1 (R = 3): 11 >= 8, relation not forced.
+  no term depends on r separately from R: r enters only via J(Q) (x) Q_p = H^1_f(Q,V) in 4.3.
