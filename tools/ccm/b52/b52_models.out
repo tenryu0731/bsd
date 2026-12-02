@@ -1,0 +1,36 @@
+[M1] OK q=3 n=2 B=[[1, 0], [0, 1]] isotropic=False normal-nilp!=0:0 selfadj-nilp!=0:0 (N*N!=0 among normal: 0)
+[M1] OK q=3 n=2 B=[[1, 0], [0, 2]] isotropic=True normal-nilp!=0:4 selfadj-nilp!=0:4 (N*N!=0 among normal: 0)
+[M1] OK q=3 n=2 B=[[1, 0], [0, 2]] isotropic=True normal-nilp!=0:4 selfadj-nilp!=0:4 (N*N!=0 among normal: 0)
+[M1] OK q=5 n=2 B=[[1, 0], [0, 1]] isotropic=True normal-nilp!=0:8 selfadj-nilp!=0:8 (N*N!=0 among normal: 0)
+[M1] OK q=5 n=2 B=[[1, 0], [0, 2]] isotropic=False normal-nilp!=0:0 selfadj-nilp!=0:0 (N*N!=0 among normal: 0)
+[M1] OK q=5 n=2 B=[[1, 0], [0, 4]] isotropic=True normal-nilp!=0:8 selfadj-nilp!=0:8 (N*N!=0 among normal: 0)
+[M1] OK q=7 n=2 B=[[1, 0], [0, 1]] isotropic=False normal-nilp!=0:0 selfadj-nilp!=0:0 (N*N!=0 among normal: 0)
+[M1] OK q=7 n=2 B=[[1, 0], [0, 3]] isotropic=True normal-nilp!=0:12 selfadj-nilp!=0:12 (N*N!=0 among normal: 0)
+[M1] OK q=7 n=2 B=[[1, 0], [0, 6]] isotropic=True normal-nilp!=0:12 selfadj-nilp!=0:12 (N*N!=0 among normal: 0)
+[M1] OK q=3 n=3 B=[[1, 0, 0], [0, 1, 0], [0, 0, 1]] isotropic=True normal-nilp!=0:56 selfadj-nilp!=0:32 (N*N!=0 among normal: 48)
+[M1] OK q=3 n=3 B=[[1, 0, 0], [0, 1, 0], [0, 0, 2]] isotropic=True normal-nilp!=0:56 selfadj-nilp!=0:32 (N*N!=0 among normal: 48)
+[M2] OK n=2 charpoly/traces equal=True; v_p(conj - gamma_s) for m=1,3,6: [1, 3, 6] (->inf: gamma_s in closure of class)
+[M2] OK n=3 charpoly/traces equal=True; v_p(conj - gamma_s) for m=1,3,6: [1, 3, 6] (->inf: gamma_s in closure of class)
+[M2] OK n=3 charpoly/traces equal=True; v_p(conj - gamma_s) for m=1,3,6: [1, 3, 6] (->inf: gamma_s in closure of class)
+[M2] OK n=4 charpoly/traces equal=True; v_p(conj - gamma_s) for m=1,3,6: [1, 3, 6] (->inf: gamma_s in closure of class)
+[M2] OK n=2 charpoly/traces equal=True; v_p(conj - gamma_s) for m=1,3,6: [1, 3, 6] (->inf: gamma_s in closure of class)
+[M2] OK n=2 charpoly/traces equal=True; v_p(conj - gamma_s) for m=1,3,6: [1, 3, 6] (->inf: gamma_s in closure of class)
+[M3] OK identity: fixes base vertex (elliptic); fixed per sphere d=0..6: [1, 4, 12, 36, 108, 324, 972] of [1, 4, 12, 36, 108, 324, 972]
+[M3b] OK identity: Fix(gamma) = lattices stable under gamma-1 on spheres: True
+[M3] OK 1+E12 (Jordan): fixes base vertex (elliptic); fixed per sphere d=0..6: [1, 1, 3, 3, 9, 9, 27] of [1, 4, 12, 36, 108, 324, 972]
+[M3b] OK 1+E12 (Jordan): Fix(gamma) = lattices stable under gamma-1 on spheres: True
+[M3] OK 1+p^2 E12 (Jordan): fixes base vertex (elliptic); fixed per sphere d=0..6: [1, 4, 12, 9, 27, 27, 81] of [1, 4, 12, 36, 108, 324, 972]
+[M3b] OK 1+p^2 E12 (Jordan): Fix(gamma) = lattices stable under gamma-1 on spheres: True
+[M3] OK (1+p)(1+E12) (Jordan, eig 1+p): fixes base vertex (elliptic); fixed per sphere d=0..6: [1, 1, 3, 3, 9, 9, 27] of [1, 4, 12, 36, 108, 324, 972]
+[M3b] OK (1+p)(1+E12) (Jordan, eig 1+p): Fix(gamma) = lattices stable under gamma-1 on spheres: True
+[M3] OK diag(1+p,1+p^2) (semisimple): fixes base vertex (elliptic); fixed per sphere d=0..6: [1, 4, 6, 6, 6, 6, 6] of [1, 4, 12, 36, 108, 324, 972]
+[M3b] OK diag(1+p,1+p^2) (semisimple): Fix(gamma) = lattices stable under gamma-1 on spheres: True
+[M3] OK diag(1+p,1) (semisimple): fixes base vertex (elliptic); fixed per sphere d=0..6: [1, 4, 6, 6, 6, 6, 6] of [1, 4, 12, 36, 108, 324, 972]
+[M3b] OK diag(1+p,1) (semisimple): Fix(gamma) = lattices stable under gamma-1 on spheres: True
+[M3] OK control diag(p,1): v_p(det)=1 odd -> moves every vertex (translation length 1), not elliptic
+[M4] OK <[[1,2],[0,1]],[[1,0],[2,1]]> (free, Zariski dense in SL2) acts irreducibly=True (group semisimple) but generator has Jordan block=True
+[M4b] OK central element of semisimple algebra M2xQxM3 acts semisimply on its faithful module
+[M4c] OK Q[x]/(x^2) on itself: central x not semisimple (group/algebra non-semisimple)
+[M5] OK ||t-conj of J||=[1.0, 0.1, 0.01] -> 0 (orbit not closed); semisimple stays >= sqrt5 (normal, min at mu=0)
+
+TOTAL 34 items, misses: 0 []
