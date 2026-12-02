@@ -78,6 +78,8 @@ BsdExp.MCCG.det_ne_zero_of_mccG_brumerG [assumes: BsdExp.Conj.MCCG, BsdExp.Conj.
 BsdExp.MCCG.leopoldtG_of_mccG_brumerG [assumes: BsdExp.Conj.MCCG, BsdExp.Conj.BrumerG]
 BsdExp.MCCG.not_mccG_three [assumes: BsdExp.Conj.BrumerG]
 BsdExp.MCCG.not_mccG_three_fin [assumes: BsdExp.Conj.BrumerG]
+BsdExp.MCCG5.M5_det [assumes: BsdExp.Conj.BrumerG]
+BsdExp.MCCG5.not_mccG_five [assumes: BsdExp.Conj.BrumerG]
 BsdExp.HigherGZRoute.finrank_sel_le_order_of_kato [assumes: BsdExp.Conj.KatoDivisibility]
 BsdExp.HigherGZRoute.order_le_finrank_of_formula_selClass [assumes: BsdExp.Conj.HigherGZFormula, BsdExp.Conj.HigherSelmerClass]
 BsdExp.HigherGZRoute.order_le_finrank_of_nonIso_converse [assumes: BsdExp.Conj.HigherGZNonIsotropy, BsdExp.Conj.HigherKolyvaginConverse, BsdExp.Conj.SelmerParity]

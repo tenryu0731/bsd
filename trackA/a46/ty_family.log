@@ -1,0 +1,10 @@
+r=5 hterm=False seed=1: M kills AHg on V: True; kills l: True
+  #eqs 10
+  chart w1=1,v1=1: pos-dim
+  nonempty
+r=5 hterm=True seed=1: M kills AHg on V: True; kills l: False
+  #eqs 22
+  chart w1=1,v1=1: pos-dim
+  nonempty
+r=6 hterm=True seed=1: M kills AHg on V: True; kills l: False
+  #eqs 36

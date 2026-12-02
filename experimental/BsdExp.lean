@@ -14,6 +14,7 @@ import BsdExp.KnownClosure
 import BsdExp.ShaJordan
 import BsdExp.LeopoldtG
 import BsdExp.MCCG
+import BsdExp.MCCG5
 import BsdExp.Supersingular
 import BsdExp.SupersingularRoute
 import BsdExp.DepthUniform
