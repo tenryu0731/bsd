@@ -78,3 +78,5 @@ BsdExp.MCCG.det_ne_zero_of_mccG_brumerG [assumes: BsdExp.Conj.MCCG, BsdExp.Conj.
 BsdExp.MCCG.leopoldtG_of_mccG_brumerG [assumes: BsdExp.Conj.MCCG, BsdExp.Conj.BrumerG]
 BsdExp.MCCG.not_mccG_three [assumes: BsdExp.Conj.BrumerG]
 BsdExp.MCCG.not_mccG_three_fin [assumes: BsdExp.Conj.BrumerG]
+BsdExp.MCCG5.M5_det [assumes: BsdExp.Conj.BrumerG]
+BsdExp.MCCG5.not_mccG_five [assumes: BsdExp.Conj.BrumerG]
