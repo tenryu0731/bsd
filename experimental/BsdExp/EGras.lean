@@ -81,7 +81,7 @@ theorem nondegenerate_of_det_ne_zero {n : ℕ} (B : LinearMap.BilinForm K M) (v 
   have hspan : Submodule.span K (Set.range v) = ⊤ :=
     Submodule.eq_top_of_finrank_eq (by rw [finrank_span_eq_card hli, Fintype.card_fin, hn])
   have hexp : ∀ x : M, ∃ c : Fin n → K, ∑ i, c i • v i = x := fun x =>
-    Submodule.mem_span_range_iff_exists_fun.1 (by rw [hspan]; exact Submodule.mem_top)
+    (Submodule.mem_span_range_iff_exists_fun K).1 (by rw [hspan]; exact Submodule.mem_top)
   refine (show LinearMap.SeparatingLeft B ∧ LinearMap.SeparatingRight B from ⟨?_, ?_⟩)
   · intro x hx
     obtain ⟨c, rfl⟩ := hexp x
@@ -369,9 +369,9 @@ theorem sha_needed [W.IsElliptic] (P : Set ℕ) (hP : ∀ p ∈ P, p ≠ 2)
     (h0 : BSDTrackA.mwRank W = 0) {f : ℂ → ℂ} (hf : Differentiable ℂ f)
     (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) (h2 : analyticOrderAt f 1 = 2) :
     (∀ (p : ℕ) [Fact p.Prime] (hp : p ∈ P),
-        Conj.IMC (worldA1 P hP p hp).charSeries (worldA1 P hP p hp).Lp ∧
-          Conj.W2Ord W (worldA1 P hP p hp).Lp ∧ Conj.Schneider W (worldA1 P hP p hp).height ∧
-          ¬ Conj.ShaPrimaryFinite W (worldA1 P hP p hp).S.kummer) ∧
+        Conj.IMC (worldA1 (W := W) P hP p hp).charSeries (worldA1 (W := W) P hP p hp).Lp ∧
+          Conj.W2Ord W (worldA1 (W := W) P hP p hp).Lp ∧ Conj.Schneider W (worldA1 (W := W) P hP p hp).height ∧
+          ¬ Conj.ShaPrimaryFinite W (worldA1 (W := W) P hP p hp).S.kummer) ∧
       ¬ BSDTrackA.BSDRank W := by
   refine ⟨fun p _ hp => ?_, ?_⟩
   · obtain ⟨-, a2, a3, -, a5, -, -, -, -, -, a11, -⟩ :=
