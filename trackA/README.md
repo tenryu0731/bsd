@@ -35,7 +35,7 @@ from the level-32 lattice sum by the sign flip `(p, q) ↦ ((-1)^{q/2} p, q)`
 | `BSDTrackA.two_pow_rank_add_two`, `card_ker_two`, `ker_descentHom_eq` | Over a number field with full 2-torsion: `#W(K)[2] = 4`, `ker (δ_{e₁}, δ_{e₂}) = 2W(K)`, hence `2^(rank W(K) + 2) = #image(δ_{e₁}, δ_{e₂})` exactly. |
 | `BSDTrackA.rank_le_of_range_subset` | Rank upper bound: if the descent image lies in a finite set `A`, then `2^(rank+2) ≤ #A`. |
 
-Ingredients from Mathlib (2a7a1fb): Weierstrass curves and group law, base change of points,
+Ingredients from Mathlib (5dc1db3): Weierstrass curves and group law, base change of points,
 naive height, approximate parallelogram law, Northcott property for number fields,
 `AddCommGroup.fg_of_descent'`, fractional ideals / `count`, class group finiteness,
 Dirichlet's unit theorem, splitting fields, Vieta for cubics.
