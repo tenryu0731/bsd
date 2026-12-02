@@ -246,3 +246,13 @@ BsdB.TransverseStrings.pair_isStringUnion_zero [infrastructure]
 BsdB.TransverseStrings.not_isStringUnion_of_large [infrastructure]
 BsdB.TransverseStrings.not_isStringUnion_padic [infrastructure]
 BsdB.TransverseStrings.transverse_finite [infrastructure]
+
+# --- L-23: lemma W (B-45), local factors det(1 - N^{-s} A) do not vanish right of the weight line
+BsdB.LemmaW.det_one_sub_eq_zero_iff [infrastructure]
+BsdB.LemmaW.det_one_sub_ne_zero [infrastructure]
+BsdB.LemmaW.det_one_sub_smul_eq_zero_iff [infrastructure]
+BsdB.LemmaW.det_one_sub_cpow_smul_eq_zero_iff [infrastructure]
+BsdB.LemmaW.exists_eigenvalue_norm_eq_of_det_eq_zero [infrastructure]
+BsdB.LemmaW.det_one_sub_cpow_smul_ne_zero [infrastructure]
+BsdB.LemmaW.prod_det_one_sub_cpow_smul_ne_zero [infrastructure]
+BsdB.LemmaW.det_one_sub_smul_companion [infrastructure]
