@@ -1,0 +1,8 @@
+M1 (BC 9.5 example, regular A) n=1: t=2 (smooth), h=2, dim Ext_T(chi,1)=0, h_rho1=1, expected (h, h_chi1)=(2, 0) -> OK []
+M2 (BC Cor h=1) n=1: t=2 (smooth), h=1, dim Ext_T(chi,1)=1, h_rho1=1, expected (h, h_chi1)=(1, 1) -> OK []
+M1 (BC 9.5 example, regular A) n=2: t=3 (smooth), h=3, dim Ext_T(chi,1)=0, h_rho1=1, expected (h, h_chi1)=(3, 0) -> OK []
+M2 (BC Cor h=1) n=2: t=3 (smooth), h=1, dim Ext_T(chi,1)=1, h_rho1=2, expected (h, h_chi1)=(1, 1) -> OK []
+polarization: ('cyclotomic chi', (1, 1), (-1, -1), False)
+polarization: ('anticyclotomic', (1, -1), (1, -1), True)
+polarization: ('generic', (2, 0), (0, -2), False)
+MISSES 0
