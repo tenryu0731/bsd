@@ -94,7 +94,9 @@ theorem exists_mul_conj_eq_neg_one_iff (ι : Type*) [Fintype ι] [DecidableEq ι
     let e : ι ≃ Fin k ⊕ Fin k := Fintype.equivOfCardEq hcard
     refine ⟨(quatMatrix (Fin k)).submatrix e e, ?_⟩
     rw [← Matrix.submatrix_map, quatMatrix_map_conj, Matrix.submatrix_mul_equiv,
-      quatMatrix_mul_self, Matrix.submatrix_neg, Matrix.submatrix_one_equiv]
+      quatMatrix_mul_self]
+    ext i j
+    simp [Matrix.one_apply]
 
 /-- A real structure (`A * conj(A) = 1`) exists in every dimension. -/
 theorem exists_mul_conj_eq_one (ι : Type*) [Fintype ι] [DecidableEq ι] :
@@ -175,8 +177,7 @@ theorem orthogonal_fin_one (A : Matrix (Fin 1) (Fin 1) ℝ)
     (h : A ∈ Matrix.orthogonalGroup (Fin 1) ℝ) : A = 1 ∨ A = -1 := by
   rw [Matrix.mem_orthogonalGroup_iff] at h
   have h00 := congrFun (congrFun h 0) 0
-  rw [Matrix.mul_apply, Fin.sum_univ_one, Matrix.star_apply, star_trivial,
-    Matrix.one_apply_eq] at h00
+  rw [Matrix.mul_apply, Fin.sum_univ_one, Matrix.transpose_apply, Matrix.one_apply_eq] at h00
   rcases mul_self_eq_one_iff.mp h00 with h1 | h1
   · left
     ext i j
@@ -197,7 +198,7 @@ theorem rot_mem (c : ℝ) (hc : c ∈ Set.Icc (-1 : ℝ) 1) :
     Real.mul_self_sqrt h0
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [rot, Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply] <;> nlinarith [hs]
+    simp [rot, Matrix.mul_apply, Fin.sum_univ_two] <;> nlinarith [hs]
 
 /-- `O(2)` is infinite: a double accidental zero gives a non-rigid multiplicity space. -/
 theorem orthogonalGroup_fin_two_infinite :
