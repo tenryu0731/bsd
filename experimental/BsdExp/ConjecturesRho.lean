@@ -52,9 +52,9 @@ def primary (T : V →ₗ[D] V) : Submodule D V where
     show ∃ k : ℕ, (T ^ k) (a + b) = 0
     refine ⟨m + n, ?_⟩
     have ha' : (T ^ (m + n)) a = (T ^ n) ((T ^ m) a) := by
-      rw [add_comm, pow_add, Module.End.mul_apply]
+      rw [add_comm, pow_add, mul_apply_eq_comp]
     have hb' : (T ^ (m + n)) b = (T ^ m) ((T ^ n) b) := by
-      rw [pow_add, Module.End.mul_apply]
+      rw [pow_add, mul_apply_eq_comp]
     rw [map_add, ha', hb', hm, hn, map_zero, map_zero, add_zero]
   zero_mem' := by
     show ∃ k : ℕ, (T ^ k) 0 = 0

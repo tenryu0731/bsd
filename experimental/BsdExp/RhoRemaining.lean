@@ -63,15 +63,15 @@ theorem primary_le_ker_of_noJordan (h : ∀ v : V, T (T v) = 0 → T v = 0) :
   rw [LinearMap.mem_ker]
   induction k generalizing v with
   | zero =>
-    rw [pow_zero, Module.End.one_apply] at hk
+    rw [pow_zero, one_apply_eq_self] at hk
     rw [hk, map_zero]
   | succ k ih =>
-    rw [pow_succ, Module.End.mul_apply] at hk
+    rw [pow_succ, mul_apply_eq_comp] at hk
     exact h v (ih hk)
 
 theorem noJordan_of_primary_le_ker (h : primary T ≤ LinearMap.ker T) (v : V)
     (hv : T (T v) = 0) : T v = 0 := by
-  have hmem : v ∈ primary T := mem_primary.2 ⟨2, by rw [pow_two, Module.End.mul_apply]; exact hv⟩
+  have hmem : v ∈ primary T := mem_primary.2 ⟨2, by rw [pow_two, mul_apply_eq_comp]; exact hv⟩
   exact LinearMap.mem_ker.1 (h hmem)
 
 /-- If `T` is injective its primary part is `0`. -/
@@ -81,7 +81,7 @@ theorem primary_eq_bot_of_injective (h : Function.Injective T) : primary T = ⊥
   obtain ⟨k, hk⟩ := mem_primary.1 hv
   rw [Submodule.mem_bot]
   have hinj : Function.Injective (T ^ k) := by
-    rw [Module.End.coe_pow]
+    rw [FunLike.coe_pow_eq_iterate]
     exact h.iterate k
   exact hinj (by rw [hk, map_zero])
 
@@ -337,24 +337,24 @@ theorem shiftT_apply (v : D × D) : shiftT D v = (v.2, 0) := rfl
 
 theorem primary_shiftT : primary (shiftT D) = ⊤ := by
   refine eq_top_iff.2 fun v _ => mem_primary.2 ⟨2, ?_⟩
-  have h : (shiftT D ^ 2) v = shiftT D (shiftT D v) := by rw [pow_two, Module.End.mul_apply]
+  have h : (shiftT D ^ 2) v = shiftT D (shiftT D v) := by rw [pow_two, mul_apply_eq_comp]
   rw [h]
   exact Prod.ext rfl rfl
 
 theorem finrank_primary_shiftT : finrank D (primary (shiftT D)) = 2 := by
-  rw [primary_shiftT, finrank_top, Module.finrank_prod, Module.finrank_self] <;> rfl
+  rw [primary_shiftT, finrank_top, Module.finrank_prod, Module.finrank_self]
 
 theorem primary_zero_prod : primary (0 : (D × D) →ₗ[D] (D × D)) = ⊤ :=
   eq_top_iff.2 fun v _ => mem_primary.2 ⟨1, by simp⟩
 
 theorem finrank_primary_zero_prod : finrank D (primary (0 : (D × D) →ₗ[D] (D × D))) = 2 := by
-  rw [primary_zero_prod, finrank_top, Module.finrank_prod, Module.finrank_self] <;> rfl
+  rw [primary_zero_prod, finrank_top, Module.finrank_prod, Module.finrank_self]
 
 theorem primary_zero_self : primary (0 : D →ₗ[D] D) = ⊤ :=
   eq_top_iff.2 fun v _ => mem_primary.2 ⟨1, by simp⟩
 
 theorem finrank_primary_zero_self : finrank D (primary (0 : D →ₗ[D] D)) = 1 := by
-  rw [primary_zero_self, finrank_top, Module.finrank_self] <;> rfl
+  rw [primary_zero_self, finrank_top, Module.finrank_self]
 
 /-- The Jordan world: `V = D[T]/T²` (`D`-rank two, one Jordan block), `Sel = Pt = ker T`
 (`Ш^ρ` finite), `ord_∞ = o`, `ord_p = 2d`... see `jordanWorld_ordChar`. -/
@@ -450,7 +450,7 @@ def shaWorld (d : ℕ) (hd : 0 < d) (oInf : ℕ∞) : RhoData D where
   Pt := D
   kummer := LinearMap.codRestrict (LinearMap.ker (0 : (D × D) →ₗ[D] (D × D)))
     (LinearMap.inl D D D) (fun _ => LinearMap.mem_ker.2 rfl)
-  kummer_injective := fun a b h =>
+  kummer_injective := fun _ _ h =>
     congrArg (fun z : LinearMap.ker (0 : (D × D) →ₗ[D] (D × D)) => (z : D × D).1) h
   ordInf := oInf
   ordP := ((2 * d : ℕ) : ℕ∞)
@@ -511,7 +511,7 @@ theorem exists_height_not_padicHalf_world (d : ℕ) (hd : 0 < d) :
   refine ⟨shaWorld D d hd (d : ℕ∞), rfl, rfl, le_of_eq hc, le_of_eq (Eq.symm hc),
     ⟨(1 : D), (one_ne_zero : (1 : D) ≠ 0), shaWorld_height D d hd _⟩, ?_, ?_⟩
   · show finrank D (LinearMap.ker (0 : (D × D) →ₗ[D] (D × D))) = 2
-    rw [LinearMap.ker_zero, finrank_top, Module.finrank_prod, Module.finrank_self] <;> rfl
+    rw [LinearMap.ker_zero, finrank_top, Module.finrank_prod, Module.finrank_self]
   · intro h
     have h' : ((2 * d : ℕ) : ℕ∞) ≤ (d : ℕ∞) := h
     have h'' : 2 * d ≤ d := ENat.natCast_le_natCast.1 h'
