@@ -106,8 +106,7 @@ theorem isDistinguishedAt_X_pow (r : ℕ) :
     (Polynomial.X ^ r : Polynomial ℤ_[p]).IsDistinguishedAt (IsLocalRing.maximalIdeal ℤ_[p]) :=
   ⟨⟨fun {n} hn => by
       rw [Polynomial.natDegree_X_pow] at hn
-      rw [Polynomial.coeff_X_pow, if_neg hn.ne]
-      exact zero_mem _⟩, Polynomial.monic_X_pow r⟩
+      simp [Polynomial.coeff_X_pow, hn.ne]⟩, Polynomial.monic_X_pow r⟩
 
 /-- If `T^r = u · c · g` with `u` a unit, `c ≠ 0` a constant and `g` distinguished, then
 `g = X^r` (uniqueness in the Weierstrass preparation theorem; `c` is forced to be a unit by the
@@ -123,7 +122,7 @@ theorem eq_X_pow_of_factorization (r : ℕ) (c : ℤ_[p]) (u : (PowerSeries ℤ_
       show (u : PowerSeries ℤ_[p]) * PowerSeries.C c * (g : PowerSeries ℤ_[p]) =
         PowerSeries.C c * ((u : PowerSeries ℤ_[p]) * (g : PowerSeries ℤ_[p])) by ring,
       PowerSeries.coeff_C_mul] at h1
-    exact isUnit_of_mul_eq_one c _ h1.symm
+    exact IsUnit.of_mul_eq_one _ h1.symm
   have H1 : ((PowerSeries.X : PowerSeries ℤ_[p]) ^ r).IsWeierstrassFactorization g
       ((u : PowerSeries ℤ_[p]) * PowerSeries.C c) :=
     ⟨hg, u.isUnit.mul (hc.map PowerSeries.C), by rw [h]; ring⟩
@@ -177,14 +176,16 @@ theorem heightW_apply [W.IsElliptic] (k : ℕ) (x y : ℚ_[p] ⊗[ℤ] W.toAffin
     heightW p W k x y = kummerW p W k x ⬝ᵥ kummerW p W k y := rfl
 
 theorem heightW_symm [W.IsElliptic] (k : ℕ) (x y : ℚ_[p] ⊗[ℤ] W.toAffine.Point) :
-    heightW p W k x y = heightW p W k y x := dotProduct_comm _ _
+    heightW p W k x y = heightW p W k y x := by
+  rw [heightW_apply, heightW_apply]
+  exact dotProduct_comm _ _
 
 theorem heightW_basis [W.IsElliptic] (k : ℕ) (x : ℚ_[p] ⊗[ℤ] W.toAffine.Point)
     (i : Fin (BSDTrackA.mwRank W)) :
     heightW p W k x (basisP p W i) = (basisP p W).equivFun x i := by
   classical
   rw [heightW_apply, kummerW_apply, kummerW_apply, dotProduct, Fintype.sum_sum_type]
-  simp [Basis.equivFun_self]
+  simp [Finsupp.single_apply]
 
 /-- `T^(R+k)`: the characteristic series and the `p`-adic L-function of the world. -/
 noncomputable def charW (k : ℕ) : PowerSeries ℤ_[p] :=
