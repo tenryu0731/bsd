@@ -1,0 +1,26 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+base (a,b)=(5,-12) N=1752 r=2 k0=2  #d=485  oddpart!=1:0  P3 viol:0
+  P1 groups=227 d-in-nonsingleton=368 violations=0 []
+  P2 groups=104 d-in-nonsingleton=473 violations=26 [((True, (0, 1), ('R', -1)), [-1, 0]), ((True, (0, 7), ('R', -1)), [-3, -2]), ((True, (1, 5), ('R', 1)), [-1, 0])]
+  P2 table value distribution (Δk - Σδ_p): {-3: 8, -2: 22, -1: 28, 0: 46}
+base (a,b)=(-1,-24) N=4656 r=2 k0=2  #d=485  oddpart!=1:0  P3 viol:0
+  P1 groups=221 d-in-nonsingleton=388 violations=0 []
+  P2 groups=100 d-in-nonsingleton=479 violations=28 [((True, (0, 1), ('R', 1)), [-1, 0]), ((True, (0, 7), ('R', -1)), [-1, 0]), ((True, (1, 5), ('R', 1)), [-2, -1])]
+  P2 table value distribution (Δk - Σδ_p): {-2: 11, -1: 44, 0: 41, 1: 4}
+base (a,b)=(-3,10) N=4960 r=2 k0=0  #d=485  oddpart!=1:0  P3 viol:0
+  P1 groups=235 d-in-nonsingleton=360 violations=0 []
+  P2 groups=110 d-in-nonsingleton=461 violations=20 [((True, (0, 5), ('R', 1)), [-1, 0]), ((True, (1, 5), ('R', -1)), [-1, 0]), ((True, (0, 7), ('R', 1)), [0, 1])]
+  P2 table value distribution (Δk - Σδ_p): {-1: 13, 0: 51, 1: 44, 2: 2}
+base (a,b)=(9,6) N=5472 r=2 k0=0  #d=485  oddpart!=1:0  P3 viol:0
+  P1 groups=255 d-in-nonsingleton=334 violations=0 []
+  P2 groups=122 d-in-nonsingleton=455 violations=0 []
+  P2 table value distribution (Δk - Σδ_p): {-1: 27, 0: 59, 1: 32, 2: 4}
+base (a,b)=(-7,16) N=15 r=0 k0=0  #d=485  oddpart!=1:0  P3 viol:0
+  P1 groups=251 d-in-nonsingleton=348 violations=0 []
+  P2 groups=144 d-in-nonsingleton=454 violations=46 [((True, (0, 1), ('R', 1)), [0, 1]), ((True, (0, 5), (1, 'R')), [0, 1]), ((True, (0, 7), ('R', -1)), [0, 1])]
+  P2 table value distribution (Δk - Σδ_p): {0: 123, 1: 19, 2: 2}
+base (a,b)=(1,16) N=21 r=0 k0=0  #d=485  oddpart!=1:0  P3 viol:0
+  P1 groups=219 d-in-nonsingleton=384 violations=0 []
+  P2 groups=136 d-in-nonsingleton=461 violations=12 [((True, (0, 1), ('R', 'R')), [0, 1]), ((True, (0, 5), (1, 'R')), [0, 1]), ((True, (0, 3), ('R', 'R')), [0, 1])]
+  P2 table value distribution (Δk - Σδ_p): {0: 82, 1: 49, 2: 5}
+TOTAL {'P1': 0, 'P2': 132, 'P3': 0, 'odd': 0}
