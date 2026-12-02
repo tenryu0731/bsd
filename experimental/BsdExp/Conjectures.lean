@@ -483,6 +483,28 @@ def UnitRootTransverse {K : Type*} [Field K] {ι : Type*} (ℓ : ι → K) (X : 
     (c : ι → K) : Prop :=
   ((1 : K), c) ∉ Submodule.span K (Set.range fun i => (ℓ i, X i))
 
+/-- **[AS-37] Brumer_G** `[hypothesis]` (A-41: a proposition of ours, unrefereed): the `r(r+1)`
+coordinates `ℓ_i, X_ij` of the logarithms `log_G P̃_i` in a `ℚ`-rational splitting are linearly
+independent over `ℚ` (A-41 states it over `ℚ̄`, as an application of Fuchs–Pham,
+arXiv:1502.00768, Thm 2.2, for `E` without CM; here only the weaker `ℚ`-version is used).
+Abstract data as in `LeopoldtG`. Strength: proved on paper in A-41 (non-CM), not formalised. -/
+def BrumerG {K : Type*} [Field K] [CharZero K] {ι : Type*} (ℓ : ι → K) (X : Matrix ι ι K) :
+    Prop :=
+  LinearIndependent ℚ (Sum.elim ℓ (fun p : ι × ι => X p.1 p.2))
+
+/-- **[AS-36] MCC_G(n)** `[hypothesis]`: the matrix coefficient conjecture of Dasgupta–Kakde
+(arXiv:2408.08178, Conj. 1.2: a singular `n × n` matrix with entries in the `ℚ`-span `L_p` of
+`p`-adic logarithms of algebraic numbers has `⟨w, M v⟩ = 0` for some nonzero rational `w, v`),
+with `L_p` replaced by the `ℚ`-span of the coordinates `X_ij` of `log_G P̃_i` (I-12; our
+transport to the extension `G` of `E` by `G_m^r`, not a published conjecture). I-12's
+`MCC_G(r)` is `MCCG r`; Dasgupta–Kakde's form is `∀ n, MCCG n`. A-45: the latter is false for
+`r ≥ 6` under `[AS-37]` and the symmetry of heights (`BsdExp.MCCG.not_mccG_three`). -/
+def MCCG {K : Type*} [Field K] [CharZero K] {ι : Type*} (n : ℕ) (X : Matrix ι ι K) : Prop :=
+  ∀ M : Matrix (Fin n) (Fin n) K,
+    (∀ a b, M a b ∈ Submodule.span ℚ (Set.range fun p : ι × ι => X p.1 p.2)) →
+    M.det = 0 →
+    ∃ w v : Fin n → ℚ, w ≠ 0 ∧ v ≠ 0 ∧ ∑ a, ∑ b, (w a * v b) • M a b = 0
+
 /-! ### The supersingular `p`-adic route (L-13, from A-40) -/
 
 /-- **[AS-34] Main conjecture at a supersingular prime, order at `T = 0`**: the `D_p`-valued
