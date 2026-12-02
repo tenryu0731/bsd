@@ -27,3 +27,5 @@ import BsdExp.MatrixWitnesses
 import BsdExp.EGras
 import BsdExp.ConjecturesParity
 import BsdExp.RankParity
+import BsdExp.ConjecturesRho
+import BsdExp.RhoRemaining
