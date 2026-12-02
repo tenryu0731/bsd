@@ -121,47 +121,10 @@ implied. See the License for the specific language governing permissions and lim
 License.
 -/
 
-/- ===== begin EllipticCurves/MordellWeil.lean (EllipticCurves @ c4c72f486112), three lemmas ===== -/
-section
-
-namespace WeierstrassCurve.Affine
-
-variable {R : Type*} [CommRing R] {W' : Affine R}
-
-lemma den_duplication_eq {x y : R} (h : W'.Equation x y) :
-    4 * x ^ 3 + W'.b₂ * x ^ 2 + 2 * W'.b₄ * x + W'.b₆ = (2 * y + W'.a₁ * x + W'.a₃) ^ 2 := by
-  have Heq := (W'.equation_iff x y).mp h
-  simp only [b₂, b₄, b₆]
-  linear_combination -4 * Heq
-
-lemma den_duplication_eq_zero_iff [IsReduced R] {x y : R} (h : W'.Equation x y) :
-    4 * x ^ 3 + W'.b₂ * x ^ 2 + 2 * W'.b₄ * x + W'.b₆ = 0 ↔ y = W'.negY x y := by
-  rw [den_duplication_eq h, sq_eq_zero_iff, negY]
-  grind only
-
-variable {F : Type*} [Field F] {W : Affine F} [DecidableEq F]
-
-lemma addX_self_of_Y_ne {x y : F} (h : W.Equation x y) (hn : y ≠ W.negY x y) :
-    W.addX x x (W.slope x x y y) =
-      (x ^ 4 - W.b₄ * x ^ 2 - 2 * W.b₆ * x - W.b₈) /
-        (4 * x ^ 3 + W.b₂ * x ^ 2 + 2 * W.b₄ * x + W.b₆) := by
-  have aux {a b c : F} (h : a ≠ 0) : a ^ 2 * (b * (c / a)) = a * b * c := by field
-  have hn' := (den_duplication_eq_zero_iff h).not.mpr hn
-  refine mul_left_cancel₀ hn' ?_
-  have hn'' : 2 * y + W.a₁ * x + W.a₃ ≠ 0 := by
-    rw [den_duplication_eq h] at hn'
-    grind
-  rw [mul_div_cancel₀ _ hn', addX, sub_sub, sub_sub, mul_sub, mul_add]
-  simp only [slope, ↓reduceIte, hn]
-  rw [negY, show y - (-y - W.a₁ * x - W.a₃) = 2 * y + W.a₁ * x + W.a₃ by ring, div_pow]
-  nth_rewrite 1 2 [den_duplication_eq h]
-  rw [mul_div_cancel₀ _ <| pow_ne_zero 2 hn'', aux hn'', b₂, b₄, b₆, b₈]
-  linear_combination -W.a₁ ^ 2 * (W.equation_iff x y).mp h
-
-end WeierstrassCurve.Affine
-
-end
-/- ===== end EllipticCurves/MordellWeil.lean ===== -/
+/- ===== EllipticCurves/MordellWeil.lean (EllipticCurves @ c4c72f486112), three lemmas ===== -/
+-- L-14: removed. `WeierstrassCurve.Affine.den_duplication_eq`, `den_duplication_eq_zero_iff` and
+-- `addX_self_of_Y_ne` are in the pinned Mathlib (`Mathlib/AlgebraicGeometry/EllipticCurve/Affine/
+-- Formula.lean`) with the same statements, so the copies here would clash.
 
 /- ===== begin MathlibExt/AlgebraicGeometry/EllipticCurve/ManinSequence.lean (atlas-lean @ 805f71dcbadd) ===== -/
 section
@@ -983,7 +946,7 @@ private lemma intDegree_add_le_of_le {x y : RatFunc F} {m : ℤ}
   · simp [hxy, hm]
   by_cases hy0 : y = 0
   · simpa [hy0] using hx
-  exact (RatFunc.intDegree_add_le hy0 hxy).trans (max_le hx hy)
+  exact (RatFunc.intDegree_add_le hxy) -- L-14: new signature.trans (max_le hx hy)
 
 private lemma intDegree_add_sub_le_of_le {x y z : RatFunc F} {m : ℤ}
     (hm : 0 ≤ m) (hx : x.intDegree ≤ m) (hy : y.intDegree ≤ m)
@@ -2126,7 +2089,7 @@ private lemma frobeniusPolynomial_splits [Finite F] :
   rw [Polynomial.splits_iff_card_roots]
   unfold frobeniusPolynomial
   rw [Nat.card_eq_fintype_card, FiniteField.roots_X_pow_card_sub_X,
-    FiniteField.X_pow_card_sub_X_natDegree_eq F Fintype.one_lt_card]
+    Polynomial.natDegree_X_pow_sub_X (R := F) Fintype.one_lt_card] -- L-14: renamed
   simp
 
 private lemma minusOneGCD_natDegree [Fintype F]
@@ -3172,7 +3135,7 @@ private lemma intDegree_add_le_of_le {x y : RatFunc F} {m : ℤ}
   · simp [hxy, hm]
   by_cases hy0 : y = 0
   · simpa [hy0] using hx
-  exact (RatFunc.intDegree_add_le hy0 hxy).trans (max_le hx hy)
+  exact (RatFunc.intDegree_add_le hxy) -- L-14: new signature.trans (max_le hx hy)
 
 private lemma intDegree_mul_le_of_le {x y : RatFunc F} {m n : ℤ}
     (hmn : 0 ≤ m + n) (hx : x.intDegree ≤ m) (hy : y.intDegree ≤ n) :
@@ -3196,12 +3159,12 @@ private lemma intDegree_add_eq_left_of_lt {x y : RatFunc F}
     rw [RatFunc.intDegree_neg] at hdegrees
     omega
   apply le_antisymm
-  · exact (RatFunc.intDegree_add_le hy0 hsum0).trans
+  · exact (RatFunc.intDegree_add_le hsum0) -- L-14: new signature.trans
       (max_le le_rfl hdegree.le)
   · have hneg : -y ≠ 0 := neg_ne_zero.mpr hy0
     have hrecover : (x + y) + -y = x := by ring
     have hrecover0 : (x + y) + -y ≠ 0 := by rw [hrecover]; exact hx0
-    have hbound := RatFunc.intDegree_add_le hneg hrecover0
+    have hbound := RatFunc.intDegree_add_le hrecover0 -- L-14: new signature
     rw [hrecover, RatFunc.intDegree_neg] at hbound
     by_contra hnot
     have hlt : (x + y).intDegree < x.intDegree := lt_of_not_ge hnot
@@ -3621,7 +3584,7 @@ private lemma eval_charTwoFrobeniusPolynomial [Finite F] (x : F) :
 private lemma charTwoFrobeniusPolynomial_ne_zero [Finite F] :
     (charTwoFrobeniusPolynomial : F[X]) ≠ 0 := by
   let fintypeF : Fintype F := Fintype.ofFinite F
-  have hdegree := FiniteField.X_pow_card_sub_X_natDegree_eq F
+  have hdegree := Polynomial.natDegree_X_pow_sub_X (R := F) -- L-14: renamed
     (@Fintype.one_lt_card F fintypeF _)
   intro hzero
   unfold charTwoFrobeniusPolynomial at hzero
@@ -3638,7 +3601,7 @@ private lemma charTwoFrobeniusPolynomial_splits [Finite F] :
   unfold charTwoFrobeniusPolynomial
   rw [@Nat.card_eq_fintype_card F fintypeF,
     FiniteField.roots_X_pow_card_sub_X,
-    FiniteField.X_pow_card_sub_X_natDegree_eq F Fintype.one_lt_card]
+    Polynomial.natDegree_X_pow_sub_X (R := F) Fintype.one_lt_card] -- L-14: renamed
   simp
 
 private lemma exists_mem_charTwoFiber_of_value_eq_zero [Finite F] [CharP F 2]
@@ -7114,7 +7077,9 @@ variable {K : Type*} [Field K] [NumberField K]
 /-- The cardinality in Mathlib's local Euler factors is the absolute ideal norm. -/
 theorem local_card_eq_norm (v : HeightOneSpectrum (𝓞 K)) :
     Nat.card (IsLocalRing.ResidueField (v.adicCompletionIntegers K)) = v.asIdeal.absNorm :=
-  Nat.card_congr (v.residueFieldEquivAdicCompletionIntegers (K := K)).symm.toEquiv
+  -- L-14: `absNorm` is no longer definitionally `Nat.card` of the quotient.
+  (Nat.card_congr (v.residueFieldEquivAdicCompletionIntegers (K := K)).symm.toEquiv).trans
+    (Ideal.absNorm_eq_natCard v.asIdeal).symm
 
 theorem local_card_northcott : Northcott (fun v : HeightOneSpectrum (𝓞 K) ↦
     Nat.card (IsLocalRing.ResidueField (v.adicCompletionIntegers K))) := by
@@ -7550,7 +7515,7 @@ theorem abscissaOfAbsConv_le {K : Type*} [Field K] [NumberField K] (W : Weierstr
 theorem lSeries_differentiableOn {K : Type*} [Field K] [NumberField K] (W : WeierstrassCurve K) :
     DifferentiableOn ℂ (LSeries ((↑) ∘ W.LFunction : ℕ → ℂ)) {s | 3 / 2 < s.re} := by
   intro s hs
-  refine (LSeries_differentiableAt_of_abscissaOfAbsConv_lt_re ?_).differentiableWithinAt
+  refine ((LSeries_hasDerivAt ?_).differentiableAt).differentiableWithinAt
   exact lt_of_le_of_lt (abscissaOfAbsConv_le W) (EReal.coe_lt_coe_iff.mpr hs)
 
 end BSDTrackA.HasseLSeries
