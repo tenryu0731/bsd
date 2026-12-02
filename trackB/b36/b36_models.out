@@ -1,0 +1,4 @@
+M1 monodromy world: 33 trials, failures 0 (rad(B|ker N) = ker N∩im N = ker N∩M_-1; twisted forms non-degenerate; degenerate ⇔ N≠0)
+M2 sigma world: 9 trials, failures 0 (chi(sigma)=a^2≠1, sigma isometry, ker(sigma-1) 2-dim totally isotropic, blocks of length 2)
+M3 Tate curve: N phi = p phi N, N≠0, Sen operator semisimple: True
+TOTAL failures 0
