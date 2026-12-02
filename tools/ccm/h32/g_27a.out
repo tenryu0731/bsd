@@ -1,0 +1,15 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+== 27a(CM,r0) r=0 eps_E=1 true zeros<=8: [4.04304, 6.04894]
+lam^2=  100 N=14 eps1=2.0436e-15 eps2=2.7556e-12 parity=1 zero_at_0=False zeros(0,8)=['4.04304', '6.04894'] ratio-spread vs Lambda/t^k: [(0, '0.0295')]
+lam^2=  300 N=17 eps1=4.5478e-25 eps2=6.4225e-22 parity=1 zero_at_0=False zeros(0,8)=['4.04304', '6.04894'] ratio-spread vs Lambda/t^k: [(0, '0.0107')]
+lam^2= 1000 N=20 eps1=3.4472e-35 eps2=4.7624e-32 parity=1 zero_at_0=False zeros(0,8)=['4.04304', '6.04894'] ratio-spread vs Lambda/t^k: [(0, '0.0103')]
+Traceback (most recent call last):
+  File "/mnt/attach/project-files/bsd-research/trackH/h32/run_global.py", line 33, in <module>
+    rat = [G[i]/F[i] for i in range(len(ts))]
+                           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/mpmath/ctx_mp_python.py", line 286, in __truediv__
+    val = mpf_div(sval, oval, prec, rounding)
+  File "/usr/local/lib/python3.13/site-packages/mpmath/libmp/libmpf.py", line 840, in mpf_div
+    if t == fzero: raise ZeroDivisionError
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+ZeroDivisionError

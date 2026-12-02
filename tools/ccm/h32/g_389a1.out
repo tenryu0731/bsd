@@ -1,0 +1,6 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+== 389a1(nonCM,r2) r=2 eps_E=1 true zeros<=8: [0.0, 0.0, 2.8761, 4.4169, 5.7934, 6.98597, 7.47491]
+lam^2=  100 N=14 eps1=0.00054468 eps2=0.035181 parity=-1 zero_at_0=True zeros(0,8)=['2.87671', '4.42157', '5.82306', '7.18816'] ratio-spread vs Lambda/t^k: [(0, '0.718'), (1, '0.13'), (2, '3.52')]
+lam^2=  300 N=17 eps1=9.935e-8 eps2=1.8443e-5 parity=-1 zero_at_0=True zeros(0,8)=['2.8761', '4.4169', '5.7935', '6.99073', '7.48661'] ratio-spread vs Lambda/t^k: [(0, '0.733'), (1, '0.0697'), (2, '3.28')]
+lam^2= 1000 N=20 eps1=3.01e-15 eps2=2.3201e-12 parity=-1 zero_at_0=True zeros(0,8)=['2.8761', '4.4169', '5.7934', '6.98597', '7.47491'] ratio-spread vs Lambda/t^k: [(0, '0.741'), (1, '0.0355'), (2, '3.14')]
+lam^2= 3000 N=23 eps1=4.2624e-24 eps2=4.1639e-21 parity=-1 zero_at_0=True zeros(0,8)=['2.8761', '4.4169', '5.7934', '6.98597', '7.47491'] ratio-spread vs Lambda/t^k: [(0, '0.746'), (1, '0.0147'), (2, '3.06')]
