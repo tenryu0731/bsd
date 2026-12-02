@@ -1,0 +1,122 @@
+===== (0) sanity: s-layer satisfiable; conservative over (R,m)?
+  KS: sat
+  ∃(R,m) with INF but no s-extension: unsat (unsat = conservative over (R,m))
+  ∃ p-closure world with no s-extension: unsat (unsat = s-layer adds nothing to K0)
+  bounded (R,m) in [0,12]^2 check done
+===== (a) arrows at the supersingular s alone (∞ + s-layer); variants
+  --- default (S04 on, S07 off, S09 on, A42 on)
+    A1s: W2 ∧ SchSel ⇒ O1    per m=0..8: ..xxxxxxx  min world: {'R': 0, 'm': 2, 'gs': 2, 'as': 2, 'os': 2, 'rhos': 2, 'js': 0, 'etas': 0, 'ns': 0}
+    A2s: W2 ∧ O1 ⇒ SchSel    per m=0..8: ....xxxxx  min world: {'R': 2, 'm': 4, 'gs': 2, 'as': 4, 'os': 4, 'rhos': 1, 'js': 1, 'etas': 1, 'ns': 1}
+    A3s: SchSel ∧ O1 ⇒ W2    per m=0..8: ..xxxxxxx  min world: {'R': 4, 'm': 2, 'gs': 4, 'as': 4, 'os': 4, 'rhos': 4, 'js': 0, 'etas': 4, 'ns': 4}
+  --- S04 off (no ss p-converse)
+    A1s: W2 ∧ SchSel ⇒ O1    per m=0..8: ..xxxxxxx  min world: {'R': 0, 'm': 2, 'gs': 2, 'as': 2, 'os': 2, 'rhos': 2, 'js': 0, 'etas': 0, 'ns': 0}
+    A2s: W2 ∧ O1 ⇒ SchSel    per m=0..8: ....xxxxx  min world: {'R': 2, 'm': 4, 'gs': 2, 'as': 4, 'os': 4, 'rhos': 1, 'js': 1, 'etas': 1, 'ns': 1}
+    A3s: SchSel ∧ O1 ⇒ W2    per m=0..8: ..xxxxxxx  min world: {'R': 4, 'm': 2, 'gs': 4, 'as': 4, 'os': 4, 'rhos': 4, 'js': 0, 'etas': 4, 'ns': 4}
+  --- S07 on (parity a≡g)
+    A1s: W2 ∧ SchSel ⇒ O1    per m=0..8: ..xxxxxxx  min world: {'R': 0, 'm': 2, 'gs': 2, 'as': 2, 'os': 2, 'rhos': 2, 'js': 0, 'etas': 0, 'ns': 0}
+    A2s: W2 ∧ O1 ⇒ SchSel    per m=0..8: ....xxxxx  min world: {'R': 2, 'm': 4, 'gs': 2, 'as': 4, 'os': 4, 'rhos': 1, 'js': 1, 'etas': 1, 'ns': 1}
+    A3s: SchSel ∧ O1 ⇒ W2    per m=0..8: ..xxxxxxx  min world: {'R': 4, 'm': 2, 'gs': 4, 'as': 4, 'os': 4, 'rhos': 4, 'js': 0, 'etas': 4, 'ns': 4}
+  --- S09 off (no ss main conj. equality)
+    A1s: W2 ∧ SchSel ⇒ O1    per m=0..8: ..xxxxxxx  min world: {'R': 0, 'm': 2, 'gs': 2, 'as': 2, 'os': 2, 'rhos': 2, 'js': 0, 'etas': 0, 'ns': 0}
+    A2s: W2 ∧ O1 ⇒ SchSel    per m=0..8: ....xxxxx  min world: {'R': 2, 'm': 4, 'gs': 2, 'as': 3, 'os': 4, 'rhos': 1, 'js': 1, 'etas': 1, 'ns': 1}
+    A3s: SchSel ∧ O1 ⇒ W2    per m=0..8: ..xxxxxxx  min world: {'R': 2, 'm': 2, 'gs': 2, 'as': 2, 'os': 4, 'rhos': 2, 'js': 0, 'etas': 2, 'ns': 2}
+  --- A42 off
+    A1s: W2 ∧ SchSel ⇒ O1    per m=0..8: ..xxxxxxx  min world: {'R': 0, 'm': 2, 'gs': 2, 'as': 2, 'os': 2, 'rhos': 2, 'js': 0, 'etas': 0, 'ns': 0}
+    A2s: W2 ∧ O1 ⇒ SchSel    per m=0..8: ....xxxxx  min world: {'R': 2, 'm': 4, 'gs': 2, 'as': 4, 'os': 4, 'rhos': 1, 'js': 1, 'etas': 1, 'ns': 1}
+    A3s: SchSel ∧ O1 ⇒ W2    per m=0..8: ..xxxxxxx  min world: {'R': 4, 'm': 2, 'gs': 4, 'as': 4, 'os': 4, 'rhos': 4, 'js': 0, 'etas': 4, 'ns': 4}
+  --- SK off (no Kobayashi m=1)
+    A1s: W2 ∧ SchSel ⇒ O1    per m=0..8: ..xxxxxxx  min world: {'R': 0, 'm': 2, 'gs': 2, 'as': 2, 'os': 2, 'rhos': 2, 'js': 0, 'etas': 0, 'ns': 0}
+    A2s: W2 ∧ O1 ⇒ SchSel    per m=0..8: ....xxxxx  min world: {'R': 2, 'm': 4, 'gs': 2, 'as': 4, 'os': 4, 'rhos': 1, 'js': 1, 'etas': 1, 'ns': 1}
+    A3s: SchSel ∧ O1 ⇒ W2    per m=0..8: ..xxxxxxx  min world: {'R': 4, 'm': 2, 'gs': 4, 'as': 4, 'os': 4, 'rhos': 4, 'js': 0, 'etas': 4, 'ns': 4}
+  --- SPR off
+    A1s: W2 ∧ SchSel ⇒ O1    per m=0..8: ..xxxxxxx  min world: {'R': 0, 'm': 2, 'gs': 2, 'as': 2, 'os': 2, 'rhos': 2, 'js': 0, 'etas': 0, 'ns': 0}
+    A2s: W2 ∧ O1 ⇒ SchSel    per m=0..8: ....xxxxx  min world: {'R': 2, 'm': 4, 'gs': 2, 'as': 4, 'os': 4, 'rhos': 1, 'js': 1, 'etas': 1, 'ns': 1}
+    A3s: SchSel ∧ O1 ⇒ W2    per m=0..8: ..xxxxxxx  min world: {'R': 4, 'm': 2, 'gs': 4, 'as': 4, 'os': 4, 'rhos': 4, 'js': 0, 'etas': 4, 'ns': 4}
+  --- ordinary A-54 (for comparison, closure K0): A1 ..xxxxxxx, A2 ....xxxxx, A3 ..xxxxxxx
+===== (a') single arrows at s per m (default)
+  W2 ⇒ SS: ....xxxxx
+  W2 ⇒ O1: ..xxxxxxx
+  SS ⇒ W2: ..xxxxxxx
+  SS ⇒ O1: ..xxxxxxx
+  O1 ⇒ W2: ..xxxxxxx
+  O1 ⇒ SS: ..xxxxxxx
+===== (a'') A2s at m=4: Jordan data of the counter-worlds
+  extra none                        : {'R': 2, 'm': 4, 'gs': 2, 'as': 4, 'os': 4, 'rhos': 1, 'js': 1, 'etas': 1, 'ns': 1}
+  extra type (2,2): rho=0           : None
+  extra eta=0 (h_α ≡ 0 on E(Q))     : None
+  extra AS-32_s (n=R)               : None
+  extra AS-13_s (eta=R)             : None
+  same in ordinary (K0) with rho=0: {'R': 2, 'm': 4, 'gp': 2, 'ap': 4, 'op': 4, 'jp': 2, 'rhop': 0, 'etap': 0, 'np': 1}
+===== (a''') closers at s: does X close the arrow for all r?  (and is X entailed by the arrow's hyps?)
+  --- A1s: W2 ∧ SchSel ⇒ O1   (alone: ..xxxxxxx)
+    + AS-16_s (o_s <= R)           all r: True  per m: .........  follows from hyps: False
+    + U_a_s (m <= g_s)             all r: False per m: ..xxxxxxx  follows from hyps: True
+    + AS-32_s (n_s = R)            all r: False per m: ..xxxxxxx  follows from hyps: False
+    + AS-13_s (eta_s = R)          all r: False per m: ..xxxxxxx  follows from hyps: False
+    + R=2 ⇒ n_s=2 (AS-32_s(2))     all r: False per m: ..xxxxxxx  follows from hyps: False
+    + #11_s (g_s=2 ⇒ m<=2)         all r: False per m: ..xxxxxxx  follows from hyps: True
+    + BSDRank (R = m)              all r: True  per m: .........  follows from hyps: False
+    + parity R ≡ m                 all r: False per m: ..xxxxxxx  follows from hyps: False
+    + W2-ord_s (o_s = m)           all r: False per m: ..xxxxxxx  follows from hyps: True
+  --- A2s: W2 ∧ O1 ⇒ SchSel   (alone: ....xxxxx)
+    + AS-16_s (o_s <= R)           all r: True  per m: .........  follows from hyps: False
+    + U_a_s (m <= g_s)             all r: True  per m: .........  follows from hyps: False
+    + AS-32_s (n_s = R)            all r: True  per m: .........  follows from hyps: False
+    + AS-13_s (eta_s = R)          all r: True  per m: .........  follows from hyps: False
+    + R=2 ⇒ n_s=2 (AS-32_s(2))     all r: False per m: .....xxxx  follows from hyps: False
+    + #11_s (g_s=2 ⇒ m<=2)         all r: False per m: .....xxxx  follows from hyps: False
+    + BSDRank (R = m)              all r: True  per m: .........  follows from hyps: False
+    + parity R ≡ m                 all r: False per m: ....xxxxx  follows from hyps: True
+    + W2-ord_s (o_s = m)           all r: False per m: ....xxxxx  follows from hyps: True
+  --- A3s: SchSel ∧ O1 ⇒ W2   (alone: ..xxxxxxx)
+    + AS-16_s (o_s <= R)           all r: False per m: ..xxxxxxx  follows from hyps: True
+    + U_a_s (m <= g_s)             all r: False per m: ..xxxxxxx  follows from hyps: False
+    + AS-32_s (n_s = R)            all r: False per m: ..xxxxxxx  follows from hyps: True
+    + AS-13_s (eta_s = R)          all r: False per m: ..xxxxxxx  follows from hyps: True
+    + R=2 ⇒ n_s=2 (AS-32_s(2))     all r: False per m: ..xxxxxxx  follows from hyps: True
+    + #11_s (g_s=2 ⇒ m<=2)         all r: False per m: ..xxxxxxx  follows from hyps: False
+    + BSDRank (R = m)              all r: True  per m: .........  follows from hyps: False
+    + parity R ≡ m                 all r: False per m: ..xxxxxxx  follows from hyps: True
+    + W2-ord_s (o_s = m)           all r: True  per m: .........  follows from hyps: False
+  first-open equivalences at s (under hyp ∧ m = k):
+    A1s: W2 ∧ SchSel ⇒ O1 at m=2: ⇔ #16: m=2 ⇒ R>=2
+    A2s: W2 ∧ O1 ⇒ SchSel at m=4: ⇔ AS-32_s(2): R=2 ⇒ n_s=2
+    A2s: W2 ∧ O1 ⇒ SchSel at m=4: ⇔ #11_s: g_s=2 ⇒ m<=2
+    A2s: W2 ∧ O1 ⇒ SchSel at m=4: ⇔ Sch^Sel_s(2): g_s=2 ⇒ j_s=0
+    A3s: SchSel ∧ O1 ⇒ W2 at m=2: ⇔ #14: m=2 ⇒ R<=2
+    A3s: SchSel ∧ O1 ⇒ W2 at m=2: ⇔ AS-22_s: m=2 ⇒ o_s<=2
+===== (b) same E with ordinary p and supersingular s
+  A1: W2 ∧ SchSel ⇒ O1     K0: ..xxxxxxx  K0+s: ..xxxxxxx  min world (with s values): {'R': 0, 'm': 2, 'gs': 2, 'as': 2, 'os': 2, 'rhos': 2, 'js': 0, 'etas': 0, 'ns': 0, 'gp': 2, 'ap': 2, 'op': 2, 'jp': 0, 'rhop': 2, 'etap': 0, 'np': 0}
+  A2: W2 ∧ O1 ⇒ SchSel     K0: ....xxxxx  K0+s: ....xxxxx  min world (with s values): {'R': 2, 'm': 4, 'gs': 2, 'as': 2, 'os': 2, 'rhos': 2, 'js': 0, 'etas': 2, 'ns': 2, 'gp': 2, 'ap': 4, 'op': 4, 'jp': 2, 'rhop': 0, 'etap': 0, 'np': 1}
+  A3: SchSel ∧ O1 ⇒ W2     K0: ..xxxxxxx  K0+s: ..xxxxxxx  min world (with s values): {'R': 4, 'm': 2, 'gs': 4, 'as': 6, 'os': 6, 'rhos': 2, 'js': 2, 'etas': 2, 'ns': 2, 'gp': 4, 'ap': 4, 'op': 4, 'jp': 0, 'rhop': 4, 'etap': 4, 'np': 4}
+  mixed placements (hyp1@P1, hyp2@P2 ⇒ concl@P3), per m on K0 + s-layer:
+    W2@p ∧ SS@p ⇒ O1@p: ..xxxxxxx
+    W2@p ∧ SS@p ⇒ O1@s: ..xxxxxxx
+    W2@p ∧ SS@s ⇒ O1@p: ..xxxxxxx
+    W2@p ∧ SS@s ⇒ O1@s: ..xxxxxxx
+    W2@s ∧ SS@p ⇒ O1@p: ..xxxxxxx
+    W2@s ∧ SS@p ⇒ O1@s: ..xxxxxxx
+    W2@s ∧ SS@s ⇒ O1@p: ..xxxxxxx
+    W2@s ∧ SS@s ⇒ O1@s: ..xxxxxxx
+    W2@p ∧ O1@p ⇒ SS@p: ....xxxxx
+    W2@p ∧ O1@p ⇒ SS@s: ..xxxxxxx
+    W2@p ∧ O1@s ⇒ SS@p: ....xxxxx
+    W2@p ∧ O1@s ⇒ SS@s: ..xxxxxxx
+    W2@s ∧ O1@p ⇒ SS@p: .xxxxxxxx
+    W2@s ∧ O1@p ⇒ SS@s: ....xxxxx
+    W2@s ∧ O1@s ⇒ SS@p: .xxxxxxxx
+    W2@s ∧ O1@s ⇒ SS@s: ....xxxxx
+    SS@p ∧ O1@p ⇒ W2@p: ..xxxxxxx
+    SS@p ∧ O1@p ⇒ W2@s: ..xxxxxxx
+    SS@p ∧ O1@s ⇒ W2@p: ..xxxxxxx
+    SS@p ∧ O1@s ⇒ W2@s: ..xxxxxxx
+    SS@s ∧ O1@p ⇒ W2@p: .xxxxxxxx
+    SS@s ∧ O1@p ⇒ W2@s: ..xxxxxxx
+    SS@s ∧ O1@s ⇒ W2@p: .xxxxxxxx
+    SS@s ∧ O1@s ⇒ W2@s: ..xxxxxxx
+  cross-prime links (do s-statements give p-statements?)
+    O1_s ⇒ O1_p: ..xxxxxxx
+    SchSel_s ⇒ SchSel_p: .xxxxxxxx
+    W2_s ⇒ W2_p: .xxxxxxxx
+    AS-32_s ⇒ AS-32_p: ..xxxxxxx
+    AS-32_s ⇒ AS-13_p: .xxxxxxxx

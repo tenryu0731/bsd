@@ -1,0 +1,8 @@
+type (2,2) world at s (rho_s=0, m=4, R=2): False
+  removed SN3 (len 31 -> 30 )
+  without SN3: (2,2) sat? True
+  with SN3w (R>=1 ⇒ eta>=1): (2,2) sat? False
+  with SN3w: A2s per m: ....xxxxx
+  with SN3w: min world: {'R': 2, 'm': 4, 'gs': 2, 'as': 4, 'os': 4, 'rhos': 1, 'js': 1, 'etas': 1, 'ns': 1}
+  with SN3w: AS-32_s closes A2s for all r? True
+ordinary K0 + (R>=1 ⇒ eta_p>=1): A2 m=4 (2,2) sat? False
