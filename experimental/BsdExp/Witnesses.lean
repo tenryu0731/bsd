@@ -237,7 +237,9 @@ theorem padic_world [W.IsElliptic] (k : ℕ) :
     Conj.KatoDivisibility (charW p W k) (charW p W k) ∧ Conj.IMC (charW p W k) (charW p W k) ∧
       Conj.SUDivisibility (charW p W k) (charW p W k) ∧ Conj.Schneider W (heightW p W k) ∧
       Conj.SelmerNoJordan (0 : Module.End ℚ_[p] (SelW p W k)) :=
-  ⟨⟨0, 1, by rw [pow_zero, map_one, one_mul, mul_one]⟩, rfl,
+  ⟨⟨0, 1, by rw [pow_zero, map_one, one_mul, mul_one]⟩,
+    ⟨⟨0, 1, by rw [pow_zero, map_one, one_mul, mul_one]⟩,
+      ⟨0, 1, by rw [pow_zero, map_one, one_mul, mul_one]⟩⟩,
     ⟨0, 1, by rw [pow_zero, map_one, one_mul, mul_one]⟩, schneider_world p W k,
     fun _ _ => rfl⟩
 
