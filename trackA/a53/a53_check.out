@@ -1,0 +1,32 @@
+T T t r=1 e=(1,) N=1 lenM=1 (N)=True A B
+T T t+tX r=1 e=(1,) N=1 lenM=1 (N)=True A B
+(t) T t r=1 e=(1,) N=1 lenM=1 (N)=True A B
+(t) T t+tX r=1 e=(1,) N=1 lenM=1 (N)=True A B
+(t) (t2,X) t r=1 e=(3,) N=3 lenM=3 (N)=True A B
+(t) (t2,X) t+tX r=1 e=(3,) N=3 lenM=3 (N)=True A B
+(X) T t r=1 e=(1,) N=1 lenM=1 (N)=True A B
+(X) T t+tX r=1 e=(1,) N=1 lenM=1 (N)=True A B
+m T t r=2 e=(1, 1) N=1 lenM=2 (N)=False A B
+m T t+tX r=2 e=(1, 1) N=1 lenM=2 (N)=False A B
+m (t2,X) t r=2 e=(3, 1) N=3 lenM=4 (N)=False A B
+m (t2,X) t+tX r=2 e=(3, 1) N=3 lenM=4 (N)=False A B
+m (t2,tX,X2) t r=2 e=(3, 1) N=3 lenM=4 (N)=False A B
+m (t2,tX,X2) t+tX r=2 e=(3, 1) N=3 lenM=4 (N)=False A B
+(t,X2) T t r=2 e=(1, 1) N=1 lenM=2 (N)=False A B
+(t,X2) T t+tX r=2 e=(1, 1) N=1 lenM=2 (N)=False A B
+(t,X2) (t2,X) t r=2 e=(3, 1) N=3 lenM=4 (N)=False A B
+(t,X2) (t2,X) t+tX r=2 e=(3, 1) N=3 lenM=4 (N)=False A B
+(t2,X) T t r=2 e=(1, 1) N=1 lenM=2 (N)=False A B
+(t2,X) T t+tX r=2 e=(1, 1) N=1 lenM=2 (N)=False A B
+m2 T t r=3 e=(1, 1, 1) N=1 lenM=3 (N)=False A B
+m2 T t+tX r=3 e=(1, 1, 1) N=1 lenM=3 (N)=False A B
+m2 (t4,X) t r=3 e=(5, 1, 1) N=5 lenM=7 (N)=False A B
+m2 (t4,X) t+tX r=3 e=(5, 1, 1) N=5 lenM=7 (N)=False A B
+(t2,X2) T t r=2 e=(1, 1) N=1 lenM=2 (N)=False A B
+(t2,X2) T t+tX r=2 e=(1, 1) N=1 lenM=2 (N)=False A B
+m3 T t r=4 e=(1, 1, 1, 1) N=1 lenM=4 (N)=False A B
+m3 T t+tX r=4 e=(1, 1, 1, 1) N=1 lenM=4 (N)=False A B
+admissible models with (H)(H2): 28  exceptions: 0
+r distribution: [1, 2, 3, 4]
+(N) holds only with r <= 1: True
+e = (1^r) cases: [('T', 'T', 't', 1, 1), ('T', 'T', 't+tX', 1, 1), ('(t)', 'T', 't', 1, 1), ('(t)', 'T', 't+tX', 1, 1), ('(X)', 'T', 't', 1, 1), ('(X)', 'T', 't+tX', 1, 1), ('m', 'T', 't', 2, 1), ('m', 'T', 't+tX', 2, 1), ('(t,X2)', 'T', 't', 2, 1), ('(t,X2)', 'T', 't+tX', 2, 1), ('(t2,X)', 'T', 't', 2, 1), ('(t2,X)', 'T', 't+tX', 2, 1), ('m2', 'T', 't', 3, 1), ('m2', 'T', 't+tX', 3, 1), ('(t2,X2)', 'T', 't', 2, 1), ('(t2,X2)', 'T', 't+tX', 2, 1), ('m3', 'T', 't', 4, 1), ('m3', 'T', 't+tX', 4, 1)]
