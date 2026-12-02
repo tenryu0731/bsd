@@ -436,7 +436,7 @@ order `R + k` (satisfiability of the new name, manual §5.5). -/
 theorem w2OrdLeRankThree_world (k : ℕ) {f : ℂ → ℂ} (hf : Differentiable ℂ f)
     (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s)
     (hm : analyticOrderAt f 1 = ((BSDTrackA.mwRank W + k : ℕ) : ℕ∞)) :
-    Conj.W2OrdLeRankThree W (charW p W k) := fun g hg hgL h3 =>
+    Conj.W2OrdLeRankThree W (charW p W k) := fun _ hg hgL h3 =>
   ((order_charW p W k).trans
     (hm.symm.trans ((order_eq_of_continuation hf hL hg hgL).symm.trans h3))).le
 
@@ -506,7 +506,7 @@ theorem i15_world [W.IsElliptic] (hp : p ≠ 2) (h0 : BSDTrackA.mwRank W = 0) {f
     simp [h2, h0]
   obtain ⟨a1, a2, a3, a4, a5, a6, -, a8, a9, a10⟩ := remaining_world p W hp (k := 2) (by norm_num)
     hf hL hm
-  exact ⟨by simp [finrank_selW, h0], a1, a2, a3, a4, a5, a6, a8, a9, a10⟩
+  exact ⟨by simp [h0], a1, a2, a3, a4, a5, a6, a8, a9, a10⟩
 
 end World
 

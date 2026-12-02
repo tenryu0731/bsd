@@ -206,15 +206,15 @@ theorem order_le_of_w2OrdLe (h : Conj.W2OrdLe W Lp) {g : ℂ → ℂ} (hg : Diff
 
 /-- Row W1: `[AS-17] ⇒ [AS-24]`. -/
 theorem w2OrdLeRankOne_of_w2OrdLe (h : Conj.W2OrdLe W Lp) : Conj.W2OrdLeRankOne W Lp :=
-  fun g hg hgL h1 => (order_le_of_w2OrdLe h hg hgL).trans h1.le
+  fun _ hg hgL h1 => (order_le_of_w2OrdLe h hg hgL).trans h1.le
 
 /-- Row W2: `[AS-17] ⇒ [AS-22]`. -/
 theorem w2OrdLeFirstOpen_of_w2OrdLe (h : Conj.W2OrdLe W Lp) : Conj.W2OrdLeFirstOpen W Lp :=
-  fun g hg hgL h2 => (order_le_of_w2OrdLe h hg hgL).trans h2.le
+  fun _ hg hgL h2 => (order_le_of_w2OrdLe h hg hgL).trans h2.le
 
 /-- Row W3: `[AS-17] ⇒ [AS-17(3)]`. -/
 theorem w2OrdLeRankThree_of_w2OrdLe (h : Conj.W2OrdLe W Lp) : Conj.W2OrdLeRankThree W Lp :=
-  fun g hg hgL h3 => (order_le_of_w2OrdLe h hg hgL).trans h3.le
+  fun _ hg hgL h3 => (order_le_of_w2OrdLe h hg hgL).trans h3.le
 
 /-- The rows W1–W3 of the table v3 all follow from the `(Σ)` half `[AS-17]`. -/
 theorem w2OrdLe_rows (h : Conj.W2OrdLe W Lp) :
