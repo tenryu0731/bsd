@@ -43,7 +43,8 @@ The reference Lean statement of the Clay problem is `WeierstrassCurve.Affine.Rat
 `NumberField.WeakBSD E` for `E : Affine ℚ` elliptic; `WeakBSD` uses
 `HasseWeil.HasMeromorphicContinuation` from `FormalConjectures/Wikipedia/HasseWeil.lean`. We copy its two definitions verbatim (namespace `BSDTrackA.FormalConjectures`; the
 underlying Mathlib definitions `WeierstrassCurve.LSeries`, `LFunction`, `meromorphicOrderAt` are
-textually identical between their Mathlib `0df444a` and ours `2a7a1fb`, checked by `diff`).
+textually identical between their Mathlib `0df444a` and ours `2a7a1fb`, checked by `diff`;
+unchanged from `2a7a1fb` to our current pin `5dc1db3`, checked by `diff` in L-18).
 
 Results.
 * `weakBSD_iff_weakBSDfc`: the verbatim copy agrees with the earlier transcription `WeakBSDfc`.
