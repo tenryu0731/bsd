@@ -115,3 +115,4 @@ import BsdB.LemmaW
 import BsdB.LogPrimes
 import BsdB.FunctorialModel
 import BsdB.DivisionMultiplicity
+import BsdB.AltFormParity
