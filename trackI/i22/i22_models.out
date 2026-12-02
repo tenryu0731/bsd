@@ -1,0 +1,26 @@
+T7 p=3 n=1 d=1 trunc=None eps=+1: tests=19 violations=0 rho in [0, 1, 2]
+T7 p=3 n=1 d=1 trunc=None eps=-1: tests=18 violations=0 rho in [0, 1, 2]
+T7 p=3 n=1 d=2 trunc=None eps=+1: tests=25 violations=0 rho in [0, 1, 2]
+T7 p=3 n=1 d=2 trunc=None eps=-1: tests=24 violations=0 rho in [0, 1, 2]
+T7 p=3 n=2 d=1 trunc=None eps=+1: tests=25 violations=0 rho in [0, 1, 2, 3, 4]
+T7 p=3 n=2 d=1 trunc=None eps=-1: tests=25 violations=0 rho in [0, 1, 2, 3, 4, 6]
+T7 p=5 n=1 d=2 trunc=None eps=+1: tests=25 violations=0 rho in [0, 1, 2, 3]
+T7 p=5 n=1 d=2 trunc=None eps=-1: tests=25 violations=0 rho in [0, 1, 3]
+T7 p=7 n=1 d=1 trunc=None eps=+1: tests=25 violations=0 rho in [0, 1, 2, 4, 5]
+T7 p=7 n=1 d=1 trunc=None eps=-1: tests=25 violations=0 rho in [0, 1, 2, 3]
+T7 p=3 n=2 d=2 trunc=5 eps=+1: tests=25 violations=0 rho in [4, 5, 6, 7]
+T7 p=3 n=2 d=2 trunc=5 eps=-1: tests=25 violations=0 rho in [4, 5, 6, 7]
+T7 p=5 n=1 d=2 trunc=3 eps=+1: tests=24 violations=0 rho in [2, 3, 4]
+T7 p=5 n=1 d=2 trunc=3 eps=-1: tests=25 violations=0 rho in [2, 3, 4]
+T7 p=7 n=1 d=2 trunc=4 eps=+1: tests=25 violations=0 rho in [3, 4, 5]
+T7 p=7 n=1 d=2 trunc=4 eps=-1: tests=25 violations=0 rho in [3, 4]
+T7 p=3 n=2 d=1 trunc=4 eps=+1: tests=23 violations=0 rho in [5, 6, 7, 8]
+T7 p=3 n=2 d=1 trunc=4 eps=-1: tests=22 violations=0 rho in [5, 6, 7, 8]
+T7 total tests=430 violations=0
+T8 T4a (P contains line): eps=-1 s+=3 s-=0 r+=2 r-=0 e={1: 0, 2: 2} varrho=4 rho=2 line_sign=+1 y_is_point=True | known constraints ok=True | BD point-order=False rank parity=False
+T8 T4b (P transversal): eps=-1 s+=3 s-=0 r+=2 r-=0 e={1: 0, 2: 2} varrho=4 rho=2 line_sign=+1 y_is_point=False | known constraints ok=True | BD point-order=False rank parity=False
+T8 T4c eps=+1 (P+ = line): eps=+1 s+=2 s-=1 r+=1 r-=1 e={1: 2} varrho=2 rho=1 line_sign=+1 y_is_point=True | known constraints ok=True | BD point-order=False rank parity=False
+T8 T4d eps=+1 (P+ transversal): eps=+1 s+=2 s-=1 r+=1 r-=1 e={1: 2} varrho=2 rho=1 line_sign=+1 y_is_point=False | known constraints ok=True | BD point-order=False rank parity=False
+T8 control (t=0): eps=-1 s+=3 s-=0 r+=3 r-=0 e={1: 0, 2: 2} varrho=4 rho=2 line_sign=+1 y_is_point=True | known constraints ok=True | BD point-order=True rank parity=True
+T8 summary: ok=True BDpt=False parity=False; ok=True BDpt=False parity=False; ok=True BDpt=False parity=False; ok=True BDpt=False parity=False; ok=True BDpt=True parity=True
+T9 f = g +- g^iota: tests=120 violations=0 (ord even for +, odd for -)
