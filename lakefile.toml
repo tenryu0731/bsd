@@ -6,6 +6,14 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "5dc1db39a0a76140f9eca1a2957300d082dca560"
 
+# Michael Stoll's EllipticCurves (2-Selmer group, explicit 2-descent, Mordell–Weil over number
+# fields; sorry-free, Apache-2.0). Pinned to the commit whose Mathlib pin equals ours (L-18).
+# Bump only together with Mathlib, in a dedicated L-thread PR.
+[[require]]
+name = "EllipticCurves"
+git = "https://github.com/MichaelStollBayreuth/EllipticCurves"
+rev = "c96c377b54d377d25f8a2498aaf012e208274293"
+
 # Track B (unconventional / concrete computations)
 [[lean_lib]]
 name = "BsdB"

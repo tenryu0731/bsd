@@ -68,6 +68,7 @@ import BSDTrackA.WeakBSDBridge
 import BSDTrackA.FormalConjecturesCompat
 import BSDTrackA.ConditionalRank
 import BSDTrackA.ConditionalSelmer2
+import BSDTrackA.ConditionalSelmer2General
 import BSDTrackA.ConditionalGlobal
 import BSDTrackA.CyclicNoGo
 import BSDTrackA.PolarizedGlobal
