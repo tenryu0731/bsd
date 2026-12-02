@@ -67,7 +67,7 @@ theorem primary_le_ker_of_noJordan (h : ∀ v : V, T (T v) = 0 → T v = 0) :
     rw [hk, map_zero]
   | succ k ih =>
     rw [pow_succ, Module.End.mul_apply] at hk
-    exact h v (ih (T v) hk)
+    exact h v (ih hk)
 
 theorem noJordan_of_primary_le_ker (h : primary T ≤ LinearMap.ker T) (v : V)
     (hv : T (T v) = 0) : T v = 0 := by
@@ -461,7 +461,7 @@ theorem shaWorld_ordChar (d : ℕ) (hd : 0 < d) (oInf : ℕ∞) :
   rw [finrank_primary_zero_prod, mul_comm]
 
 theorem shaWorld_noJordan (d : ℕ) (hd : 0 < d) (oInf : ℕ∞) :
-    Conj.SelmerNoJordanRho (shaWorld D d hd oInf) := fun v _ => LinearMap.zero_apply v
+    Conj.SelmerNoJordanRho (shaWorld D d hd oInf) := fun _ _ => rfl
 
 theorem shaWorld_not_sha (d : ℕ) (hd : 0 < d) (oInf : ℕ∞) :
     ¬ Conj.ShaRhoFinite (shaWorld D d hd oInf) := by
@@ -495,7 +495,7 @@ theorem exists_sha_world (d : ℕ) (hd : 0 < d) :
   have hJ := shaWorld_noJordan D d hd o
   have hS := shaWorld_not_sha D d hd o
   refine ⟨shaWorld D d hd o, rfl, rfl, hU, hL, hW, hJ,
-    ⟨(1 : D), one_ne_zero, shaWorld_height D d hd o⟩,
+    ⟨(1 : D), (one_ne_zero : (1 : D) ≠ 0), shaWorld_height D d hd o⟩,
     (selmerRankBSD_iff_noJordan _ hU hL hW).2 hJ, hS, ?_⟩
   intro hB
   exact hS ((bsdRank_iff _ hU hL hW).1 hB).2
@@ -509,7 +509,7 @@ theorem exists_height_not_padicHalf_world (d : ℕ) (hd : 0 < d) :
       finrank D R.Sel = 2 ∧ ¬ Conj.W2OrdRhoLe R := by
   have hc := shaWorld_ordChar D d hd (d : ℕ∞)
   refine ⟨shaWorld D d hd (d : ℕ∞), rfl, rfl, le_of_eq hc, le_of_eq (Eq.symm hc),
-    ⟨(1 : D), one_ne_zero, shaWorld_height D d hd _⟩, ?_, ?_⟩
+    ⟨(1 : D), (one_ne_zero : (1 : D) ≠ 0), shaWorld_height D d hd _⟩, ?_, ?_⟩
   · show finrank D (LinearMap.ker (0 : (D × D) →ₗ[D] (D × D))) = 2
     rw [LinearMap.ker_zero, finrank_top, Module.finrank_prod, Module.finrank_self] <;> rfl
   · intro h
@@ -545,7 +545,7 @@ theorem exists_noPoint_world (d : ℕ) (hd : 0 < d) :
   have hU : Conj.IMCRhoUpper (noPointWorld D d hd) := le_of_eq hc
   have hL : Conj.IMCRhoLower (noPointWorld D d hd) := le_of_eq (Eq.symm hc)
   have hW : Conj.W2OrdRho (noPointWorld D d hd) := rfl
-  have hJ : Conj.SelmerNoJordanRho (noPointWorld D d hd) := fun v _ => LinearMap.zero_apply v
+  have hJ : Conj.SelmerNoJordanRho (noPointWorld D d hd) := fun _ _ => rfl
   have hS : ¬ Conj.ShaRhoFinite (noPointWorld D d hd) := by
     intro h
     obtain ⟨y, hy⟩ := h (⟨(1 : D), LinearMap.mem_ker.2 rfl⟩ : LinearMap.ker (0 : D →ₗ[D] D))
