@@ -1,0 +1,5 @@
+M1: 35 cases (Ad twist-invariant; Omega free over Q[T], rank e-1)
+M2: 400 cases (odd weight in Ad rho <=> rho has pieces of weights of different parity)
+M3: 66 Jordan types for g = 1..8 (all Fitt_0 = T^g; Lambda/T^g reduced iff g = 1; Sch^Sel type (1^g) != free-rank-1 type (g) for g >= 2; Fitt_1 separates them)
+M4: 24 positive-definite cases diagonalizable; hyperbolic form admits self-adjoint N != 0
+failures: 0
