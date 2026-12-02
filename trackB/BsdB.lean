@@ -108,3 +108,4 @@ import BsdB.UnfoldingModels
 import BsdB.AccidentalReading
 import BsdB.ModelLemmas
 import BsdB.DirectionFreedom
+import BsdB.BaseDimension
