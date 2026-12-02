@@ -1,0 +1,5 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+389a1(nonCM,r2) lam^2=100 N=14 eps_min=0.0351812 xi(0)=-0.00594544 real zeros in (0,1]=[] imag-axis sign changes y in (0,1]=['0.0635']
+389a1(nonCM,r2) lam^2=300 N=17 eps_min=1.84431e-5 xi(0)=-3.10908e-6 real zeros in (0,1]=[] imag-axis sign changes y in (0,1]=['0.001']
+389a1(nonCM,r2) lam^2=1000 N=20 eps_min=2.32013e-12 xi(0)=-3.87669e-13 real zeros in (0,1]=[] imag-axis sign changes y in (0,1]=['0.0']
+389a1(nonCM,r2) lam^2=3000 N=23 eps_min=4.16385e-21 xi(0)=-6.89468e-22 real zeros in (0,1]=[] imag-axis sign changes y in (0,1]=['0.0']
