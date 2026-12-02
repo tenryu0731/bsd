@@ -112,3 +112,4 @@ import BsdB.BaseDimension
 import BsdB.BarrierLemmas
 import BsdB.TransverseStrings
 import BsdB.LemmaW
+import BsdB.FunctorialModel
