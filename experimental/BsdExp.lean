@@ -20,3 +20,4 @@ import BsdExp.SupersingularRoute
 import BsdExp.DepthUniform
 import BsdExp.ConjecturesHigherGZ
 import BsdExp.HigherGZRoute
+import BsdExp.MCCG4Direct
