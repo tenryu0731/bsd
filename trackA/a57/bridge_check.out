@@ -1,0 +1,47 @@
+A2 at ordinary p: W2-ord_p ∧ O1_p ⇒ Sch^Sel_p, per m = 0..8 ('.' = entailed, 'x' = counter-world)
+  none                                                           A2_p: ....xxxxx  AS-13_p all r: False AS-32_p all r: False
+      min counter-world: {'R': 2, 'm': 4, 'gs': 2, 'as': 2, 'os': 2, 'rhos': 2, 'js': 0, 'etas': 2, 'ns': 2, 'gp': 2, 'ap': 4, 'op': 4, 'jp': 2, 'rhop': 0, 'etap': 0, 'np': 1}
+  none ＋ AS-32_s(2)（R=2 ⇒ n_s=2、未解決）                             A2_p: ....xxxxx  AS-13_p all r: False AS-32_p all r: False
+      min counter-world: {'R': 2, 'm': 4, 'gs': 2, 'as': 2, 'os': 2, 'rhos': 2, 'js': 0, 'etas': 2, 'ns': 2, 'gp': 2, 'ap': 4, 'op': 4, 'jp': 2, 'rhop': 0, 'etap': 0, 'np': 1}
+  none ＋ AS-32_s（全 r、未解決）                                        A2_p: ....xxxxx  AS-13_p all r: False AS-32_p all r: False
+      min counter-world: {'R': 2, 'm': 4, 'gs': 2, 'as': 2, 'os': 2, 'rhos': 2, 'js': 0, 'etas': 2, 'ns': 2, 'gp': 2, 'ap': 4, 'op': 4, 'jp': 2, 'rhop': 0, 'etap': 0, 'np': 1}
+  B1 n_s=R ⇒ n_p=R (AS-32 を s から p へ)                            A2_p: ....xxxxx  AS-13_p all r: False AS-32_p all r: False
+      min counter-world: {'R': 2, 'm': 4, 'gs': 2, 'as': 4, 'os': 4, 'rhos': 1, 'js': 1, 'etas': 1, 'ns': 1, 'gp': 2, 'ap': 4, 'op': 4, 'jp': 2, 'rhop': 0, 'etap': 0, 'np': 1}
+  B1 n_s=R ⇒ n_p=R (AS-32 を s から p へ) ＋ AS-32_s(2)（R=2 ⇒ n_s=2、未解決） A2_p: ....xxxxx  AS-13_p all r: False AS-32_p all r: False
+      min counter-world: {'R': 2, 'm': 4, 'gs': 2, 'as': 2, 'os': 2, 'rhos': 2, 'js': 0, 'etas': 2, 'ns': 2, 'gp': 2, 'ap': 4, 'op': 4, 'jp': 1, 'rhop': 1, 'etap': 1, 'np': 2}
+  B1 n_s=R ⇒ n_p=R (AS-32 を s から p へ) ＋ AS-32_s（全 r、未解決）         A2_p: ....xxxxx  AS-13_p all r: False AS-32_p all r: True 
+      min counter-world: {'R': 2, 'm': 4, 'gs': 2, 'as': 2, 'os': 2, 'rhos': 2, 'js': 0, 'etas': 2, 'ns': 2, 'gp': 2, 'ap': 4, 'op': 4, 'jp': 1, 'rhop': 1, 'etap': 1, 'np': 2}
+  B2 n_p = n_s（閉包の次元が素数によらない）                                    A2_p: ....xxxxx  AS-13_p all r: False AS-32_p all r: False
+      min counter-world: {'R': 2, 'm': 4, 'gs': 2, 'as': 2, 'os': 2, 'rhos': 2, 'js': 0, 'etas': 2, 'ns': 2, 'gp': 2, 'ap': 4, 'op': 4, 'jp': 1, 'rhop': 1, 'etap': 1, 'np': 2}
+  B2 n_p = n_s（閉包の次元が素数によらない） ＋ AS-32_s(2)（R=2 ⇒ n_s=2、未解決）      A2_p: ....xxxxx  AS-13_p all r: False AS-32_p all r: False
+      min counter-world: {'R': 2, 'm': 4, 'gs': 2, 'as': 2, 'os': 2, 'rhos': 2, 'js': 0, 'etas': 2, 'ns': 2, 'gp': 2, 'ap': 4, 'op': 4, 'jp': 1, 'rhop': 1, 'etap': 1, 'np': 2}
+  B2 n_p = n_s（閉包の次元が素数によらない） ＋ AS-32_s（全 r、未解決）                 A2_p: ....xxxxx  AS-13_p all r: False AS-32_p all r: True 
+      min counter-world: {'R': 2, 'm': 4, 'gs': 2, 'as': 2, 'os': 2, 'rhos': 2, 'js': 0, 'etas': 2, 'ns': 2, 'gp': 2, 'ap': 4, 'op': 4, 'jp': 1, 'rhop': 1, 'etap': 1, 'np': 2}
+  B3 n_p=R ⇒ n_s=R（p から s へ）                                     A2_p: ....xxxxx  AS-13_p all r: False AS-32_p all r: False
+      min counter-world: {'R': 2, 'm': 4, 'gs': 2, 'as': 2, 'os': 2, 'rhos': 2, 'js': 0, 'etas': 2, 'ns': 2, 'gp': 2, 'ap': 4, 'op': 4, 'jp': 2, 'rhop': 0, 'etap': 0, 'np': 1}
+  B3 n_p=R ⇒ n_s=R（p から s へ） ＋ AS-32_s(2)（R=2 ⇒ n_s=2、未解決）       A2_p: ....xxxxx  AS-13_p all r: False AS-32_p all r: False
+      min counter-world: {'R': 2, 'm': 4, 'gs': 2, 'as': 2, 'os': 2, 'rhos': 2, 'js': 0, 'etas': 2, 'ns': 2, 'gp': 2, 'ap': 4, 'op': 4, 'jp': 2, 'rhop': 0, 'etap': 0, 'np': 1}
+  B3 n_p=R ⇒ n_s=R（p から s へ） ＋ AS-32_s（全 r、未解決）                  A2_p: ....xxxxx  AS-13_p all r: False AS-32_p all r: False
+      min counter-world: {'R': 2, 'm': 4, 'gs': 2, 'as': 2, 'os': 2, 'rhos': 2, 'js': 0, 'etas': 2, 'ns': 2, 'gp': 2, 'ap': 4, 'op': 4, 'jp': 2, 'rhop': 0, 'etap': 0, 'np': 1}
+  B4 η_p = n_p（通常の p で 1 ビットが無い、AS-33 型）                         A2_p: ....xxxxx  AS-13_p all r: False AS-32_p all r: False
+      min counter-world: {'R': 2, 'm': 4, 'gs': 2, 'as': 2, 'os': 2, 'rhos': 2, 'js': 0, 'etas': 2, 'ns': 2, 'gp': 2, 'ap': 4, 'op': 4, 'jp': 1, 'rhop': 1, 'etap': 1, 'np': 1}
+  B4 η_p = n_p（通常の p で 1 ビットが無い、AS-33 型） ＋ AS-32_s(2)（R=2 ⇒ n_s=2、未解決） A2_p: ....xxxxx  AS-13_p all r: False AS-32_p all r: False
+      min counter-world: {'R': 2, 'm': 4, 'gs': 2, 'as': 2, 'os': 2, 'rhos': 2, 'js': 0, 'etas': 2, 'ns': 2, 'gp': 2, 'ap': 4, 'op': 4, 'jp': 1, 'rhop': 1, 'etap': 1, 'np': 1}
+  B4 η_p = n_p（通常の p で 1 ビットが無い、AS-33 型） ＋ AS-32_s（全 r、未解決）      A2_p: ....xxxxx  AS-13_p all r: False AS-32_p all r: False
+      min counter-world: {'R': 2, 'm': 4, 'gs': 2, 'as': 2, 'os': 2, 'rhos': 2, 'js': 0, 'etas': 2, 'ns': 2, 'gp': 2, 'ap': 4, 'op': 4, 'jp': 1, 'rhop': 1, 'etap': 1, 'np': 1}
+  B2 ∧ B4                                                        A2_p: ....xxxxx  AS-13_p all r: False AS-32_p all r: False
+      min counter-world: {'R': 2, 'm': 4, 'gs': 2, 'as': 4, 'os': 4, 'rhos': 1, 'js': 1, 'etas': 1, 'ns': 1, 'gp': 2, 'ap': 4, 'op': 4, 'jp': 1, 'rhop': 1, 'etap': 1, 'np': 1}
+  B2 ∧ B4 ＋ AS-32_s(2)（R=2 ⇒ n_s=2、未解決）                          A2_p: .....xxxx  AS-13_p all r: False AS-32_p all r: False
+      min counter-world: {'R': 3, 'm': 5, 'gs': 3, 'as': 5, 'os': 5, 'rhos': 2, 'js': 1, 'etas': 2, 'ns': 2, 'gp': 3, 'ap': 5, 'op': 5, 'jp': 1, 'rhop': 2, 'etap': 2, 'np': 2}
+  B2 ∧ B4 ＋ AS-32_s（全 r、未解決）                                     A2_p: .........  AS-13_p all r: True  AS-32_p all r: True 
+Do the bridges follow from the closure? (expected: no)
+  B1 n_s=R ⇒ n_p=R (AS-32 を s から p へ)                  entailed by K0+s: False
+  B2 n_p = n_s（閉包の次元が素数によらない）                          entailed by K0+s: False
+  B3 n_p=R ⇒ n_s=R（p から s へ）                           entailed by K0+s: False
+  B4 η_p = n_p（通常の p で 1 ビットが無い、AS-33 型）               entailed by K0+s: False
+  B2 ∧ B4                                              entailed by K0+s: False
+Supplement: which of the three ingredients are needed for m=4 (A2_p)?
+  B4 ∧ AS-32_s(2) (no bridge)              A2_p: ....xxxxx
+  B1 ∧ B4 ∧ AS-32_s(2)                     A2_p: .....xxxx
+  B4 ∧ AS-32_p(2) (= AS-13_p(2), no s)     A2_p: .....xxxx
+  B2 ∧ B4 ∧ AS-32_s(2)                     A2_p: .....xxxx
