@@ -1,0 +1,14 @@
+10 M1 x: r=1 e=(1,) N=1 lenM=1 Ext= (1, 0, 1, 0) adm=True admNoN=True | y: r=1 e=(1,) H=True H2=True
+10 M2 x: r=1 e=(3,) N=3 lenM=3 Ext= (1, 0, 1, 1) adm=True admNoN=True | y: r=1 e=(1,) H=True H2=True
+10 M3 x: r=3 e=(1, 1, 1) N=1 lenM=3 Ext= (3, 0, 1, 1) adm=False admNoN=True | y: r=1 e=(1,) H=True H2=True
+10 M4 x: r=3 e=(5, 1, 1) N=5 lenM=7 Ext= (3, 0, 1, 1) adm=False admNoN=True | y: r=1 e=(1,) H=True H2=True
+10 P13 x: r=2 e=(3, 1) N=4 lenM=4 Ext= (2, 0, 1, 1) adm=True admNoN=True | y: r=2 e=(3, 1) H=False H2=False
+10 Q113 x: r=3 e=(3, 1, 1) N=5 lenM=5 Ext= (3, 0, 1, 1) adm=True admNoN=True | y: r=3 e=(3, 1, 1) H=False H2=False
+10 N1 x: r=2 e=(3, 1) N=4 lenM=4 Ext= (2, 0, 1, 1) adm=True admNoN=True | y: r=1 e=(4,) H=True H2=False
+13 M1 x: r=1 e=(1,) N=1 lenM=1 Ext= (1, 0, 1, 0) adm=True admNoN=True | y: r=1 e=(1,) H=True H2=True
+13 M2 x: r=1 e=(3,) N=3 lenM=3 Ext= (1, 0, 1, 1) adm=True admNoN=True | y: r=1 e=(1,) H=True H2=True
+13 M3 x: r=3 e=(1, 1, 1) N=1 lenM=3 Ext= (3, 0, 1, 1) adm=False admNoN=True | y: r=1 e=(1,) H=True H2=True
+13 M4 x: r=3 e=(5, 1, 1) N=5 lenM=7 Ext= (3, 0, 1, 1) adm=False admNoN=True | y: r=1 e=(1,) H=True H2=True
+13 P13 x: r=2 e=(3, 1) N=4 lenM=4 Ext= (2, 0, 1, 1) adm=True admNoN=True | y: r=2 e=(3, 1) H=False H2=False
+13 Q113 x: r=3 e=(3, 1, 1) N=5 lenM=5 Ext= (3, 0, 1, 1) adm=True admNoN=True | y: r=3 e=(3, 1, 1) H=False H2=False
+13 N1 x: r=2 e=(3, 1) N=4 lenM=4 Ext= (2, 0, 1, 1) adm=True admNoN=True | y: r=1 e=(4,) H=True H2=False

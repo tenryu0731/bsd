@@ -1,0 +1,36 @@
+10281
+('Lambda2', False, True, False, 1, (9,)) 22
+('Lambda2', False, True, False, 2, (2, 2)) 14
+('Lambda2', False, True, False, 2, (3, 1)) 31
+('Lambda2', False, True, False, 2, (5, 1)) 82
+('Lambda2', False, True, False, 2, (7, 1)) 4
+('Lambda2', False, True, False, 2, (9, 1)) 8
+('Lambda2', False, True, False, 3, (3, 1, 1)) 2
+('Lambda2', False, True, False, 3, (5, 1, 1)) 2
+('Lambda2', False, True, False, 3, (7, 1, 1)) 4
+('Lambda2', False, True, True, 1, (9,)) 18
+('Lambda2', False, True, True, 2, (1, 1)) 84
+('Lambda2', False, True, True, 2, (2, 2)) 42
+('Lambda2', False, True, True, 2, (3, 1)) 225
+('Lambda2', False, True, True, 2, (5, 1)) 6
+('Lambda2', False, True, True, 2, (9, 1)) 12
+('Lambda2', False, True, True, 3, (1, 1, 1)) 3
+('Lambda2', False, True, True, 3, (3, 1, 1)) 6
+('Lambda2', False, True, True, 3, (5, 1, 1)) 12
+('Lambda2', True, True, False, 1, (3,)) 66
+('Lambda2', True, True, False, 1, (5,)) 46
+('Lambda2', True, True, False, 1, (7,)) 8
+('Lambda2', True, True, True, 1, (1,)) 36
+('Lambda2', True, True, True, 1, (3,)) 78
+('Lambda2', True, True, True, 1, (5,)) 18
+('node_c1', False, False, False, 2, (3, 1)) 3
+('node_c1', False, False, False, 3, (3, 1, 1)) 3
+('node_c1', False, True, False, 2, (3, 1)) 7
+('node_c1', False, True, False, 3, (3, 1, 1)) 4
+('node_c1', True, False, False, 2, (3, 1)) 21
+('node_c1', True, True, False, 1, (3,)) 9
+('node_c1', True, True, False, 2, (3, 1)) 8
+('node_c2', False, False, False, 2, (5, 1)) 3
+('node_c2', False, False, False, 3, (3, 2, 2)) 1
+('node_c2', True, False, False, 2, (5, 1)) 10
+('node_c2', True, True, False, 1, (5,)) 5
