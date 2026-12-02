@@ -56,11 +56,12 @@ theorem sys_map {S : Type*} [CommRing S] (f : R →+* S) {w v : Fin 5 → R} (h 
     Sys (fun i => f (w i)) (fun i => f (v i)) := by
 @MAP@
   obtain ⟨g0, g1, g2, g3, g4, g5, g6, g7, g8, g9⟩ := h
-  simp only [Sys, @H10@, g0, g1, g2, g3, g4, g5, g6, g7, g8, g9, map_zero, and_self,
-    eq_self_iff_true]
+  simp only [Sys, @H10@, g0, g1, g2, g3, g4, g5, g6, g7, g8, g9, map_zero, and_self]
 
 end Equations
 
+set_option synthInstance.maxSize 4096 in
+set_option synthInstance.maxHeartbeats 400000 in
 /-- Modulo 2 the system has no solution with `w ≠ 0` and `v ≠ 0` (checked by the kernel). -/
 theorem sys_zmod_two : ∀ w0 w1 w2 w3 w4 v0 v1 v2 v3 v4 : ZMod 2,
     Sys ![w0, w1, w2, w3, w4] ![v0, v1, v2, v3, v4] →
@@ -84,14 +85,10 @@ theorem sys_int_even {w v : Fin 5 → ℤ} (h : Sys w v) :
   rcases sys_zmod_two' (sys_map (Int.castRingHom (ZMod 2)) h) with h0 | h0
   · left; intro i
     have hi : ((w i : ℤ) : ZMod 2) = 0 := congrFun h0 i
-    first
-    | exact (ZMod.intCast_zmod_eq_zero_iff_dvd (w i) 2).1 hi
-    | exact (CharP.intCast_eq_zero_iff (ZMod 2) 2 (w i)).1 hi
+    exact (ZMod.intCast_zmod_eq_zero_iff_dvd (w i) 2).1 hi
   · right; intro i
     have hi : ((v i : ℤ) : ZMod 2) = 0 := congrFun h0 i
-    first
-    | exact (ZMod.intCast_zmod_eq_zero_iff_dvd (v i) 2).1 hi
-    | exact (CharP.intCast_eq_zero_iff (ZMod 2) 2 (v i)).1 hi
+    exact (ZMod.intCast_zmod_eq_zero_iff_dvd (v i) 2).1 hi
 
 /-- 2-adic descent for a predicate that is homogeneous in each argument. -/
 theorem descent (P : (Fin 5 → ℤ) → (Fin 5 → ℤ) → Prop)
@@ -166,7 +163,7 @@ theorem exists_int_scale (w : Fin 5 → ℚ) :
   · intro i
     have hq : ((w i).num : ℚ) = w i * (w i).den := (Rat.mul_den_eq_num (w i)).symm
     have hp : ((w i).den : ℚ) * ∏ j ∈ Finset.univ.erase i, ((w j).den : ℚ) = ∏ j, ((w j).den : ℚ) :=
-      Finset.mul_prod_erase _ _ (Finset.mem_univ i)
+      Finset.mul_prod_erase Finset.univ (fun j => ((w j).den : ℚ)) (Finset.mem_univ i)
     push_cast
     rw [hq, ← hp]
     ring
@@ -226,10 +223,7 @@ theorem M5_mulVec (ℓ c : Fin 5 → K) (X : Matrix (Fin 5) (Fin 5) K)
   have hA : ∀ i j, A5 X i j = ℓ i * c j - ℓ j * c i := fun i j =>
     BsdExp.MCCG.sub_transpose_apply ℓ c X hs i j
   funext a
-  fin_cases a <;>
-    first
-    | (simp [Matrix.mulVec, dotProduct, Fin.sum_univ_five, M5, hA]; ring)
-    | simp [Matrix.mulVec, dotProduct, Fin.sum_univ_five, M5, hA]
+  fin_cases a <;> (simp [Matrix.mulVec, dotProduct, Fin.sum_univ_five, M5, hA]; ring)
 
 theorem M5_det (ℓ c : Fin 5 → K) (X : Matrix (Fin 5) (Fin 5) K)
     (hs : (X - vecMulVec ℓ c)ᵀ = X - vecMulVec ℓ c) (hB : Conj.BrumerG ℓ X) :
@@ -245,11 +239,8 @@ theorem M5_det (ℓ c : Fin 5 → K) (X : Matrix (Fin 5) (Fin 5) K)
 theorem sum_G (X : Matrix (Fin 5) (Fin 5) K) (w v : Fin 5 → ℚ) :
     ∑ p : Fin 5 × Fin 5, G w v p.1 p.2 • X p.1 p.2 = ∑ a, ∑ b, (w a * v b) • M5 X a b := by
   simp only [Fintype.sum_prod_type, Fin.sum_univ_five]
-  first
-  | (simp [G, M5, A5, @NAMES@, Rat.smul_def]; ring)
-  | (simp only [G, M5, A5, @NAMES@, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two, Matrix.cons_val_three,
-      Matrix.cons_val_four, Matrix.tail_cons, Matrix.empty_val', Matrix.cons_val_fin_one]; module)
+  simp [G, M5, A5, @NAMES@, Rat.smul_def]
+  ring
 
 /-- A compression of `M5 X` is a rational solution of `Sys` (Brumer_G). -/
 theorem sys_of_compression (ℓ : Fin 5 → K) (X : Matrix (Fin 5) (Fin 5) K)
@@ -257,9 +248,7 @@ theorem sys_of_compression (ℓ : Fin 5 → K) (X : Matrix (Fin 5) (Fin 5) K)
     (h : ∑ a, ∑ b, (w a * v b) • M5 X a b = 0) : Sys w v := by
   have hli := (Fintype.linearIndependent_iff).1 (BsdExp.MCCG.linearIndependent_X hB)
     (fun p => G w v p.1 p.2) ((sum_G X w v).trans h)
-  first
-  | exact ⟨@PTS@⟩
-  | exact ⟨@PTS2@⟩
+  exact ⟨@PTS@⟩
 
 /-- **No-go** (experimental): for `r = 5`, a symmetric height and Brumer_G `[AS-37]` refute
 the square form `MCCG 5` of the matrix coefficient conjecture `[AS-36]`. -/
