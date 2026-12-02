@@ -42,6 +42,8 @@ BsdExp.PadicRoute.order_le_finrank_sel [assumes: BsdExp.Conj.SUDivisibility, Bsd
 BsdExp.PadicRoute.order_le_finrank_sel_of_order_le_three [assumes: BsdExp.Conj.SUDivisibility, BsdExp.Conj.SelmerNoJordan, BsdExp.Conj.W2OrdInterp, BsdExp.Conj.W2OrdHeegner, BsdExp.Conj.W2OrdParity]
 BsdExp.PadicRoute.three_le_finrank_sel_of_order_three [assumes: BsdExp.Conj.SUDivisibility, BsdExp.Conj.SelmerNoJordan, BsdExp.Conj.W2OrdInterp, BsdExp.Conj.W2OrdHeegner, BsdExp.Conj.W2OrdParity]
 BsdExp.PadicRoute.suDivisibility_of_imc [assumes: BsdExp.Conj.IMC]
+BsdExp.PadicRoute.order_eq_of_imc [assumes: BsdExp.Conj.IMC]
+BsdExp.PadicRoute.katoDivisibility_of_imc [assumes: BsdExp.Conj.IMC]
 BsdExp.PadicRoute.order_le_order_char_of_su [assumes: BsdExp.Conj.SUDivisibility]
 BsdExp.SelmerConverse.two_add_mod_le_finrank_sel [assumes: BsdExp.Conj.PConverseSelmer, BsdExp.Conj.SelmerParity]
 BsdExp.SelmerConverse.order_le_finrank_sel_of_order_le_three [assumes: BsdExp.Conj.PConverseSelmer, BsdExp.Conj.SelmerParity]

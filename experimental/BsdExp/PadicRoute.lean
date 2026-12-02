@@ -443,10 +443,49 @@ theorem mwRank_le_finrank_quot_le (hI : IwasawaInputs W p T charSeries kummer he
   rw [finrank_tensor_point] at h
   exact h
 
-/-- Order of a power series under an associate. -/
-theorem order_eq_of_imc (h : Conj.IMC charSeries Lp) : Lp.order = charSeries.order := by
+/-- `[AS-12]` in its `Λ[1/p]` form is, by definition, Kato's divisibility `[AS-11]` together with
+the Skinner–Urban divisibility `[AS-27]` (L-20). -/
+theorem imc_iff_kato_su :
+    Conj.IMC charSeries Lp ↔
+      Conj.KatoDivisibility charSeries Lp ∧ Conj.SUDivisibility charSeries Lp :=
+  Iff.rfl
+
+/-- The integral form of the main conjecture (equality of ideals of `Λ`, the form of `[AS-12]`
+before L-20) implies the `Λ[1/p]` form. -/
+theorem imc_of_span_eq (h : Ideal.span {Lp} = Ideal.span {charSeries}) :
+    Conj.IMC charSeries Lp := by
   obtain ⟨u, hu⟩ := Ideal.span_singleton_eq_span_singleton.1 h
-  rw [← hu, PowerSeries.order_mul, PowerSeries.order_zero_of_isUnit u.isUnit, add_zero]
+  obtain ⟨v, hv⟩ := (Ideal.span_singleton_eq_span_singleton.1 h).symm
+  exact ⟨⟨0, v, by rw [pow_zero, map_one, one_mul, ← hv]⟩,
+    ⟨0, u, by rw [pow_zero, map_one, one_mul, ← hu]⟩⟩
+
+/-- **The `Λ[1/p]` form is strictly weaker than the integral form** (L-20): `char = p`, `L_p = 1`
+satisfy `[AS-12]` but `(1) ≠ (p)` in `Λ`. -/
+theorem imc_not_integral :
+    Conj.IMC (PowerSeries.C (p : ℤ_[p])) (1 : PowerSeries ℤ_[p]) ∧
+      Ideal.span {(1 : PowerSeries ℤ_[p])} ≠ Ideal.span {PowerSeries.C (p : ℤ_[p])} := by
+  refine ⟨⟨⟨1, 1, by rw [pow_one]⟩, ⟨0, PowerSeries.C (p : ℤ_[p]), by rw [pow_zero, map_one]⟩⟩,
+    fun h => ?_⟩
+  rw [Ideal.span_singleton_one, eq_comm, Ideal.span_singleton_eq_top] at h
+  have h' : IsUnit (PowerSeries.constantCoeff (PowerSeries.C (p : ℤ_[p]))) :=
+    h.map PowerSeries.constantCoeff
+  rw [PowerSeries.constantCoeff_C] at h'
+  exact PadicInt.p_nonunit h'
+
+/-- **`[AS-12]` read on orders** (L-20: from the two divisibilities in `Λ[1/p]`; the factors
+`p^k` do not change `ord_{T=0}`). -/
+theorem order_eq_of_imc (h : Conj.IMC charSeries Lp) : Lp.order = charSeries.order := by
+  obtain ⟨⟨k, q, hq⟩, ⟨k', q', hq'⟩⟩ := h
+  apply le_antisymm
+  · rw [← order_C_mul (p_pow_ne_zero k') charSeries, hq', PowerSeries.order_mul]
+    exact le_self_add
+  · rw [← order_C_mul (p_pow_ne_zero k) Lp, hq, PowerSeries.order_mul]
+    exact le_self_add
+
+/-- The main conjecture `[AS-12]` implies Kato's divisibility `[AS-11]`. -/
+theorem katoDivisibility_of_imc (h : Conj.IMC charSeries Lp) :
+    Conj.KatoDivisibility charSeries Lp :=
+  h.1
 
 /-- The integral divisibility `char_Λ(X_∞) ∣ L_p` implies the `Λ[1/p]` form `[AS-11]` (take
 `k = 0`). So the L-08 form of `KatoDivisibility` is weaker than the X-08 form. -/
@@ -814,9 +853,8 @@ the known `(T)` range gives `ord_p ≥ 3`; the Skinner–Urban divisibility `[AS
 `ord char ≥ ord_p`; no Jordan block at `T = 0` `[AS-28]` gives `r_p = ord char`. -/
 
 /-- The main conjecture `[AS-12]` implies the Skinner–Urban divisibility `[AS-27]`. -/
-theorem suDivisibility_of_imc (h : Conj.IMC charSeries Lp) : Conj.SUDivisibility charSeries Lp := by
-  obtain ⟨u, hu⟩ := Ideal.span_singleton_eq_span_singleton.1 h
-  exact ⟨0, u, by rw [pow_zero, map_one, one_mul, ← hu]⟩
+theorem suDivisibility_of_imc (h : Conj.IMC charSeries Lp) : Conj.SUDivisibility charSeries Lp :=
+  h.2
 
 /-- `[AS-27]` read on orders: `ord_{T=0} L_p ≤ ord_{T=0} char_Λ(X_∞)`. -/
 theorem order_le_order_char_of_su (h : Conj.SUDivisibility charSeries Lp) :

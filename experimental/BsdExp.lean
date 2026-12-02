@@ -22,3 +22,4 @@ import BsdExp.ConjecturesHigherGZ
 import BsdExp.HigherGZRoute
 import BsdExp.MCCG4Direct
 import BsdExp.Witnesses
+import BsdExp.MatrixWitnesses
