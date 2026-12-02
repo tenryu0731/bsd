@@ -1,0 +1,8 @@
+Q1 W2(p,s) ∧ BSD ⇒ Sch_p ∧ O1_p ∧ Sch_s ∧ O1_s -> entailed
+Q2a W2O1(p,s) ∧ Sch_p ⇒ BSD -> entailed
+Q2b W2O1(p,s) ∧ Sch_s ⇒ BSD -> entailed
+Q3 W2O1(p,s) ⇒ BSD（∃p を外す） -> NOT entailed, minimal world {'R': 2, 'm': 4, 'gp': 2, 'ap': 4, 'op': 4, 'jp': 2, 'etap': 0, 'np': 1, 'gs': 2, 'as_': 4, 'os_': 4, 'js': 1, 'ns': 1}
+Q4 W2O1(p,s) ⇒ (Sch_p ⇔ Sch_s) -> entailed
+Q5 W2_p ∧ O1_p ∧ Sch_p ⇒ Sch_s（s の W2 なし） -> NOT entailed, minimal world {'R': 2, 'm': 2, 'gp': 2, 'ap': 2, 'op': 2, 'jp': 0, 'etap': 2, 'np': 2, 'gs': 2, 'as_': 4, 'os_': 4, 'js': 1, 'ns': 1}
+Q6 BSD ∧ O1_p ∧ Sch_p ⇒ W2_s -> NOT entailed, minimal world {'R': 2, 'm': 2, 'gp': 2, 'ap': 2, 'op': 2, 'jp': 0, 'etap': 2, 'np': 2, 'gs': 2, 'as_': 4, 'os_': 4, 'js': 1, 'ns': 1}
+Q7 W2_s ∧ BSD ⇒ O1_s ∧ Sch_s（s だけ） -> entailed
