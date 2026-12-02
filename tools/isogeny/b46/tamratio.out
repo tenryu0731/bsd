@@ -1,0 +1,8 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+curves 6788 NMAX 10000000
+P1 violations (odd part != 1 or not rational): 0 []
+P2 violations (ord_2 Q != r mod 2): 0 []
+r=0 count 2990 |ord_2 Q| dist {0: 2647, 2: 343}
+r=1 count 3256 |ord_2 Q| dist {1: 3231, 3: 25}
+r=2 count 538 |ord_2 Q| dist {0: 247, 2: 291}
+r=3 count 4 |ord_2 Q| dist {1: 4}
