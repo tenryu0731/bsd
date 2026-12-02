@@ -256,3 +256,12 @@ BsdB.LemmaW.exists_eigenvalue_norm_eq_of_det_eq_zero [infrastructure]
 BsdB.LemmaW.det_one_sub_cpow_smul_ne_zero [infrastructure]
 BsdB.LemmaW.prod_det_one_sub_cpow_smul_ne_zero [infrastructure]
 BsdB.LemmaW.det_one_sub_smul_companion [infrastructure]
+
+# --- X-25: multiplicity spaces of a functorial central realization (trivial model, functorial)
+BsdB.FunctorialModel.even_card_of_mul_conj_eq_neg_one [infrastructure]
+BsdB.FunctorialModel.exists_mul_conj_eq_neg_one_iff [infrastructure]
+BsdB.FunctorialModel.exists_mul_conj_eq_one [infrastructure]
+BsdB.FunctorialModel.hasModel_iff [infrastructure]
+BsdB.FunctorialModel.rationalModel_iff [infrastructure]
+BsdB.FunctorialModel.orthogonal_fin_one [infrastructure]
+BsdB.FunctorialModel.orthogonalGroup_fin_two_infinite [infrastructure]
