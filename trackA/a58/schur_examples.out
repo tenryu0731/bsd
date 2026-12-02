@@ -1,0 +1,31 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+== Schur algebra of the faithful 2-dim rho of Dic_n: places where the local index is 2 ==
+Dic_ 2 (|G|=  8): [F:Q]= 1  real ramified 1/1  finite ramified (p, #ram, #places): [(2, 1, 1)]  parity ok: True
+Dic_ 3 (|G|= 12): [F:Q]= 1  real ramified 1/1  finite ramified (p, #ram, #places): [(3, 1, 1)]  parity ok: True
+Dic_ 4 (|G|= 16): [F:Q]= 2  real ramified 2/2  finite ramified (p, #ram, #places): []  parity ok: True
+Dic_ 5 (|G|= 20): [F:Q]= 2  real ramified 2/2  finite ramified (p, #ram, #places): []  parity ok: True
+Dic_ 6 (|G|= 24): [F:Q]= 2  real ramified 2/2  finite ramified (p, #ram, #places): []  parity ok: True
+Dic_ 7 (|G|= 28): [F:Q]= 3  real ramified 3/3  finite ramified (p, #ram, #places): [(7, 1, 1)]  parity ok: True
+Dic_ 8 (|G|= 32): [F:Q]= 4  real ramified 4/4  finite ramified (p, #ram, #places): []  parity ok: True
+Dic_ 9 (|G|= 36): [F:Q]= 3  real ramified 3/3  finite ramified (p, #ram, #places): [(3, 1, 1)]  parity ok: True
+Dic_10 (|G|= 40): [F:Q]= 4  real ramified 4/4  finite ramified (p, #ram, #places): []  parity ok: True
+Dic_11 (|G|= 44): [F:Q]= 5  real ramified 5/5  finite ramified (p, #ram, #places): [(11, 1, 1)]  parity ok: True
+Dic_12 (|G|= 48): [F:Q]= 4  real ramified 4/4  finite ramified (p, #ram, #places): []  parity ok: True
+Dic_13 (|G|= 52): [F:Q]= 6  real ramified 6/6  finite ramified (p, #ram, #places): []  parity ok: True
+Dic_14 (|G|= 56): [F:Q]= 6  real ramified 6/6  finite ramified (p, #ram, #places): []  parity ok: True
+Dic_15 (|G|= 60): [F:Q]= 4  real ramified 4/4  finite ramified (p, #ram, #places): []  parity ok: True
+Dic_16 (|G|= 64): [F:Q]= 8  real ramified 8/8  finite ramified (p, #ram, #places): []  parity ok: True
+Dic_17 (|G|= 68): [F:Q]= 8  real ramified 8/8  finite ramified (p, #ram, #places): []  parity ok: True
+Dic_18 (|G|= 72): [F:Q]= 6  real ramified 6/6  finite ramified (p, #ram, #places): []  parity ok: True
+Dic_19 (|G|= 76): [F:Q]= 9  real ramified 9/9  finite ramified (p, #ram, #places): [(19, 1, 1)]  parity ok: True
+Dic_20 (|G|= 80): [F:Q]= 8  real ramified 8/8  finite ramified (p, #ram, #places): []  parity ok: True
+Dic_21 (|G|= 84): [F:Q]= 6  real ramified 6/6  finite ramified (p, #ram, #places): []  parity ok: True
+Dic_22 (|G|= 88): [F:Q]=10  real ramified 10/10  finite ramified (p, #ram, #places): []  parity ok: True
+Dic_23 (|G|= 92): [F:Q]=11  real ramified 11/11  finite ramified (p, #ram, #places): [(23, 1, 1)]  parity ok: True
+Dic_24 (|G|= 96): [F:Q]= 8  real ramified 8/8  finite ramified (p, #ram, #places): []  parity ok: True
+Dic_25 (|G|=100): [F:Q]=10  real ramified 10/10  finite ramified (p, #ram, #places): []  parity ok: True
+Dic_26 (|G|=104): [F:Q]=12  real ramified 12/12  finite ramified (p, #ram, #places): []  parity ok: True
+Dic_27 (|G|=108): [F:Q]= 9  real ramified 9/9  finite ramified (p, #ram, #places): [(3, 1, 1)]  parity ok: True
+Dic_28 (|G|=112): [F:Q]=12  real ramified 12/12  finite ramified (p, #ram, #places): []  parity ok: True
+Dic_29 (|G|=116): [F:Q]=14  real ramified 14/14  finite ramified (p, #ram, #places): []  parity ok: True
+Dic_30 (|G|=120): [F:Q]= 8  real ramified 8/8  finite ramified (p, #ram, #places): []  parity ok: True

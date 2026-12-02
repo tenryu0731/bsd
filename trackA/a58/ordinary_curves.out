@@ -1,0 +1,8 @@
+11a1: N=11 a_3=-1 r_an(E/Q)=0 good ordinary at 3: True  usable with L (disc 2,5,17): True
+14a1: N=14 a_3=-2 r_an(E/Q)=0 good ordinary at 3: True  usable with L (disc 2,5,17): False
+19a1: N=19 a_3=-2 r_an(E/Q)=0 good ordinary at 3: True  usable with L (disc 2,5,17): True
+37a1: N=37 a_3=-3 r_an(E/Q)=1 good ordinary at 3: False  usable with L (disc 2,5,17): False
+43a1: N=43 a_3=-2 r_an(E/Q)=1 good ordinary at 3: True  usable with L (disc 2,5,17): True
+389a1: N=389 a_3=-2 r_an(E/Q)=2 good ordinary at 3: True  usable with L (disc 2,5,17): True
+433a1: N=433 a_3=-2 r_an(E/Q)=2 good ordinary at 3: True  usable with L (disc 2,5,17): True
+5077a1: N=5077 a_3=-3 r_an(E/Q)=3 good ordinary at 3: False  usable with L (disc 2,5,17): False
