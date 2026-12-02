@@ -1,0 +1,27 @@
+N=2 m=3 trial=0: e=2 Sch=True type(T)=2 type(T~)=1 mu(I)=2
+N=2 m=3 trial=1: e=2 Sch=True type(T)=2 type(T~)=1 mu(I)=2
+N=2 m=3 trial=2: e=2 Sch=True type(T)=2 type(T~)=1 mu(I)=2
+N=2 m=4 trial=0: e=2 Sch=False type(T)=1 type(T~)=2 mu(I)=2
+N=2 m=4 trial=1: e=2 Sch=False type(T)=1 type(T~)=2 mu(I)=2
+N=2 m=4 trial=2: e=2 Sch=False type(T)=1 type(T~)=2 mu(I)=2
+N=3 m=4 trial=0: e=2 Sch=True type(T)=3 type(T~)=1 mu(I)=3
+N=3 m=4 trial=1: e=2 Sch=True type(T)=3 type(T~)=1 mu(I)=3
+N=3 m=4 trial=2: e=2 Sch=True type(T)=3 type(T~)=1 mu(I)=3
+N=3 m=5 trial=0: e=2 Sch=True type(T)=1 type(T~)=2 mu(I)=3
+N=3 m=5 trial=1: e=2 Sch=True type(T)=1 type(T~)=2 mu(I)=3
+N=3 m=5 trial=2: e=2 Sch=True type(T)=1 type(T~)=2 mu(I)=3
+N=3 m=6 trial=0: e=2 Sch=True type(T)=2 type(T~)=3 mu(I)=3
+N=3 m=6 trial=1: e=2 Sch=True type(T)=2 type(T~)=3 mu(I)=3
+N=3 m=6 trial=2: e=2 Sch=True type(T)=2 type(T~)=3 mu(I)=3
+N=4 m=5 trial=0: e=2 Sch=True type(T)=4 type(T~)=1 mu(I)=4
+N=4 m=5 trial=1: e=2 Sch=True type(T)=4 type(T~)=1 mu(I)=4
+N=4 m=5 trial=2: e=2 Sch=True type(T)=4 type(T~)=1 mu(I)=4
+N=4 m=6 trial=0: e=2 Sch=True type(T)=1 type(T~)=2 mu(I)=4
+N=4 m=6 trial=1: e=2 Sch=True type(T)=1 type(T~)=2 mu(I)=4
+N=4 m=6 trial=2: e=2 Sch=True type(T)=1 type(T~)=2 mu(I)=4
+N=5 m=7 trial=0: e=2 Sch=True type(T)=1 type(T~)=2 mu(I)=5
+N=5 m=7 trial=1: e=2 Sch=True type(T)=1 type(T~)=2 mu(I)=5
+N=5 m=7 trial=2: e=2 Sch=True type(T)=1 type(T~)=2 mu(I)=5
+# rows with T~ Gorenstein but mu(I) != type(T): []
+# rows with T Gor & T~ Gor & Sch & e>=2: []
+# rows with T Gor & Sch & e>=2 (T~ type shown): [(3, 5, 2), (3, 5, 2), (3, 5, 2), (4, 6, 2), (4, 6, 2), (4, 6, 2), (5, 7, 2), (5, 7, 2), (5, 7, 2)]
