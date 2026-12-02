@@ -465,7 +465,9 @@ and `PadicRoute.bsdRank_of_padic`, and `Sch^Ш = [AS-13] ∧ [AS-28]` cannot rep
 **This is a world of abstract data, not a real curve.** The Selmer space, Kummer map, Bockstein
 form and `L_p` are built from `W(ℚ)` by hand, and the hypothesis on the order of `L(W,s)` is one
 that BSD predicts is never satisfied. The theorem says that the listed hypotheses do not contain
-`[AS-14]`; it does not say BSD fails for any `W`. -/
+`[AS-14]` *relative to* that order hypothesis (F-40 M6): a proof of `[AS-14]` from them, uniform in
+the data, would give `ord_∞ ≤ rank` for every `W/ℚ` with an entire continuation, a part of BSD.
+It does not say BSD fails for any `W`. -/
 theorem remaining_world [W.IsElliptic] (hp : p ≠ 2) {k : ℕ} (hk : 1 ≤ k) {f : ℂ → ℂ}
     (hf : Differentiable ℂ f) (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s)
     (hm : analyticOrderAt f 1 = ((BSDTrackA.mwRank W + k : ℕ) : ℕ∞)) :
@@ -534,8 +536,11 @@ or `[AS-16]`; A3 `W2-ord` itself or `BSDRank`).
 **These are worlds of abstract data, not real curves.** The Selmer space, Kummer map, Iwasawa
 module, Bockstein form and `L_p` are built by hand from `W(ℚ)`, and each world is conditional on
 an entire continuation of `L(W,s)` of an order that BSD predicts does not occur for the given
-rank. The theorems say that the listed hypotheses do not contain the conclusion of the arrow; they
-do not say that BSD or any of the named conjectures fails for any `W`. -/
+rank. So these are **relative non-implications**, not independence in the model-theoretic sense
+(F-40 M6): a proof of an arrow from the listed hypotheses, uniform in the data, would rule out the
+order assumed in the corresponding world (A1: `ord_∞ = rank + k`, `k ≥ 1`; A2: `ord_∞ = 4` in rank
+`2`; A3: `ord_∞ ≠ rank` with `ord_∞ ≡ rank mod 2`), which is itself a part of BSD and open. They do
+not say that BSD or any of the named conjectures fails for any `W`. -/
 
 /-- **Arrow A1: `W2-ord ∧ Sch^Sel ⊬ O1_p`** (A-54, minimal world `(0, 2, 2, 2)`, the world of I-15;
 `i15_world` with the known theorems added). If `L(W,s)` had an entire continuation of order `2`
