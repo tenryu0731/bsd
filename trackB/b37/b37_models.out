@@ -1,0 +1,5 @@
+M1: 30 cases, Jordan type of Sen operator == Jordan type of gamma-1
+M2: 24 cases, Jordan type (1^s,2^(r-s)) with the same Theta_A = [[-T/c, 0], [0, -T/c + 1]]
+M3: same Sen polynomial X(X-t^2); fibre Theta_a = 0, Theta_b = [[0, t], [0, 0]] ; t on fibre: one block of length 2
+M4: e=2..6, w acts by 0 on Omega_{R/Lambda_W} = Q[t]/t^(e-1) (no Jordan block of w)
+failures: 0
