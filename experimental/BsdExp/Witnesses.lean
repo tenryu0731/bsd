@@ -867,6 +867,262 @@ theorem arrowA3_minimal [W.IsElliptic] (hp : p ≠ 2) (h4 : BSDTrackA.mwRank W =
   have : (4 : ℕ) ≤ 2 := by exact_mod_cast hle
   omega
 
+/-! #### L-23 (A-56): Jordan type `(2,2)` in the A2 world, and the supersingular layer
+
+A-56 (`bsd-research/review/A-56-supersingular-layer.md` §0.3, project files) added the layer of a
+good supersingular prime `s` to the A-54 closure. At `ord_∞ = 4`, rank `2`, the arrow A2 has two
+Jordan types at `T = 0` in the closure: `(2,2)` (no block of size `1`, height `≡ 0` on `W(ℚ)`)
+and `(3,1)`. In the `s` layer the row "`R ≥ 1 ⇒` the height is nonzero" is known (BPR 1993,
+AKS 2609.35626 Cor. 1.3, read for the eigen-heights `h_α`, `h_β`) and kills `(2,2)` through the
+row `η ≤ ρ` (Bockstein form vanishes when every element of `ker T` lies in `range T`); the
+surviving world is `(R, m, g, a, ρ, j, η, n) = (2, 4, 2, 4, 1, 1, 1, 1)`. At an ordinary `p` the
+same row is open (A-54 candidate "`R = 2 ⇒ h_p ≢ 0`").
+
+Lean has only the ordinary Bockstein structure `PadicRoute.IwasawaInputs` over `ℚ_p` (the
+`α`-component over `ℚ_p(α)` is not formalised; A-56 §5 calls the transfer of `SN2` to it an
+inference). So this section records the linear-algebra content, uniformly in the prime:
+* `height_eq_zero_of_ker_le_range`: `ker T ≤ range T ⇒` height `= 0` (the row `η ≤ ρ` at `ρ = 0`);
+* `ker_jordan22_le_range`: Jordan type `(2,2)` has `ker T ≤ range T`;
+* `not_iwasawaInputs_jordan22_of_height_ne_zero`: **the absence of type `(2,2)`** under the
+  nontriviality of the height (known at a supersingular prime, open at an ordinary one);
+* `arrowA2_world22`: without that input the type-`(2,2)` world exists (ordinary closure of A-54),
+  with height `0`, `[AS-14]` and `W2-ord` true and `[AS-28]` false;
+* `arrowA2s_world`: the surviving world `(2,4,2,4,1,1,1,1)` is the type-`(3,1)` world
+  `arrowA2_world` (`ρ = j = 1`, height nonzero of rank `1`).
+Both worlds are relative non-implications (conditional on a continuation of order `4` for a curve
+of rank `2`, which BSD predicts does not occur), as in the rest of this section. -/
+
+/-- **The row `η ≤ ρ` at `ρ = 0`** (A-54 `N2`, A-56 `SN2`): if every element of `ker T` lies in
+`range T` (no Jordan block of size `1` at `T = 0`), the height of any data satisfying
+`IwasawaInputs` vanishes identically, because the Bockstein map `ker T → coker T` is zero. -/
+theorem height_eq_zero_of_ker_le_range {V : Type*} [AddCommGroup V] [Module ℚ_[p] V]
+    [FiniteDimensional ℚ_[p] V] {T : Module.End ℚ_[p] V} {charSeries : PowerSeries ℤ_[p]}
+    {Sel : Type*} [AddCommGroup Sel] [Module ℚ_[p] Sel]
+    {kummer : ℚ_[p] ⊗[ℤ] W.toAffine.Point →ₗ[ℚ_[p]] Sel}
+    {height : LinearMap.BilinForm ℚ_[p] (ℚ_[p] ⊗[ℤ] W.toAffine.Point)}
+    (hI : PadicRoute.IwasawaInputs W p T charSeries kummer height)
+    (hker : LinearMap.ker T ≤ LinearMap.range T) : height = 0 := by
+  obtain ⟨ctrl, ιS, hSel, hb, hc⟩ := hI.bockstein
+  refine LinearMap.ext₂ fun a b => ?_
+  have h0 : (Submodule.Quotient.mk (ιS (kummer a) : V) : V ⧸ LinearMap.range T) = 0 :=
+    (Submodule.Quotient.mk_eq_zero _).2 (hker (ιS (kummer a)).2)
+  rw [← hc, ← hb, h0]
+  simp
+
+/-- The nilpotent endomorphism of Jordan type `(2,2)` on `ℚ_p^4`: `e₁ ↦ e₀ ↦ 0`, `e₃ ↦ e₂ ↦ 0`. -/
+noncomputable def jordan22 : Module.End ℚ_[p] (Fin 4 → ℚ_[p]) :=
+  LinearMap.pi ![coordW p (1 : Fin 4), 0, coordW p (3 : Fin 4), 0]
+
+theorem jordan22_apply (v : Fin 4 → ℚ_[p]) : jordan22 p v = ![v 1, 0, v 3, 0] := by
+  funext i
+  fin_cases i <;> simp [jordan22, coordW]
+
+theorem jordan22_isNilpotent : IsNilpotent (jordan22 p) := by
+  refine ⟨2, LinearMap.ext fun v => ?_⟩
+  rw [pow_two]
+  show jordan22 p (jordan22 p v) = 0
+  rw [jordan22_apply, jordan22_apply]
+  funext i
+  fin_cases i <;> simp
+
+theorem charpoly_jordan22 : (jordan22 p).charpoly = Polynomial.X ^ 4 := by
+  rw [(jordan22_isNilpotent p).charpoly_eq_X_pow_finrank, Module.finrank_fintype_fun_eq_card,
+    Fintype.card_fin]
+
+/-- `ℚ_p^2 → ker T`, `(x₀, x₁) ↦ (x₀, 0, x₁, 0)`. -/
+noncomputable def iota22 : (Fin 2 → ℚ_[p]) →ₗ[ℚ_[p]] (Fin 4 → ℚ_[p]) :=
+  LinearMap.pi ![coordW p (0 : Fin 2), 0, coordW p (1 : Fin 2), 0]
+
+theorem iota22_apply (x : Fin 2 → ℚ_[p]) : iota22 p x = ![x 0, 0, x 1, 0] := by
+  funext i
+  fin_cases i <;> simp [iota22, coordW]
+
+/-- `ℚ_p^4 → ℚ_p^2`, `v ↦ (v₁, v₃)`, whose kernel is both `ker T` and `range T`. -/
+noncomputable def pi22 : (Fin 4 → ℚ_[p]) →ₗ[ℚ_[p]] (Fin 2 → ℚ_[p]) :=
+  LinearMap.pi ![coordW p (1 : Fin 4), coordW p (3 : Fin 4)]
+
+theorem pi22_apply (v : Fin 4 → ℚ_[p]) : pi22 p v = ![v 1, v 3] := by
+  funext i
+  fin_cases i <;> simp [pi22, coordW]
+
+theorem jordan22_iota22 (x : Fin 2 → ℚ_[p]) : jordan22 p (iota22 p x) = 0 := by
+  rw [jordan22_apply, iota22_apply]
+  funext i
+  fin_cases i <;> simp
+
+/-- `ker T ≅ ℚ_p^2` for type `(2,2)`. -/
+noncomputable def iotaEquiv22 : (Fin 2 → ℚ_[p]) ≃ₗ[ℚ_[p]] LinearMap.ker (jordan22 p) :=
+  LinearEquiv.ofBijective
+    ((iota22 p).codRestrict (LinearMap.ker (jordan22 p))
+      fun x => LinearMap.mem_ker.2 (jordan22_iota22 p x))
+    ⟨fun x y h => by
+      have h' : iota22 p x = iota22 p y := congrArg Subtype.val h
+      rw [iota22_apply, iota22_apply] at h'
+      funext i
+      fin_cases i
+      · simpa using congrFun h' 0
+      · simpa using congrFun h' 2,
+     fun ⟨v, hv⟩ => by
+      have hv' := LinearMap.mem_ker.1 hv
+      rw [jordan22_apply] at hv'
+      have h1 : v 1 = 0 := by simpa using congrFun hv' 0
+      have h3 : v 3 = 0 := by simpa using congrFun hv' 2
+      refine ⟨![v 0, v 2], Subtype.ext ?_⟩
+      show iota22 p ![v 0, v 2] = v
+      rw [iota22_apply]
+      funext i
+      fin_cases i <;> simp [h1, h3]⟩
+
+theorem range_jordan22_eq_ker_pi22 :
+    LinearMap.range (jordan22 p) = LinearMap.ker (pi22 p) := by
+  ext v
+  rw [LinearMap.mem_range, LinearMap.mem_ker]
+  constructor
+  · rintro ⟨w, rfl⟩
+    rw [pi22_apply, jordan22_apply]
+    funext i
+    fin_cases i <;> simp
+  · intro hv
+    rw [pi22_apply] at hv
+    have h1 : v 1 = 0 := by simpa using congrFun hv 0
+    have h3 : v 3 = 0 := by simpa using congrFun hv 1
+    refine ⟨![0, v 0, 0, v 2], ?_⟩
+    rw [jordan22_apply]
+    funext i
+    fin_cases i <;> simp [h1, h3]
+
+/-- **Type `(2,2)` has `ker T ≤ range T`** (`ρ = 0`): every vector killed by `T` is in its image. -/
+theorem ker_jordan22_le_range : LinearMap.ker (jordan22 p) ≤ LinearMap.range (jordan22 p) := by
+  intro v hv
+  have hv' := LinearMap.mem_ker.1 hv
+  rw [jordan22_apply] at hv'
+  rw [range_jordan22_eq_ker_pi22, LinearMap.mem_ker, pi22_apply]
+  have h1 : v 1 = 0 := by simpa using congrFun hv' 0
+  have h3 : v 3 = 0 := by simpa using congrFun hv' 2
+  funext i
+  fin_cases i <;> simp [h1, h3]
+
+theorem pi22_surjective : Function.Surjective (pi22 p) := fun y =>
+  ⟨![0, y 0, 0, y 1], by
+    rw [pi22_apply]
+    funext i
+    fin_cases i <;> simp⟩
+
+/-- The control isomorphism `coker T ≅ (ℚ_p^2)^*` for type `(2,2)`: `v ↦ ⟨(v₁, v₃), ·⟩`. -/
+noncomputable def ctrl22 :
+    ((Fin 4 → ℚ_[p]) ⧸ LinearMap.range (jordan22 p)) ≃ₗ[ℚ_[p]]
+      Module.Dual ℚ_[p] (Fin 2 → ℚ_[p]) :=
+  (Submodule.quotEquivOfEq _ _ (range_jordan22_eq_ker_pi22 p)).trans
+    (((pi22 p).quotKerEquivOfSurjective (pi22_surjective p)).trans
+      ((dot ℚ_[p] (Fin 2)).toDual (dot_nondegenerate _ _)))
+
+/-- `IwasawaInputs` holds for type `(2,2)` with height `0` (`charSeries = T^4`, `Sel = ℚ_p^2`,
+Bockstein form `0`). -/
+theorem iwasawaInputs_world22 [W.IsElliptic] (hp : p ≠ 2) (h2 : BSDTrackA.mwRank W = 2) :
+    PadicRoute.IwasawaInputs W p (jordan22 p) (PowerSeries.X ^ 4 : PowerSeries ℤ_[p])
+      (kummer2 p W h2) 0 where
+  p_ne_two := hp
+  char_ne_zero := pow_ne_zero _ PowerSeries.X_ne_zero
+  charpoly_eq := fun c u g _ hg h => by
+    rw [eq_X_pow_of_factorization _ c u g hg h, Polynomial.map_pow, Polynomial.map_X,
+      charpoly_jordan22]
+  kummer_injective := fun x y h => (basis2 p W h2).equivFun.injective h
+  bockstein := ⟨ctrl22 p, iotaEquiv22 p, 0, fun x y => by
+      have h0 : (Submodule.Quotient.mk (iotaEquiv22 p x : Fin 4 → ℚ_[p]) :
+          (Fin 4 → ℚ_[p]) ⧸ LinearMap.range (jordan22 p)) = 0 :=
+        (Submodule.Quotient.mk_eq_zero _).2 (ker_jordan22_le_range p (iotaEquiv22 p x).2)
+      rw [h0]
+      simp, fun _ _ => rfl⟩
+  height_symm := fun _ _ => rfl
+
+/-- **The absence of Jordan type `(2,2)` under a nonzero height** (A-56 §0.3, uniform in the
+prime): no data with `T` of type `(2,2)` satisfies `IwasawaInputs` with a nonzero height. At a
+good supersingular prime the nontriviality of the (eigen-)height for `R ≥ 1` is known (BPR 1993,
+AKS 2609.35626 Cor. 1.3), which removes `(2,2)` from the A2 layer (A-56); at an ordinary prime it
+is open. -/
+theorem not_iwasawaInputs_jordan22_of_height_ne_zero {charSeries : PowerSeries ℤ_[p]}
+    {Sel : Type*} [AddCommGroup Sel] [Module ℚ_[p] Sel]
+    {kummer : ℚ_[p] ⊗[ℤ] W.toAffine.Point →ₗ[ℚ_[p]] Sel}
+    {height : LinearMap.BilinForm ℚ_[p] (ℚ_[p] ⊗[ℤ] W.toAffine.Point)} (hh : height ≠ 0) :
+    ¬ PadicRoute.IwasawaInputs W p (jordan22 p) charSeries kummer height := fun hI =>
+  hh (height_eq_zero_of_ker_le_range p W hI (ker_jordan22_le_range p))
+
+/-- **Arrow A2 with Jordan type `(2,2)`** (A-54 ordinary closure; A-56: absent at a supersingular
+prime). If `L(W,s)` had an entire continuation of order `4` for a curve of rank `2`, the world
+with `T` of type `(2,2)`, `charSeries = L_p = T^4`, `Sel = ℚ_p^2 ≅ ℚ_p ⊗ W(ℚ)` and height `0`
+would satisfy `IwasawaInputs`, `[AS-12]`, `W2-ord`, `[AS-19]`–`[AS-21]`, `[AS-29]`, `[AS-30]` and
+`[AS-14]`, while `[AS-28]`, `[AS-13]` and `BSDRank W` fail. Its height is `0`, so a proof that
+`R ≥ 1 ⇒` the height is nonzero at `p` would exclude it
+(`not_iwasawaInputs_jordan22_of_height_ne_zero`), but not the type-`(3,1)` world `arrowA2_world`. Abstract data, not a real curve. -/
+theorem arrowA2_world22 [W.IsElliptic] (hp : p ≠ 2) (h2 : BSDTrackA.mwRank W = 2) {f : ℂ → ℂ}
+    (hf : Differentiable ℂ f) (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s)
+    (h4 : analyticOrderAt f 1 = 4) :
+    PadicRoute.IwasawaInputs W p (jordan22 p) (PowerSeries.X ^ 4 : PowerSeries ℤ_[p])
+        (kummer2 p W h2) 0 ∧
+      Conj.IMC (PowerSeries.X ^ 4 : PowerSeries ℤ_[p]) (PowerSeries.X ^ 4) ∧
+      Conj.W2Ord W (PowerSeries.X ^ 4 : PowerSeries ℤ_[p]) ∧
+      Conj.W2OrdInterp W (PowerSeries.X ^ 4 : PowerSeries ℤ_[p]) ∧
+      Conj.W2OrdHeegner W (PowerSeries.X ^ 4 : PowerSeries ℤ_[p]) ∧
+      Conj.W2OrdParity W (PowerSeries.X ^ 4 : PowerSeries ℤ_[p]) ∧
+      Conj.PConverseSelmer p W (Fin 2 → ℚ_[p]) ∧ Conj.SelmerParity p W (Fin 2 → ℚ_[p]) ∧
+      Conj.ShaPrimaryFinite W (kummer2 p W h2) ∧
+      ¬ Conj.SelmerNoJordan (jordan22 p) ∧
+      ¬ Conj.Schneider W (0 : LinearMap.BilinForm ℚ_[p] (ℚ_[p] ⊗[ℤ] W.toAffine.Point)) ∧
+      ¬ BSDTrackA.BSDRank W := by
+  obtain ⟨-, a2, a3, a4, a5, a6, a7, a8, a9, -, -, -, -, a14⟩ :=
+    arrowA2_world p W hp h2 hf hL h4
+  refine ⟨iwasawaInputs_world22 p W hp h2, a2, a3, a4, a5, a6, a7, a8, a9, fun hJ => ?_,
+    fun hS => ?_, a14⟩
+  · have hv : jordan22 p (jordan22 p ![0, 1, 0, 0]) = 0 := by
+      rw [jordan22_apply, jordan22_apply]
+      funext i
+      fin_cases i <;> simp
+    have h0 := congrFun (hJ _ hv) 0
+    rw [jordan22_apply] at h0
+    simp at h0
+  · obtain ⟨hl, -⟩ := hS
+    exact (basis2 p W h2).ne_zero 0 (hl _ fun y => by simp)
+
+/-- **The surviving A2 world at a supersingular prime** (A-56 §0.3,
+`(R, m, g, a, ρ, j, η, n) = (2, 4, 2, 4, 1, 1, 1, 1)`): it is the type-`(3,1)` world
+`arrowA2_world`. Here `g = dim Sel = 2`, `a = ord_T charSeries = 4`, `ρ ≥ 1` (`ker T ⊄ range T`),
+`j ≥ 1` (`[AS-28]` fails), so `ρ = j = 1` as `ρ + j = g`; the height is nonzero and degenerate on
+the `2`-dimensional `ℚ_p ⊗ W(ℚ)`, so `η = 1` (and `n = η` by A-56 `SN3`). Together with
+`arrowA2_world` (all the hypotheses of the arrow, `[AS-28]` and `BSDRank W` false) this is the
+relative non-implication `W2-ord ∧ O1 ∧` (height `≠ 0`) `⊬ Sch^Sel` at `ord_∞ = 4`: the known
+nontriviality at a supersingular prime does not close A2_s (A-56 §0.4: `AS-32_s(2)` does).
+Abstract data, conditional on a continuation of order `4` for a curve of rank `2`. -/
+theorem arrowA2s_world [W.IsElliptic] (h2 : BSDTrackA.mwRank W = 2) :
+    finrank ℚ_[p] (Fin 2 → ℚ_[p]) = 2 ∧
+      (PowerSeries.X ^ 4 : PowerSeries ℤ_[p]).order = 4 ∧
+      ¬ (LinearMap.ker (jordan31 p) ≤ LinearMap.range (jordan31 p)) ∧
+      ¬ Conj.SelmerNoJordan (jordan31 p) ∧
+      height31 p W h2 ≠ 0 ∧ ¬ Conj.Schneider W (height31 p W h2) := by
+  refine ⟨finrank_fin2 p, by rw [PowerSeries.order_X_pow, Nat.cast_ofNat], fun h => ?_,
+    fun hJ => ?_, fun h => ?_, fun hS => ?_⟩
+  · have hk : (![0, 0, 0, 1] : Fin 4 → ℚ_[p]) ∈ LinearMap.ker (jordan31 p) := by
+      rw [LinearMap.mem_ker, jordan31_apply]
+      funext i
+      fin_cases i <;> simp
+    have hr := h hk
+    rw [range_jordan31_eq_ker_pi31, LinearMap.mem_ker, pi31_apply] at hr
+    have h1 := congrFun hr 1
+    simp at h1
+  · have hv : jordan31 p (jordan31 p ![0, 1, 0, 0]) = 0 := by
+      rw [jordan31_apply, jordan31_apply]
+      funext i
+      fin_cases i <;> simp
+    have h0 := congrFun (hJ _ hv) 0
+    rw [jordan31_apply] at h0
+    simp at h0
+  · have h1 := LinearMap.congr_fun₂ h (basis2 p W h2 1) (basis2 p W h2 1)
+    rw [height31_apply, kummer2_basis] at h1
+    simp at h1
+  · obtain ⟨hl, -⟩ := hS
+    exact (basis2 p W h2).ne_zero 0 (hl _ fun y => by
+      rw [height31_apply, kummer2_basis]
+      simp)
+
 end World
 
 /-! ### `[AS-29]` and `[AS-30]` are both used in `X₃⁻` (`BsdExp.SelmerConverse`) -/

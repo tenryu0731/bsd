@@ -28,7 +28,8 @@ Main results (all with the known inputs `PadicRoute.IwasawaInputs` and the main 
 * `bsdRank_iff_selmerNoJordan_and_sha`: **given `W2-ord`, `BSDRank W ⇔ [AS-28] ∧ [AS-14]`**,
   i.e. the remainder of the rank part beyond `W2-ord` is exactly `Sch^Sel ∧ O1_p`.
 * `selmerNoJordan_of_w2Ord_of_order_le_three` (L-22, A-54 arrow A2): for `ord_∞ ≤ 3`,
-  `W2-ord` with the known theorems `[AS-11]`, `[AS-29]`, `[AS-30]` gives `[AS-28]`. The three
+  `W2-ord` with the known theorems `[AS-11]`, `[AS-29]`, `[AS-30]` gives `[AS-28]` (`[AS-29]` is
+  used at `ord_∞ = 2` and `3`; L-23, F-41 M3). The three
   arrows among `W2-ord`, `Sch^Sel`, `O1_p` fail in general: `Witnesses.arrowA1_world`,
   `Witnesses.arrowA2_world`, `Witnesses.arrowA3_world`.
 * The form `W2-ord ∧ [AS-13] ∧ [AS-14] ⇒ BSDRank` is X-08's `PadicRoute.bsdRank_of_padic`
@@ -189,10 +190,17 @@ theorem bsdRank_iff_selmerNoJordan_and_sha (S : SelmerSide W p)
 `ord_{s=1} L(W,s) = m ≤ 3`, then `W2-ord` `[AS-15]` together with the known inputs
 `IwasawaInputs`, Kato's divisibility `[AS-11]`, the `p`-converse in Selmer form `[AS-29]` and
 `p`-parity `[AS-30]` gives the Selmer-form Schneider conjecture `[AS-28]`. Neither `O1_p` `[AS-14]`,
-nor `[AS-13]`, nor the Skinner–Urban divisibility `[AS-27]` is used.
+nor `[AS-13]`, nor the Skinner–Urban divisibility `[AS-27]` is a hypothesis.
+
+Where `[AS-29]` is used (L-23, correcting L-22 after F-41 M3): it is used for `m = 2`, to exclude
+`r_p = 0`, and for `m = 3`, to exclude `r_p = 1`; for `m ≤ 1` the parity `[AS-30]` alone gives
+`m ≤ r_p`. `[AS-27]` does not appear among the hypotheses, but its role at `m = 2` is taken by the
+rank-`0` part of `[AS-29]` (`r_p = 0 ⇒ ord_∞ = 0`), whose source in the literature is of
+Skinner–Urban type. (The phrase "`[AS-29]` is needed only at `m = 3`" holds in the A-54 closure,
+which has `[AS-12] ⊇ [AS-27]`, not for this Lean statement.)
 
 Proof: `[AS-29] ∧ [AS-30]` give `m ≤ r_p` (`SelmerConverse.order_le_finrank_sel_of_order_le_three`;
-this is the closure's `C04`, and for `m = 3` it is where the `p`-converse is needed), the control
+this is the closure's `C04`), the control
 theorem and Weierstrass preparation give `r_p = dim coker T ≤ mult_0 charpoly T = ord char`, and
 Kato with `W2-ord` gives `ord char ≤ ord L_p = m`. So `dim coker T = mult_0 charpoly T`, which is
 `[AS-28]`.
