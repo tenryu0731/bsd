@@ -61,7 +61,7 @@ theorem sub_transpose_apply {ι : Type*} (ℓ c : ι → K) (X : Matrix ι ι K)
     (hs : (X - vecMulVec ℓ c)ᵀ = X - vecMulVec ℓ c) (i j : ι) :
     X i j - X j i = ℓ i * c j - ℓ j * c i := by
   have h := congrFun (congrFun hs j) i
-  simp only [transpose_apply, sub_apply, vecMulVec_apply] at h
+  simp only [transpose_apply, Matrix.sub_apply, Matrix.vecMulVec_apply] at h
   linear_combination h
 
 /-- The `3 × 3` block of `X - Xᵀ` on rows `e` and columns `f` is singular when the height is

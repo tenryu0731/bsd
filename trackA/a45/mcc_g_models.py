@@ -17,7 +17,7 @@ Predictions (written before running):
  (P3) r = 5, span(l, X): M = P (l a^T + A Q) incompressible for random P (3x5), Q (5x3), a.  85%.
  (P4) r = 4, span(l, c, X): M = P (l a^T + c b^T + A Q) incompressible for random data.  80%.
  (P5) the same families are always compressible in the smaller ranks (X: r <= 5, l: r <= 4,
-      c: r <= 3); 200 random trials each, no exception.  100% (proved on paper: dimension count).
+      c: r <= 3); 50 random trials each (reduced from 200 before the first complete run: too slow), no exception.  100% (proved on paper: dimension count).
  (P6) generic number of polynomial relations among the coordinates (Jacobian rank deficit):
       X alone (r-2)(r-3)/2, (l,X) (r-1)(r-2)/2, (l,c,X) r(r-1)/2.  95%.
  (P7) AS-13 matrix: det [[1, c^T],[l, X]] = det(X - l c^T) = det S.  100%.
@@ -51,6 +51,13 @@ def compressible(M, vars_):
     n = M.shape[0]
     Es = [M.applyfunc(lambda e: sp.diff(e, t)) for t in vars_]
     Es = [E for E in Es if any(E)]
+    # keep a basis of span{E_k} (compressibility depends only on the span)
+    basis, rows = [], sp.zeros(0, n * n)
+    for E in Es:
+        cand = rows.col_join(sp.Matrix([list(E)]))
+        if cand.rank() > rows.rows:
+            rows = cand; basis.append(E)
+    Es = basis
     w = sp.symbols(f'w1:{n+1}')
     B = sp.Matrix([[sum(w[a] * E[a, b] for a in range(n)) for b in range(n)] for E in Es])
     minors = set()
@@ -145,8 +152,8 @@ if __name__ == '__main__':
     if res[1] is not None: print('   example M =', res[1].tolist())
     for (r, ul, uc, lab) in [(5, False, False, 'X r=5'), (4, True, False, 'l,X r=4'),
                              (3, True, True, 'l,c,X r=3'), (3, True, False, 'l,X r=3')]:
-        comp, found = search(r, 3, ul, uc, 200)
-        print('P5', lab, ': compressible', comp, '/ 200, incompressible found =', found is not None)
+        comp, found = search(r, 3, ul, uc, 50)
+        print('P5', lab, ': compressible', comp, '/ 50, incompressible found =', found is not None)
     for r in (2, 3, 4, 5, 6):
         print('P6 r=%d deficits X, (l,X), (l,c,X):' % r,
               [jac_deficit(r, w) for w in ('X', 'lX', 'lcX')],
