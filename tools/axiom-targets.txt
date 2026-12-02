@@ -265,3 +265,10 @@ BsdB.FunctorialModel.hasModel_iff [infrastructure]
 BsdB.FunctorialModel.rationalModel_iff [infrastructure]
 BsdB.FunctorialModel.orthogonal_fin_one [infrastructure]
 BsdB.FunctorialModel.orthogonalGroup_fin_two_infinite [infrastructure]
+
+# --- L-24: arithmetic core of lemma U1 (H-30): log of the primes is linearly independent
+BsdB.LogPrimes.linearIndependent_int_logPrime [infrastructure]
+BsdB.LogPrimes.linearIndependent_logPrime [infrastructure]
+BsdB.LogPrimes.finite_setOf_logPrime_mem [infrastructure]
+BsdB.LogPrimes.card_setOf_logPrime_mem_le [infrastructure]
+BsdB.LogPrimes.not_fg_of_infinite [infrastructure]
