@@ -109,3 +109,4 @@ import BsdB.AccidentalReading
 import BsdB.ModelLemmas
 import BsdB.DirectionFreedom
 import BsdB.BaseDimension
+import BsdB.BarrierLemmas

@@ -94,3 +94,4 @@ BsdExp.HigherGZRoute.w2OrdDepth_of_hgz [assumes: BsdExp.Conj.KatoDivisibility, B
 BsdExp.HigherGZRoute.bsdRank_of_hgz_sha [assumes: BsdExp.Conj.NumberFieldHigherGZ, BsdExp.Conj.ShaPrimaryFinite]
 BsdExp.HigherGZRoute.exists_class_of_depth_ladder [assumes: BsdExp.Conj.SUDivisibility, BsdExp.Conj.SelmerNoJordan, BsdExp.Conj.W2OrdInterp, BsdExp.Conj.W2OrdParity, BsdExp.Conj.W2OrdDepth]
 BsdExp.HigherGZRoute.depth_ladder_iff_exists_class [assumes: BsdExp.Conj.KatoDivisibility, BsdExp.Conj.SUDivisibility, BsdExp.Conj.SelmerNoJordan, BsdExp.Conj.W2OrdInterp, BsdExp.Conj.W2OrdParity]
+BsdExp.MCCG4Direct.det_ne_zero_of_forcedRelationsPf4 [assumes: BsdExp.Conj.ForcedRelationsPf4]
