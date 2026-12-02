@@ -60,7 +60,7 @@ theorem prime_zpow_ne_zero (p : Nat.Primes) (n : ℤ) : ((p : ℕ) : ℚ) ^ n �
 theorem padicValRat_prod_zpow (q : Nat.Primes) (s : Finset Nat.Primes) (n : Nat.Primes → ℤ) :
     padicValRat (q : ℕ) (∏ i ∈ s, ((i : ℕ) : ℚ) ^ n i) =
       ∑ i ∈ s, n i * padicValRat (q : ℕ) ((i : ℕ) : ℚ) := by
-  haveI : Fact (q : ℕ).Prime := ⟨q.2⟩
+  have : Fact (q : ℕ).Prime := ⟨q.2⟩
   refine Finset.induction_on s ?_ ?_
   · simp
   · intro a s ha ih
@@ -89,7 +89,7 @@ theorem linearIndependent_int_logPrime : LinearIndependent ℤ logPrime := by
   have hv := congrArg (padicValRat (q : ℕ)) h1'
   rw [padicValRat_prod_zpow, padicValRat.one] at hv
   simp only [padicValRat_prime, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
-    Finset.sum_ite_eq, if_pos hq] at hv
+    hq, ↓reduceIte] at hv
   exact hv
 
 /-- **`log p` is `ℚ`-linearly independent on the primes.** -/
@@ -107,14 +107,14 @@ theorem linearIndependent_logPrime_mem (Λ : Submodule ℤ ℝ) :
 (A subgroup of `ℝ` is the same as a `ℤ`-submodule.) -/
 theorem finite_setOf_logPrime_mem (Λ : Submodule ℤ ℝ) (hΛ : Λ.FG) :
     {p : Nat.Primes | logPrime p ∈ Λ}.Finite := by
-  haveI : Module.Finite ℤ Λ := Module.Finite.iff_fg.2 hΛ
+  have : Module.Finite ℤ Λ := Module.Finite.iff_fg.2 hΛ
   exact Set.finite_coe_iff.1 (linearIndependent_logPrime_mem Λ).finite
 
 /-- **At most `rank Λ` primes have `log p ∈ Λ`**, for a finitely generated `Λ ⊂ ℝ`. -/
 theorem card_setOf_logPrime_mem_le (Λ : Submodule ℤ ℝ) (hΛ : Λ.FG) :
     Nat.card {p : Nat.Primes | logPrime p ∈ Λ} ≤ Module.finrank ℤ Λ := by
-  haveI : Module.Finite ℤ Λ := Module.Finite.iff_fg.2 hΛ
-  haveI : Finite {p : Nat.Primes | logPrime p ∈ Λ} := (linearIndependent_logPrime_mem Λ).finite
+  have : Module.Finite ℤ Λ := Module.Finite.iff_fg.2 hΛ
+  have : Finite {p : Nat.Primes | logPrime p ∈ Λ} := (linearIndependent_logPrime_mem Λ).finite
   haveI := Fintype.ofFinite {p : Nat.Primes | logPrime p ∈ Λ}
   rw [Nat.card_eq_fintype_card]
   exact (linearIndependent_logPrime_mem Λ).fintype_card_le_finrank

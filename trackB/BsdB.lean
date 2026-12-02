@@ -113,3 +113,4 @@ import BsdB.BarrierLemmas
 import BsdB.TransverseStrings
 import BsdB.LemmaW
 import BsdB.LogPrimes
+import BsdB.FunctorialModel

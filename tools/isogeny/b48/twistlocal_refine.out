@@ -1,0 +1,26 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+base (a,b)=(5,-12) N=1752 r=2 k0=2  #d=485  oddpart!=1:0  P3 viol:0
+  P1 groups=227 d-in-nonsingleton=368 violations=0 []
+  P2 groups=130 d-in-nonsingleton=453 violations=0 []
+  P2 table value distribution (Δk - Σδ_p): {-3: 8, -2: 29, -1: 31, 0: 62}
+base (a,b)=(-1,-24) N=4656 r=2 k0=2  #d=485  oddpart!=1:0  P3 viol:0
+  P1 groups=221 d-in-nonsingleton=388 violations=0 []
+  P2 groups=128 d-in-nonsingleton=459 violations=0 []
+  P2 table value distribution (Δk - Σδ_p): {-2: 11, -1: 53, 0: 60, 1: 4}
+base (a,b)=(-3,10) N=4960 r=2 k0=0  #d=485  oddpart!=1:0  P3 viol:0
+  P1 groups=235 d-in-nonsingleton=360 violations=0 []
+  P2 groups=130 d-in-nonsingleton=439 violations=0 []
+  P2 table value distribution (Δk - Σδ_p): {-1: 13, 0: 61, 1: 54, 2: 2}
+base (a,b)=(9,6) N=5472 r=2 k0=0  #d=485  oddpart!=1:0  P3 viol:0
+  P1 groups=255 d-in-nonsingleton=334 violations=0 []
+  P2 groups=148 d-in-nonsingleton=439 violations=0 []
+  P2 table value distribution (Δk - Σδ_p): {-1: 33, 0: 72, 1: 39, 2: 4}
+base (a,b)=(-7,16) N=15 r=0 k0=0  #d=485  oddpart!=1:0  P3 viol:0
+  P1 groups=251 d-in-nonsingleton=348 violations=0 []
+  P2 groups=192 d-in-nonsingleton=404 violations=0 []
+  P2 table value distribution (Δk - Σδ_p): {0: 124, 1: 64, 2: 4}
+base (a,b)=(1,16) N=21 r=0 k0=0  #d=485  oddpart!=1:0  P3 viol:0
+  P1 groups=245 d-in-nonsingleton=360 violations=0 []
+  P2 groups=178 d-in-nonsingleton=413 violations=0 []
+  P2 table value distribution (Δk - Σδ_p): {0: 111, 1: 58, 2: 9}
+TOTAL {'P1': 0, 'P2': 0, 'P3': 0, 'odd': 0}

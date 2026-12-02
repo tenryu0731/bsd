@@ -1177,7 +1177,7 @@ noncomputable def pi3 : (Fin 3 → ℚ_[p]) →ₗ[ℚ_[p]] (Fin 1 → ℚ_[p]) 
 
 theorem pi3_apply (v : Fin 3 → ℚ_[p]) : pi3 p v = ![v 2] := by
   funext i
-  fin_cases i <;> simp [pi3, coordW]
+  fin_cases i; simp [pi3, coordW]
 
 theorem jordan3_iota3 (x : Fin 1 → ℚ_[p]) : jordan3 p (iota3 p x) = 0 := by
   rw [jordan3_apply, iota3_apply]
@@ -1214,7 +1214,7 @@ theorem range_jordan3_eq_ker_pi3 :
   · rintro ⟨w, rfl⟩
     rw [pi3_apply, jordan3_apply]
     funext i
-    fin_cases i <;> simp
+    fin_cases i; simp
   · intro hv
     rw [pi3_apply] at hv
     have h2 : v 2 = 0 := by simpa using congrFun hv 0
@@ -1231,13 +1231,13 @@ theorem ker_jordan3_le_range : LinearMap.ker (jordan3 p) ≤ LinearMap.range (jo
   rw [range_jordan3_eq_ker_pi3, LinearMap.mem_ker, pi3_apply]
   have h2 : v 2 = 0 := by simpa using congrFun hv' 1
   funext i
-  fin_cases i <;> simp [h2]
+  fin_cases i; simp [h2]
 
 theorem pi3_surjective : Function.Surjective (pi3 p) := fun y =>
   ⟨![0, 0, y 0], by
     rw [pi3_apply]
     funext i
-    fin_cases i <;> simp⟩
+    fin_cases i; simp⟩
 
 /-- The control isomorphism `coker T ≅ ℚ_p^*` for type `(3)`: `v ↦ ⟨v₂, ·⟩`. -/
 noncomputable def ctrl3 :
