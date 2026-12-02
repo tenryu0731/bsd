@@ -127,7 +127,7 @@ theorem det_one_sub_smul_companion {R : Type*} [CommRing R] (a q c : R) :
   have hM : (1 - c • !![a, -q; 1, 0] : Matrix (Fin 2) (Fin 2) R) =
       !![1 - c * a, c * q; -c, 1] := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply] <;> ring
+    fin_cases i <;> fin_cases j <;> simp
   rw [hM, Matrix.det_fin_two_of]
   ring
 
