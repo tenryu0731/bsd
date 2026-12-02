@@ -1,4 +1,5 @@
 import BsdExp.PadicRoute
+import BsdExp.SelmerConverse
 
 /-!
 # L-21: the remaining form of the rank part of BSD, `W2-ord ∧ Sch^Sel ∧ O1_p`
@@ -26,6 +27,10 @@ Main results (all with the known inputs `PadicRoute.IwasawaInputs` and the main 
 * `bsdRank_iff_sha_of_selmerRankBSD`: given `[AS-46]`, `BSDRank W ⇔ [AS-14]`.
 * `bsdRank_iff_selmerNoJordan_and_sha`: **given `W2-ord`, `BSDRank W ⇔ [AS-28] ∧ [AS-14]`**,
   i.e. the remainder of the rank part beyond `W2-ord` is exactly `Sch^Sel ∧ O1_p`.
+* `selmerNoJordan_of_w2Ord_of_order_le_three` (L-22, A-54 arrow A2): for `ord_∞ ≤ 3`,
+  `W2-ord` with the known theorems `[AS-11]`, `[AS-29]`, `[AS-30]` gives `[AS-28]`. The three
+  arrows among `W2-ord`, `Sch^Sel`, `O1_p` fail in general: `Witnesses.arrowA1_world`,
+  `Witnesses.arrowA2_world`, `Witnesses.arrowA3_world`.
 * The form `W2-ord ∧ [AS-13] ∧ [AS-14] ⇒ BSDRank` is X-08's `PadicRoute.bsdRank_of_padic`
   (`[AS-13] ∧ [AS-14] ⇒ [AS-28]` is `PadicRoute.selmerNoJordan_of_schneider_sha`, L-09); it is not
   restated here.
@@ -179,6 +184,42 @@ theorem bsdRank_iff_selmerNoJordan_and_sha (S : SelmerSide W p)
     rw [ctrl.finrank_eq, Subspace.dual_finrank_eq]
   exact ⟨(PadicRoute.finrank_quot_eq_iff_noJordan T).1 hq,
     (sha_iff_finrank_eq S).2 (by omega)⟩
+
+/-- **L-22: the arrow `W2-ord ⇒ Sch^Sel` in analytic rank `≤ 3`** (A-54 §0.1, arrow A2). If
+`ord_{s=1} L(W,s) = m ≤ 3`, then `W2-ord` `[AS-15]` together with the known inputs
+`IwasawaInputs`, Kato's divisibility `[AS-11]`, the `p`-converse in Selmer form `[AS-29]` and
+`p`-parity `[AS-30]` gives the Selmer-form Schneider conjecture `[AS-28]`. Neither `O1_p` `[AS-14]`,
+nor `[AS-13]`, nor the Skinner–Urban divisibility `[AS-27]` is used.
+
+Proof: `[AS-29] ∧ [AS-30]` give `m ≤ r_p` (`SelmerConverse.order_le_finrank_sel_of_order_le_three`;
+this is the closure's `C04`, and for `m = 3` it is where the `p`-converse is needed), the control
+theorem and Weierstrass preparation give `r_p = dim coker T ≤ mult_0 charpoly T = ord char`, and
+Kato with `W2-ord` gives `ord char ≤ ord L_p = m`. So `dim coker T = mult_0 charpoly T`, which is
+`[AS-28]`.
+
+The bound `m ≤ 3` is sharp for these hypotheses: `Witnesses.arrowA2_world` is a world with
+`m = 4` (rank `2`, Jordan type `(3,1)`) satisfying all of them and `[AS-14]` but not `[AS-28]`. -/
+theorem selmerNoJordan_of_w2Ord_of_order_le_three (S : SelmerSide W p)
+    (hI : PadicRoute.IwasawaInputs W p T charSeries S.kummer height)
+    (hK : Conj.KatoDivisibility charSeries Lp) (hC : Conj.PConverseSelmer p W S.Sel)
+    (hP : Conj.SelmerParity p W S.Sel) (hW2 : Conj.W2Ord W Lp) {f : ℂ → ℂ}
+    (hf : Differentiable ℂ f) (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) {m : ℕ}
+    (hm : analyticOrderAt f 1 = m) (hm3 : m ≤ 3) : Conj.SelmerNoJordan T := by
+  obtain ⟨g, hg, hgL, hord⟩ := hW2
+  have hfg : f = g := PadicRoute.continuation_unique hf hL hg hgL
+  subst hfg
+  obtain ⟨ctrl, _, _, _, _⟩ := hI.bockstein
+  have h1 : m ≤ finrank ℚ_[p] S.Sel :=
+    SelmerConverse.order_le_finrank_sel_of_order_le_three hC hP hf hL hm hm3
+  have hsel : finrank ℚ_[p] (V ⧸ LinearMap.range T) = finrank ℚ_[p] S.Sel := by
+    rw [ctrl.finrank_eq, Subspace.dual_finrank_eq]
+  have h3 := (PadicRoute.mwRank_le_finrank_quot_le hI).2
+  obtain ⟨q, hq⟩ := PadicRoute.order_eq_of_kato hK
+  have h4 : (T.charpoly.rootMultiplicity 0 : ℕ∞) ≤ m := by
+    rw [← PadicRoute.order_charSeries hI, ← hm, hord, hq]
+    exact le_self_add
+  have h4' : T.charpoly.rootMultiplicity 0 ≤ m := by exact_mod_cast h4
+  exact (PadicRoute.finrank_quot_eq_iff_noJordan T).1 (by omega)
 
 /-- **What `[AS-17(3)]` buys** (procedure 22 (i)): Kato and the row W3 give `rank ≤ 3` for a
 curve of analytic rank `3`, which is open. -/

@@ -51,6 +51,11 @@ Main results:
   compatible with a failure of BSD of any excess `k`.
 * `selmerConverse_needs_*` — each of `[AS-29]`, `[AS-30]` is used in
   `SelmerConverse.three_le_finrank_sel_of_order_three`.
+* `arrowA1_world`, `arrowA2_world`, `arrowA3_world` (L-22, A-54) — none of the three arrows
+  among `W2-ord` `[AS-15]`, `Sch^Sel` `[AS-28]`, `O1_p` `[AS-14]` follows from the other two
+  together with the known theorems stated in the zone; the A2 world (rank `2`, `ord_∞ = 4`,
+  Jordan type `(3,1)`) shows that `RemainingForm.selmerNoJordan_of_w2Ord_of_order_le_three`
+  (`ord_∞ ≤ 3`) is sharp.
 * `higherGZ_each_relation_satisfiable` — each relation `[AS-38]`–`[AS-42]` alone is satisfied by
   a constant class, for every `Sel` (the precise form of "only couplings carry content").
 
@@ -507,6 +512,355 @@ theorem i15_world [W.IsElliptic] (hp : p ≠ 2) (h0 : BSDTrackA.mwRank W = 0) {f
   obtain ⟨a1, a2, a3, a4, a5, a6, -, a8, a9, a10⟩ := remaining_world p W hp (k := 2) (by norm_num)
     hf hL hm
   exact ⟨by simp [h0], a1, a2, a3, a4, a5, a6, a8, a9, a10⟩
+
+/-! ### L-22: the three arrows among `W2-ord`, `Sch^Sel`, `O1_p` do not hold (A-54)
+
+A-54 (`bsd-research/review/A-54-arrows.md`, project files) showed in the integer closure of I-15
+that none of the three arrows among the remaining conditions `W2-ord` `[AS-15]`, `Sch^Sel`
+`[AS-28]`, `O1_p` `[AS-14]` holds for every analytic rank. The minimal counterexample worlds
+`(R, m, g, a) = (rank, ord_∞, r_p, ord_T L_p)` are:
+
+* A1 `W2-ord ∧ [AS-28] ⊬ [AS-14]`: `(0, 2, 2, 2)` (the world of I-15), `arrowA1_world`;
+* A2 `W2-ord ∧ [AS-14] ⊬ [AS-28]`: `(2, 4, 2, 4)` with Jordan type `(3,1)` at `T = 0`,
+  `arrowA2_world` (for `m ≤ 3` the arrow holds: `RemainingForm.selmerNoJordan_of_w2Ord_of_order_le_three`);
+* A3 `[AS-28] ∧ [AS-14] ⊬ W2-ord`: `(4, 2, 4, 4)`, `arrowA3_world` (every `m ≠ R` of the same
+  parity, `m, R ≥ 2`) and `arrowA3_minimal`.
+
+Each world also satisfies the known theorems in the closure that can be stated here: the
+inputs `IwasawaInputs`, Kato `[AS-11]` (inside `[AS-12]`), `[AS-19]`–`[AS-21]` and `[AS-29]`,
+`[AS-30]`. So the arrows need inputs beyond these (A-54 §0.3: A1 `[AS-16]`; A2 `U_a`, `[AS-13]`
+or `[AS-16]`; A3 `W2-ord` itself or `BSDRank`).
+
+**These are worlds of abstract data, not real curves.** The Selmer space, Kummer map, Iwasawa
+module, Bockstein form and `L_p` are built by hand from `W(ℚ)`, and each world is conditional on
+an entire continuation of `L(W,s)` of an order that BSD predicts does not occur for the given
+rank. The theorems say that the listed hypotheses do not contain the conclusion of the arrow; they
+do not say that BSD or any of the named conjectures fails for any `W`. -/
+
+/-- **Arrow A1: `W2-ord ∧ Sch^Sel ⊬ O1_p`** (A-54, minimal world `(0, 2, 2, 2)`, the world of I-15;
+`i15_world` with the known theorems added). If `L(W,s)` had an entire continuation of order `2`
+for a curve of rank `0`, the world of excess `2` would satisfy `IwasawaInputs`, `[AS-12]`,
+`[AS-13]`, `[AS-28]`, `W2-ord`, `[AS-19]`–`[AS-21]`, `[AS-29]` and `[AS-30]`, while `[AS-14]` and
+`BSDRank W` fail. Abstract data, not a real curve. -/
+theorem arrowA1_world [W.IsElliptic] (hp : p ≠ 2) (h0 : BSDTrackA.mwRank W = 0) {f : ℂ → ℂ}
+    (hf : Differentiable ℂ f) (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s)
+    (h2 : analyticOrderAt f 1 = 2) :
+    PadicRoute.IwasawaInputs W p (0 : Module.End ℚ_[p] (SelW p W 2)) (charW p W 2)
+        (selmerSideW p W 2).kummer (heightW p W 2) ∧
+      Conj.IMC (charW p W 2) (charW p W 2) ∧ Conj.Schneider W (heightW p W 2) ∧
+      Conj.SelmerNoJordan (0 : Module.End ℚ_[p] (SelW p W 2)) ∧ Conj.W2Ord W (charW p W 2) ∧
+      Conj.W2OrdInterp W (charW p W 2) ∧ Conj.W2OrdHeegner W (charW p W 2) ∧
+      Conj.W2OrdParity W (charW p W 2) ∧ Conj.PConverseSelmer p W (SelW p W 2) ∧
+      Conj.SelmerParity p W (SelW p W 2) ∧
+      ¬ Conj.ShaPrimaryFinite W (selmerSideW p W 2).kummer ∧ ¬ BSDTrackA.BSDRank W := by
+  have hm : analyticOrderAt f 1 = ((BSDTrackA.mwRank W + 2 : ℕ) : ℕ∞) := by
+    simp [h2, h0]
+  obtain ⟨-, a1, a2, a3, a4, -, a6, -, a9, a10⟩ := i15_world p W hp h0 hf hL h2
+  obtain ⟨-, -, -, b4, b5, b6, -, -, -, -, b11, b12, -, -, -⟩ :=
+    world_satisfies (p := p) 2 hf hL hm
+  exact ⟨a1, a2, a3, a4, a6, b4, b5, b6, b11, b12, a9, a10⟩
+
+/-! #### The world of arrow A2: rank `2`, `ord = 4`, Jordan type `(3,1)` -/
+
+/-- The `i`-th coordinate on `ℚ_p^n`. -/
+noncomputable abbrev coordW {n : ℕ} (i : Fin n) : (Fin n → ℚ_[p]) →ₗ[ℚ_[p]] ℚ_[p] :=
+  LinearMap.proj i
+
+/-- The nilpotent endomorphism of Jordan type `(3,1)` on `ℚ_p^4` (the Iwasawa module of the world
+of arrow A2, with `T` the action of `γ - 1`): `e₂ ↦ e₁ ↦ e₀ ↦ 0`, `e₃ ↦ 0`. -/
+noncomputable def jordan31 : Module.End ℚ_[p] (Fin 4 → ℚ_[p]) :=
+  LinearMap.pi ![coordW p (1 : Fin 4), coordW p (2 : Fin 4), 0, 0]
+
+theorem jordan31_apply (v : Fin 4 → ℚ_[p]) : jordan31 p v = ![v 1, v 2, 0, 0] := by
+  funext i
+  fin_cases i <;> simp [jordan31, coordW]
+
+theorem jordan31_isNilpotent : IsNilpotent (jordan31 p) := by
+  refine ⟨3, LinearMap.ext fun v => ?_⟩
+  rw [pow_three]
+  show jordan31 p (jordan31 p (jordan31 p v)) = 0
+  rw [jordan31_apply, jordan31_apply, jordan31_apply]
+  funext i
+  fin_cases i <;> simp
+
+theorem charpoly_jordan31 : (jordan31 p).charpoly = Polynomial.X ^ 4 := by
+  rw [(jordan31_isNilpotent p).charpoly_eq_X_pow_finrank, Module.finrank_fintype_fun_eq_card,
+    Fintype.card_fin]
+
+/-- `ℚ_p^2 → ker T`, `(x₀, x₁) ↦ (x₀, 0, 0, x₁)`. -/
+noncomputable def iota31 : (Fin 2 → ℚ_[p]) →ₗ[ℚ_[p]] (Fin 4 → ℚ_[p]) :=
+  LinearMap.pi ![coordW p (0 : Fin 2), 0, 0, coordW p (1 : Fin 2)]
+
+theorem iota31_apply (x : Fin 2 → ℚ_[p]) : iota31 p x = ![x 0, 0, 0, x 1] := by
+  funext i
+  fin_cases i <;> simp [iota31, coordW]
+
+/-- `ℚ_p^4 → ℚ_p^2`, `v ↦ (v₂, v₃)`, whose kernel is `range T`. -/
+noncomputable def pi31 : (Fin 4 → ℚ_[p]) →ₗ[ℚ_[p]] (Fin 2 → ℚ_[p]) :=
+  LinearMap.pi ![coordW p (2 : Fin 4), coordW p (3 : Fin 4)]
+
+theorem pi31_apply (v : Fin 4 → ℚ_[p]) : pi31 p v = ![v 2, v 3] := by
+  funext i
+  fin_cases i <;> simp [pi31, coordW]
+
+theorem jordan31_iota31 (x : Fin 2 → ℚ_[p]) : jordan31 p (iota31 p x) = 0 := by
+  rw [jordan31_apply, iota31_apply]
+  funext i
+  fin_cases i <;> simp
+
+/-- `ker T ≅ ℚ_p^2` (the Selmer space of the world). -/
+noncomputable def iotaEquiv31 : (Fin 2 → ℚ_[p]) ≃ₗ[ℚ_[p]] LinearMap.ker (jordan31 p) :=
+  LinearEquiv.ofBijective
+    ((iota31 p).codRestrict (LinearMap.ker (jordan31 p))
+      fun x => LinearMap.mem_ker.2 (jordan31_iota31 p x))
+    ⟨fun x y h => by
+      have h' : iota31 p x = iota31 p y := congrArg Subtype.val h
+      rw [iota31_apply, iota31_apply] at h'
+      funext i
+      fin_cases i
+      · simpa using congrFun h' 0
+      · simpa using congrFun h' 3,
+     fun ⟨v, hv⟩ => by
+      have hv' := LinearMap.mem_ker.1 hv
+      rw [jordan31_apply] at hv'
+      have h1 : v 1 = 0 := by simpa using congrFun hv' 0
+      have h2 : v 2 = 0 := by simpa using congrFun hv' 1
+      refine ⟨![v 0, v 3], Subtype.ext ?_⟩
+      show iota31 p ![v 0, v 3] = v
+      rw [iota31_apply]
+      funext i
+      fin_cases i <;> simp [h1, h2]⟩
+
+theorem range_jordan31_eq_ker_pi31 :
+    LinearMap.range (jordan31 p) = LinearMap.ker (pi31 p) := by
+  ext v
+  rw [LinearMap.mem_range, LinearMap.mem_ker]
+  constructor
+  · rintro ⟨w, rfl⟩
+    rw [pi31_apply, jordan31_apply]
+    funext i
+    fin_cases i <;> simp
+  · intro hv
+    rw [pi31_apply] at hv
+    have h2 : v 2 = 0 := by simpa using congrFun hv 0
+    have h3 : v 3 = 0 := by simpa using congrFun hv 1
+    refine ⟨![0, v 0, v 1, 0], ?_⟩
+    rw [jordan31_apply]
+    funext i
+    fin_cases i <;> simp [h2, h3]
+
+theorem pi31_surjective : Function.Surjective (pi31 p) := fun y =>
+  ⟨![0, 0, y 0, y 1], by
+    rw [pi31_apply]
+    funext i
+    fin_cases i <;> simp⟩
+
+/-- The control isomorphism `coker T ≅ (ℚ_p^2)^*` of the world: `v ↦ ⟨(v₂, v₃), ·⟩`. -/
+noncomputable def ctrl31 :
+    ((Fin 4 → ℚ_[p]) ⧸ LinearMap.range (jordan31 p)) ≃ₗ[ℚ_[p]]
+      Module.Dual ℚ_[p] (Fin 2 → ℚ_[p]) :=
+  (Submodule.quotEquivOfEq _ _ (range_jordan31_eq_ker_pi31 p)).trans
+    (((pi31 p).quotKerEquivOfSurjective (pi31_surjective p)).trans
+      ((dot ℚ_[p] (Fin 2)).toDual (dot_nondegenerate _ _)))
+
+/-- The Bockstein form of the world on `ℚ_p^2`: `(x, y) ↦ x₁ y₁` (rank `1`). -/
+noncomputable def bock31 : LinearMap.BilinForm ℚ_[p] (Fin 2 → ℚ_[p]) :=
+  (dot ℚ_[p] (Fin 2)).compl₁₂ (pi31 p ∘ₗ iota31 p) LinearMap.id
+
+theorem bock31_apply (x y : Fin 2 → ℚ_[p]) : bock31 p x y = x 1 * y 1 := by
+  simp [bock31, dot_apply, pi31_apply, iota31_apply, dotProduct, Fin.sum_univ_two]
+
+/-- A basis of `ℚ_p ⊗ W(ℚ)` indexed by `Fin 2`, for a curve of rank `2`. -/
+noncomputable def basis2 [W.IsElliptic] (h2 : BSDTrackA.mwRank W = 2) :
+    Basis (Fin 2) ℚ_[p] (ℚ_[p] ⊗[ℤ] W.toAffine.Point) :=
+  Module.finBasisOfFinrankEq ℚ_[p] _ (by rw [PadicRoute.finrank_tensor_point W ℚ_[p], h2])
+
+/-- The Kummer map of the world of arrow A2: coordinates in `basis2` (an isomorphism, so
+`Ш[p^∞]` is finite in this world). -/
+noncomputable def kummer2 [W.IsElliptic] (h2 : BSDTrackA.mwRank W = 2) :
+    ℚ_[p] ⊗[ℤ] W.toAffine.Point →ₗ[ℚ_[p]] (Fin 2 → ℚ_[p]) :=
+  (basis2 p W h2).equivFun.toLinearMap
+
+theorem kummer2_basis [W.IsElliptic] (h2 : BSDTrackA.mwRank W = 2) (i j : Fin 2) :
+    kummer2 p W h2 (basis2 p W h2 i) j = if i = j then 1 else 0 :=
+  (basis2 p W h2).equivFun_self i j
+
+/-- The cyclotomic height of the world: the Bockstein form read through `kummer2`. -/
+noncomputable def height31 [W.IsElliptic] (h2 : BSDTrackA.mwRank W = 2) :
+    LinearMap.BilinForm ℚ_[p] (ℚ_[p] ⊗[ℤ] W.toAffine.Point) :=
+  (bock31 p).compl₁₂ (kummer2 p W h2) (kummer2 p W h2)
+
+theorem height31_apply [W.IsElliptic] (h2 : BSDTrackA.mwRank W = 2)
+    (a b : ℚ_[p] ⊗[ℤ] W.toAffine.Point) :
+    height31 p W h2 a b = kummer2 p W h2 a 1 * kummer2 p W h2 b 1 :=
+  bock31_apply p _ _
+
+theorem finrank_fin2 : finrank ℚ_[p] (Fin 2 → ℚ_[p]) = 2 := by
+  rw [Module.finrank_fintype_fun_eq_card, Fintype.card_fin]
+
+/-- `IwasawaInputs` holds in the world of arrow A2 (`charSeries = T^4`, `T` of Jordan type
+`(3,1)`, `Sel = ℚ_p^2`, Bockstein form `x₁ y₁`). -/
+theorem iwasawaInputs_world31 [W.IsElliptic] (hp : p ≠ 2) (h2 : BSDTrackA.mwRank W = 2) :
+    PadicRoute.IwasawaInputs W p (jordan31 p) (PowerSeries.X ^ 4 : PowerSeries ℤ_[p])
+      (kummer2 p W h2) (height31 p W h2) where
+  p_ne_two := hp
+  char_ne_zero := pow_ne_zero _ PowerSeries.X_ne_zero
+  charpoly_eq := fun c u g _ hg h => by
+    rw [eq_X_pow_of_factorization _ c u g hg h, Polynomial.map_pow, Polynomial.map_X,
+      charpoly_jordan31]
+  kummer_injective := fun x y h => (basis2 p W h2).equivFun.injective h
+  bockstein := ⟨ctrl31 p, iotaEquiv31 p, bock31 p, fun _ _ => rfl, fun _ _ => rfl⟩
+  height_symm := fun a b => by rw [height31_apply, height31_apply, mul_comm]
+
+/-- **Arrow A2: `W2-ord ∧ O1_p ⊬ Sch^Sel`** (A-54, minimal world `(2, 4, 2, 4)`, Jordan type
+`(3,1)`). If `L(W,s)` had an entire continuation of order `4` for a curve of rank `2`, the
+world (`V = ℚ_p^4` with `T` of Jordan type `(3,1)`, `charSeries = L_p = T^4`, `Sel = ℚ_p^2 ≅
+ℚ_p ⊗ W(ℚ)`, Bockstein form `x₁ y₁`) would satisfy `IwasawaInputs`, `[AS-12]`, `W2-ord`,
+`[AS-19]`–`[AS-21]`, `[AS-29]`, `[AS-30]` and `O1_p` `[AS-14]`, and its cyclotomic height would
+be nonzero, while `[AS-28]`, `[AS-13]`, the Selmer form `[AS-46]` and `BSDRank W` fail. With
+`RemainingForm.selmerNoJordan_of_w2Ord_of_order_le_three`, the order `4` is the first one at
+which the arrow fails. Abstract data, not a real curve. -/
+theorem arrowA2_world [W.IsElliptic] (hp : p ≠ 2) (h2 : BSDTrackA.mwRank W = 2) {f : ℂ → ℂ}
+    (hf : Differentiable ℂ f) (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s)
+    (h4 : analyticOrderAt f 1 = 4) :
+    PadicRoute.IwasawaInputs W p (jordan31 p) (PowerSeries.X ^ 4 : PowerSeries ℤ_[p])
+        (kummer2 p W h2) (height31 p W h2) ∧
+      Conj.IMC (PowerSeries.X ^ 4 : PowerSeries ℤ_[p]) (PowerSeries.X ^ 4) ∧
+      Conj.W2Ord W (PowerSeries.X ^ 4 : PowerSeries ℤ_[p]) ∧
+      Conj.W2OrdInterp W (PowerSeries.X ^ 4 : PowerSeries ℤ_[p]) ∧
+      Conj.W2OrdHeegner W (PowerSeries.X ^ 4 : PowerSeries ℤ_[p]) ∧
+      Conj.W2OrdParity W (PowerSeries.X ^ 4 : PowerSeries ℤ_[p]) ∧
+      Conj.PConverseSelmer p W (Fin 2 → ℚ_[p]) ∧ Conj.SelmerParity p W (Fin 2 → ℚ_[p]) ∧
+      Conj.ShaPrimaryFinite W (kummer2 p W h2) ∧ height31 p W h2 ≠ 0 ∧
+      ¬ Conj.SelmerNoJordan (jordan31 p) ∧ ¬ Conj.Schneider W (height31 p W h2) ∧
+      ¬ Conj.SelmerRankBSD p W (Fin 2 → ℚ_[p]) ∧ ¬ BSDTrackA.BSDRank W := by
+  have hall : ∀ g : ℂ → ℂ, Differentiable ℂ g → (∀ s : ℂ, 3 / 2 < s.re → g s = W.LSeries s) →
+      analyticOrderAt g 1 = 4 := fun g hg hgL => by
+    rw [order_eq_of_continuation hf hL hg hgL, h4]
+  have hLp : (PowerSeries.X ^ 4 : PowerSeries ℤ_[p]).order = 4 := by
+    rw [PowerSeries.order_X_pow, Nat.cast_ofNat]
+  have hdiv : PowerSeries.C ((p : ℤ_[p]) ^ 0) * (PowerSeries.X ^ 4 : PowerSeries ℤ_[p]) =
+      PowerSeries.X ^ 4 * 1 := by
+    rw [pow_zero, map_one, one_mul, mul_one]
+  refine ⟨iwasawaInputs_world31 p W hp h2, ⟨⟨0, 1, hdiv⟩, ⟨0, 1, hdiv⟩⟩,
+    ⟨f, hf, hL, h4.trans hLp.symm⟩, fun g hg hgL => by rw [hall g hg hgL, hLp],
+    fun _ _ _ _ => by
+      rw [hLp]
+      exact_mod_cast (show (2 : ℕ) ≤ 4 by norm_num),
+    fun g hg hgL m n hm hn => by
+      rw [hall g hg hgL] at hm
+      rw [hLp] at hn
+      have hm' : m = 4 := by exact_mod_cast hm.symm
+      have hn' : n = 4 := by exact_mod_cast hn.symm
+      omega,
+    fun h => absurd h (by rw [finrank_fin2]; norm_num),
+    fun g hg hgL m hm => by
+      rw [hall g hg hgL] at hm
+      have hm' : m = 4 := by exact_mod_cast hm.symm
+      rw [finrank_fin2]
+      omega,
+    (basis2 p W h2).equivFun.surjective, fun h => ?_, fun hJ => ?_, fun hS => ?_,
+    fun ⟨g, hg, hgL, hgm⟩ => ?_, fun ⟨g, hg, hgL, hgm⟩ => ?_⟩
+  · have h1 := LinearMap.congr_fun₂ h (basis2 p W h2 1) (basis2 p W h2 1)
+    rw [height31_apply, kummer2_basis] at h1
+    simp at h1
+  · have hv : jordan31 p (jordan31 p ![0, 1, 0, 0]) = 0 := by
+      rw [jordan31_apply, jordan31_apply]
+      funext i
+      fin_cases i <;> simp
+    have h0 := congrFun (hJ _ hv) 0
+    rw [jordan31_apply] at h0
+    simp at h0
+  · obtain ⟨hl, -⟩ := hS
+    exact (basis2 p W h2).ne_zero 0 (hl _ fun y => by
+      rw [height31_apply, kummer2_basis]
+      simp)
+  · rw [hall g hg hgL, finrank_fin2] at hgm
+    have : (4 : ℕ) = 2 := by exact_mod_cast hgm
+    omega
+  · rw [hall g hg hgL, h2] at hgm
+    have : (4 : ℕ) = 2 := by exact_mod_cast hgm
+    omega
+
+/-! #### The world of arrow A3: `ord_∞ ≠ rank` with `Sch^Sel` and `O1_p` -/
+
+/-- **Arrow A3: `Sch^Sel ∧ O1_p ⊬ W2-ord`** (A-54). If `L(W,s)` had an entire continuation of
+order `m ≠ R = rank W(ℚ)` with `m ≡ R mod 2` and `m, R ≥ 2`, the world of excess `0`
+(`Sel = ℚ_p ⊗ W(ℚ)`, `T = 0`, `charSeries = L_p = T^R`, Bockstein = dot product) would satisfy
+`IwasawaInputs`, `[AS-12]`, `[AS-13]`, `[AS-28]`, `[AS-14]`, `[AS-19]`–`[AS-21]`, `[AS-29]` and
+`[AS-30]`, while `W2-ord`, the Selmer form `[AS-46]` and `BSDRank W` fail. For `m < R` it is the
+failure of the `(Σ)` half, for `m > R` of the `(T)` half. The minimal world of A-54 is
+`arrowA3_minimal` (`R = 4`, `m = 2`). Abstract data, not a real curve. -/
+theorem arrowA3_world [W.IsElliptic] (hp : p ≠ 2) {m : ℕ} (hmR : m ≠ BSDTrackA.mwRank W)
+    (hR : 2 ≤ BSDTrackA.mwRank W) (hm2 : 2 ≤ m) (hpar : m % 2 = BSDTrackA.mwRank W % 2)
+    {f : ℂ → ℂ} (hf : Differentiable ℂ f) (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s)
+    (hm : analyticOrderAt f 1 = m) :
+    PadicRoute.IwasawaInputs W p (0 : Module.End ℚ_[p] (SelW p W 0)) (charW p W 0)
+        (kummerW p W 0) (heightW p W 0) ∧
+      Conj.IMC (charW p W 0) (charW p W 0) ∧ Conj.Schneider W (heightW p W 0) ∧
+      Conj.SelmerNoJordan (0 : Module.End ℚ_[p] (SelW p W 0)) ∧
+      Conj.ShaPrimaryFinite W (kummerW p W 0) ∧
+      Conj.W2OrdInterp W (charW p W 0) ∧ Conj.W2OrdHeegner W (charW p W 0) ∧
+      Conj.W2OrdParity W (charW p W 0) ∧ Conj.PConverseSelmer p W (SelW p W 0) ∧
+      Conj.SelmerParity p W (SelW p W 0) ∧
+      ¬ Conj.W2Ord W (charW p W 0) ∧ ¬ Conj.SelmerRankBSD p W (SelW p W 0) ∧
+      ¬ BSDTrackA.BSDRank W := by
+  have hall : ∀ g : ℂ → ℂ, Differentiable ℂ g → (∀ s : ℂ, 3 / 2 < s.re → g s = W.LSeries s) →
+      analyticOrderAt g 1 = m := fun g hg hgL => by
+    rw [order_eq_of_continuation hf hL hg hgL, hm]
+  have hLp : (charW p W 0).order = (BSDTrackA.mwRank W : ℕ∞) := by
+    rw [order_charW, add_zero]
+  have hr : finrank ℚ_[p] (SelW p W 0) = BSDTrackA.mwRank W := by
+    rw [finrank_selW, add_zero]
+  obtain ⟨-, k2, -, k4, k5⟩ := padic_world p W 0
+  refine ⟨iwasawaInputs_world p W hp 0, k2, k4, k5, (sha_world_iff p W 0).2 rfl,
+    fun g hg hgL => ?_, fun _ _ _ _ => ?_, fun g hg hgL m' n hm' hn => ?_,
+    fun h => absurd h (by rw [hr]; omega), fun g hg hgL m' hm' => ?_,
+    fun ⟨g, hg, hgL, hgm⟩ => ?_, fun ⟨g, hg, hgL, hgm⟩ => ?_, fun ⟨g, hg, hgL, hgm⟩ => ?_⟩
+  · rw [hall g hg hgL, hLp]
+    have h1 : ¬ ((m : ℕ∞) = 0) := by exact_mod_cast (show m ≠ 0 by omega)
+    have h2 : ¬ ((BSDTrackA.mwRank W : ℕ∞) = 0) := by
+      exact_mod_cast (show BSDTrackA.mwRank W ≠ 0 by omega)
+    exact iff_of_false h1 h2
+  · rw [hLp]
+    exact_mod_cast hR
+  · rw [hall g hg hgL] at hm'
+    rw [hLp] at hn
+    have h1 : m' = m := by exact_mod_cast hm'.symm
+    have h2 : n = BSDTrackA.mwRank W := by exact_mod_cast hn.symm
+    omega
+  · rw [hall g hg hgL] at hm'
+    have h1 : m' = m := by exact_mod_cast hm'.symm
+    rw [hr]
+    omega
+  · rw [hall g hg hgL, hLp] at hgm
+    exact hmR (by exact_mod_cast hgm)
+  · rw [hall g hg hgL, hr] at hgm
+    exact hmR (by exact_mod_cast hgm)
+  · rw [hall g hg hgL] at hgm
+    exact hmR (by exact_mod_cast hgm)
+
+/-- **The minimal world of arrow A3** (A-54, `(R, m, g, a) = (4, 2, 4, 4)`): rank `4`,
+`ord_∞ = 2`, `r_p = ord_T L_p = 4`; `[AS-13]`, `[AS-28]`, `[AS-14]` hold and `W2-ord` fails (the
+`(Σ)` half `ord_p ≤ ord_∞` fails). Abstract data, conditional on a continuation of order `2` for
+a curve of rank `4`; the full list of satisfied hypotheses is `arrowA3_world`. -/
+theorem arrowA3_minimal [W.IsElliptic] (hp : p ≠ 2) (h4 : BSDTrackA.mwRank W = 4) {f : ℂ → ℂ}
+    (hf : Differentiable ℂ f) (hL : ∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s)
+    (h2 : analyticOrderAt f 1 = 2) :
+    finrank ℚ_[p] (SelW p W 0) = 4 ∧ (charW p W 0).order = 4 ∧
+      Conj.Schneider W (heightW p W 0) ∧
+      Conj.SelmerNoJordan (0 : Module.End ℚ_[p] (SelW p W 0)) ∧
+      Conj.ShaPrimaryFinite W (kummerW p W 0) ∧ ¬ Conj.W2OrdLe W (charW p W 0) ∧
+      ¬ Conj.W2Ord W (charW p W 0) := by
+  have hm : analyticOrderAt f 1 = ((2 : ℕ) : ℕ∞) := by rw [h2, Nat.cast_ofNat]
+  obtain ⟨-, -, a3, a4, a5, -, -, -, -, -, a11, -, -⟩ :=
+    arrowA3_world p W hp (m := 2) (by omega) (by omega) le_rfl (by omega) hf hL hm
+  refine ⟨by rw [finrank_selW, add_zero, h4], by rw [order_charW, add_zero, h4, Nat.cast_ofNat],
+    a3, a4, a5,
+    fun ⟨g, hg, hgL, hle⟩ => ?_, a11⟩
+  rw [order_eq_of_continuation hf hL hg hgL, h2, order_charW, add_zero, h4] at hle
+  have : (4 : ℕ) ≤ 2 := by exact_mod_cast hle
+  omega
 
 end World
 
