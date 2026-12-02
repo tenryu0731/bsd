@@ -16,3 +16,6 @@ import BsdExp.LeopoldtG
 import BsdExp.MCCG
 import BsdExp.Supersingular
 import BsdExp.SupersingularRoute
+import BsdExp.DepthUniform
+import BsdExp.ConjecturesHigherGZ
+import BsdExp.HigherGZRoute
