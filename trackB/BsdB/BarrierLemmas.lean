@@ -65,7 +65,7 @@ def ssPres (g : ℕ) (t : R) : Matrix (Fin g) (Fin g) R :=
   t • (1 : Matrix (Fin g) (Fin g) R)
 
 theorem fitt0_cycPres (f : R) : fitt0 (cycPres f) = Ideal.span {f} := by
-  simp [fitt0, cycPres, Matrix.det_fin_one]
+  simp [fitt0, cycPres]
 
 /-- A cyclic module carries nothing beyond `Fitt₀`: its `Fitt₁` is the unit ideal. -/
 theorem fitt1_cycPres (f : R) : fitt1 (cycPres f) = ⊤ := by
@@ -75,7 +75,7 @@ theorem fitt1_cycPres (f : R) : fitt1 (cycPres f) = ⊤ := by
   simp [Matrix.adjugate_fin_one]
 
 theorem fitt0_ssPres (g : ℕ) (t : R) : fitt0 (ssPres g t) = Ideal.span {t ^ g} := by
-  simp [fitt0, ssPres, Matrix.det_smul]
+  simp [fitt0, ssPres]
 
 theorem adjugate_ssPres (g : ℕ) (t : R) :
     (ssPres g t).adjugate = t ^ (g - 1) • (1 : Matrix (Fin g) (Fin g) R) := by
@@ -145,10 +145,7 @@ variable {R : Type*} [CommRing R]
 
 theorem smul_quotient_mk (I : Ideal R) (t a : R) :
     t • Ideal.Quotient.mk I a = Ideal.Quotient.mk I (t * a) := by
-  first
-  | rfl
-  | rw [Algebra.smul_def, Ideal.Quotient.algebraMap_eq, map_mul]
-  | simp [Algebra.smul_def]
+  rfl
 
 /-- `t` acts as zero on `(R ⧸ (t))^g`. -/
 theorem smul_eq_zero_pi (g : ℕ) (t : R) (m : Fin g → R ⧸ Ideal.span {t}) : t • m = 0 := by
@@ -190,14 +187,14 @@ theorem isReduced_quotient_pow_iff [IsDomain R] {t : R} (ht : Prime t) (g : ℕ)
       ⟨g, by rw [← map_pow, Ideal.Quotient.eq_zero_iff_mem]; exact Ideal.mem_span_singleton_self _⟩
     have h0 : Ideal.Quotient.mk (Ideal.span {t ^ g}) t = 0 := IsReduced.eq_zero _ hnil
     rw [Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton] at h0
-    exact not_pow_dvd_self ht.ne_zero ht.not_unit (by omega) h0
+    exact not_pow_dvd_self ht.ne_zero ht.not_isUnit (by omega) h0
   · intro hg
     interval_cases g
     · have htop : Ideal.span {t ^ 0} = (⊤ : Ideal R) := by simp
-      haveI : Subsingleton (R ⧸ Ideal.span {t ^ 0}) := Ideal.Quotient.subsingleton_iff.2 htop
+      have : Subsingleton (R ⧸ Ideal.span {t ^ 0}) := Ideal.Quotient.subsingleton_iff.2 htop
       exact ⟨fun _ _ => Subsingleton.elim _ _⟩
     · rw [pow_one]
-      haveI : (Ideal.span {t}).IsPrime := (Ideal.span_singleton_prime ht.ne_zero).2 ht
+      have : (Ideal.span {t}).IsPrime := (Ideal.span_singleton_prime ht.ne_zero).2 ht
       infer_instance
 
 end Modules
@@ -211,7 +208,7 @@ theorem lambda_barrier (p : ℕ) [Fact p.Prime] {g : ℕ} (hg : 2 ≤ g) :
         fitt0 (ssPres g (PowerSeries.X : PowerSeries (PadicInt p))) ∧
       fitt1 (cycPres ((PowerSeries.X : PowerSeries (PadicInt p)) ^ g)) ≠
         fitt1 (ssPres g (PowerSeries.X : PowerSeries (PadicInt p))) :=
-  barrier_fitting PowerSeries.prime_X.not_unit hg
+  barrier_fitting PowerSeries.prime_X.not_isUnit hg
 
 /-- `Λ/(T^g)` (`Λ = ℤ_p⟦T⟧`) is reduced iff `g ≤ 1`. -/
 theorem lambda_isReduced_iff (p : ℕ) [Fact p.Prime] (g : ℕ) :
@@ -225,7 +222,7 @@ theorem lambda_not_nonempty_linearEquiv (p : ℕ) [Fact p.Prime] {g : ℕ} (hg :
         Ideal.span {(PowerSeries.X : PowerSeries (PadicInt p)) ^ g}) ≃ₗ[PowerSeries (PadicInt p)]
       (Fin g → PowerSeries (PadicInt p) ⧸
         Ideal.span {(PowerSeries.X : PowerSeries (PadicInt p))})) :=
-  not_nonempty_linearEquiv PowerSeries.prime_X.ne_zero PowerSeries.prime_X.not_unit hg
+  not_nonempty_linearEquiv PowerSeries.prime_X.ne_zero PowerSeries.prime_X.not_isUnit hg
 
 /-- The barrier lemma for `k[X]`, `k` a field: `k[X]/(X^g)` and `(k[X]/(X))^g ≅ k^g` (with `X`
 acting by `0`) have the same `Fitt₀ = (X^g)` and, for `g ≥ 2`, different `Fitt₁`. -/

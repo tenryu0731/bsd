@@ -61,9 +61,7 @@ theorem det_ne_zero_of_relations_vanish_at_one {K : Type*} [Field K] [CharZero K
 theorem eval_one_pfAntisymm4 :
     MvPolynomial.eval (fun p : Fin 4 × Fin 4 => (1 : Matrix (Fin 4) (Fin 4) ℚ) p.1 p.2)
       Conj.pfAntisymm4 = 0 := by
-  first
-  | simp [Conj.pfAntisymm4, Matrix.one_apply]
-  | norm_num [Conj.pfAntisymm4, Matrix.one_apply]
+  simp [Conj.pfAntisymm4, Matrix.one_apply]
 
 /-- **A-46 theorem 1, direct part** (experimental): if the only `ℚ`-polynomial relations among
 the 16 entries of `X` are the multiples of `Pf(X - Xᵀ)` (`[AS-43]`), then `det X ≠ 0`. Only the
