@@ -97,16 +97,18 @@ theorem exists_skew_nondegenerate_of_even [FiniteDimensional K V] (h : Even (fin
     (Module.finBasisOfFinrankEq K V hm).reindex finSumFinEquiv.symm
   have e1 : ∀ i j, Matrix.toBilin b (J K m) (b i) (b j) = J K m i j := fun i j => by
     rw [← LinearMap.BilinForm.toMatrix_apply b, LinearMap.BilinForm.toMatrix_toBilin]
-  have hflip : Matrix.toBilin b (J K m) = -(Matrix.toBilin b (J K m)).flip := by
+  have hflip : Matrix.toBilin b (J K m) =
+      -(LinearMap.BilinForm.flipHom (Matrix.toBilin b (J K m))) := by
     refine LinearMap.BilinForm.ext_basis b fun i j => ?_
-    simp only [LinearMap.neg_apply, LinearMap.flip_apply]
+    simp only [LinearMap.neg_apply, LinearMap.BilinForm.flip_apply]
     rw [e1, e1]
     have hji := congrFun (congrFun (J_transpose (K := K) m) i) j
     rw [Matrix.transpose_apply, Matrix.neg_apply] at hji
     rw [hji, neg_neg]
   refine ⟨Matrix.toBilin b (J K m), fun x y => ?_, ?_⟩
   · have hxy := congrArg (fun F : LinearMap.BilinForm K V => F x y) hflip
-    simpa only [LinearMap.neg_apply, LinearMap.flip_apply] using hxy
+    simp only [LinearMap.neg_apply, LinearMap.BilinForm.flip_apply] at hxy
+    exact hxy
   · rw [LinearMap.BilinForm.nondegenerate_iff_det_ne_zero b,
       LinearMap.BilinForm.toMatrix_toBilin]
     exact det_J_ne_zero m
