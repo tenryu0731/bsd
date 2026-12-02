@@ -13,5 +13,6 @@ import BsdExp.DepthLadder
 import BsdExp.KnownClosure
 import BsdExp.ShaJordan
 import BsdExp.LeopoldtG
+import BsdExp.MCCG
 import BsdExp.Supersingular
 import BsdExp.SupersingularRoute

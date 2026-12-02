@@ -74,3 +74,7 @@ BsdExp.SupersingularRoute.padicBSD_of_supersingular [assumes: BsdExp.Conj.MainCo
 BsdExp.SupersingularRoute.bsdRank_of_supersingular [assumes: BsdExp.Conj.MainConjSSOrder, BsdExp.Conj.ShaPrimaryFinite, BsdExp.Conj.LeopoldtG, BsdExp.Conj.W2OrdSS]
 BsdExp.SupersingularRoute.bsdRank_iff_of_supersingular [assumes: BsdExp.Conj.MainConjSSOrder, BsdExp.Conj.W2OrdSS]
 BsdExp.SupersingularRoute.bsdRank_iff_eigen_of_supersingular [assumes: BsdExp.Conj.MainConjSSOrder, BsdExp.Conj.W2OrdSS]
+BsdExp.MCCG.det_ne_zero_of_mccG_brumerG [assumes: BsdExp.Conj.MCCG, BsdExp.Conj.BrumerG]
+BsdExp.MCCG.leopoldtG_of_mccG_brumerG [assumes: BsdExp.Conj.MCCG, BsdExp.Conj.BrumerG]
+BsdExp.MCCG.not_mccG_three [assumes: BsdExp.Conj.BrumerG]
+BsdExp.MCCG.not_mccG_three_fin [assumes: BsdExp.Conj.BrumerG]
