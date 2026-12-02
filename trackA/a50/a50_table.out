@@ -1,0 +1,19 @@
+T1 overlap lemma (central => repeated HT weight)
+  ok  GL3/Q (1,2): chi^a + rho_E(a): HT [0, 0, 1] repeated=True
+  ok  GSp4 SK (1,2,1): chi^a + rho_E(a) + chi^(a+1): HT [0, 0, 1, 1] repeated=True
+  ok  Sp_2n/SO_2n+1 (2,1,2)+..: rho_E(0)+1+rho_E(-1) (+S_2n-3 others): HT [0, 1, 0, -1, 0] repeated=True
+  ok  U(m) CM: psi1 type (0, 0) + psi1*rho_E|K: HT ([0, 0, 1], [0, 0, 1]) repeated=True
+  ok  U(m) CM: psi1 type (2, -1) + psi1*rho_E|K: HT ([2, 2, 3], [-1, -1, 0]) repeated=True
+  ok  U(m) CM: psi1 type (5, 3) + psi1*rho_E|K: HT ([5, 5, 6], [3, 3, 4]) repeated=True
+  ok  control: chi^0 + rho_E(1) (non-central): HT [0, 1, 2] repeated=False
+  ok  control: chi^0 + rho_E(2) (non-central): HT [0, 2, 3] repeated=False
+  ok  control: chi^0 + rho_E(-2) (non-central): HT [0, -2, -1] repeated=False
+T2 polarization lemma PC' (cyclotomic part of the relative twist of Ext(A,B))
+  ok  U(3) (1,2): psi, rhoE*mu, both self-paired: c_B - c_A = 0  -> zero (anticyclotomic only)
+  ok  U(4) BC (1,2,1): psi1 <-> psi2, rhoE*mu self: c_B - c_A = c2  -> free
+  ok  GSp4 SK (1,2,1): chi^a <-> chi^a', rhoE self: c_B - c_A = c2 - cnu/2  -> free
+  ok  Sp_2n/SO_2n+1: rhoE(0) <-> rhoE(-1), 1 self: c_B - c_A = -c2 + cnu/2  -> free
+  ok  GL3/Q (no polarization): c_B - c_A = -cA + cB  -> free
+T3 sign: rho_E is symplectic (alternating). self-paired block allowed in GSp: yes; in GO: no
+T4 GL3: chi^a + rho_E(b) essentially self-dual iff [{b: a - 1/2, s: 2*a}]  (b - a = -1/2: not an integer twist)
+mismatches: 0
