@@ -1,0 +1,15 @@
+T10 Herbrand formula: 168 lattices, violations 0
+T11 Z[C_2] (p=2,n=1): J^k/J^(k+1), k=1..6: Z/2, Z/2, Z/2, Z/2, Z/2, Z/2
+T11 Z[C_4] (p=2,n=2): J^k/J^(k+1), k=1..6: Z/4, Z/4, Z/4, Z/4, Z/4, Z/4
+T11 Z[C_3] (p=3,n=1): J^k/J^(k+1), k=1..6: Z/3, Z/3, Z/3, Z/3, Z/3, Z/3
+T11 Z[C_9] (p=3,n=2): J^k/J^(k+1), k=1..6: Z/9, Z/9, Z/9, Z/9, Z/9, Z/9
+T11 Z[C_5] (p=5,n=1): J^k/J^(k+1), k=1..6: Z/5, Z/5, Z/5, Z/5, Z/5, Z/5
+T12 bounded,t>0              Z square-type=yes: M blocks (1,), Z type (1, 1), r=1, t=2, corank M_inf^Gamma=1
+T12 bounded,t>0              Z square-type=any: M blocks (1,), Z type (1, 1), r=1, t=2, corank M_inf^Gamma=1
+T12 bounded,r even           Z square-type=yes: M blocks (2, 3), Z type (2, 2), r=4, t=1, corank M_inf^Gamma=4
+T12 bounded,r even           Z square-type=any: M blocks (1,), Z type (1,), r=2, t=1, corank M_inf^Gamma=2
+T12 unbounded,r odd,t>0      Z square-type=yes: M blocks (1,), Z type (), r=1, t=2, corank M_inf^Gamma=3
+T12 unbounded,r odd,t>0      Z square-type=any: M blocks (1,), Z type (1,), r=1, t=2, corank M_inf^Gamma=2
+T12 bounded,t=0 (control)    Z square-type=yes: M blocks (1,), Z type (), r=3, t=0, corank M_inf^Gamma=3
+T12 bounded,t=0 (control)    Z square-type=any: M blocks (1,), Z type (), r=3, t=0, corank M_inf^Gamma=3
+T12 check: no world with c_n bounded and r = 0 (corank M_inf^Gamma >= 1)
