@@ -1,0 +1,48 @@
+===== closure I-15
+  A1: W2 ∧ SchSel ⇒ O1         all r: False | per m=0..8 ('.'=holds,'x'=open): ..xxxxxxx | min world: {'R': 0, 'm': 2, 'gp': 2, 'ap': 2, 'op': 2, 'jp': 0, 'rhop': 2, 'etap': 0, 'np': 0}
+  A2: W2 ∧ O1 ⇒ SchSel         all r: False | per m=0..8 ('.'=holds,'x'=open): ....xxxxx | min world: {'R': 2, 'm': 4, 'gp': 2, 'ap': 4, 'op': 4, 'jp': 2, 'rhop': 0, 'etap': 0, 'np': 1}
+  A3: SchSel ∧ O1 ⇒ W2         all r: False | per m=0..8 ('.'=holds,'x'=open): ..xxxxxxx | min world: {'R': 4, 'm': 2, 'gp': 4, 'ap': 4, 'op': 4, 'jp': 0, 'rhop': 4, 'etap': 4, 'np': 4}
+  A3Σ: SchSel ∧ O1 ⇒ o<=m      all r: False | per m=0..8 ('.'=holds,'x'=open): ..xxxxxxx | min world: {'R': 4, 'm': 2, 'gp': 4, 'ap': 4, 'op': 4, 'jp': 0, 'rhop': 4, 'etap': 4, 'np': 4}
+  A3T: SchSel ∧ O1 ⇒ m<=o      all r: False | per m=0..8 ('.'=holds,'x'=open): ....xxxxx | min world: {'R': 2, 'm': 4, 'gp': 2, 'ap': 2, 'op': 2, 'jp': 0, 'rhop': 2, 'etap': 2, 'np': 2}
+===== closure I-15 + K-layer (C15-C19)
+  A1: W2 ∧ SchSel ⇒ O1         all r: False | per m=0..8 ('.'=holds,'x'=open): ..xxxxxxx | min world: {'R': 0, 'm': 2, 'gp': 2, 'ap': 2, 'op': 2, 'jp': 0, 'rhop': 2, 'etap': 0, 'np': 0}
+  A2: W2 ∧ O1 ⇒ SchSel         all r: False | per m=0..8 ('.'=holds,'x'=open): ....xxxxx | min world: {'R': 2, 'm': 4, 'gp': 2, 'ap': 4, 'op': 4, 'jp': 2, 'rhop': 0, 'etap': 0, 'np': 1}
+  A3: SchSel ∧ O1 ⇒ W2         all r: False | per m=0..8 ('.'=holds,'x'=open): ..xxxxxxx | min world: {'R': 4, 'm': 2, 'gp': 4, 'ap': 4, 'op': 4, 'jp': 0, 'rhop': 4, 'etap': 4, 'np': 4}
+  A3Σ: SchSel ∧ O1 ⇒ o<=m      all r: False | per m=0..8 ('.'=holds,'x'=open): ..xxxxxxx | min world: {'R': 4, 'm': 2, 'gp': 4, 'ap': 4, 'op': 4, 'jp': 0, 'rhop': 4, 'etap': 4, 'np': 4}
+  A3T: SchSel ∧ O1 ⇒ m<=o      all r: False | per m=0..8 ('.'=holds,'x'=open): ....xxxxx | min world: {'R': 2, 'm': 4, 'gp': 2, 'ap': 2, 'op': 2, 'jp': 0, 'rhop': 2, 'etap': 2, 'np': 2}
+===== (iv) first-open instance of each arrow vs rows (base = closure I-15)
+  A1: W2 ∧ SchSel ⇒ O1: first open m = 2
+      under hyp ∧ m=2: arrow ⇔ row #16 (T)2: m=2 ⇒ R>=2  (non-vacuous)
+  A2: W2 ∧ O1 ⇒ SchSel: first open m = 4
+      under hyp ∧ m=4: arrow ⇔ row #11 p-conv2: g=2 ⇒ m<=2  (non-vacuous)
+      under hyp ∧ m=4: arrow ⇔ row S6 SchSel(2): g=2 ⇒ j=0  (non-vacuous)
+      under hyp ∧ m=4: arrow ⇔ row Schneider(2): R=2 ⇒ eta=2  (non-vacuous)
+  A3: SchSel ∧ O1 ⇒ W2: first open m = 2
+      under hyp ∧ m=2: arrow ⇔ row #14 (Σ)2: m=2 ⇒ R<=2  (non-vacuous)
+      under hyp ∧ m=2: arrow ⇔ row AS-22: m=2 ⇒ o<=2  (non-vacuous)
+  A3Σ: SchSel ∧ O1 ⇒ o<=m: first open m = 2
+      under hyp ∧ m=2: arrow ⇔ row #14 (Σ)2: m=2 ⇒ R<=2  (non-vacuous)
+      under hyp ∧ m=2: arrow ⇔ row AS-22: m=2 ⇒ o<=2  (non-vacuous)
+  A3T: SchSel ∧ O1 ⇒ m<=o: first open m = 4
+      under hyp ∧ m=4: arrow ⇔ row #11 p-conv2: g=2 ⇒ m<=2  (non-vacuous)
+      under hyp ∧ m=4: arrow ⇔ row D_2=AS-23: m>=4 even ⇒ o>=4  (non-vacuous)
+===== (v) A2 at m=4: Jordan data of the counter-worlds (rho = # blocks of length 1)
+  extra []                : {'R': 2, 'm': 4, 'gp': 2, 'ap': 4, 'op': 4, 'jp': 2, 'rhop': 0, 'etap': 0, 'np': 1}
+  extra [etap_E >= 1]     : {'R': 2, 'm': 4, 'gp': 2, 'ap': 4, 'op': 4, 'jp': 1, 'rhop': 1, 'etap': 1, 'np': 1}
+  extra [etap_E == R_E]   : None
+  extra [rhop_E == 0]     : {'R': 2, 'm': 4, 'gp': 2, 'ap': 4, 'op': 4, 'jp': 2, 'rhop': 0, 'etap': 0, 'np': 1}
+===== (vi) what single extra statement closes A2 for all r?
+  A2 + #11 p-conv2 (g=2 ⇒ m<=2)    : False   (does it follow from W2∧O1? False)
+  A2 + U_a (m <= g)                : True   (does it follow from W2∧O1? False)
+  A2 + AS-16 (o <= R)              : True   (does it follow from W2∧O1? False)
+  A2 + AS-13 Schneider (eta = R)   : True   (does it follow from W2∧O1? False)
+  A2 + BSDRank (R = m)             : True   (does it follow from W2∧O1? False)
+  A2 + AS-32 (n = R)               : False   (does it follow from W2∧O1? False)
+===== (vii) single arrows per m (closure I-15; '.'=holds, 'x'=open)
+  W2 ⇒ SS: ....xxxxx
+  W2 ⇒ O1: ..xxxxxxx
+  SS ⇒ W2: ..xxxxxxx
+  SS ⇒ O1: ..xxxxxxx
+  O1 ⇒ W2: .xxxxxxxx
+  O1 ⇒ SS: .xxxxxxxx
+  W2 ⇒ SchSel at m<=3 uses (drop each):  {'Implies(gp_E <= 1': False}
