@@ -605,4 +605,74 @@ def ForcedRelationsPf4 {K : Type*} [Field K] [CharZero K] (X : Matrix (Fin 4) (F
   ∀ P : MvPolynomial (Fin 4 × Fin 4) ℚ,
     MvPolynomial.aeval (fun p : Fin 4 × Fin 4 => X p.1 p.2) P = 0 ↔ pfAntisymm4 ∣ P
 
+/-! ### X-24: the elliptic Gras-type statement and the `∃ p` form of Schneider's conjecture
+
+A-55 (`bsd-research/review/A-55-fermat.md`, project files) showed that the normalised `p`-adic
+regulator `Reg_p / p^r` is, modulo `p`, the determinant of Fermat quotients of numerators of
+`x(nP)`, so "`Reg_p / p^r` is a `p`-adic unit for some good ordinary `p`" can be checked by a finite
+computation for each curve. X-24 states it here (ledger `[AS-47]`), with the weaker `∃ p` form of
+Schneider's conjecture `[AS-48]` and the supersingular analogue `[AS-49]`.
+
+The primes are a parameter `P : Set ℕ` (in the intended reading: the good ordinary primes `p ≥ 3`
+with `E[p]` irreducible, where `[AS-12]` is known; for `[AS-49]`, the good supersingular primes),
+and the data at each prime are a family indexed by `p ∈ P`. Lean does not check that `P` is that
+set, nor that the heights are the true `p`-adic heights (as everywhere in the `p`-adic route). -/
+
+/-- The `p`-adic regulator of `height` on the points `Q 0, …, Q (r-1)`: the Gram determinant
+`det (height (1 ⊗ Q i) (1 ⊗ Q j))`. -/
+noncomputable def padicRegulator {p : ℕ} [Fact p.Prime] {W : WeierstrassCurve ℚ} {r : ℕ}
+    (height : LinearMap.BilinForm ℚ_[p] (ℚ_[p] ⊗[ℤ] W.toAffine.Point))
+    (Q : Fin r → W.toAffine.Point) : ℚ_[p] :=
+  (Matrix.of fun i j => height ((1 : ℚ_[p]) ⊗ₜ[ℤ] Q i) ((1 : ℚ_[p]) ⊗ₜ[ℤ] Q j)).det
+
+/-- `Q` is a `ℤ`-basis of `W(ℚ)` modulo torsion: every point is, up to a torsion point, a unique
+`ℤ`-combination of the `Q i`. (The regulator on such a basis is well defined up to the square of a
+unit of `ℤ`, i.e. exactly.) -/
+def IsFreeBasisModTorsion {W : WeierstrassCurve ℚ} {r : ℕ} (Q : Fin r → W.toAffine.Point) :
+    Prop :=
+  ∀ R : W.toAffine.Point, ∃! n : Fin r → ℤ, IsOfFinAddOrder (R - ∑ i, n i • Q i)
+
+/-- **[AS-47] Elliptic Gras-type statement `E-Gras`** `[hypothesis]` (A-55 §4, S-52, X-24): for
+some prime `p ∈ P` the normalised `p`-adic regulator is a `p`-adic unit,
+`‖Reg_p‖_p = p^{-r}` with `r = rank W(ℚ)`, the regulator taken on a `ℤ`-basis of `W(ℚ)/tors`.
+Normalisation: `height` is the cyclotomic height `log_p (σ_p / d)` of Mazur–Stein–Tate (values in
+`p ℤ_p` at a good ordinary, non-anomalous `p` not dividing the Tamagawa numbers); the condition is
+insensitive to a unit scalar. By A-55 (proposition F) it is decided by the Fermat quotients of the
+numerators of `x(nP)` modulo `p`, a finite computation for each `(W, p)` (all 52 rank-`2` curves of
+A-55 have such a `p ≤ 13`).
+
+The `G_m` analogue is the `∃ p` form of Gras's conjecture (Gras, *Class field theory*, Conj. 8.11:
+a number field is `p`-rational for all large `p`); for unit groups with a component of dimension
+`≥ 2` it is open even under `abc` (Maire–Rougnant, arXiv:1903.11271). Our formulation, not a
+published conjecture. It implies `[AS-48]` (`BsdExp.EGras.existsSchneider_of_ellipticGras`); the
+deductions use only `Reg_p ≠ 0`. Strength: open (classification in
+`bsd-research/review/X-24-egras.md`). -/
+def EllipticGras (W : WeierstrassCurve ℚ) (P : Set ℕ)
+    (height : ∀ (p : ℕ) [Fact p.Prime], p ∈ P →
+      LinearMap.BilinForm ℚ_[p] (ℚ_[p] ⊗[ℤ] W.toAffine.Point)) : Prop :=
+  ∃ (p : ℕ) (_ : Fact p.Prime) (hp : p ∈ P) (Q : Fin (BSDTrackA.mwRank W) → W.toAffine.Point),
+    IsFreeBasisModTorsion Q ∧
+      ‖padicRegulator (height p hp) Q‖ = (p : ℝ) ^ (-(BSDTrackA.mwRank W : ℤ))
+
+/-- **[AS-48] Schneider's conjecture at one prime** (`∃ p` form of `[AS-13]`) `[hypothesis]`:
+the cyclotomic `p`-adic height pairing on `W(ℚ)` is non-degenerate for some `p ∈ P`. Implied by
+`[AS-47]` and by `[AS-13]` at any single `p ∈ P`. Our formulation (X-24). Strength: open for
+rank `≥ 2` (for rank `1` it is the non-vanishing of `h_p(P)` at one ordinary `p`, open in general;
+at supersingular primes see `[AS-49]`). -/
+def ExistsSchneider (W : WeierstrassCurve ℚ) (P : Set ℕ)
+    (height : ∀ (p : ℕ) [Fact p.Prime], p ∈ P →
+      LinearMap.BilinForm ℚ_[p] (ℚ_[p] ⊗[ℤ] W.toAffine.Point)) : Prop :=
+  ∃ (p : ℕ) (_ : Fact p.Prime) (hp : p ∈ P), Schneider W (height p hp)
+
+/-- **[AS-49] Supersingular `E-Gras_ss`** `[hypothesis]` (X-24 (iii)): Leopoldt_G `[AS-32]` holds
+at some prime `p ∈ S` (intended: the good supersingular primes), for the data `ℓ = log_W P_i`,
+`X = h_η(P_i, P_j)` of `BsdExp.SupersingularRoute`. At a supersingular prime there is no unit-root
+bit (A-40), so this is the whole of the `p`-adic regulator condition. For rank `1` it holds as soon
+as one `p ∈ S` exists with `log_W P_1 ≠ 0` (`BsdExp.EGras.ellipticGrasSS_of_unique`; infinitely many
+supersingular primes exist by Elkies, Invent. Math. 89 (1987), recalled from memory). Our
+formulation. Strength: open for rank `≥ 2`. -/
+def EllipticGrasSS (S : Set ℕ) {ι : Type*} (ℓ : ∀ (p : ℕ) [Fact p.Prime], p ∈ S → ι → ℚ_[p])
+    (X : ∀ (p : ℕ) [Fact p.Prime], p ∈ S → Matrix ι ι ℚ_[p]) : Prop :=
+  ∃ (p : ℕ) (_ : Fact p.Prime) (hp : p ∈ S), LeopoldtG (ℓ p hp) (X p hp)
+
 end BsdExp.Conj
