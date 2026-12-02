@@ -1,4 +1,5 @@
 import Mathlib
+import EllipticCurves.Mathlib.AdicCompletionExtension
 
 -- Imported (L-14, 2026-12-02) from lefttosolve2/open-math-agents, commit
 -- 82121ff661d24f6950739d535aaab856ebd3d646, file
@@ -72,6 +73,8 @@ declarations are taken:
   EllipticCurves/Mathlib/Basic.lean: `comap_maximalIdeal_adicCompletionIntegers`
   EllipticCurves/Mathlib/AdicCompletionExtension.lean: `exists_valued_sub_lt_one`,
     `residueFieldEquivAdicCompletionIntegers` (step 3)
+  (L-18: the last three are no longer copied; they come from the EllipticCurves dependency,
+  commit c96c377, with the same statements.)
 
 **(c) A local library on the Birch and Swinnerton-Dyer conjecture** by @carterleffen (not
 published; namespace `BSDResearch`), modules `BSD/IdealNorms.lean` (steps 3 and 4),
@@ -6968,99 +6971,12 @@ end MathlibExt.AlgebraicGeometry.EllipticCurve.HasseBoundWanted
 end
 /- ===== end MathlibExt/AlgebraicGeometry/EllipticCurve/HasseBound.lean ===== -/
 
-/- ===== begin EllipticCurves/Mathlib/Basic.lean and
-EllipticCurves/Mathlib/AdicCompletionExtension.lean (EllipticCurves @ c4c72f486112),
-three declarations ===== -/
-section
-
-open IsDedekindDomain WithZero
-
-namespace IsDedekindDomain.HeightOneSpectrum
-
-variable {R : Type*} [CommRing R] [IsDedekindDomain R]
-  {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
-
-/-- The maximal ideal of the ring of integers of the completion of `K` at `v` contracts
-to `v` itself. -/
-theorem comap_maximalIdeal_adicCompletionIntegers (v : HeightOneSpectrum R) :
-    (IsLocalRing.maximalIdeal (v.adicCompletionIntegers K)).comap
-      (algebraMap R (v.adicCompletionIntegers K)) = v.asIdeal := by
-  ext x
-  rw [Ideal.mem_comap, ← valuation_lt_one_iff_mem (K := K)]
-  refine (Valuation.mem_maximalIdeal_iff (v := (Valued.v : Valuation (v.adicCompletion K)
-    (WithZero (Multiplicative ℤ))))).trans ?_
-  rw [show ((algebraMap R (v.adicCompletionIntegers K) x : v.adicCompletionIntegers K) :
-    v.adicCompletion K) = ((algebraMap R K x : K) : v.adicCompletion K) from rfl,
-    valuedAdicCompletion_eq_valuation']
-
-variable (v : HeightOneSpectrum R)
-
-/-- Any element of the ring of integers of the completion is congruent to an element of `R`
-modulo the maximal ideal. -/
-theorem exists_valued_sub_lt_one (x : v.adicCompletionIntegers K) :
-    ∃ a : R, Valued.v ((x : v.adicCompletion K) - algebraMap R (v.adicCompletion K) a) < 1 := by
-  -- approximate by an element of `K` first
-  have hball : {y | Valued.v (y - (x : v.adicCompletion K)) < 1} ∈
-      nhds (x : v.adicCompletion K) := by
-    rw [Valued.mem_nhds]
-    exact ⟨1, fun y hy ↦ by simpa using hy⟩
-  obtain ⟨w, hwball, z, rfl⟩ :=
-    mem_closure_iff_nhds.mp (denseRange_algebraMap (K := K) v _) _ hball
-  rw [Set.mem_ofPred_eq] at hwball
-  -- the approximating element is integral at `v`
-  have hz1 : v.valuation K z ≤ 1 := by
-    rw [show v.valuation K z = Valued.v (algebraMap K (v.adicCompletion K) z) from
-      (v.valuedAdicCompletion_eq_valuation' z).symm]
-    calc Valued.v (algebraMap K (v.adicCompletion K) z)
-        = Valued.v (algebraMap K (v.adicCompletion K) z - (x : v.adicCompletion K)
-            + (x : v.adicCompletion K)) := by ring_nf
-      _ ≤ max (Valued.v (algebraMap K (v.adicCompletion K) z - (x : v.adicCompletion K)))
-            (Valued.v (x : v.adicCompletion K)) := Valuation.map_add _ _ _
-      _ ≤ 1 := max_le hwball.le x.2
-  -- approximate the element of `K` by an element of `R`
-  obtain ⟨a, ha⟩ := v.exists_valuation_sub_lt_of_integer hz1 1
-  refine ⟨a, ?_⟩
-  have ha' : Valued.v (algebraMap K (v.adicCompletion K) z -
-      algebraMap R (v.adicCompletion K) a) < 1 := by
-    rw [IsScalarTower.algebraMap_apply R K (v.adicCompletion K), ← map_sub,
-      show Valued.v (algebraMap K (v.adicCompletion K) (z - algebraMap R K a)) =
-        v.valuation K (z - algebraMap R K a) from v.valuedAdicCompletion_eq_valuation' _,
-      Valuation.map_sub_swap]
-    simpa using ha
-  calc Valued.v ((x : v.adicCompletion K) - algebraMap R (v.adicCompletion K) a)
-      = Valued.v (((x : v.adicCompletion K) - algebraMap K (v.adicCompletion K) z)
-          + (algebraMap K (v.adicCompletion K) z - algebraMap R (v.adicCompletion K) a)) := by
-        ring_nf
-    _ ≤ max _ _ := Valuation.map_add _ _ _
-    _ < 1 := max_lt (by rwa [Valuation.map_sub_swap] at hwball) ha'
-
-/-- The residue field of `v` maps isomorphically onto the residue field of the ring of
-integers of the completion at `v`. -/
-noncomputable def residueFieldEquivAdicCompletionIntegers :
-    (R ⧸ v.asIdeal) ≃+*
-      (v.adicCompletionIntegers K ⧸ IsLocalRing.maximalIdeal (v.adicCompletionIntegers K)) := by
-  refine RingEquiv.ofBijective (Ideal.quotientMap (IsLocalRing.maximalIdeal _)
-    (algebraMap R (v.adicCompletionIntegers K))
-    (le_of_eq (v.comap_maximalIdeal_adicCompletionIntegers (K := K)).symm)) ⟨?_, ?_⟩
-  · exact Ideal.quotientMap_injective'
-      (le_of_eq (v.comap_maximalIdeal_adicCompletionIntegers (K := K)))
-  · intro y
-    obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective y
-    obtain ⟨a, ha⟩ := v.exists_valued_sub_lt_one (K := K) x
-    refine ⟨Ideal.Quotient.mk _ a, ?_⟩
-    rw [Ideal.quotientMap_mk]
-    refine (Ideal.Quotient.eq).mpr ?_
-    refine (Valuation.mem_maximalIdeal_iff (v := (Valued.v : Valuation (v.adicCompletion K)
-      ℤᵐ⁰))).mpr ?_
-    rw [show ((algebraMap R (v.adicCompletionIntegers K) a - x : v.adicCompletionIntegers K) :
-      v.adicCompletion K) = algebraMap R (v.adicCompletion K) a - (x : v.adicCompletion K)
-      from rfl, Valuation.map_sub_swap]
-    exact ha
-
-end IsDedekindDomain.HeightOneSpectrum
-
-end
-/- ===== end EllipticCurves/Mathlib ===== -/
+/- ===== EllipticCurves/Mathlib/Basic.lean and EllipticCurves/Mathlib/AdicCompletionExtension.lean
+(EllipticCurves @ c4c72f486112), three declarations ===== -/
+-- L-18: removed. `IsDedekindDomain.HeightOneSpectrum.comap_maximalIdeal_adicCompletionIntegers`,
+-- `exists_valued_sub_lt_one` and `residueFieldEquivAdicCompletionIntegers` are now imported from
+-- the EllipticCurves dependency (c96c377, same statements and binders), whose modules
+-- `EllipticCurves.Mathlib.Basic` / `.AdicCompletionExtension` declare them; copies here would clash.
 
 /- ===== begin BSD/IdealNorms.lean (local library) ===== -/
 section

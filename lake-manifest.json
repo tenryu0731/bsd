@@ -15,6 +15,18 @@
    "configFile": "lakefile.lean"
   },
   {
+   "url": "https://github.com/MichaelStollBayreuth/EllipticCurves",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "c96c377b54d377d25f8a2498aaf012e208274293",
+   "name": "EllipticCurves",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "c96c377b54d377d25f8a2498aaf012e208274293",
+   "inherited": false,
+   "configFile": "lakefile.toml"
+  },
+  {
    "url": "https://github.com/leanprover-community/plausible",
    "type": "git",
    "subDir": null,

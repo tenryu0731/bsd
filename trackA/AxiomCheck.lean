@@ -136,6 +136,9 @@ import BSDTrackA
 #print axioms BSDTrackA.bsdRank_of_selmer_bound
 #check @BSDTrackA.bsdRank_of_selmer2_bound
 #print axioms BSDTrackA.bsdRank_of_selmer2_bound
+#check @BSDTrackA.bsdRank_of_selmer2Stoll_bound
+#print axioms BSDTrackA.bsdRank_of_selmer2Stoll_bound
+#print axioms BSDTrackA.two_pow_mwRank_mul_le_card_selmer2Stoll
 #check @BSDTrackA.bsdRank_ECN41_iff
 #print axioms BSDTrackA.bsdRank_ECN41_iff
 #check @BSDTrackA.two_le_order_Ln

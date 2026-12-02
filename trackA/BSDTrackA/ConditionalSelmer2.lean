@@ -13,6 +13,9 @@ has `r` independent points, and `#Sel⁽²⁾(W/ℚ) ≤ 2^(r+2)`, then `BSDRank
 
 Here the Selmer hypothesis is a finite, checkable statement about a concretely defined group,
 not a restatement of `rank ≤ r`. It fails exactly when `Ш(W/ℚ)[2] ≠ 0` or the rank exceeds `r`.
+
+For curves whose `2`-torsion is not all rational, see `ConditionalSelmer2General`
+(`bsdRank_of_selmer2Stoll_bound`, L-18), which uses Stoll's 2-Selmer group of the étale algebra.
 -/
 
 open WeierstrassCurve WeierstrassCurve.Affine
