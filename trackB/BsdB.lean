@@ -110,3 +110,4 @@ import BsdB.ModelLemmas
 import BsdB.DirectionFreedom
 import BsdB.BaseDimension
 import BsdB.BarrierLemmas
+import BsdB.TransverseStrings
