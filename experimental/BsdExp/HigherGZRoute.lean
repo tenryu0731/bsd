@@ -71,7 +71,7 @@ theorem finrank_sel_le_order_of_kato (hI : IwasawaInputs W p T charSeries kummer
 theorem mwRank_le_finrank_sel (hI : IwasawaInputs W p T charSeries kummer height) :
     BSDTrackA.mwRank W ≤ finrank ℚ_[p] Sel := by
   obtain ⟨_, ι, _, _, _⟩ := hI.bockstein
-  haveI : FiniteDimensional ℚ_[p] Sel := ι.symm.finiteDimensional
+  have : FiniteDimensional ℚ_[p] Sel := ι.symm.finiteDimensional
   rw [finrank_sel_eq_quot hI]
   exact (mwRank_le_finrank_quot_le hI).1
 
