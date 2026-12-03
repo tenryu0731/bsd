@@ -1,0 +1,27 @@
+Part A: rows 14
+== world Fq
+  [M] Grothendieck-Lefschetz + S_q (T^1 + Hodge index): dim ker(Fr-q) = ord                           fails: ['ord', 'source=L-coh']
+  [M] Grothendieck-Lefschetz alone: dim of generalized eigenspace = ord                               fails: ['ord', 'not-full-dim', 'source=L-coh']
+  [M] arithmetic Euler characteristic over F_q (Hochschild-Serre): 0                                  fails: ['not-full-dim', 'source=L-coh']
+  [M] Kato-Trihan leading term (|Sha| Reg / tors^2)                                                   fails: ['ord', 'not-full-dim', 'source=L-coh']
+  [M] Taelman/Anderson/Drinfeld periods at the place infinity (H-17)                                  fails: ['not-full-dim']
+  [P] Yun-Zhang: L^(r) = self-intersection of Heegner-Drinfeld cycles                                 fails: ['(a)']
+  [P] cycle class map NS -> H^2 + T^1 (rational, K3 via Kuga-Satake, DPC via Tate 1966)               fails: ['not-from-L']
+  [P] explicit points: graphs of Fr^i o [zeta] in Hom(J_C,J_D)^mu_d (Ulmer, B-59)                     fails: ['not-from-L']
+  [P] Drinfeld-Heegner points / Kolyvagin system over F_q(C) (rank <= 1)                              fails: ['(a)', '(c)']
+== world CC
+  [M] Euler characteristic (Grothendieck-Ogg-Shafarevich): h^1 = deg N + 4g - 4 (virtual = actual)    fails: ['source=betti']
+  [P] Lefschetz (1,1) + Shioda-Tate: E(K)(x)Q = H^1(C,j_*V_Q) cap H^{1,1}                             fails: ['not-from-L']
+  [M] Hodge numbers: rank <= h^{1,1} - 2 - sum(m_v-1), Sha >= (Q/Z)^{b2-rho}                          fails: ['not-full-dim', 'source=hodge']
+  [P] Poincare duality on the base (B-35): E(K) perp T                                                fails: ['not-from-L', '(a)', '(b)']
+  [P] period map / IVHS (infinitesimal Noether-Lefschetz)                                             fails: ['not-from-L', '(a)']
+literal (M) satisfied: []
+literal (P) satisfied: []
+variant (M_O2) [ord via operator + semisimplicity allowed]: ['Grothendieck-Lefschetz + S_q (T^1 + Hodge index): dim ker(Fr-q) = ord']
+variant (P without 'from L'): ['cycle class map NS -> H^2 + T^1 (rational, K3 via Kuga-Satake, DPC via Tate 1966)', 'explicit points: graphs of Fr^i o [zeta] in Hom(J_C,J_D)^mu_d (Ulmer, B-59)', 'Lefschetz (1,1) + Shioda-Tate: E(K)(x)Q = H^1(C,j_*V_Q) cap H^{1,1}']
+variant (M with base Betti/Hodge allowed): ['Euler characteristic (Grothendieck-Ogg-Shafarevich): h^1 = deg N + 4g - 4 (virtual = actual)']
+one clause away (P, literal): [('Fq', 'Yun-Zhang: L^(r) = self-intersection of ', ['(a)']), ('Fq', 'cycle class map NS -> H^2 + T^1 (rationa', ['not-from-L']), ('Fq', 'explicit points: graphs of Fr^i o [zeta]', ['not-from-L']), ('CC', 'Lefschetz (1,1) + Shioda-Tate: E(K)(x)Q ', ['not-from-L'])]
+Part B: char poly fixed (ord), dim ker = number of Jordan blocks; tested 11 mismatches 0
+Part C: Kodaira configurations (chi=1,2, <=6 fibres) checked 4227 identity mismatches 0 | with h1<0 (deg N < 4: not realizable, trivial lattice rank > b2-2): 26
+  chi=1: b2=10, rho<=10, dim(3rd layer)-rank = b2-rho >= 0 (=2p_g)
+  chi=2: b2=22, rho<=20, dim(3rd layer)-rank = b2-rho >= 2 (=2p_g)
