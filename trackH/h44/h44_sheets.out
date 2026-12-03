@@ -1,0 +1,6 @@
+sheets: 458 anisotropic: 363 isotropic: 95 mismatches: 0
+s = 1  BB bound 1+s^2 = 2  Veronese/symmetric bound 1+s(s+1)/2 = 2
+s = 2  BB bound 1+s^2 = 5  Veronese/symmetric bound 1+s(s+1)/2 = 4
+s = 3  BB bound 1+s^2 = 10  Veronese/symmetric bound 1+s(s+1)/2 = 7
+s = 4  BB bound 1+s^2 = 17  Veronese/symmetric bound 1+s(s+1)/2 = 11
+s = 5  BB bound 1+s^2 = 26  Veronese/symmetric bound 1+s(s+1)/2 = 16
