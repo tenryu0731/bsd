@@ -1,0 +1,27 @@
+== T1 tree product formula ==
+l=2: regular-elliptic pairs 360, v(tr gh) != -d : 0; control v<-d: 0, v>-d (shorter): 360
+l=3: regular-elliptic pairs 360, v(tr gh) != -d : 0; control v<-d: 0, v>-d (shorter): 360
+l=5: regular-elliptic pairs 360, v(tr gh) != -d : 0; control v<-d: 0, v>-d (shorter): 360
+l=7: regular-elliptic pairs 360, v(tr gh) != -d : 0; control v<-d: 0, v>-d (shorter): 360
+== T1b SL2(Z) words: elliptic at every l, hyperbolic at infinity ==
+words 87380: integer trace (elliptic at all l) 87380/87380; |tr|>2 at infinity 39692
+  mod 2: generated group size 6 (|SL2(F_l)| = 6)
+  mod 3: generated group size 24 (|SL2(F_l)| = 24)
+  mod 5: generated group size 120 (|SL2(F_l)| = 120)
+== T2 type table, good q < 100000 ==
+11a1 r0: N=11 rank(ellrank lower,upper)=[0, 0] good q 9591; inf non-elliptic 0; l!=q non-elliptic 0; phi hyperbolic (ordinary) 9549 = 0.9956
+37a1 r1: N=37 rank(ellrank lower,upper)=[1, 1] good q 9591; inf non-elliptic 0; l!=q non-elliptic 0; phi hyperbolic (ordinary) 9558 = 0.9966
+389a1 r2: N=389 rank(ellrank lower,upper)=[2, 2] good q 9591; inf non-elliptic 0; l!=q non-elliptic 0; phi hyperbolic (ordinary) 9562 = 0.9970
+5077a1 r3: N=5077 rank(ellrank lower,upper)=[3, 3] good q 9591; inf non-elliptic 0; l!=q non-elliptic 0; phi hyperbolic (ordinary) 9550 = 0.9957
+32a2 CM r0: N=32 rank(ellrank lower,upper)=[0, 0] good q 9591; inf non-elliptic 0; l!=q non-elliptic 0; phi hyperbolic (ordinary) 4783 = 0.4987
+CM n=34 r2: N=18496 rank(ellrank lower,upper)=[2, 2] good q 9590; inf non-elliptic 0; l!=q non-elliptic 0; phi hyperbolic (ordinary) 4782 = 0.4986
+== T3 freq(3 | N_q) vs Chebotarev for GL2(F_3) ==
+|GL2(F3)|=48, with eigenvalue 1: 21 -> 7/16 = 0.4375
+11a1 r0: 4164/9590 = 0.4342, z = -0.65
+37a1 r1: 4183/9590 = 0.4362, z = -0.26
+389a1 r2: 4201/9590 = 0.4381, z = +0.11
+5077a1 r3: 4226/9590 = 0.4407, z = +0.63
+== T4 Kummer coordinate (37a1, P=(0,0), l=3) ==
+predicted P(P mod q in 3E(F_q) | 3|N_q) = 61/189 = 0.3228
+q<30000 with 3|N_q: 1413; P in 3E(F_q): 434 = 0.3071, z = -1.25
+  split by a_q mod 3 (L-data mod 3): {2: [172, 599], 0: [262, 814]}
