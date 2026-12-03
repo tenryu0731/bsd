@@ -1,0 +1,42 @@
+B-54 stage 1 report
+
+p=2, sizes<=6: partitions=30, SES type-triples=293, nontrivial=235
+  additive integer-valued functions: dimension = 1  (length spans it: check below)
+  direct-sum-additive functions on sizes<=6: dimension = 6 (one per block length)
+  length Σk                          additive=True  =g for all λ=False =g under Sch=True  non-additive witness=None
+  g = dim X/TX                       additive=False =g for all λ=True  =g under Sch=True  non-additive witness=((1, 1), (3, 2, 1), (2, 2))
+  dim X[T]                           additive=False =g for all λ=True  =g under Sch=True  non-additive witness=((1, 1), (3, 2, 1), (2, 2))
+  Fitting index min{i:ordFitt_i=0}   additive=False =g for all λ=True  =g under Sch=True  non-additive witness=((1, 1), (3, 2, 1), (2, 2))
+  Σmin(k,1)                          additive=False =g for all λ=True  =g under Sch=True  non-additive witness=((1, 1), (3, 2, 1), (2, 2))
+  k_max (=ordFitt0-ordFitt1)         additive=False =g for all λ=False =g under Sch=False non-additive witness=((1,), (2, 2, 1), (2, 2))
+  k_min (=ordFitt_{g-1})             additive=False =g for all λ=False =g under Sch=False non-additive witness=((1,), (2, 2, 1), (2, 2))
+  Bockstein rank #{k=1}              additive=False =g for all λ=False =g under Sch=True  non-additive witness=((1, 1), (3, 2, 1), (2, 2))
+  gen. Euler char defined (Sch)      additive=False =g for all λ=False =g under Sch=False non-additive witness=((1,), (2, 2, 1), (2, 2))
+  len ∧^2                            additive=False =g for all λ=False =g under Sch=False non-additive witness=((1,), (2, 2, 1), (2, 2))
+  Σmin(k,2)                          additive=False =g for all λ=False =g under Sch=True  non-additive witness=((1, 1), (3, 2, 1), (2, 2))
+  len T X (=Σ(k-1))                  additive=False =g for all λ=False =g under Sch=False non-additive witness=((1, 1), (3, 2, 1), (2, 2))
+  length - g (Jordan defect)         additive=False =g for all λ=False =g under Sch=False non-additive witness=((1, 1), (3, 2, 1), (2, 2))
+
+p=3, sizes<=5: partitions=19, SES type-triples=130, nontrivial=94
+  additive integer-valued functions: dimension = 1  (length spans it: check below)
+  direct-sum-additive functions on sizes<=5: dimension = 5 (one per block length)
+  length Σk                          additive=True  =g for all λ=False =g under Sch=True  non-additive witness=None
+  g = dim X/TX                       additive=False =g for all λ=True  =g under Sch=True  non-additive witness=((1,), (3, 1), (2, 1))
+  dim X[T]                           additive=False =g for all λ=True  =g under Sch=True  non-additive witness=((1,), (3, 1), (2, 1))
+  Fitting index min{i:ordFitt_i=0}   additive=False =g for all λ=True  =g under Sch=True  non-additive witness=((1,), (3, 1), (2, 1))
+  Σmin(k,1)                          additive=False =g for all λ=True  =g under Sch=True  non-additive witness=((1,), (3, 1), (2, 1))
+  k_max (=ordFitt0-ordFitt1)         additive=False =g for all λ=False =g under Sch=False non-additive witness=((1,), (2, 2, 1), (2, 2))
+  k_min (=ordFitt_{g-1})             additive=False =g for all λ=False =g under Sch=False non-additive witness=((1,), (2, 2, 1), (2, 2))
+  Bockstein rank #{k=1}              additive=False =g for all λ=False =g under Sch=True  non-additive witness=((1,), (3, 1), (2, 1))
+  gen. Euler char defined (Sch)      additive=False =g for all λ=False =g under Sch=False non-additive witness=((1,), (2, 2, 1), (2, 2))
+  len ∧^2                            additive=False =g for all λ=False =g under Sch=False non-additive witness=((1,), (2, 2, 1), (2, 2))
+  Σmin(k,2)                          additive=False =g for all λ=False =g under Sch=True  non-additive witness=((1,), (3, 1), (2, 1))
+  len T X (=Σ(k-1))                  additive=False =g for all λ=False =g under Sch=False non-additive witness=((1,), (3, 1), (2, 1))
+  length - g (Jordan defect)         additive=False =g for all λ=False =g under Sch=False non-additive witness=((1,), (3, 1), (2, 1))
+
+B54-4: two-variable model (ord along line U = c T, generic c), components through 0
+  T*(T-U) (2 smooth, transversal)      generic line order=2, comps=2, comp mults=[1, 1], ord_T f(T,0)=2
+  T*(T-U**2) (2 smooth, tangent)       generic line order=2, comps=2, comp mults=[1, 1], ord_T f(T,0)=2
+  T**2 - U**3 (cusp, 1 comp)           generic line order=2, comps=1, comp mults=[2], ord_T f(T,0)=2
+  T**2 (doubled, 1 comp)               generic line order=2, comps=1, comp mults=[2], ord_T f(T,0)=2
+  T*(T-U)*(T+U) (3 smooth)             generic line order=3, comps=3, comp mults=[1, 1, 1], ord_T f(T,0)=3
