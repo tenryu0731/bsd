@@ -1,0 +1,2 @@
+F[x,y]/m^2 p=2 n=4 samples=600: {'g4': 133, 'nontrans': 586, 'g2': 203, 'g3': 236, 'Q!=0 but killed by I': 212, 'capker=0 and Q!=0': 226, 'capker=0 but Q==0 (length weaker)': 48, 'g1': 28, 'Q!=0 but zero on all F-rational directions': 17, 'trans': 14, 'bad': {}}
+F[x,y]/m^3 p=2 n=4 samples=300: {'g4': 52, 'nontrans': 246, 'Q!=0 but killed by I': 82, 'g2': 118, 'g3': 119, 'trans': 54, 'Q!=0 but zero on all F-rational directions': 13, 'g1': 11, 'bad': {}}

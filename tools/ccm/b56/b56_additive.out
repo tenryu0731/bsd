@@ -1,0 +1,2 @@
+A=F_2[x,y]/m^2 rank<=2: {'classes': 76, 'dim_additive': 35, 'trivial_is_c_rank': True, 'SQ': 72, 'f_eq_g_on_SQ': True, 'SK': 72, 'f_eq_g_on_SK': True, 'SK_minus_SQ': 0, 'outside_SQ': 4, 'addable_individually': [], 'f_eq_g_everywhere': False}
+A=F_3[x,y]/m^2 rank<=2: {'classes': 441, 'dim_additive': 271, 'trivial_is_c_rank': True, 'SQ': 432, 'f_eq_g_on_SQ': True, 'SK': 432, 'f_eq_g_on_SK': True, 'SK_minus_SQ': 0, 'outside_SQ': 9, 'addable_individually': [], 'f_eq_g_everywhere': False}
