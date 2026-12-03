@@ -99,4 +99,6 @@ import BSDTrackA.SplittingPencil
 import BSDTrackA.HeightLinAlg
 import BSDTrackA.FourBits
 import BSDTrackA.AdjWidthNR
+import BSDTrackA.TwoFlags
+import BSDTrackA.BorderedDet
 import BSDTrackA.HasseLSeries
