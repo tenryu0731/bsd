@@ -1,0 +1,20 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+('add-II', 3, 'c=1', 'd=0') 46
+('add-II', 5, 'c=1', 'd=0') 12
+('add-II', 7, 'c=1', 'd=0') 2
+('add-III', 3, 'c=2', 'd=0') 5
+('add-III', 5, 'c=2', 'd=0') 1
+('nonsplit', 3, 'dQq=0', 'dL=0') 439
+('nonsplit', 5, 'dQq=0', 'dL=0') 207
+('nonsplit', 7, 'dQq=0', 'dL=0') 91
+('split', 3, 'dQq=1', 'dL=1') 282
+('split', 3, 'dQq=1', 'dL=2') 187
+('split', 3, 'dQq=2', 'dL=2') 1
+('split', 5, 'dQq=1', 'dL=1') 166
+('split', 5, 'dQq=1', 'dL=2') 33
+('split', 7, 'dQq=1', 'dL=1') 81
+('split', 7, 'dQq=1', 'dL=2') 13
+P1 1500/1500 match
+P2 1500/1500 match
+P3 606/606 match
+P4 51/51 match
