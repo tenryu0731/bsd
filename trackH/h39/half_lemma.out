@@ -1,0 +1,12 @@
+p = 10007
+n=4 beta sym eps=-1: violations of (a) = 0; forced Lagrangian dim from pairs f<->f^eps (half of their total) = [0, 1, 2]; self-paired components nondegenerate = 6/6
+n=5 beta sym eps=-1: violations of (a) = 0; forced Lagrangian dim from pairs f<->f^eps (half of their total) = [0, 1, 2]; self-paired components nondegenerate = 21/21
+n=6 beta sym eps=-1: violations of (a) = 0; forced Lagrangian dim from pairs f<->f^eps (half of their total) = [0, 1, 2, 3]; self-paired components nondegenerate = 10/10
+n=4 beta alt eps=-1: violations of (a) = 0; forced Lagrangian dim from pairs f<->f^eps (half of their total) = [0, 2]; self-paired components nondegenerate = 10/10
+n=6 beta alt eps=+1: violations of (a) = 0; forced Lagrangian dim from pairs f<->f^eps (half of their total) = [0]; self-paired components nondegenerate = 22/22
+n=5 beta sym eps=+1: violations of (a) = 0; forced Lagrangian dim from pairs f<->f^eps (half of their total) = [0]; self-paired components nondegenerate = 27/27
+n=6 beta sym eps=+1: violations of (a) = 0; forced Lagrangian dim from pairs f<->f^eps (half of their total) = [0]; self-paired components nondegenerate = 28/28
+n=6 beta alt eps=-1: violations of (a) = 0; forced Lagrangian dim from pairs f<->f^eps (half of their total) = [0, 1, 2, 3]; self-paired components nondegenerate = 12/12
+sqrt(-7) mod p = 100
+dim of Rosati-compatible symmetric forms: 9
+CM model: eigenspaces of J are Lagrangians (dim 3 each) for 10/10 random Rosati forms: 10
