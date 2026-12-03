@@ -1,0 +1,24 @@
+X-32 model: max faithful dim of a degree-s action vs r = rank E(Q)
+== Betti k>=3, sigma^+ (holomorphic), eps(f)=-1, S_f empty (paramodular) d = {3: 2}
+  degree s=1: max dim of acting quotient = 0 (random check 0); r with H free over Lambda^*(Q^r) in degree s: [0]
+  degree s=2: max dim of acting quotient = 0 (random check 0); r with H free over Lambda^*(Q^r) in degree s: [0]
+  degree s=3: max dim of acting quotient = 0 (random check 0); r with H free over Lambda^*(Q^r) in degree s: [0]
+== Betti k>=3, sigma^- (nontempered),  eps(f)=+1, S_f empty, L(1/2)=0 d = {2: 1, 4: 1}
+  degree s=1: max dim of acting quotient = 0 (random check 0); r with H free over Lambda^*(Q^r) in degree s: [0]
+  degree s=2: max dim of acting quotient = 1 (random check 1); r with H free over Lambda^*(Q^r) in degree s: [0, 1]
+  degree s=3: max dim of acting quotient = 0 (random check 0); r with H free over Lambda^*(Q^r) in degree s: [0]
+== Coherent k=2 (E/Q), sigma_2^+, eps=-1, S_f empty (Gritsenko lift) d = {0: 1}
+  degree s=1: max dim of acting quotient = 0 (random check 0); r with H free over Lambda^*(Q^r) in degree s: [0]
+  degree s=2: max dim of acting quotient = 0 (random check 0); r with H free over Lambda^*(Q^r) in degree s: [0]
+  degree s=3: max dim of acting quotient = 0 (random check 0); r with H free over Lambda^*(Q^r) in degree s: [0]
+
+Consequences (r = dim E(Q)(x)Q, BSD parity eps=(-1)^r assumed only where marked):
+  eps=-1 Gritsenko (k=2): every degree s>=1 acts by 0 -> faithful only if r=0; r_an=1 gives r=1 (GZK) -> contradiction unconditionally.
+  sigma^- (Betti, k>=3, analogue): degree-1 acts by 0; degree-2 quotient <= 1; free over Lambda^* only for r<=1 (s=2) -> r=2 impossible.
+
+Degree pattern as a function of (eps, #S_f mod 2):
+   (-1, 0, ((3, 2),))
+   (-1, 1, ((2, 1), (4, 1)))
+   (1, 0, ((2, 1), (4, 1)))
+   (1, 1, ((3, 2),))
+  -> pattern is a function of local signs and eps only (2 values); r enters only via eps.
