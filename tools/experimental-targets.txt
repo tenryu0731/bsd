@@ -135,3 +135,8 @@ BsdExp.RhoPart.rankOne_of_w2OrdRho [assumes: BsdExp.Conj.IMCRhoUpper, BsdExp.Con
 BsdExp.RhoPart.w2OrdRhoLe_iff [assumes: BsdExp.Conj.IMCRhoUpper, BsdExp.Conj.IMCRhoLower]
 BsdExp.RhoPart.bsdRank_iff_selmerNoJordan_and_sha_of_rho [assumes: BsdExp.Conj.IMC, BsdExp.Conj.W2Ord]
 BsdExp.RhoPart.bsdRank_of_rankOne_curve [assumes: BsdExp.Conj.KatoDivisibility, BsdExp.Conj.W2OrdLe]
+BsdExp.FineSelmer.fineSelmerNoJordan_of_selmerNoJordan [assumes: BsdExp.Conj.SelmerNoJordan]
+BsdExp.FineSelmer.selmerNoJordan_iff_locP_of_fine [assumes: BsdExp.Conj.FineSelmerNoJordan]
+BsdExp.FineSelmer.finrank_ker_inf_range_le_one_of_fine [assumes: BsdExp.Conj.FineSelmerNoJordan]
+BsdExp.FineSelmer.schneider_iff_fine_and_locP_of_sha [assumes: BsdExp.Conj.ShaPrimaryFinite]
+BsdExp.PointControl.one_le_rank_of_pointControl [assumes: BsdExp.Conj.PointControl]

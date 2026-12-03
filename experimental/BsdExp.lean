@@ -29,3 +29,6 @@ import BsdExp.ConjecturesParity
 import BsdExp.RankParity
 import BsdExp.ConjecturesRho
 import BsdExp.RhoRemaining
+import BsdExp.ConjecturesFine
+import BsdExp.FineSelmer
+import BsdExp.PointControl

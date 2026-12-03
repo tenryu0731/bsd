@@ -26,9 +26,12 @@ def RankParityAt (W : WeierstrassCurve ℚ) : Prop :=
   ∀ f : ℂ → ℂ, Differentiable ℂ f → (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) →
     ∀ m : ℕ, analyticOrderAt f 1 = m → m % 2 = BSDTrackA.mwRank W % 2
 
-/-- **[AS-55] `δ_p` is even**: `dim V_p Ш(W/ℚ)[p^∞]` is even. Equivalently (the finite part of
-`Ш[p^∞]` has square order, Cassels–Tate; Dokchitser, arXiv:1009.5389, §2) `#Ш(W/ℚ)[p]` is a
-square; this is the alternative hypothesis "`#Ш[2]` is a square" of Ho–Stein's Theorem 1.5.
+/-- **[AS-55] `δ_p` is even**: `dim V_p Ш(W/ℚ)[p^∞]` is even. Equivalently `#Ш(W/ℚ)[p]` is a
+square (Dokchitser, arXiv:1009.5389, §2). The reason (F-48 M1, L-25): the Cassels–Tate pairing on
+`Ш[p^∞]/Ш_div` is alternating and non-degenerate, so the finite part is of type `A × A` and
+contributes a square to `#Ш[p]`; that the finite part has square order alone would not suffice
+(e.g. `ℤ/p²` has square order but `#(ℤ/p²)[p] = p`). This is the alternative hypothesis
+"`#Ш[2]` is a square" of Ho–Stein's Theorem 1.5.
 With the `p`-parity theorem `[AS-30]` it is equivalent to `[AS-54]`
 (`BsdExp.RankParity.rankParityAt_iff_shaDivEven`). Strength: open (as hard as the rank parity);
 implied by `[AS-14]`. -/
