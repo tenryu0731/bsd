@@ -1,0 +1,4 @@
+s=3 rad(Q1)=1 rad(Q2)=1  A(Q1=Q2,W=0): g=1 dimU=1  B(indep,W=0): g=1 dimU=2 (ceil(s/2)=2)  C(generic W): g=1 dimU=3
+s=5 rad(Q1)=1 rad(Q2)=1  A(Q1=Q2,W=0): g=1 dimU=1  B(indep,W=0): g=1 dimU=3 (ceil(s/2)=3)  C(generic W): g=1 dimU=5
+s=7 rad(Q1)=1 rad(Q2)=1  A(Q1=Q2,W=0): g=1 dimU=1  B(indep,W=0): g=1 dimU=4 (ceil(s/2)=4)  C(generic W): g=1 dimU=7
+s=9 rad(Q1)=1 rad(Q2)=1  A(Q1=Q2,W=0): g=1 dimU=1  B(indep,W=0): g=1 dimU=5 (ceil(s/2)=5)  C(generic W): g=1 dimU=9

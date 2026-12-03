@@ -152,3 +152,4 @@ BsdExp.W2Versions.w2OrdD_bundle_of_alpha_bundle [assumes: BsdExp.Conj.DMainConjO
 BsdExp.W2Versions.selmerRankBSD_of_w2OrdD_bundle [assumes: BsdExp.Conj.DMainConjOrder, BsdExp.Conj.W2OrdD, BsdExp.Conj.LeopoldtG, BsdExp.Conj.ShaPrimaryFinite]
 BsdExp.W2Versions.dMainConjOrder_of_imc [assumes: BsdExp.Conj.IMC]
 BsdExp.W2Versions.le_rank_of_le_finrank_sha [assumes: BsdExp.Conj.ShaPrimaryFinite]
+BsdExp.HowardGeneric.odd_finrank_of_howardGeneric [assumes: BsdExp.Conj.HowardGeneric]
