@@ -117,3 +117,4 @@ import BsdB.FunctorialModel
 import BsdB.DivisionMultiplicity
 import BsdB.AltFormParity
 import BsdB.FineSelmerCore
+import BsdB.FineHeight
