@@ -1,0 +1,6 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+11a1       rank_an=0  mean a^2/p=0.9949  mean a^4/p^2=1.9818  (#p=17983)
+37a1       rank_an=1  mean a^2/p=0.9962  mean a^4/p^2=1.9838  (#p=17983)
+389a1      rank_an=2  mean a^2/p=0.9969  mean a^4/p^2=1.9859  (#p=17983)
+5077a1     rank_an=3  mean a^2/p=1.0006  mean a^4/p^2=1.9985  (#p=17983)
+32a1(CM)   rank_an=0  mean a^2/p=0.9955  mean a^4/p^2=2.9821  (#p=17983)
