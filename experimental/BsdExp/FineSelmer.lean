@@ -34,7 +34,7 @@ None of this moves a wall: `[AS-58]` and `[AS-59]` are open, and the result is a
 of `Sch^Sel` (A-61, S-60).
 -/
 
-open Module LinearMap BsdB.FineSelmerCore
+open Module LinearMap TensorProduct BsdB.FineSelmerCore
 
 namespace BsdExp.FineSelmer
 
