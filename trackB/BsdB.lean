@@ -121,3 +121,4 @@ import BsdB.FineHeight
 import BsdB.QuaternionicParity
 import BsdB.AltRadicalParity
 import BsdB.IsotropicRadical
+import BsdB.NodeNaturality
