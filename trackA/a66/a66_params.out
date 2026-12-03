@@ -1,0 +1,22 @@
+A2: roots 6, algebraic 12, E-piece 0, regular 12
+A3: roots 12, algebraic 32, E-piece 4, regular 8
+A4: roots 20, algebraic 80, E-piece 12, regular 38
+A5: roots 30, algebraic 128, E-piece 38, regular 12
+A6: roots 42, algebraic 270, E-piece 106, regular 34
+B2: roots 8, algebraic 14, E-piece 4, regular 4
+B3: roots 18, algebraic 44, E-piece 8, regular 4
+B4: roots 32, algebraic 118, E-piece 24, regular 4
+B5: roots 50, algebraic 256, E-piece 60, regular 4
+C3: roots 18, algebraic 42, E-piece 18, regular 4
+C4: roots 32, algebraic 114, E-piece 52, regular 4
+C5: roots 50, algebraic 262, E-piece 142, regular 4
+D4: roots 24, algebraic 114, E-piece 32, regular 8
+D5: roots 40, algebraic 250, E-piece 96, regular 8
+D6: roots 60, algebraic 556, E-piece 220, regular 8
+G2: roots 12, algebraic 14, E-piece 3, regular 2
+F4: roots 48, algebraic 114, E-piece 41, regular 2
+E6: roots 72, algebraic 490, E-piece 247, regular 6
+E7: roots 126, algebraic 874, E-piece 384, regular 4
+E8: roots 240, algebraic 1578, E-piece 735, regular 2
+TOTAL {'conf': 5362, 'alg': 5362, 'e': 2226, 'e_cm_only': 156, 'e_reg': 0, 'e_pure': 0, 'reg': 172, 'hodge_reg': 0, 'eis': 2292, 'eis_e': 437, 'eis_e_reg': 0}
+failures 0 []
