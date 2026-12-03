@@ -1,0 +1,40 @@
+== S1 scan T2 (weight, chi_K, chi_K'): a | (b,c,d) -> max dim U∩Sel(E/Q) over trials (extra lines only, dimU>=2); ceil(a/2); a
+  a= 1 ceil=1 | (000):- (110):0 (220):1 (330):0 (440):1
+  a= 2 ceil=1 | (100):1 (010):1 (111):2 (210):1 (221):1 (331):2
+  a= 3 ceil=2 | (000):- (110):1 (220):3 (330):1 (440):3
+  a= 4 ceil=2 | (100):1 (010):1 (111):2 (210):2 (221):3 (331):4
+  a= 5 ceil=3 | (000):- (110):1 (220):4 (330):3 (440):5
+  a= 6 ceil=3 | (100):1 (010):1 (111):2 (210):2 (221):3 (331):6
+  a= 7 ceil=4 | (000):- (110):1 (220):4 (330):4 (440):7
+  a= 8 ceil=4 | (100):1 (010):1 (111):2 (210):2 (221):3 (331):6
+  a= 9 ceil=5 | (000):- (110):1 (220):4 (330):4 (440):8
+  a=10 ceil=5 | (100):1 (010):1 (111):2 (210):2 (221):3 (331):6
+  a=11 ceil=6 | (000):- (110):1 (220):4 (330):4 (440):8
+== S2 scan T2c (weight, chi_K, chi_K', chi_F) same format
+  a= 1 ceil=1 | (110):1 (220):1 (330):1
+  a= 2 ceil=1 | (100):1 (111):2 (210):2 (221):2 (331):2
+  a= 3 ceil=2 | (110):2 (220):3 (330):3
+  a= 4 ceil=2 | (100):1 (111):3 (210):3 (221):4 (331):4
+  a= 5 ceil=3 | (110):2 (220):4 (330):5
+  a= 6 ceil=3 | (100):1 (111):3 (210):3 (221):5 (331):6
+  a= 7 ceil=4 | (110):2 (220):4 (330):6
+  a= 8 ceil=4 | (100):1 (111):3 (210):3 (221):5 (331):7
+  a= 9 ceil=5 | (110):2 (220):4 (330):6
+  a=10 ceil=5 | (100):1 (111):3 (210):3 (221):5 (331):7
+  a=11 ceil=6 | (110):2 (220):4 (330):6
+== T4 non-skew pencils xW+yA (generic rank n-1): n | dim U generic | dim U with constant left kernel (eta=0) | dim left-U
+  n=3: Kronecker eps=eta: right [2] left [1, 2] | eta=0 (zero row): right [3]
+  n=5: Kronecker eps=eta: right [3] left [3] | eta=0 (zero row): right [5]
+  n=6: Kronecker eps=eta: right [3] left [3] | eta=0 (zero row): right [6]
+  n=7: Kronecker eps=eta: right [4] left [4] | eta=0 (zero row): right [7]
+  n=9: Kronecker eps=eta: right [5] left [5] | eta=0 (zero row): right [9]
+== T5 b=0 (Sel(E^D)=0), a odd: leading weighted part; 'W!=0': xW+Y*Q2 ; 'W=0': X^2*Q1+Y*Q2 (Y=y^2)
+  a=3: ceil(a/2)=2 | W!=0: dimU [2] | W=0: dimU [2]
+  a=5: ceil(a/2)=3 | W!=0: dimU [3] | W=0: dimU [3]
+  a=7: ceil(a/2)=4 | W!=0: dimU [4] | W=0: dimU [4]
+  a=9: ceil(a/2)=5 | W!=0: dimU [5] | W=0: dimU [5]
+== T5' W=0 with a general weighted-degree-2 part X^2*Q1 + X*Y*Q3 + Y^2*Q4 in (X, Y) with deg X = deg Y
+  a=3: degree-2 skew matrix polynomial in 2 variables: dimU [3] (pencil bound 2)
+  a=5: degree-2 skew matrix polynomial in 2 variables: dimU [5] (pencil bound 3)
+  a=7: degree-2 skew matrix polynomial in 2 variables: dimU [7] (pencil bound 4)
+  a=9: degree-2 skew matrix polynomial in 2 variables: dimU [9] (pencil bound 5)

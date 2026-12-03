@@ -1,0 +1,20 @@
+== X1 cross-check over Q (Pfaffian kernel) vs mod-q value span
+  dims=(3, 0, 0, 0) chars=ungraded : Q: dimU=3 comps=[3] | mod q: (3, [3]) | agree=True
+  dims=(3, 0, 0, 0) chars=ungraded : Q: dimU=3 comps=[3] | mod q: (3, [3]) | agree=True
+  dims=(5, 0, 0, 0) chars=ungraded : Q: dimU=5 comps=[5] | mod q: (5, [5]) | agree=True
+  dims=(5, 0, 0, 0) chars=ungraded : Q: dimU=5 comps=[5] | mod q: (5, [5]) | agree=True
+  dims=(2, 1, 1, 1) chars=3 : Q: dimU=5 comps=[2, 1, 1, 1] | mod q: (5, [2, 1, 1, 1]) | agree=True
+  dims=(2, 1, 1, 1) chars=3 : Q: dimU=5 comps=[2, 1, 1, 1] | mod q: (5, [2, 1, 1, 1]) | agree=True
+  dims=(3, 2, 2, 0) chars=3 : Q: dimU=7 comps=[3, 2, 2, 0] | mod q: (7, [3, 2, 2, 0]) | agree=True
+  dims=(3, 2, 2, 0) chars=3 : Q: dimU=7 comps=[3, 2, 2, 0] | mod q: (7, [3, 2, 2, 0]) | agree=True
+  dims=(5, 2, 2, 0) chars=3 : Q: dimU=8 comps=[4, 2, 2, 0] | mod q: (8, [4, 2, 2, 0]) | agree=True
+  dims=(5, 2, 2, 0) chars=3 : Q: dimU=8 comps=[4, 2, 2, 0] | mod q: (8, [4, 2, 2, 0]) | agree=True
+  dims=(4, 1, 1, 1) chars=4 : Q: dimU=6 comps=[3, 1, 1, 1] | mod q: (6, [3, 1, 1, 1]) | agree=True
+  dims=(4, 1, 1, 1) chars=4 : Q: dimU=6 comps=[3, 1, 1, 1] | mod q: (6, [3, 1, 1, 1]) | agree=True
+== T6 skew pencil xW+yA (+ tau-symmetric 2nd order): is the lowest part of the primitive kernel primitive?
+  (a,b)=(2,1): (deg gcd of lowest part, span(lowest), span(pencil kernel)) = [(0, 2, 2), (0, 2, 2), (0, 2, 2)]
+  (a,b)=(3,2): (deg gcd of lowest part, span(lowest), span(pencil kernel)) = [(0, 3, 3), (0, 3, 3), (0, 3, 3)]
+  (a,b)=(2,3): (deg gcd of lowest part, span(lowest), span(pencil kernel)) = [(1, 2, 2), (0, 3, 3), (0, 3, 3)]
+  (a,b)=(4,1): (deg gcd of lowest part, span(lowest), span(pencil kernel)) = [(1, 2, 2), (1, 2, 2), (1, 2, 2)]
+  (a,b)=(4,3): (deg gcd of lowest part, span(lowest), span(pencil kernel)) = [(0, 4, 4), (0, 4, 4), (0, 4, 4)]
+  (a,b)=(3,4): (deg gcd of lowest part, span(lowest), span(pencil kernel)) = [(0, 4, 4), (0, 4, 4), (0, 4, 4)]
