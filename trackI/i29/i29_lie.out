@@ -1,0 +1,11 @@
+r=1 M=Q0: dims H^0..H^3 = [1, 1, 0, 1]
+r=1 M=Q1: dims H^0..H^3 = [0, 0, 1, 1]
+r=1 M=V: dims H^0..H^3 = [0, 1, 1, 0]
+r=1 cups: {'Q1': (True, 1, 1), 'V': (True, 1, 1)}
+r=2 M=Q0: dims H^0..H^3 = [1, 1, 0, 1]
+r=2 M=Q1: dims H^0..H^3 = [0, 0, 3, 3]
+r=2 M=V: dims H^0..H^3 = [0, 2, 2, 0]
+r=2 cups: {'Q1': (True, 3, 3), 'V': (True, 2, 2)}
+r=3 M=Q1: dims H^0..H^2 = [0, 0, 6]
+r=3 M=V: dims H^0..H^2 = [0, 3, 3]
+r=3 cups: {'Q1': (True, 6, 6), 'V': (True, 3, 3)}
