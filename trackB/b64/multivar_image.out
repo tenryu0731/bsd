@@ -1,0 +1,14 @@
+N1 (s<g) == socle: 400 / 400
+('g', 0, 's<g', False, 'D1>g', False) 72
+('g', 1, 's<g', False, 'D1>g', False) 64
+('g', 1, 's<g', True, 'D1>g', False) 78
+('g', 1, 's<g', True, 'D1>g', True) 58
+('g', 2, 's<g', False, 'D1>g', False) 26
+('g', 2, 's<g', True, 'D1>g', False) 36
+('g', 2, 's<g', True, 'D1>g', True) 62
+('g', 3, 's<g', False, 'D1>g', False) 3
+('g', 4, 's<g', False, 'D1>g', False) 1
+('n1=n2+1', 'dens1') [69, 79]
+Koszul [R^2 -(x,y)-> R]: g,s,D1 = (1, 0, 2) socle True
+skew n=3: g,s,D1 = (1, 0, 2) socle True
+divisor diag(x,x+y)+0: g,s,D1 = (1, 1, 1) socle False
