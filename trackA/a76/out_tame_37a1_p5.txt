@@ -1,0 +1,5 @@
+orderly 106 zero pattern agree 106
+1 {1: 27, 3: 19, 4: 21, 2: 22}
+card {3: 89}
+aE {2: 89}
+card*aE {1: 27, 2: 19, 4: 21, 3: 22}

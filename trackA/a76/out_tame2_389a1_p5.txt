@@ -1,0 +1,3 @@
+vT counts {2: 85, 4: 13, 'inf': 7}
+(c_r==0, det==0) {(False, False): 85, (True, True): 20}
+c_r/(card*det) {2: 85}
