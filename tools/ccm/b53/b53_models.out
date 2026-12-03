@@ -1,0 +1,61 @@
+M0: ok  k=1: primitive zeros of a^2+b^2+c^2+d^2 mod 2^1: 7 (none expected for k>=3)
+M0: ok  k=2: primitive zeros of a^2+b^2+c^2+d^2 mod 2^2: 16 (none expected for k>=3)
+M0: ok  k=3: primitive zeros of a^2+b^2+c^2+d^2 mod 2^3: 0 (none expected for k>=3)
+M0: ok  k=4: primitive zeros of a^2+b^2+c^2+d^2 mod 2^4: 0 (none expected for k>=3)
+M0: ok  k=5: primitive zeros of a^2+b^2+c^2+d^2 mod 2^5: 0 (none expected for k>=3)
+M0: ok  k=6: primitive zeros of a^2+b^2+c^2+d^2 mod 2^6: 0 (none expected for k>=3)
+M1a: ok  rho(d)=[[1,L(Nrd d)],[0,1]] is a homomorphism on 40 random pairs (mod 2^20)
+M1b: ok  rho(1+i+j) has upper entry L = 309821 != 0 mod 2^20: a nontrivial Jordan block (non-semisimple)
+M2: ok  k=0: semisimple=True, eigenvalue 1 present=True
+M2: ok  k=1: semisimple=True, eigenvalue 1 present=False
+M2: ok  k=2: semisimple=True, eigenvalue 1 present=False
+M2: ok  k=3: semisimple=True, eigenvalue 1 present=False
+M2: ok  k=4: semisimple=True, eigenvalue 1 present=False
+M2: ok  k=5: semisimple=True, eigenvalue 1 present=False
+M2: ok  k=6: semisimple=True, eigenvalue 1 present=False
+M2: ok  k=7: semisimple=True, eigenvalue 1 present=False
+M2: ok  k=8: semisimple=True, eigenvalue 1 present=False
+M2t: ok  z=(3+4i)/5 is not a root of unity (n<25)
+M3a: ok  Q[Z/2^2]: gamma^N=1 and x^N-1 squarefree => semisimple; dim ker(gamma-1) = 1
+M3a: ok  Q[Z/3^1]: gamma^N=1 and x^N-1 squarefree => semisimple; dim ker(gamma-1) = 1
+M3a: ok  Q[Z/3^2]: gamma^N=1 and x^N-1 squarefree => semisimple; dim ker(gamma-1) = 1
+M3a: ok  Q[Z/5^1]: gamma^N=1 and x^N-1 squarefree => semisimple; dim ker(gamma-1) = 1
+M3b: ok  Lambda/T^1: gamma-1 nilpotent of order 1 (one Jordan block of length 1)
+M3b: ok  Lambda/T^2: gamma-1 nilpotent of order 2 (one Jordan block of length 2)
+M3b: ok  Lambda/T^3: gamma-1 nilpotent of order 3 (one Jordan block of length 3)
+M3b: ok  Lambda/T^4: gamma-1 nilpotent of order 4 (one Jordan block of length 4)
+M3b: ok  Lambda/T^5: gamma-1 nilpotent of order 5 (one Jordan block of length 5)
+M4: ok  (r+,r-)=(0,1): rank h = 0 = 2min; kernel dim = 1 >= |r+-r-| = 1
+M4: ok  (r+,r-)=(0,2): rank h = 0 = 2min; kernel dim = 2 >= |r+-r-| = 2
+M4: ok  (r+,r-)=(0,3): rank h = 0 = 2min; kernel dim = 3 >= |r+-r-| = 3
+M4: ok  (r+,r-)=(0,4): rank h = 0 = 2min; kernel dim = 4 >= |r+-r-| = 4
+M4: ok  (r+,r-)=(1,0): rank h = 0 = 2min; kernel dim = 1 >= |r+-r-| = 1
+M4: ok  (r+,r-)=(1,1): rank h = 2 = 2min; kernel dim = 0 >= |r+-r-| = 0
+M4: ok  (r+,r-)=(1,2): rank h = 2 = 2min; kernel dim = 1 >= |r+-r-| = 1
+M4: ok  (r+,r-)=(1,3): rank h = 2 = 2min; kernel dim = 2 >= |r+-r-| = 2
+M4: ok  (r+,r-)=(1,4): rank h = 2 = 2min; kernel dim = 3 >= |r+-r-| = 3
+M4: ok  (r+,r-)=(2,0): rank h = 0 = 2min; kernel dim = 2 >= |r+-r-| = 2
+M4: ok  (r+,r-)=(2,1): rank h = 2 = 2min; kernel dim = 1 >= |r+-r-| = 1
+M4: ok  (r+,r-)=(2,2): rank h = 4 = 2min; kernel dim = 0 >= |r+-r-| = 0
+M4: ok  (r+,r-)=(2,3): rank h = 4 = 2min; kernel dim = 1 >= |r+-r-| = 1
+M4: ok  (r+,r-)=(2,4): rank h = 4 = 2min; kernel dim = 2 >= |r+-r-| = 2
+M4: ok  (r+,r-)=(3,0): rank h = 0 = 2min; kernel dim = 3 >= |r+-r-| = 3
+M4: ok  (r+,r-)=(3,1): rank h = 2 = 2min; kernel dim = 2 >= |r+-r-| = 2
+M4: ok  (r+,r-)=(3,2): rank h = 4 = 2min; kernel dim = 1 >= |r+-r-| = 1
+M4: ok  (r+,r-)=(3,3): rank h = 6 = 2min; kernel dim = 0 >= |r+-r-| = 0
+M4: ok  (r+,r-)=(3,4): rank h = 6 = 2min; kernel dim = 1 >= |r+-r-| = 1
+M4: ok  (r+,r-)=(4,0): rank h = 0 = 2min; kernel dim = 4 >= |r+-r-| = 4
+M4: ok  (r+,r-)=(4,1): rank h = 2 = 2min; kernel dim = 3 >= |r+-r-| = 3
+M4: ok  (r+,r-)=(4,2): rank h = 4 = 2min; kernel dim = 2 >= |r+-r-| = 2
+M4: ok  (r+,r-)=(4,3): rank h = 6 = 2min; kernel dim = 1 >= |r+-r-| = 1
+M4: ok  (r+,r-)=(4,4): rank h = 8 = 2min; kernel dim = 0 >= |r+-r-| = 0
+M5a: ok  n=1: no nonzero quaternion with Nrd 0 in [-3,3]^4 (division algebra, no nilpotent commutant)
+M5b: ok  n=2: e12 in M_2(D^op) is a nonzero nilpotent commuting with the D-action
+M6a: ok  k=1: Nrd(Z<i,j,k>) covers all odd residues mod 2^1
+M6a: ok  k=2: Nrd(Z<i,j,k>) covers all odd residues mod 2^2
+M6a: ok  k=3: Nrd(Z<i,j,k>) covers all odd residues mod 2^3
+M6a: ok  k=4: Nrd(Z<i,j,k>) covers all odd residues mod 2^4
+M6a: ok  k=5: Nrd(Z<i,j,k>) covers all odd residues mod 2^5
+M6a: ok  k=6: Nrd(Z<i,j,k>) covers all odd residues mod 2^6
+M6b: ok  30 random commutators xyx^-1y^-1 have Nrd = 1 (D^x -> Q_2^x via Nrd is the abelianization direction)
+TOTAL items 60, misses 0
