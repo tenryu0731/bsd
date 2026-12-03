@@ -119,3 +119,4 @@ import BsdB.AltFormParity
 import BsdB.FineSelmerCore
 import BsdB.FineHeight
 import BsdB.QuaternionicParity
+import BsdB.NodeNaturality
