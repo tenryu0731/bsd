@@ -365,7 +365,17 @@ def W2OrdLeRankThree {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) (Lp : P
 `W2-ord ∧ [AS-12] ∧ [AS-28] ⇒ [AS-46]` (`selmerRankBSD_of_w2Ord_selmerNoJordan`); given `[AS-46]`,
 `BSDRank W ⇔ [AS-14]` (`bsdRank_iff_sha_of_selmerRankBSD`). Known when `r_p ≤ 1` under the
 hypotheses of `[AS-29]`. Strength: BSD-hard (with `[AS-14]` it is `BSDRank W`); used only as a
-hypothesis of the equivalence with `BSDRank`. -/
+hypothesis of the equivalence with `BSDRank`.
+
+**`[AS-46]` is `W2-ϱ`** (X-31): the third version of `W2`, stated with `r_p` (it is `ord_∞ = ϱ` for
+the Kurihara order `ϱ := ord(δ̃)` under the hypotheses of Kim arXiv:2505.09121 Main Theorem I,
+F-52 M4), next to `W2-ord` (`α`, `[AS-15]`) and `W2-ord^D` (`[AS-62]`). The cost
+table is `BsdExp/W2Versions.lean`: given `W2_v`, `BSDRank W ⇔ Cost_v` with
+`Cost_α = [AS-32] ∧ [AS-33] ∧ [AS-14]`, `Cost_D = [AS-32] ∧ [AS-14]`, `Cost_ϱ = [AS-14]`
+(`W2Versions.bsdRank_iff_of_w2Ord`, `W2Versions.bsdRank_iff_of_w2OrdD`, and
+`RemainingForm.bsdRank_iff_sha_of_selmerRankBSD` for `ϱ`); under BSD, `[AS-46] ⇔ [AS-14]`
+(`W2Versions.selmerRankBSD_iff_of_bsdRank`). The half `r_p ≤ ord_∞` already gives
+`rank ≤ ord_∞` (`W2Versions.rankLe_of_finrank_le`), so it is BSD-hard by itself. -/
 def SelmerRankBSD (p : ℕ) [Fact p.Prime] (W : WeierstrassCurve ℚ) (Sel : Type*)
     [AddCommGroup Sel] [Module ℚ_[p] Sel] : Prop :=
   ∃ f : ℂ → ℂ, Differentiable ℂ f ∧ (∀ s : ℂ, 3 / 2 < s.re → f s = W.LSeries s) ∧
