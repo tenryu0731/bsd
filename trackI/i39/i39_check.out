@@ -1,0 +1,7 @@
+P1a transvection = commutator over Q (all i!=j): True
+P1b transvection = commutator over F_3: True
+P1c g = (transvections) * diag(1,1,1,det g) for 20 random g in GL_4(Q): True
+P2 (s=r=3, g in SL_3(Z_p), 10 trials) unchanged counts: {'vol': 10, 'ed': 10, 'pl': 10, 'fit': 10, 'pts': 0}
+   predicted: vol, ed, pl, fit unchanged 10/10; pts (T12 type) changed in all
+P3 (s=4, r=3) Pluecker vector unchanged counts over 10: {'preserve U, det_U=1': 10, 'preserve U, det_U=2': 0, 'move U, det=1': 0}
+   predicted: 10, 0, 0 (fixed exactly by {g: gU=U, det g|U = 1})
