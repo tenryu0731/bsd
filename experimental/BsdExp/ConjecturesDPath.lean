@@ -18,8 +18,10 @@ orders at `T = 0` of the two coordinates of the `D_p`-valued characteristic seri
 * `[AS-63]` `DMainConjOrder` — the order part of the `D_p`-valued main conjecture at a good
   ordinary prime (both coordinates).
 
-The third version of `W2`, `W2-ϱ` (`ord_∞ = ϱ`, `ϱ = corank Sel_{p^∞}(E/ℚ)` the Kurihara order in
-its `p^∞` form, X-13), is the existing `[AS-46]` `BsdExp.Conj.SelmerRankBSD`; no new definition.
+The third version of `W2`, `W2-ϱ` (`ord_∞ = r_p`, `r_p = corank Sel_{p^∞}(E/ℚ)`), is the existing
+`[AS-46]` `BsdExp.Conj.SelmerRankBSD`; no new definition. The Kurihara order `ϱ := ord(δ̃)`
+(Kim arXiv:2505.09121 §1, X-13) equals `r_p` only under the hypotheses of Kim's Main Theorem I
+(`p ≥ 3`, big image, `δ̃ ≢ 0`; F-52 M4).
 -/
 
 namespace BsdExp.Conj
@@ -42,11 +44,16 @@ def W2OrdD {p : ℕ} [Fact p.Prime] (W : WeierstrassCurve ℚ) (Lp : PowerSeries
 coordinate of the `D_p`-valued `p`-adic `L`-function vanishes at `T = 0` to the order of the
 corresponding coordinate of the `D_p`-valued characteristic series:
 `ord L_α = ord f^α` and `ord L_β = ord f^β`. The `α`-part is the order consequence of the
-cyclotomic main conjecture `[AS-12]` (`BsdExp.W2Versions.dMainConjOrder_of_imc`). The `β`-part is
-the order consequence of Kato's main conjecture in Perrin-Riou's `D_p`-valued form, which is
+cyclotomic main conjecture `[AS-12]` (`BsdExp.W2Versions.dMainConjOrder_of_imc`). The `β`-part has
+two inputs: (i) the critical-slope `L_β` (Pollack–Stevens) is the `β`-coordinate of the
+`D_p`-valued `L`-function, up to a nonzero constant and Euler factors: Benois–Büyükboduk
+arXiv:2008.12536 Thm A (ii)(c), non-`θ`-critical, running hypothesis `p ≥ 5` (F-52 M2; BPS
+arXiv:1811.08216 cites it); (ii) Kato's main conjecture in Perrin-Riou's `D_p`-valued form,
 equivalent to `[AS-12]` at a good ordinary prime (recalled from memory: Kato, Astérisque 295
-(2004) §17; not checked against the original, H-36 §2). Strength: known in the range of `[AS-12]`
-for the `α`-part; the `β`-part rests on the recalled equivalence. -/
+(2004) §17; not checked against the original). The lower bound `ordCharβ ≥ r_p` is not part of
+this entry (it is `W2Versions.DPathInputs.lowerβ`, Perrin-Riou 1993 Prop. 3.4.5). Strength:
+known in the range of `[AS-12]` for the `α`-part; the `β`-part needs `p ≥ 5` and rests on the
+recalled equivalence (ii). -/
 def DMainConjOrder (ordCharα ordCharβ ordLα ordLβ : ℕ∞) : Prop :=
   ordLα = ordCharα ∧ ordLβ = ordCharβ
 

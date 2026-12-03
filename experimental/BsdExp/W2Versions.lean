@@ -12,7 +12,9 @@ At a good ordinary, non-CM prime `p` there are three ways to compare the order a
 
 * `W2-ord` (`α`, `[AS-15]`): `ord_∞ = ord_{T=0} L_α` (`Conj.W2Ord W Lp`);
 * `W2-ord^D` (`[AS-62]`, H-36): `ord_∞ = min(ord L_α, ord L_β)` (`Conj.W2OrdD W Lp ordLβ`);
-* `W2-ϱ` (`[AS-46]`): `ord_∞ = ϱ = r_p = dim V_p Sel_{p^∞}(W/ℚ)` (`Conj.SelmerRankBSD p W S.Sel`).
+* `W2-ϱ` (`[AS-46]`): `ord_∞ = r_p = dim V_p Sel_{p^∞}(W/ℚ)` (`Conj.SelmerRankBSD p W S.Sel`);
+  `r_p` equals the Kurihara order `ϱ := ord(δ̃)` under the hypotheses of Kim arXiv:2505.09121
+  Main Theorem I (`p ≥ 3`, big image, `δ̃ ≢ 0`; F-52 M4).
 
 **Data** (abstract, as in `BsdExp.SupersingularRoute`): `ℓ_i = log_W P_i` and the symmetric matrix
 `X` with `h_κ = X - κ ℓℓᵀ` the height for the splitting of slope `κ`; the unit-root slope `κα` and
@@ -53,14 +55,22 @@ namespace BsdExp.W2Versions
 
 * `card_eq`: `ι` indexes a basis of `W(ℚ) ⊗ ℚ`; `symm`: `X` is symmetric.
 * `slopes_ne`: the unit-root slope and the critical slope differ (both finite for non-CM `W`:
-  `f^β` is not `θ`-critical, Emerton 2004 Thm 1.3, cited in BPS arXiv:1811.08216 §1.1.2).
+  `f^β` is not `θ`-critical, Emerton's theorem (1.3), an unpublished preprint on the author's
+  site, cited in BPS arXiv:1811.08216 §1.1.2; the refereed route is Serre 1968 (non-CM ⇒
+  `ρ|G_{ℚ_p}` non-split) with Breuil–Emerton, Astérisque 331 (2010); F-52 M3).
 * `lowerα`, `lowerβ`: each coordinate of the `D_p`-valued characteristic series vanishes at
-  `T = 0` to order at least `r_p` (control theorem and structure theory; recalled from memory for
-  the `β`-coordinate, H-36 §2 "下界").
+  `T = 0` to order at least `r_p = dim H¹_f(ℚ, V_p W)` (the Selmer corank, not the Kurihara order
+  `ϱ`). Source: the arithmetic side of Perrin-Riou AIF 43 (1993) Prop. 3.4.5 (Remark (i):
+  `ord J_arith ≥ r_p` needs only `Leop(V)`, weak Leopoldt, known by Kato); each coordinate of the
+  `D_p`-valued function inherits the bound (F-53 M4, M5). Benois–Büyükboduk arXiv:2008.12536
+  Thm A (ii)(c) is not used here: it is the `β`-part of `[AS-63]`.
 * `perrinRiouα`, `perrinRiouβ`: `ord f^ν = rank ⇔ det h_{κ_ν} ≠ 0 ∧ Ш(W/ℚ)[p^∞]` finite
-  (Perrin-Riou's algebraic-side theorem; the supersingular form is Stein–Wuthrich Thm 6.2, the
-  good ordinary form for both eigen-splittings is from Perrin-Riou AIF 43 (1993) §3 and her 1992
-  height theory, **not checked against the original**, H-36 §1). -/
+  (Perrin-Riou's algebraic side; the supersingular form is Stein–Wuthrich Thm 6.2). At a good
+  ordinary prime, for each eigen-line `N = ν`: Perrin-Riou AIF 43 (1993) Prop. 3.4.5 and
+  Prop. 3.4.6 Remark (i), checked against the original (F-52 M1), give the equality when `Ш` is
+  finite and the height on `kerLoc_p` is nondegenerate (`[AS-61]`), with `Réc(V)` true at an
+  ordinary prime (her Prop. 2.1.3); the remaining case `[AS-32] ∧ ¬[AS-61]` (the universal norm
+  lies in the fine Selmer group) is an inference (F-52 N1). -/
 structure DPathInputs (W : WeierstrassCurve ℚ) (p : ℕ) [Fact p.Prime] {ι : Type*} [Fintype ι]
     [DecidableEq ι]
     (ℓ : ι → ℚ_[p]) (X : Matrix ι ι ℚ_[p]) (κα κβ : ℚ_[p]) (S : RemainingForm.SelmerSide W p)
