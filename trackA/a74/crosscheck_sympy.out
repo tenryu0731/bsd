@@ -1,0 +1,29 @@
+s=2 rkH=2 rkW=0 dimU=1 pred=1
+s=2 rkH=2 rkW=2 dimU=2 pred=2
+2 1 0 det=0 (g>=1 in self-dual sense), skipped
+s=2 rkH=1 rkW=2 dimU=2 pred=2
+3 3 0 det=0 (g>=1 in self-dual sense), skipped
+s=3 rkH=3 rkW=2 dimU=3 pred=3
+3 2 0 det=0 (g>=1 in self-dual sense), skipped
+s=3 rkH=2 rkW=2 dimU=3 pred=3
+s=4 rkH=4 rkW=0 dimU=1 pred=1
+s=4 rkH=4 rkW=2 dimU=3 pred=3
+s=4 rkH=4 rkW=4 dimU=4 pred=4
+4 3 0 det=0 (g>=1 in self-dual sense), skipped
+s=4 rkH=3 rkW=2 dimU=3 pred=3
+s=4 rkH=3 rkW=4 dimU=4 pred=4
+s=5 rkH=5 rkW=0 dimU=1 pred=1
+s=5 rkH=5 rkW=2 dimU=3 pred=3
+s=5 rkH=5 rkW=4 dimU=5 pred=5
+5 4 0 det=0 (g>=1 in self-dual sense), skipped
+s=5 rkH=4 rkW=2 dimU=3 pred=3
+s=5 rkH=4 rkW=4 dimU=5 pred=5
+s=6 rkH=6 rkW=0 dimU=1 pred=1
+s=6 rkH=6 rkW=2 dimU=3 pred=3
+s=6 rkH=6 rkW=4 dimU=5 pred=5
+s=6 rkH=6 rkW=6 dimU=6 pred=6
+6 5 0 det=0 (g>=1 in self-dual sense), skipped
+s=6 rkH=5 rkW=2 dimU=3 pred=3
+s=6 rkH=5 rkW=4 dimU=5 pred=5
+s=6 rkH=5 rkW=6 dimU=6 pred=6
+match 22 / 22

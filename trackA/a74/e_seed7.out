@@ -1,0 +1,9 @@
+s= 2 E1(cyc)=(1, [1]) E2(cyc+wt)=(2, [1]) E3(3dir)=(2, [1]) E4(selfdual)=(0, [0]) E5(alt,alt)=(1, [1]) E2'(sym,sym)=(2, [1])  ceil(s/2)=1
+s= 3 E1(cyc)=(1, [1]) E2(cyc+wt)=(3, [1]) E3(3dir)=(3, [1]) E4(selfdual)=(0, [0]) E5(alt,alt)=(2, [1]) E2'(sym,sym)=(3, [1])  ceil(s/2)=2
+s= 4 E1(cyc)=(1, [1]) E2(cyc+wt)=(4, [1]) E3(3dir)=(4, [1]) E4(selfdual)=(0, [0]) E5(alt,alt)=(2, [1]) E2'(sym,sym)=(4, [1])  ceil(s/2)=2
+s= 5 E1(cyc)=(1, [1]) E2(cyc+wt)=(5, [1]) E3(3dir)=(5, [1]) E4(selfdual)=(0, [0]) E5(alt,alt)=(3, [1]) E2'(sym,sym)=(5, [1])  ceil(s/2)=3
+s= 6 E1(cyc)=(1, [1]) E2(cyc+wt)=(6, [1]) E3(3dir)=(6, [1]) E4(selfdual)=(0, [0]) E5(alt,alt)=(3, [1]) E2'(sym,sym)=(6, [1])  ceil(s/2)=3
+s= 7 E1(cyc)=(1, [1]) E2(cyc+wt)=(7, [1]) E3(3dir)=(7, [1]) E4(selfdual)=(0, [0]) E5(alt,alt)=(4, [1]) E2'(sym,sym)=(7, [1])  ceil(s/2)=4
+s= 8 E1(cyc)=(1, [1]) E2(cyc+wt)=(8, [1]) E3(3dir)=(8, [1]) E4(selfdual)=(0, [0]) E5(alt,alt)=(4, [1]) E2'(sym,sym)=(8, [1])  ceil(s/2)=4
+s= 9 E1(cyc)=(1, [1]) E2(cyc+wt)=(9, [1]) E3(3dir)=(9, [1]) E4(selfdual)=(0, [0]) E5(alt,alt)=(5, [1]) E2'(sym,sym)=(9, [1])  ceil(s/2)=5
+s=10 E1(cyc)=(1, [1]) E2(cyc+wt)=(10, [1]) E3(3dir)=(10, [1]) E4(selfdual)=(0, [0]) E5(alt,alt)=(5, [1]) E2'(sym,sym)=(10, [1])  ceil(s/2)=5
