@@ -34,3 +34,4 @@ import BsdExp.FineSelmer
 import BsdExp.PointControl
 import BsdExp.ConjecturesDPath
 import BsdExp.W2Versions
+import BsdExp.HowardGeneric
