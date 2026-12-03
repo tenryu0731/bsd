@@ -153,3 +153,4 @@ BsdExp.W2Versions.selmerRankBSD_of_w2OrdD_bundle [assumes: BsdExp.Conj.DMainConj
 BsdExp.W2Versions.dMainConjOrder_of_imc [assumes: BsdExp.Conj.IMC]
 BsdExp.W2Versions.le_rank_of_le_finrank_sha [assumes: BsdExp.Conj.ShaPrimaryFinite]
 BsdExp.HowardGeneric.odd_finrank_of_howardGeneric [assumes: BsdExp.Conj.HowardGeneric]
+BsdExp.NonDetEffect.bsdRank_iff_remainder_any_position [assumes: BsdExp.Conj.IMC, BsdExp.Conj.W2Ord]
