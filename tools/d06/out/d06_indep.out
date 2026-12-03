@@ -1,0 +1,26 @@
+PARI stack size set to 4000000000 bytes, maximum size set to 4000002048
+389a1 N=389 p=5 m=9 v(rho1_indep - rho1_pari)=19 v(rho2_indep - rho2_pari)=19
+389a1 N=389 p=7 m=13 v(rho1_indep - rho1_pari)=22 v(rho2_indep - rho2_pari)=22
+389a1 N=389 p=11 m=16 v(rho1_indep - rho1_pari)=22 v(rho2_indep - rho2_pari)=22
+389a1 N=389 p=13 m=17 v(rho1_indep - rho1_pari)=22 v(rho2_indep - rho2_pari)=22
+433a1 N=433 p=7 m=11 v(rho1_indep - rho1_pari)=22 v(rho2_indep - rho2_pari)=22
+433a1 N=433 p=11 m=16 v(rho1_indep - rho1_pari)=21 v(rho2_indep - rho2_pari)=21
+433a1 N=433 p=13 m=19 v(rho1_indep - rho1_pari)=22 v(rho2_indep - rho2_pari)=22
+433a1 N=433 p=17 m=21 v(rho1_indep - rho1_pari)=22 v(rho2_indep - rho2_pari)=22
+446d1 N=446 p=7 m=24 v(rho1_indep - rho1_pari)=22 v(rho2_indep - rho2_pari)=23
+446d1 N=446 p=11 m=34 v(rho1_indep - rho1_pari)=22 v(rho2_indep - rho2_pari)=22
+446d1 N=446 p=13 m=40 v(rho1_indep - rho1_pari)=22 v(rho2_indep - rho2_pari)=22
+446d1 N=446 p=23 m=58 v(rho1_indep - rho1_pari)=22 v(rho2_indep - rho2_pari)=22
+563a1 N=563 p=7 m=13 v(rho1_indep - rho1_pari)=22 v(rho2_indep - rho2_pari)=22
+563a1 N=563 p=11 m=16 v(rho1_indep - rho1_pari)=22 v(rho2_indep - rho2_pari)=22
+563a1 N=563 p=13 m=12 v(rho1_indep - rho1_pari)=22 v(rho2_indep - rho2_pari)=22
+563a1 N=563 p=17 m=21 v(rho1_indep - rho1_pari)=22 v(rho2_indep - rho2_pari)=22
+643a1 N=643 p=5 m=8 v(rho1_indep - rho1_pari)=22 v(rho2_indep - rho2_pari)=22
+643a1 N=643 p=7 m=11 v(rho1_indep - rho1_pari)=21 v(rho2_indep - rho2_pari)=22
+643a1 N=643 p=11 m=18 v(rho1_indep - rho1_pari)=22 v(rho2_indep - rho2_pari)=22
+643a1 N=643 p=13 m=18 v(rho1_indep - rho1_pari)=22 v(rho2_indep - rho2_pari)=22
+N25384 N=25384 p=5 m=8 v(rho1_indep - rho1_pari)=22 v(rho2_indep - rho2_pari)=22
+N25384 N=25384 p=7 m=26 v(rho1_indep - rho1_pari)=21 v(rho2_indep - rho2_pari)=21
+N25384 N=25384 p=11 m=18 v(rho1_indep - rho1_pari)=22 v(rho2_indep - rho2_pari)=22
+N25384 N=25384 p=13 m=30 v(rho1_indep - rho1_pari)=22 v(rho2_indep - rho2_pari)=22
+# worst agreement (p-adic digits): 19 target n = 12
