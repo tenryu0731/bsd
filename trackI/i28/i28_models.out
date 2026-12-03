@@ -1,0 +1,26 @@
+== M1 central product: N (x) A, Q = S_3, z central ==
+M1: tests 308, mismatches 0
+== M2 Iwasawa adjoint over Q[T] and iota ==
+M2: tests 36, mismatches 0
+== M3 semilinear model X = Q[S_3]^2, gamma x = A phi(x) ==
+M3: tests 24, mismatches 0
+== M4 Q[S,T], H = S-direction ==
+  Q[S,T]/(T^2): pseudo-null=False, H_0 type [2], H_1 type 0 (free over Q[S]); char = T**2, factors [(T, 2)]
+  (Q[S,T]/(T))^2: pseudo-null=False, H_0 type [1, 1], H_1 type 0 (free over Q[S]); char = T**2, factors [(T, 2)]
+  Q[S,T]/(T^2-S): pseudo-null=False, H_0 type [2], H_1 type 0 (free over Q[S]); char = -S + T**2, factors [(-S + T**2, 1)]
+  Q[S,T]/(S,T^2): pseudo-null=True, H_0 type [2], H_1 type [2]; finite length
+  (Q[S,T]/(S,T))^2: pseudo-null=True, H_0 type [1, 1], H_1 type [1, 1]; finite length
+== M5 perfect iota-eps-hermitian pairing on cyclic Lambda/T^k ==
+  k=1 eps=+1: perfect cyclic pairing exists=False (pred False)
+  k=1 eps=-1: perfect cyclic pairing exists=True (pred True)
+  k=2 eps=+1: perfect cyclic pairing exists=True (pred True)
+  k=2 eps=-1: perfect cyclic pairing exists=False (pred False)
+  k=3 eps=+1: perfect cyclic pairing exists=False (pred False)
+  k=3 eps=-1: perfect cyclic pairing exists=True (pred True)
+  k=4 eps=+1: perfect cyclic pairing exists=True (pred True)
+  k=4 eps=-1: perfect cyclic pairing exists=False (pred False)
+  k=5 eps=+1: perfect cyclic pairing exists=False (pred False)
+  k=5 eps=-1: perfect cyclic pairing exists=True (pred True)
+  k=6 eps=+1: perfect cyclic pairing exists=True (pred True)
+  k=6 eps=-1: perfect cyclic pairing exists=False (pred False)
+M5: mismatches vs eps=(-1)^k: 0; hyperbolic (Lambda/T^k)^2 carries both eps (c21 = eps*iota(c12)) by construction
