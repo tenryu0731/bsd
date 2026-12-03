@@ -1,0 +1,4 @@
+p = 5
+Q1 orbit <=> same lattice L_k : [150, 150]
+Q2 same elementary divisors but different orbit (count): 7
+Q3 pure <=> elem divs units <=> L_k = N : [300, 300]
