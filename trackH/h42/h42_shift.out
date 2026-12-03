@@ -1,0 +1,10 @@
+(1) shift = b/2 and twist-invariant for all w,k in (1/2)Z: True
+(2) Leray w -> w+1 (center_K, center_Fq, shift_Fq, note):
+    (0, Fraction(1, 2), Fraction(1, 2), Fraction(0, 1), 'half twist needed')
+    (1, Fraction(1, 1), Fraction(1, 1), Fraction(0, 1), 'integer Tate class')
+    (2, Fraction(3, 2), Fraction(3, 2), Fraction(0, 1), 'half twist needed')
+    (3, Fraction(2, 1), Fraction(2, 1), Fraction(0, 1), 'integer Tate class')
+    (4, Fraction(5, 2), Fraction(5, 2), Fraction(0, 1), 'half twist needed')
+    (5, Fraction(3, 1), Fraction(3, 1), Fraction(0, 1), 'integer Tate class')
+(3) #{psi on (Z/l)^x : psi^2 = omega}: [(3, 0), (5, 0), (7, 0), (11, 0), (13, 0), (17, 0), (19, 0), (23, 0)]
+(3') psi^2 = omega*eps (eps the quadratic char): [(3, 2), (5, 0), (7, 2), (11, 2), (13, 0)]  (exists iff (l-1)/2 odd, i.e. l=3 mod 4)
