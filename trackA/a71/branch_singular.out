@@ -1,0 +1,14 @@
+== singular pencil, span n: phi = [[s, 0], [0, t**2]], det phi = s*t**2
+   H_s = [[1, 0], [0, 0]], H_t = [[0, 0], [0, 0]], det(a H_s + b H_t) = 0, det H_s = 0
+   branch s=0: g_f = 1, image at P = [[1, 0]]
+   branch t=0: g_f = 1, image at P = [[0, 1]]
+   span = 2 (n = 2)
+== even pencil, distinct roots: phi = [[s, t], [-t, -s]], det phi = -(s - t)*(s + t)
+   H_s = [[1, 0], [0, -1]], H_t = [[0, 1], [-1, 0]], det(a H_s + b H_t) = -(a - b)*(a + b), det H_s = -1
+   branch t=s: g_f = 1, image at P = [[-1, 1]]
+   branch t=-s: g_f = 1, image at P = [[1, 1]]
+   span = 2 (n = 2)
+== even pencil, det H_s = 0: phi = [[s, t], [-t, 0]], det phi = t**2
+   H_s = [[1, 0], [0, 0]], H_t = [[0, 1], [-1, 0]], det(a H_s + b H_t) = b**2, det H_s = 0
+   branch t=0 (double): g_f = 1, image at P = [[0, 1]]
+   span = 1 (n = 2)
