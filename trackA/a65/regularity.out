@@ -1,0 +1,8 @@
+C1: configurations 1444, with E(Q)-piece 240, mismatches (n=1 <=> singular) 0
+C2: weight 2, GL_3 P_(2,1): 182 (lambda,w); |u0| smallest [Fraction(3, 2), Fraction(5, 2), Fraction(7, 2)]; centre hits 0; degrees [1, 3]; (u0>0, degree) pairs [(False, 3), (True, 1)]
+C3: weight 3: (lambda,w) 169, centre u0=1/2 hits 0, critical-range u0 [Fraction(0, 1)]
+C3: weight 4: (lambda,w) 156, centre u0=1/2 hits 12, critical-range u0 [Fraction(-1, 2), Fraction(1, 2)]
+C3: weight 5: (lambda,w) 143, centre u0=1/2 hits 0, critical-range u0 [Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1)]
+C3: weight 6: (lambda,w) 130, centre u0=1/2 hits 10, critical-range u0 [Fraction(-3, 2), Fraction(-1, 2), Fraction(1, 2), Fraction(3, 2)]
+C4: U(3) grid 182, mismatches (E(K)^psi piece <=> singular) 0; regular with finite-order psi 0
+ALL PREDICTIONS: HELD
