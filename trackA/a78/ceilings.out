@@ -1,0 +1,4 @@
+N1 n_min = ceil(r/rho) for rho = 1,2,3, r <= 200: ok (the 2 in ceil(r/2) is the height degree rho)
+N2 s primes: contradiction <=> min_j n_j < r/2 ; mismatches = 0 (each n_p >= ceil(r/2), no joint gain)
+N3 anti-adjoint J: Lagrangian eigen-halves, Omega(delta.,.) symmetric, rank log = k : 20/20 ; self-adjoint J: symplectic eigen-blocks : 20/20
+N4 alternating pencil (x Omega + y Omega_J, J self-adjoint): random line per block is common Lagrangian: 20/20
