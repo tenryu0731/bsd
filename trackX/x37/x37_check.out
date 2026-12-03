@@ -1,0 +1,8 @@
+T1 elliptic formula: exceptions 0/2000
+T2 parabolic: exceptions 0/2000
+T3 random elliptic pairs with a hyperbolic word (len<=4): 500/500
+T4 S3 std: dim{J}=1, J^2 scalar=True, c=+0.5000 (imag 0.0e+00)
+T4 Q8: dim{J}=1, J^2 scalar=True, c=-0.5000 (imag 0.0e+00)
+T4 Z/3 omega: no equivariant antilinear J (complex type)
+T5 5077a1: good odd primes 429, exceptions 0, max |a_l|/sqrt(l) = 1.9505
+T5 37a1: good odd primes 428, exceptions 0, max |a_l|/sqrt(l) = 1.9930
