@@ -62,6 +62,7 @@ namespace BsdExp.W2Versions
   good ordinary form for both eigen-splittings is from Perrin-Riou AIF 43 (1993) §3 and her 1992
   height theory, **not checked against the original**, H-36 §1). -/
 structure DPathInputs (W : WeierstrassCurve ℚ) (p : ℕ) [Fact p.Prime] {ι : Type*} [Fintype ι]
+    [DecidableEq ι]
     (ℓ : ι → ℚ_[p]) (X : Matrix ι ι ℚ_[p]) (κα κβ : ℚ_[p]) (S : RemainingForm.SelmerSide W p)
     (ordCharα ordCharβ : ℕ∞) : Prop where
   card_eq : Fintype.card ι = BSDTrackA.mwRank W
@@ -305,7 +306,7 @@ noncomputable def selW (p : ℕ) [Fact p.Prime] (W : WeierstrassCurve ℚ) [W.Is
   ⟨Witnesses.SelW p W k, Witnesses.kummerW p W k, Witnesses.kummerW_injective p W k⟩
 
 /-- The logarithm vector of the bad-slope world: `e_0`. -/
-def ℓBad (n : ℕ) : Fin n → ℚ_[p] := fun i => if i.val = 0 then 1 else 0
+noncomputable def ℓBad (n : ℕ) : Fin n → ℚ_[p] := fun i => if i.val = 0 then 1 else 0
 
 /-- The height matrix of the bad-slope world: `diag(0, 1, …, 1)`. -/
 noncomputable def XBad (n : ℕ) : Matrix (Fin n) (Fin n) ℚ_[p] :=
@@ -314,7 +315,7 @@ noncomputable def XBad (n : ℕ) : Matrix (Fin n) (Fin n) ℚ_[p] :=
 theorem XBad_symm (n : ℕ) : (XBad (p := p) n)ᵀ = XBad n := diagonal_transpose _
 
 theorem hBad_eq (n : ℕ) (κ : ℚ_[p]) :
-    XBad n - κ • vecMulVec (ℓBad n) (ℓBad n) =
+    XBad (p := p) n - κ • vecMulVec (ℓBad (p := p) n) (ℓBad n) =
       diagonal fun i : Fin n => if i.val = 0 then -κ else 1 := by
   ext i j
   simp only [XBad, ℓBad, Matrix.sub_apply, Matrix.smul_apply, vecMulVec_apply, diagonal_apply,
@@ -329,12 +330,12 @@ theorem hBad_eq (n : ℕ) (κ : ℚ_[p]) :
     · simp [hi]
 
 theorem det_hBad_zero {n : ℕ} (hn : 1 ≤ n) :
-    (XBad n - (0 : ℚ_[p]) • vecMulVec (ℓBad n) (ℓBad n)).det = 0 := by
+    (XBad (p := p) n - (0 : ℚ_[p]) • vecMulVec (ℓBad (p := p) n) (ℓBad n)).det = 0 := by
   rw [hBad_eq, det_diagonal]
   exact Finset.prod_eq_zero (i := ⟨0, hn⟩) (Finset.mem_univ _) (by simp)
 
 theorem det_hBad_one (n : ℕ) :
-    (XBad n - (1 : ℚ_[p]) • vecMulVec (ℓBad n) (ℓBad n)).det ≠ 0 := by
+    (XBad (p := p) n - (1 : ℚ_[p]) • vecMulVec (ℓBad (p := p) n) (ℓBad n)).det ≠ 0 := by
   rw [hBad_eq, det_diagonal]
   refine Finset.prod_ne_zero_iff.2 fun i _ => ?_
   by_cases hi : i.val = 0 <;> simp [hi]
@@ -367,7 +368,7 @@ theorem d_not_alpha_world [W.IsElliptic] (hR : 1 ≤ BSDTrackA.mwRank W)
   have hord : (Witnesses.charW p W 1).order = ((R + 1 : ℕ) : ℕ∞) := Witnesses.order_charW p W 1
   have hne : ((R + 1 : ℕ) : ℕ∞) ≠ (R : ℕ∞) := by
     intro h
-    have := ENat.coe_inj.1 h
+    have := ENat.natCast_inj.1 h
     omega
   refine ⟨⟨Fintype.card_fin R, XBad_symm R, zero_ne_one, ?_, ?_, ?_, ?_⟩, ⟨hord, rfl⟩, ?_, hG,
     hSha, ?_, ?_⟩
@@ -410,7 +411,7 @@ theorem rho_not_d_world [W.IsElliptic] (hR : 1 ≤ BSDTrackA.mwRank W)
   have hord : (Witnesses.charW p W 1).order = ((R + 1 : ℕ) : ℕ∞) := Witnesses.order_charW p W 1
   have hne : ((R + 1 : ℕ) : ℕ∞) ≠ (R : ℕ∞) := by
     intro h
-    have := ENat.coe_inj.1 h
+    have := ENat.natCast_inj.1 h
     omega
   have hne0 : Nonempty (Fin R) := ⟨⟨0, hR⟩⟩
   have hdet : ∀ κ : ℚ_[p], ((0 : Matrix (Fin R) (Fin R) ℚ_[p]) -
@@ -418,8 +419,8 @@ theorem rho_not_d_world [W.IsElliptic] (hR : 1 ≤ BSDTrackA.mwRank W)
     intro κ
     have : (0 : Matrix (Fin R) (Fin R) ℚ_[p]) - κ • vecMulVec (0 : Fin R → ℚ_[p]) 0 = 0 := by
       ext i j
-      simp [vecMulVec_apply]
-    rw [this, Matrix.det_zero hne0]
+      simp
+    rw [this, Matrix.det_zero]
   have hle : ((R : ℕ) : ℕ∞) ≤ ((R + 1 : ℕ) : ℕ∞) := by exact_mod_cast Nat.le_succ R
   refine ⟨⟨Fintype.card_fin R, by simp, zero_ne_one, ?_, ?_, ?_, ?_⟩, ⟨hord, rfl⟩, ?_, hSha,
     ?_, ?_⟩
@@ -434,7 +435,7 @@ theorem rho_not_d_world [W.IsElliptic] (hR : 1 ≤ BSDTrackA.mwRank W)
     rw [PadicRoute.continuation_unique hg hgL hf hL, hf1, hord, min_self] at hgord
     exact hne hgord.symm
   · intro hG
-    exact hG.ne_zero ⟨0, hR⟩ (by simp)
+    exact (LinearIndependent.ne_zero ⟨0, hR⟩ hG) (Prod.ext rfl rfl)
 
 /-- **`O1_p` is needed in the `D` bundle.** If `L(W,s)` has an entire continuation of order
 `R + k` with `k ≥ 1`, the world of excess `k` with `ℓ = 0`, `X = 1` (both eigen-heights
@@ -463,14 +464,14 @@ theorem d_needs_sha_world [W.IsElliptic] {k : ℕ} (hk : 1 ≤ k) {f : ℂ → �
   have hord : (Witnesses.charW p W k).order = ((R + k : ℕ) : ℕ∞) := Witnesses.order_charW p W k
   have hne : ((R + k : ℕ) : ℕ∞) ≠ (R : ℕ∞) := by
     intro h
-    have := ENat.coe_inj.1 h
+    have := ENat.natCast_inj.1 h
     omega
   have hone : ∀ κ : ℚ_[p], ((1 : Matrix (Fin R) (Fin R) ℚ_[p]) -
       κ • vecMulVec (0 : Fin R → ℚ_[p]) 0).det ≠ 0 := by
     intro κ
     have : (1 : Matrix (Fin R) (Fin R) ℚ_[p]) - κ • vecMulVec (0 : Fin R → ℚ_[p]) 0 = 1 := by
       ext i j
-      simp [vecMulVec_apply]
+      simp
     rw [this, det_one]
     exact one_ne_zero
   have h32 := (det_alpha_ne_zero_iff (ℓ := (0 : Fin R → ℚ_[p])) (X := 1) (κα := 0)).1 (hone 0)
