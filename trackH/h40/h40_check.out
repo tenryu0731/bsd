@@ -1,0 +1,39 @@
+== A. Chabauty-Kim: graded pieces of Lie(pi_1(E - O)) = free Lie on V_pE
+n=1 weight=-1 dim=2 d+=1 t=1 chi=0 (=d- for n>=3: 1) loc=1
+n=2 weight=-2 dim=1 d+=0 t=1 chi=0 (=d- for n>=3: 1) loc=1
+n=3 weight=-3 dim=2 d+=1 t=2 chi=1 (=d- for n>=3: 1) loc=2
+n=4 weight=-4 dim=3 d+=1 t=3 chi=2 (=d- for n>=3: 2) loc=3
+n=5 weight=-5 dim=6 d+=3 t=6 chi=3 (=d- for n>=3: 3) loc=6
+n=6 weight=-6 dim=9 d+=4 t=9 chi=5 (=d- for n>=3: 5) loc=9
+n=7 weight=-7 dim=18 d+=9 t=18 chi=9 (=d- for n>=3: 9) loc=18
+n=8 weight=-8 dim=30 d+=14 t=30 chi=16 (=d- for n>=3: 16) loc=30
+chi>0 only for weight <= -3 (Gamma-forced, type (a)); weight -1 piece chi=0, weight -2 chi=0
+-- n_min(R): least depth n with R + sum_{k=3..n} chi_k < sum_{k=1..n} loc_k (global Selmer bound assuming Jannsen for k>=3)
+R=0: n_min=1 (global 0 < local 1)
+R=1: n_min=2 (global 1 < local 2)
+R=2: n_min=3 (global 3 < local 4)
+R=3: n_min=4 (global 6 < local 7)
+R=4: n_min=5 (global 10 < local 13)
+R=5: n_min=5 (global 11 < local 13)
+R=6: n_min=5 (global 12 < local 13)
+input is the Selmer corank R (type (b)); ord never enters
+
+== B. Galatius-Venkatesh: chi(ad0) = t - d+ ; ell0 = -chi
+GL2/Q c=(1, -1): chi(ad0)=0
+GL3/Q c=(1, -1, 1): chi(ad0)=-1
+GL4/Q c=(1, -1, 1, -1): chi(ad0)=-1
+GL2/Q c=(1, 1): chi(ad0)=-2
+GL2/K imag quad: chi(ad0) = -1
+odd GL2/Q: ell0 = 0 (derived ring classical); excess when ell0>0 is H^1_mot(ad0*(1)), weight -2 edge: type (a), never V_pE
+
+== C. trianguline / Greenberg Selmer: chi = rk F+ - d+ (2-dim)
+odd {0: -1, 1: 0, 2: 1}
+even c=+1 {0: -2, 1: -1, 2: 0}
+even c=-1 {0: 0, 1: 1, 2: 2}
+nonzero only when local rank != d+: excess is the local discrepancy (row 15 of X-40, trivial-zero type), or even reps (non-geometric, no L)
+
+== D. geometric base P^1: deg L = -chi(P^1, j_*V) vs b2 - 2 - sum(m_v - 1) (Grothendieck-Ogg-Shafarevich vs Shioda-Tate)
+configurations with 12|e: 3496, mismatches: 0
+rational (12 I1): h1 = 8  = rank 8 (rho = b2)
+K3 (24 I1): h1 = 20 ; rank = rho - 2 <= 18; excess b2 - rho >= 2 p_g = 2 (transcendental)
+=> positive virtual dimension lives on the geometric H^1 of the base; ord = mult. of eigenvalue q (F_q) / rank cut by (1,1) classes (C). Q-analogue = O2
