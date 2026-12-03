@@ -71,8 +71,8 @@ theorem commutant_entries (M : Matrix (Fin 4) (Fin 4) K) (hX : M * X = X * M)
     M 0 1 = 0 ∧ M 1 1 = M 0 0 ∧ M 2 1 = 0 ∧ M 3 1 = M 1 0 ∧
       M 0 2 = 0 ∧ M 1 2 = 0 ∧ M 2 2 = M 0 0 ∧ M 3 2 = -M 2 0 ∧
       M 0 3 = 0 ∧ M 1 3 = 0 ∧ M 2 3 = 0 ∧ M 3 3 = M 0 0 := by
-  have e : ∀ i j, (M * X) i j = (X * M) i j := fun i j => by rw [hX]
-  have f : ∀ i j, (M * Y) i j = (Y * M) i j := fun i j => by rw [hY]
+  have e : ∀ i j : Fin 4, (M * X) i j = (X * M) i j := fun i j => congrFun (congrFun hX i) j
+  have f : ∀ i j : Fin 4, (M * Y) i j = (Y * M) i j := fun i j => congrFun (congrFun hY i) j
   have e00 := e 0 0
   have e01 := e 0 1
   have e10 := e 1 0
@@ -85,8 +85,8 @@ theorem commutant_entries (M : Matrix (Fin 4) (Fin 4) K) (hX : M * X = X * M)
   have f10 := f 1 0
   have f20 := f 2 0
   have f30 := f 3 0
-  simp [X, Y, Matrix.mul_apply, Fin.sum_univ_four] at e00 e01 e10 e20 e21 e30 e31 e33 f00 f10
-    f20 f30
+  simp [X, Matrix.mul_apply, Fin.sum_univ_four] at e00 e01 e10 e20 e21 e30 e31 e33
+  simp [Y, Matrix.mul_apply, Fin.sum_univ_four] at f00 f10 f20 f30
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · first | linear_combination e00 | linear_combination -e00
   · first | linear_combination e10 | linear_combination -e10
