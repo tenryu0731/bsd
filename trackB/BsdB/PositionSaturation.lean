@@ -73,15 +73,17 @@ theorem exists_linearEquiv_comp_eq {k k' : A →ₗ[K] V} (hk : Function.Injecti
     Submodule.prodEquivOfIsCompl_symm_apply_left _ _ hC ⟨k a, hmem⟩
   have h2 : e ⟨k a, hmem⟩ = ⟨k' a, LinearMap.mem_range_self k' a⟩ := by
     have : (⟨k a, hmem⟩ : LinearMap.range k) = e1 a := rfl
+    apply Subtype.ext
     rw [this]
     simp [e, e2]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, g, LinearEquiv.trans_apply, h1,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, g, LinearEquiv.trans_apply, h1,
     LinearEquiv.prodCongr_apply, h2, map_zero, Submodule.coe_prodEquivOfIsCompl', Submodule.coe_zero,
     add_zero]
 
 /-- **The `GL(V)`-saturation of a hypothesis on an injective map does not depend on the map.** -/
 theorem exists_comp_iff {P : (A →ₗ[K] V) → Prop} {k : A →ₗ[K] V} (hk : Function.Injective k) :
-    (∃ g : V ≃ₗ[K] V, P ((g : V →ₗ[K] V) ∘ₗ k)) ↔ ∃ k', Function.Injective k' ∧ P k' := by
+    (∃ g : V ≃ₗ[K] V, P ((g : V →ₗ[K] V) ∘ₗ k)) ↔
+      ∃ k' : A →ₗ[K] V, Function.Injective k' ∧ P k' := by
   constructor
   · rintro ⟨g, hg⟩
     exact ⟨_, g.injective.comp hk, hg⟩
@@ -89,12 +91,14 @@ theorem exists_comp_iff {P : (A →ₗ[K] V) → Prop} {k : A →ₗ[K] V} (hk :
     obtain ⟨g, hg⟩ := exists_linearEquiv_comp_eq hk hk'
     exact ⟨g, hg ▸ hP⟩
 
+omit [FiniteDimensional K V] in
 /-- `-1` has determinant `±1`. -/
 theorem det_neg_id_sq : (LinearMap.det (-LinearMap.id : V →ₗ[K] V)) ^ 2 = 1 := by
   rw [show (-LinearMap.id : V →ₗ[K] V) = (-1 : K) • LinearMap.id by simp, LinearMap.det_smul,
     LinearMap.det_id, mul_one, ← pow_mul, mul_comm, pow_mul]
   simp
 
+omit [FiniteDimensional K V] in
 /-- **The finest position hypothesis is non-determinantal**: if `2 ≠ 0` in `K` and `k ≠ 0`, the
 element `-1` of `SL^±(V)` moves `k`. -/
 theorem neg_comp_ne (h2 : (2 : K) ≠ 0) {k : A →ₗ[K] V} (hk : k ≠ 0) :

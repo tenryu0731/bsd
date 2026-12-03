@@ -61,10 +61,10 @@ theorem iwasawaInputs_comp {kummer : ℚ_[p] ⊗[ℤ] W.toAffine.Point →ₗ[�
     hI.height_symm⟩
   · intro x y
     simp only [LinearEquiv.trans_apply, LinearEquiv.dualMap_apply, LinearMap.compl₁₂_apply,
-      LinearEquiv.coe_coe]
+      LinearEquiv.coe_toLinearMap]
     exact h1 _ _
   · intro a b
-    simp only [LinearMap.compl₁₂_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.compl₁₂_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.symm_apply_apply]
     exact h2 a b
 
@@ -74,7 +74,7 @@ theorem shaPrimaryFinite_comp_iff (kummer : ℚ_[p] ⊗[ℤ] W.toAffine.Point �
     Conj.ShaPrimaryFinite W ((g : Sel →ₗ[ℚ_[p]] Sel) ∘ₗ kummer) ↔
       Conj.ShaPrimaryFinite W kummer := by
   unfold Conj.ShaPrimaryFinite
-  rw [LinearMap.coe_comp, LinearEquiv.coe_coe]
+  rw [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
   exact EquivLike.comp_surjective _ _
 
 /-- **X-43 (i), position-blindness of the remainder**: given `W2-ord` `[AS-15]` and `[AS-12]`
@@ -101,7 +101,7 @@ theorem remainder_effect_iff_saturation
     (∀ k, PadicRoute.IwasawaInputs W p T charSeries k height → Ax k →
         Conj.SelmerNoJordan T ∧ Conj.ShaPrimaryFinite W k) ↔
       ∀ k, PadicRoute.IwasawaInputs W p T charSeries k height →
-        (∃ k', Function.Injective k' ∧ Ax k') →
+        (∃ k' : ℚ_[p] ⊗[ℤ] W.toAffine.Point →ₗ[ℚ_[p]] Sel, Function.Injective k' ∧ Ax k') →
           Conj.SelmerNoJordan T ∧ Conj.ShaPrimaryFinite W k := by
   constructor
   · rintro h k hI ⟨k', hk', hA⟩
