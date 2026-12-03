@@ -100,7 +100,8 @@ theorem remainder_effect_iff_saturation
     (Ax : (ℚ_[p] ⊗[ℤ] W.toAffine.Point →ₗ[ℚ_[p]] Sel) → Prop) :
     (∀ k, PadicRoute.IwasawaInputs W p T charSeries k height → Ax k →
         Conj.SelmerNoJordan T ∧ Conj.ShaPrimaryFinite W k) ↔
-      ∀ k, PadicRoute.IwasawaInputs W p T charSeries k height →
+      ∀ k : ℚ_[p] ⊗[ℤ] W.toAffine.Point →ₗ[ℚ_[p]] Sel,
+        PadicRoute.IwasawaInputs W p T charSeries k height →
         (∃ k' : ℚ_[p] ⊗[ℤ] W.toAffine.Point →ₗ[ℚ_[p]] Sel, Function.Injective k' ∧ Ax k') →
           Conj.SelmerNoJordan T ∧ Conj.ShaPrimaryFinite W k := by
   constructor
