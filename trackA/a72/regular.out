@@ -1,0 +1,41 @@
+== (N1)-(N3) geometry (A): H1 symmetric, H2 alternating
+(A) n=2 {'total': 300, 'regular': 184, 'reg_both_degen': 0, 'endpoint_fail': 0, 'nec_fail': 0, 'even_fail': 0}
+(A) n=3 {'total': 300, 'regular': 137, 'reg_both_degen': 65, 'endpoint_fail': 0, 'nec_fail': 0, 'even_fail': 0}
+   example H1 = [[0, 0, 0], [0, 0, 0], [0, 0, -4]]  H2 = [[0, -1, 8], [1, 0, -3], [-8, 3, 0]]  coeffs(x^i y^(n-i)) = ['0', '-4', '0', '0']
+(A) n=4 {'total': 300, 'regular': 167, 'reg_both_degen': 44, 'endpoint_fail': 0, 'nec_fail': 0, 'even_fail': 0}
+   example H1 = [[-18, -9, 15, -3], [-9, -5, 8, -4], [15, 8, -13, 5], [-3, -4, 5, -13]]  H2 = [[0, -8, 0, 4], [8, 0, 12, 6], [0, -12, 0, 6], [-4, -6, -6, 0]]  coeffs(x^i y^(n-i)) = ['0', '0', '99856', '0', '0']
+(A) n=5 {'total': 300, 'regular': 143, 'reg_both_degen': 90, 'endpoint_fail': 0, 'nec_fail': 0, 'even_fail': 0}
+   example H1 = [[5, -7, 3, 9, 5], [-7, 15, -9, -9, 1], [3, -9, 0, -18, -12], [9, -9, -18, 4, 10], [5, 1, -12, 10, 16]]  H2 = [[0, 4, 18, 12, 10], [-4, 0, 3, 1, 0], [-18, -3, 0, 2, -8], [-12, -1, -2, 0, -10], [-10, 0, 8, 10, 0]]  coeffs(x^i y^(n-i)) = ['0', '149356', '0', '-536068', '0', '0']
+(A) n=6 {'total': 300, 'regular': 157, 'reg_both_degen': 60, 'endpoint_fail': 0, 'nec_fail': 0, 'even_fail': 0}
+   example H1 = [[7, 27, 18, -13, 3, 26], [27, -3, 12, 5, -13, 2], [18, 12, 8, -4, -2, 10], [-13, 5, -4, -9, 9, 14], [3, -13, -2, 9, 9, 10], [26, 2, 10, 14, 10, 12]]  H2 = [[0, -10, -1, -4, -7, -6], [10, 0, -3, -2, -1, 2], [1, 3, 0, 1, 2, 2], [4, 2, -1, 0, 1, 2], [7, 1, -2, -1, 0, 2], [6, -2, -2, -2, -2, 0]]  coeffs(x^i y^(n-i)) = ['0', '0', '0', '0', '6147568', '0', '0']
+== (N1)-(N3) geometry (B): J-graded, H2 off-diagonal (sign +1: symmetric, -1: skew)
+(B) s+=1 s-=1 sign=+1 {'total': 200, 'regular': 90, 'reg_both_degen': 0, 'endpoint_fail': 0, 'nec_fail': 0, 'even_fail': 0}
+(B) s+=1 s-=1 sign=-1 {'total': 200, 'regular': 90, 'reg_both_degen': 0, 'endpoint_fail': 0, 'nec_fail': 0, 'even_fail': 0}
+(B) s+=2 s-=0 sign=+1 {'total': 200, 'regular': 56, 'reg_both_degen': 0, 'endpoint_fail': 0, 'nec_fail': 0, 'even_fail': 0}
+(B) s+=2 s-=0 sign=-1 {'total': 200, 'regular': 72, 'reg_both_degen': 0, 'endpoint_fail': 0, 'nec_fail': 0, 'even_fail': 0}
+(B) s+=2 s-=1 sign=+1 {'total': 200, 'regular': 75, 'reg_both_degen': 50, 'endpoint_fail': 0, 'nec_fail': 0, 'even_fail': 0}
+   example H1 = [[1, -2, 0], [-2, 4, 0], [0, 0, 0]]  H2 = [[0, 0, 9], [0, 0, 0], [9, 0, 0]]  coeffs(x^i y^(n-i)) = ['0', '-324', '0', '0']
+(B) s+=2 s-=1 sign=-1 {'total': 200, 'regular': 76, 'reg_both_degen': 52, 'endpoint_fail': 0, 'nec_fail': 0, 'even_fail': 0}
+   example H1 = [[-8, -4, 0], [-4, -2, 0], [0, 0, 0]]  H2 = [[0, 0, -6], [0, 0, 2], [6, -2, 0]]  coeffs(x^i y^(n-i)) = ['0', '-200', '0', '0']
+(B) s+=3 s-=1 sign=+1 {'total': 200, 'regular': 55, 'reg_both_degen': 38, 'endpoint_fail': 0, 'nec_fail': 0, 'even_fail': 0}
+   example H1 = [[-8, -4, 0, 0], [-4, -2, 8, 0], [0, 8, 0, 0], [0, 0, 0, 0]]  H2 = [[0, 0, 0, -4], [0, 0, 0, -2], [0, 0, 0, 4], [-4, -2, 4, 0]]  coeffs(x^i y^(n-i)) = ['0', '0', '1024', '0', '0']
+(B) s+=3 s-=1 sign=-1 {'total': 200, 'regular': 57, 'reg_both_degen': 34, 'endpoint_fail': 0, 'nec_fail': 0, 'even_fail': 0}
+   example H1 = [[19, 9, -11, 0], [9, 19, 3, 0], [-11, 3, 13, 0], [0, 0, 0, 0]]  H2 = [[0, 0, 0, 4], [0, 0, 0, 6], [0, 0, 0, -2], [-4, -6, 2, 0]]  coeffs(x^i y^(n-i)) = ['0', '0', '2232', '0', '0']
+(B) s+=2 s-=2 sign=+1 {'total': 200, 'regular': 99, 'reg_both_degen': 20, 'endpoint_fail': 0, 'nec_fail': 0, 'even_fail': 0}
+   example H1 = [[-9, -9, 0, 0], [-9, -1, 0, 0], [0, 0, -4, -4], [0, 0, -4, -4]]  H2 = [[0, 0, 6, -6], [0, 0, -2, 2], [6, -2, 0, 0], [-6, 2, 0, 0]]  coeffs(x^i y^(n-i)) = ['0', '0', '-4608', '0', '0']
+(B) s+=2 s-=2 sign=-1 {'total': 200, 'regular': 81, 'reg_both_degen': 19, 'endpoint_fail': 0, 'nec_fail': 0, 'even_fail': 0}
+   example H1 = [[-36, -6, 0, 0], [-6, -2, 0, 0], [0, 0, 9, 3], [0, 0, 3, 1]]  H2 = [[0, 0, -3, -6], [0, 0, 3, 6], [3, -3, 0, 0], [6, -6, 0, 0]]  coeffs(x^i y^(n-i)) = ['0', '0', '-11250', '0', '0']
+(B) s+=3 s-=2 sign=+1 {'total': 200, 'regular': 73, 'reg_both_degen': 54, 'endpoint_fail': 0, 'nec_fail': 0, 'even_fail': 0}
+   example H1 = [[6, -10, -6, 0, 0], [-10, -16, 24, 0, 0], [-6, 24, 0, 0, 0], [0, 0, 0, -8, 3], [0, 0, 0, 3, 9]]  H2 = [[0, 0, 0, 6, -2], [0, 0, 0, -9, 3], [0, 0, 0, 0, 0], [6, -9, 0, 0, 0], [-2, 3, 0, 0, 0]]  coeffs(x^i y^(n-i)) = ['0', '0', '0', '81900', '0', '0']
+(B) s+=3 s-=2 sign=-1 {'total': 200, 'regular': 77, 'reg_both_degen': 63, 'endpoint_fail': 0, 'nec_fail': 0, 'even_fail': 0}
+   example H1 = [[-18, 6, 0, 0, 0], [6, -2, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]  H2 = [[0, 0, 0, -12, 1], [0, 0, 0, -3, -5], [0, 0, 0, 9, 0], [12, 3, -9, 0, 0], [-1, 5, 0, 0, 0]]  coeffs(x^i y^(n-i)) = ['0', '-31752', '0', '0', '0', '0']
+(B) s+=4 s-=1 sign=+1 {'total': 200, 'regular': 36, 'reg_both_degen': 21, 'endpoint_fail': 0, 'nec_fail': 0, 'even_fail': 0}
+   example H1 = [[-2, -6, -16, 18, 0], [-6, -2, 4, -14, 0], [-16, 4, -8, 0, 0], [18, -14, 0, 6, 0], [0, 0, 0, 0, 4]]  H2 = [[0, 0, 0, 0, 0], [0, 0, 0, 0, 3], [0, 0, 0, 0, 3], [0, 0, 0, 0, 0], [0, 3, 3, 0, 0]]  coeffs(x^i y^(n-i)) = ['0', '0', '0', '-7200', '0', '0']
+(B) s+=4 s-=1 sign=-1 {'total': 200, 'regular': 52, 'reg_both_degen': 25, 'endpoint_fail': 0, 'nec_fail': 0, 'even_fail': 0}
+   example H1 = [[-21, -17, -20, 9, 0], [-17, -17, -18, -7, 0], [-20, -18, -17, 2, 0], [9, -7, 2, 3, 0], [0, 0, 0, 0, 0]]  H2 = [[0, 0, 0, 0, 3], [0, 0, 0, 0, 9], [0, 0, 0, 0, -3], [0, 0, 0, 0, -9], [-3, -9, 3, 9, 0]]  coeffs(x^i y^(n-i)) = ['0', '0', '0', '446400', '0', '0']
+(B) s+=3 s-=3 sign=+1 {'total': 200, 'regular': 94, 'reg_both_degen': 39, 'endpoint_fail': 0, 'nec_fail': 0, 'even_fail': 0}
+   example H1 = [[-4, -4, -2, 0, 0, 0], [-4, -4, -2, 0, 0, 0], [-2, -2, -1, 0, 0, 0], [0, 0, 0, 6, -14, 10], [0, 0, 0, -14, 8, -6], [0, 0, 0, 10, -6, 4]]  H2 = [[0, 0, 0, 0, 0, 0], [0, 0, 0, -6, -15, 9], [0, 0, 0, -2, 7, -1], [0, -6, -2, 0, 0, 0], [0, -15, 7, 0, 0, 0], [0, 9, -1, 0, 0, 0]]  coeffs(x^i y^(n-i)) = ['0', '0', '-221184', '0', '0', '0', '0']
+(B) s+=3 s-=3 sign=-1 {'total': 200, 'regular': 83, 'reg_both_degen': 20, 'endpoint_fail': 0, 'nec_fail': 0, 'even_fail': 0}
+   example H1 = [[-4, -6, -4, 0, 0, 0], [-6, -9, -6, 0, 0, 0], [-4, -6, -4, 0, 0, 0], [0, 0, 0, 11, 9, 6], [0, 0, 0, 9, 20, -1], [0, 0, 0, 6, -1, 13]]  H2 = [[0, 0, 0, -2, 9, 3], [0, 0, 0, 0, 6, 1], [0, 0, 0, 6, -3, -5], [2, 0, -6, 0, 0, 0], [-9, -6, 3, 0, 0, 0], [-3, -1, 5, 0, 0, 0]]  coeffs(x^i y^(n-i)) = ['0', '0', '-61808', '0', '0', '0', '0']
+== (N4) regularity is not a function of H1 (cyclotomic data) alone
+(A) degenerate H1 tested: 297, mismatches with prediction (regular H2 exists iff corank<=2[n/2], and H2=0 always non-regular): 0
