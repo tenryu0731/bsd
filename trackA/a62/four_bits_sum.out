@@ -1,0 +1,17 @@
+want (1, 1, 1, 1) got (1, 1, 1, 1)  M2 partition []  dim S 4
+want (1, 1, 1, 0) got (1, 1, 1, 0)  M2 partition [2]  dim S 5
+want (1, 1, 0, 1) got (1, 1, 0, 1)  M2 partition [2]  dim S 5
+want (1, 1, 0, 0) got (1, 1, 0, 0)  M2 partition [2, 2]  dim S 6
+want (1, 0, 1, 1) got (1, 0, 1, 1)  M2 partition []  dim S 4
+want (1, 0, 1, 0) got (1, 0, 1, 0)  M2 partition [2]  dim S 5
+want (1, 0, 0, 1) got (1, 0, 0, 1)  M2 partition [2]  dim S 5
+want (1, 0, 0, 0) got (1, 0, 0, 0)  M2 partition [2, 2]  dim S 6
+want (0, 1, 1, 1) got (0, 1, 1, 1)  M2 partition []  dim S 4
+want (0, 1, 1, 0) got (0, 1, 1, 0)  M2 partition [2]  dim S 5
+want (0, 1, 0, 1) got (0, 1, 0, 1)  M2 partition [2]  dim S 5
+want (0, 1, 0, 0) got (0, 1, 0, 0)  M2 partition [2, 2]  dim S 6
+want (0, 0, 1, 1) got (0, 0, 1, 1)  M2 partition []  dim S 4
+want (0, 0, 1, 0) got (0, 0, 1, 0)  M2 partition [2]  dim S 5
+want (0, 0, 0, 1) got (0, 0, 0, 1)  M2 partition [2]  dim S 5
+want (0, 0, 0, 0) got (0, 0, 0, 0)  M2 partition [2, 2]  dim S 6
+bad 0 of 16
