@@ -1,0 +1,14 @@
+SL invariance on the lattice (L1, L2, AC) over 20 random g: True
+det g = 2: L1 ratio 4  AC ratio 4
+Stab(H) = O(H): dim Lie(Stab) = 6, dim fixed vectors = 0
+Stab(H,W): dim Lie(Stab) = 2, dim fixed vectors = 0
+  eigenvalues of T=H^-1 W: [-sqrt(43/126 - sqrt(46321)/1386), sqrt(43/126 - sqrt(46321)/1386), -sqrt(sqrt(46321)/1386 + 43/126), sqrt(sqrt(46321)/1386 + 43/126)]
+  eigenlines of T invariant under Lie(Stab(H,W)): True
+Stab(H, lambda): dim Lie(Stab) = 3, dim fixed vectors = 1
+  u = H^-1 lambda^T fixed by Lie(Stab(H,lambda)): True
+Stab(lambda): dim Lie(Stab) = 12, dim fixed vectors = 0
+Stab(H,W,lambda): dim Lie(Stab) = 0, dim fixed vectors = 4
+Centraliser(F) (Jordan block at 1): dim Lie(Stab) = 4, dim fixed vectors = 0
+  generalised eigenspace ker(F-1)^2 invariant: True  ker(F-1) invariant: True
+Centraliser(F) (semisimple at 1): dim Lie(Stab) = 6, dim fixed vectors = 0
+  a single line inside ker(F-1) invariant (semisimple case): False
