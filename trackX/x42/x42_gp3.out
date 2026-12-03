@@ -1,0 +1,27 @@
+=== s=3 (m=1, ceil(s/2)=2)
+  generic                        rad(W,Q1,Q2)=[1, 1, 1] dimU=3 U=V
+  C1 compression(1,s-1)          rad(W,Q1,Q2)=[1, 1, 1] dimU=2 net|H singular 10/10
+  C2 W rank 2                    rad(W,Q1,Q2)=[1, 1, 1] dimU=3 U=V
+  C3 Q1,Q2 rank 2                rad(W,Q1,Q2)=[1, 1, 1] dimU=3 U=V
+  P6 common isotropic dim m+1    rad(W,Q1,Q2)=[1, 1, 1] dimU=2 net|H singular 10/10 U⊂L:True
+=== s=5 (m=2, ceil(s/2)=3)
+  generic                        rad(W,Q1,Q2)=[1, 1, 1] dimU=5 U=V
+  C1 compression(1,s-1)          rad(W,Q1,Q2)=[1, 1, 1] dimU=4 net|H singular 10/10
+  C2 W rank 2                    rad(W,Q1,Q2)=[3, 1, 1] dimU=5 U=V
+  C3 Q1,Q2 rank 2                rad(W,Q1,Q2)=[1, 3, 3] dimU=4 net|H singular 10/10
+  P5 W+Q1 corank 3               rad(W,Q1,Q2)=[1, 1, 1] dimU=5 U=V rad(W+Q1)=3
+  P6 common isotropic dim m+1    rad(W,Q1,Q2)=[1, 1, 1] dimU=3 net|H singular 10/10 U⊂L:True
+=== s=7 (m=3, ceil(s/2)=4)
+  generic                        rad(W,Q1,Q2)=[1, 1, 1] dimU=7 U=V
+  C1 compression(1,s-1)          rad(W,Q1,Q2)=[1, 1, 1] dimU=6 net|H singular 10/10
+  C2 W rank 2                    rad(W,Q1,Q2)=[5, 1, 1] dimU=7 U=V
+  C3 Q1,Q2 rank 2                rad(W,Q1,Q2)=[1, 5, 5] dimU=4 net|H singular 10/10
+  P5 W+Q1 corank 3               rad(W,Q1,Q2)=[1, 1, 1] dimU=7 U=V rad(W+Q1)=3
+  P6 common isotropic dim m+1    rad(W,Q1,Q2)=[1, 1, 1] dimU=4 net|H singular 10/10 U⊂L:True
+=== s=9 (m=4, ceil(s/2)=5)
+  generic                        rad(W,Q1,Q2)=[1, 1, 1] dimU=9 U=V
+  C1 compression(1,s-1)          rad(W,Q1,Q2)=[1, 1, 1] dimU=8 net|H singular 10/10
+  C2 W rank 2                    rad(W,Q1,Q2)=[7, 1, 1] dimU=9 U=V
+  C3 Q1,Q2 rank 2                rad(W,Q1,Q2)=[1, 7, 7] dimU=4 net|H singular 10/10
+  P5 W+Q1 corank 3               rad(W,Q1,Q2)=[1, 1, 1] dimU=9 U=V rad(W+Q1)=3
+  P6 common isotropic dim m+1    rad(W,Q1,Q2)=[1, 1, 1] dimU=5 net|H singular 10/10 U⊂L:True
