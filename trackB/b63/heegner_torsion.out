@@ -1,0 +1,31 @@
+# B-63 heegner_torsion.py の出力（PARI 2.19.1, cypari2, \p 60, 2026-12-03）
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+37a1 N=37 r=1 D=-3 h=1 beta=21 terms=676 rK=0 ordL(E/K)=1 x~8/117 (err 1.4e-07) y~1/2 (err 4.1e-38) torsion=False
+37a1 N=37 r=1 D=-7 h=1 beta=17 terms=459 rK=0 ordL(E/K)=1 x~109/351 (err 4.8e-08) y~1/2 (err 1.5e-38) torsion=False
+37a1 N=37 r=1 D=-11 h=1 beta=27 terms=377 rK=0 ordL(E/K)=1 x~-109/351 (err 4.8e-08) y~1/2 (err 2.9e-39) torsion=False
+37a1 N=37 r=1 D=-47 h=5 beta=29 terms=524 rK=0 ordL(E/K)=1 x~109/351 (err 4.8e-08) y~-1/2 (err 3.1e-38) torsion=False
+37a1 N=37 r=1 D=-67 h=1 beta=9 terms=182 rK=0 ordL(E/K)=1 x~16/117 (err 2.9e-07) y~0 (err 3.7e-40) torsion=False
+389a1 N=389 r=2 D=-7 h=1 beta=185 terms=4360 rK=1 ordL(E/K)=3 x~0 (err 7.2e-38) y~2 (err 2.8e-37) torsion=True
+389a1 N=389 r=2 D=-11 h=1 beta=355 terms=3488 rK=1 ordL(E/K)=3 x~-1 (err 5.9e-38) y~-1 (err 2.5e-37) torsion=True
+389a1 N=389 r=2 D=-19 h=1 beta=337 terms=2666 rK=1 ordL(E/K)=3 x~-1 (err 1.5e-37) y~0 (err 3.2e-39) torsion=True
+389a1 N=389 r=2 D=-35 h=2 beta=39 terms=5833 rK=1 ordL(E/K)=3 x~0 (err 2.4e-39) y~1 (err 2.5e-37) torsion=True
+389a1 N=389 r=2 D=-55 h=4 beta=201 terms=6201 rK=1 ordL(E/K)=3 x~0 (err 2.9e-38) y~0 (err 1.4e-37) torsion=True
+433a1 N=433 r=2 D=-3 h=1 beta=397 terms=7379 rK=1 ordL(E/K)=3 x~1 (err 2.4e-37) y~1 (err 2.4e-38) torsion=True
+433a1 N=433 r=2 D=-11 h=1 beta=93 terms=3877 rK=1 ordL(E/K)=3 x~-1 (err 4.8e-37) y~0 (err 2.6e-37) torsion=True
+433a1 N=433 r=2 D=-35 h=2 beta=239 terms=6487 rK=1 ordL(E/K)=3 x~-1 (err 5.9e-38) y~-1 (err 2.1e-38) torsion=True
+433a1 N=433 r=2 D=-39 h=4 beta=83 terms=6148 rK=1 ordL(E/K)=3 x~1 (err 4.7e-38) y~1 (err 6.8e-38) torsion=True
+433a1 N=433 r=2 D=-51 h=2 beta=41 terms=5382 rK=1 ordL(E/K)=3 x~0 (err 2.6e-37) y~1 (err 1.2e-37) torsion=True
+5077a1 N=5077 r=3 D=-3 h=1 beta=3259 terms=85985 rK=0 ordL(E/K)=3 x~1 (err 6.2e-37) y~2 (err 3.6e-37) torsion=True
+5077a1 N=5077 r=3 D=-7 h=1 beta=285 terms=56307 rK=0 ordL(E/K)=3 x~-2 (err 2.8e-36) y~1 (err 7.5e-37) torsion=True
+5077a1 N=5077 r=3 D=-19 h=1 beta=1113 terms=34197 rK=2 ordL(E/K)=5 x~-1 (err 4.7e-38) y~-2 (err 1.1e-36) torsion=True
+5077a1 N=5077 r=3 D=-47 h=5 beta=349 terms=65183 rK=0 ordL(E/K)=3 x~-2 (err 5.8e-36) y~-1 (err 3.5e-36) torsion=True
+5077a1 N=5077 r=3 D=-55 h=4 beta=403 terms=80330 rK=0 ordL(E/K)=3 x~1 (err 5.1e-37) y~3 (err 4.5e-36) torsion=True
+37a1 D=-3 lindep([x_D, x_P, 1]) = [-1, -3, 1]~  (x_D = m*x_P + k なら [c,-c*m,-c*k])
+37a1 D=-7 lindep([x_D, x_P, 1]) = [-1, 1, 0]~  (x_D = m*x_P + k なら [c,-c*m,-c*k])
+37a1 D=-11 lindep([x_D, x_P, 1]) = [1, 1, 0]~  (x_D = m*x_P + k なら [c,-c*m,-c*k])
+37a1 D=-47 lindep([x_D, x_P, 1]) = [-1, 1, 0]~  (x_D = m*x_P + k なら [c,-c*m,-c*k])
+37a1 D=-67 lindep([x_D, x_P, 1]) = [1, 6, -2]~  (x_D = m*x_P + k なら [c,-c*m,-c*k])
+
+real	0m1.651s
+user	0m2.033s
+sys	0m0.111s
