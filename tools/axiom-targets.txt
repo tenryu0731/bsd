@@ -284,3 +284,13 @@ BsdB.AltFormParity.exists_skew_nondegenerate_iff_even [infrastructure]
 BsdB.AltFormParity.skewOf_isSkew [infrastructure]
 BsdB.AltFormParity.not_nondegenerate_restrict_skewOf [infrastructure]
 BsdB.AltFormParity.polyForm_eq_zero_of_mem_maxGenEigenspace [infrastructure]
+
+# --- L-25: proposition A61 (fine vs full Selmer), linear-algebra core
+BsdB.FineSelmerCore.noJordan_iff_ker_inf_range [infrastructure]
+BsdB.FineSelmerCore.noJordanMod_of_noJordan [infrastructure]
+BsdB.FineSelmerCore.finrank_ker_inf_cyclicSpan_le_one [infrastructure]
+BsdB.FineSelmerCore.a61_a [infrastructure]
+BsdB.FineSelmerCore.finrank_ker_inf_range_le_one [infrastructure]
+BsdB.FineSelmerCore.noJordan_of_noJordanMod_of_noJordanOn [infrastructure]
+BsdB.FineSelmerCore.noJordan_iff [infrastructure]
+BsdB.FineSelmerCore.a61_f [infrastructure]
