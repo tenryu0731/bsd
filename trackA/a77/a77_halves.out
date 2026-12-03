@@ -1,0 +1,31 @@
+== N0 sanity: pfaff^2 == det-free check via rank: Pf(M) != 0 iff M invertible (10 cases)
+   20 / 20
+== N1 generic 2-direction skew pencil, n = 2m+1: dim U | rank beta | ker beta == U^perp | U isotropic for W and A
+  n=3 dimU=2 (m+1=2) rank beta=2 ker⊇U^perp:True iso:True
+  n=3 dimU=2 (m+1=2) rank beta=2 ker⊇U^perp:True iso:True
+  n=5 dimU=3 (m+1=3) rank beta=3 ker⊇U^perp:True iso:True
+  n=5 dimU=3 (m+1=3) rank beta=3 ker⊇U^perp:True iso:True
+  n=7 dimU=4 (m+1=4) rank beta=4 ker⊇U^perp:True iso:True
+  n=7 dimU=4 (m+1=4) rank beta=4 ker⊇U^perp:True iso:True
+  n=9 dimU=5 (m+1=5) rank beta=5 ker⊇U^perp:True iso:True
+  n=9 dimU=5 (m+1=5) rank beta=5 ker⊇U^perp:True iso:True
+  n=11 dimU=6 (m+1=6) rank beta=6 ker⊇U^perp:True iso:True
+  n=11 dimU=6 (m+1=6) rank beta=6 ker⊇U^perp:True iso:True
+== N2 pencil = S (+) R, S generic of size 2eps+1, R = k blocks (x + mu_i y) J2, random congruence G
+  eps=1 k=1 n=5: dimU=2 (eps+1=2) dim of S-part of U=2 | completion dim=3 (ceil(n/2)=3) iso W,A: True
+  eps=1 k=2 n=7: dimU=2 (eps+1=2) dim of S-part of U=2 | completion dim=4 (ceil(n/2)=4) iso W,A: True
+  eps=2 k=1 n=7: dimU=3 (eps+1=3) dim of S-part of U=3 | completion dim=4 (ceil(n/2)=4) iso W,A: True
+  eps=2 k=2 n=9: dimU=3 (eps+1=3) dim of S-part of U=3 | completion dim=5 (ceil(n/2)=5) iso W,A: True
+  eps=3 k=2 n=11: dimU=4 (eps+1=4) dim of S-part of U=4 | completion dim=6 (ceil(n/2)=6) iso W,A: True
+  eps=0 k=2 n=5: dimU=1 (eps+1=1) dim of S-part of U=1 | completion dim=3 (ceil(n/2)=3) iso W,A: True
+== N3 B-66 graded pencil: Sel+ (a), Sel- (b), W = W+ (+) W-, A = [[0,C],[-C^T,0]]; dim(U∩Sel+) vs min(ceil(a/2), ceil((b+1)/2)); dim(U∩Sel-)
+  a=1: b=2:1/1 b=4:1/1 b=6:1/1 b=8:1/1
+  a=2: b=1:1/1 b=3:1/1 b=5:1/1 b=7:1/1 b=9:1/1
+  a=3: b=2:2/2 b=4:2/2 b=6:2/2 b=8:2/2
+  a=4: b=1:1/1 b=3:2/2 b=5:2/2 b=7:2/2 b=9:2/2
+  a=5: b=2:2/2 b=4:3/3 b=6:3/3 b=8:3/3
+  a=6: b=1:1/1 b=3:2/2 b=5:3/3 b=7:3/3 b=9:3/3
+  a=7: b=2:2/2 b=4:3/3 b=6:4/4 b=8:4/4
+  a=8: b=1:1/1 b=3:2/2 b=5:3/3 b=7:4/4 b=9:4/4
+  a=9: b=2:2/2 b=4:3/3 b=6:4/4 b=8:5/5
+  mismatches 0/40
