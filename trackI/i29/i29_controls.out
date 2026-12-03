@@ -1,0 +1,7 @@
+r=1 M=Q0: d^2=0 for q=0..2: True
+r=1 M=Q1: d^2=0 for q=0..2: True
+r=1 M=V: d^2=0 for q=0..2: True
+r=2 M=Q0: d^2=0 for q=0..2: True
+r=2 M=Q1: d^2=0 for q=0..2: True
+r=2 M=V: d^2=0 for q=0..2: True
+negative control (symmetric non-equivariant pairing) is cocycle: False

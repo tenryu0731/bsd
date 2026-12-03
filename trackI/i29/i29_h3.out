@@ -1,0 +1,3 @@
+r=1: cocycles=True, rank mod coboundaries=1 (expect 1), dim H^3(g,Q1)=1
+r=2: cocycles=True, rank mod coboundaries=3 (expect 3), dim H^3(g,Q1)=3
+r=3: cocycles=True, rank mod coboundaries=6 (expect 6)
