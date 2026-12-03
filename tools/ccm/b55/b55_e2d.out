@@ -1,0 +1,3 @@
+p=2 rank<=2: f = g jointly on transversal + (N0 = 0): True  (|S|=10 of 12)
+p=3 rank<=2: f = g jointly on transversal + (N0 = 0): True  (|S|=21 of 24)
+p=2 rank<=3: f = g jointly on transversal + (N0 = 0): True  (|S|=32 of 48)

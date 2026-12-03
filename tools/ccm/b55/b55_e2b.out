@@ -1,0 +1,3 @@
+p=2 rank<=2: classes=12 irreducible=5 dim(additive)=4 [trivial deformations: additive = c*rank: True] transversal classes=6 exists additive f = g on all transversal: True
+p=3 rank<=2: classes=24 irreducible=12 dim(additive)=10 [trivial deformations: additive = c*rank: True] transversal classes=16 exists additive f = g on all transversal: True
+p=2 rank<=3: classes=48 irreducible=13 dim(additive)=10 [trivial deformations: additive = c*rank: True] transversal classes=20 exists additive f = g on all transversal: True
