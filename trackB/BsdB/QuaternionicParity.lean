@@ -47,10 +47,10 @@ theorem repr_apply (J : V →ₛₗ[starRingEnd ℂ] V) (v : V) (i : Fin (finran
   set b := Module.finBasis ℂ V with hb
   have hv : v = ∑ j, b.repr v j • b j := (b.sum_repr v).symm
   conv_lhs => rw [hv]
-  rw [map_sum, map_sum, Finsupp.coe_finset_sum, Finset.sum_apply]
+  rw [map_sum, map_sum, Finsupp.finsetSum_apply]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [map_smulₛₗ, map_smul, Finsupp.smul_apply, smul_eq_mul, mul_comm]
-  rfl
+  rw [map_smulₛₗ, map_smul, Finsupp.smul_apply, smul_eq_mul]
+  exact mul_comm _ _
 
 /-- The coordinate matrix of `J` with `J² = -1` satisfies `A * Ā = -1`. -/
 theorem coordMatrix_mul_conj (J : V →ₛₗ[starRingEnd ℂ] V) (hJ : ∀ v, J (J v) = -v) :
