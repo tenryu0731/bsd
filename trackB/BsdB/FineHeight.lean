@@ -13,7 +13,12 @@ and `r ≥ 1`). Three conditions on `(H, ℓ)`:
 
 * `FineReg ℓ H` — the height restricted to `R × R` is nondegenerate: Perrin-Riou's conjecture
   (Ann. Inst. Fourier 43 (1993), 3.3.7 B(i)), Wuthrich's Conj. 5.2 (J. Algebraic Geom. 16 (2007)),
-  Stein–Wuthrich Conj. 4.4. Ledger `[AS-61]`.
+  Stein–Wuthrich Conj. 4.4. Ledger `[AS-61]`. (S-64 A-63; S-65 F-54 M3, on paper) For `ℓ ≠ 0`
+  `FineReg ℓ H ↔ Reg_0 ≠ 0` with `Reg_0 = ℓᵀ adj(H) ℓ = log_ω(u*)` (bordered determinant
+  `det [[H, ℓ], [ℓᵀ, 0]] = -Reg_0`, not formalised here), where `u* = adj(H) ℓ` is BKS's
+  Bockstein regulator element `R^Boc_ω` (arXiv:1910.07404, Thm 5.6 and Lemma 5.9, original; an
+  identity, not a conjecture). `u* ≠ 0` is the weaker `[AS-32]` type
+  (`BSDTrackA.AdjWidthNR.adjugate_mulVec_ne_zero_iff_radInfKer`).
 * `FineBock ℓ H` — the pairing `R × V → ℚ_p` has trivial left kernel (`rad H ∩ ker ℓ = 0`): the
   fine Bockstein, i.e. `[AS-58]` under the identifications of I-24 (§1 there, on paper).
 * `SelReg H` — `H` is nondegenerate: `[AS-28]` when `Ш(E/ℚ)[p^∞]` is finite.
