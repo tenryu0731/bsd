@@ -1,0 +1,66 @@
+== I25-b lowest-coefficient lemma & tau-evenness & forced anti vanishing ==
+(2, 1) mismatches: 0
+(1, 2) mismatches: 0
+(3, 2) mismatches: 0
+(2, 3) mismatches: 0
+(4, 1) mismatches: 0
+(3, 0) mismatches: 0
+(4, 3) mismatches: 0
+== truth-table worlds (CP=Sch(E/Q), CM=Sch(E^K/Q), AA=anti accidental semisimple) ==
+(2, 1, '+') (True, True, True) FOUND cyc+=[1, 1] cyc-=[1] anti=[1, 1, None] paired=True LP=True lead=x**3 - 4*x*y**2
+(2, 1, '+') (True, True, False) FOUND cyc+=[1, 1] cyc-=[1] anti=[3, 3, None] paired=True LP=True lead=8*x**3
+(2, 1, '+') (True, False, True) FOUND cyc+=[1, 1] cyc-=[3] anti=[1, 1, None] paired=True LP=True lead=-x*y**2
+(2, 1, '+') (True, False, False) FOUND cyc+=[1, 1] cyc-=[3] anti=[3, 3, None] paired=True LP=False lead=0
+(2, 1, '+') (False, True, True) FOUND cyc+=[1, 3] cyc-=[1] anti=[1, 1, None] paired=True LP=True lead=-x*y**2
+(2, 1, '+') (False, True, False) FOUND cyc+=[1, 3] cyc-=[1] anti=[3, 3, None] paired=True LP=False lead=0
+(2, 1, '+') (False, False, True) FOUND cyc+=[1, 3] cyc-=[3] anti=[1, 1, None] paired=True LP=True lead=-8*x*y**2
+(2, 1, '+') (False, False, False) FOUND cyc+=[1, 5] cyc-=[3] anti=[3, 3, None] paired=True LP=False lead=0
+(1, 2, '-') (True, True, True) FOUND cyc+=[1] cyc-=[1, 1] anti=[1, 1, None] paired=True LP=True lead=6*x**3 - 2*x*y**2
+(1, 2, '-') (True, True, False) FOUND cyc+=[1] cyc-=[1, 1] anti=[3, 3, None] paired=True LP=True lead=4*x**3
+(1, 2, '-') (True, False, True) FOUND cyc+=[1] cyc-=[1, 3] anti=[1, 1, None] paired=True LP=True lead=x*y**2
+(1, 2, '-') (True, False, False) FOUND cyc+=[1] cyc-=[1, 3] anti=[3, 3, None] paired=True LP=False lead=0
+(1, 2, '-') (False, True, True) FOUND cyc+=[3] cyc-=[1, 1] anti=[1, 1, None] paired=True LP=True lead=8*x*y**2
+(1, 2, '-') (False, True, False) FOUND cyc+=[3] cyc-=[1, 1] anti=[3, 3, None] paired=True LP=False lead=0
+(1, 2, '-') (False, False, True) FOUND cyc+=[3] cyc-=[1, 3] anti=[1, 1, None] paired=True LP=True lead=2*x*y**2
+(1, 2, '-') (False, False, False) FOUND cyc+=[3] cyc-=[1, 3] anti=[3, 3, None] paired=True LP=False lead=0
+(3, 2, '+') (True, True, True) FOUND cyc+=[1, 1, 1] cyc-=[1, 1] anti=[1, 1, 1, 1, None] paired=True LP=True lead=8*x**5 + 20*x**3*y**2 - 8*x*y**4
+(3, 2, '+') (True, True, False) FOUND cyc+=[1, 1, 1] cyc-=[1, 1] anti=[1, 1, 3, 3, None] paired=True LP=True lead=9*x**5 + 10*x**3*y**2
+(3, 2, '+') (True, False, True) FOUND cyc+=[1, 1, 1] cyc-=[1, 3] anti=[1, 1, 1, 1, None] paired=True LP=True lead=12*x**3*y**2 - x*y**4
+(3, 2, '+') (True, False, False) FOUND cyc+=[1, 1, 1] cyc-=[1, 3] anti=[1, 1, 3, 3, None] paired=True LP=False lead=0
+(3, 2, '+') (False, True, True) FOUND cyc+=[1, 1, 3] cyc-=[1, 1] anti=[1, 1, 1, 1, None] paired=True LP=True lead=6*x**3*y**2 + 8*x*y**4
+(3, 2, '+') (False, True, False) FOUND cyc+=[1, 1, 3] cyc-=[1, 1] anti=[1, 1, 3, 3, None] paired=True LP=True lead=-8*x**3*y**2
+(3, 2, '+') (False, False, True) FOUND cyc+=[1, 1, 5] cyc-=[1, 3] anti=[1, 1, 1, 1, None] paired=True LP=True lead=-36*x**3*y**2 - x*y**4
+(3, 2, '+') (False, False, False) FOUND cyc+=[1, 1, 3] cyc-=[1, 3] anti=[1, 1, 3, 3, None] paired=True LP=False lead=0
+(2, 3, '-') (True, True, True) FOUND cyc+=[1, 1] cyc-=[1, 1, 1] anti=[1, 1, 1, 1, None] paired=True LP=True lead=-40*x**5 - 48*x**3*y**2 - 8*x*y**4
+(2, 3, '-') (True, True, False) FOUND cyc+=[1, 1] cyc-=[1, 1, 1] anti=[2, 2, 4, 4, None] paired=True LP=True lead=20*x**5
+(2, 3, '-') (True, False, True) FOUND cyc+=[1, 1] cyc-=[1, 1, 3] anti=[1, 1, 1, 1, None] paired=True LP=True lead=4*x**3*y**2 - 8*x*y**4
+(2, 3, '-') (True, False, False) FOUND cyc+=[1, 1] cyc-=[1, 1, 3] anti=[1, 1, 3, 3, None] paired=True LP=True lead=-32*x**3*y**2
+(2, 3, '-') (False, True, True) FOUND cyc+=[1, 3] cyc-=[1, 1, 1] anti=[1, 1, 1, 1, None] paired=True LP=True lead=-6*x**3*y**2 + 9*x*y**4
+(2, 3, '-') (False, True, False) FOUND cyc+=[1, 3] cyc-=[1, 1, 1] anti=[1, 1, 3, 3, None] paired=True LP=True lead=-7*x**3*y**2
+(2, 3, '-') (False, False, True) FOUND cyc+=[1, 3] cyc-=[1, 1, 3] anti=[1, 1, 1, 1, None] paired=True LP=True lead=-4*x**3*y**2
+(2, 3, '-') (False, False, False) FOUND cyc+=[1, 3] cyc-=[1, 1, 3] anti=[1, 1, 3, 3, None] paired=True LP=False lead=0
+(3, 0, '+') (True, True, True) FOUND cyc+=[1, 1, 1] cyc-=[] anti=[2, 2, None] paired=True LP=True lead=-x**3
+(3, 0, '+') (True, True, False) none 
+(3, 0, '+') (True, False, True) none 
+(3, 0, '+') (True, False, False) none 
+(3, 0, '+') (False, True, True) FOUND cyc+=[1, 1, 3] cyc-=[] anti=[2, 2, None] paired=True LP=False lead=0
+(3, 0, '+') (False, True, False) none 
+(3, 0, '+') (False, False, True) none 
+(3, 0, '+') (False, False, False) none 
+(1, 2, '+') (True, True, True) FOUND cyc+=[1] cyc-=[1, 1] anti=[2, 2, None] paired=True LP=True lead=2*x**3
+(1, 2, '+') (True, True, False) none 
+(1, 2, '+') (True, False, True) FOUND cyc+=[1] cyc-=[1, 3] anti=[2, 2, None] paired=True LP=False lead=0
+(1, 2, '+') (True, False, False) none 
+(1, 2, '+') (False, True, True) FOUND cyc+=[3] cyc-=[1, 1] anti=[2, 2, None] paired=True LP=False lead=0
+(1, 2, '+') (False, True, False) none 
+(1, 2, '+') (False, False, True) FOUND cyc+=[3] cyc-=[1, 3] anti=[2, 2, None] paired=True LP=False lead=0
+(1, 2, '+') (False, False, False) none 
+(2, 1, '-') (True, True, True) FOUND cyc+=[1, 1] cyc-=[1] anti=[2, 2, None] paired=True LP=True lead=-x**3
+(2, 1, '-') (True, True, False) none 
+(2, 1, '-') (True, False, True) FOUND cyc+=[1, 1] cyc-=[3] anti=[2, 2, None] paired=True LP=False lead=0
+(2, 1, '-') (True, False, False) none 
+(2, 1, '-') (False, True, True) FOUND cyc+=[1, 3] cyc-=[1] anti=[2, 2, None] paired=True LP=False lead=0
+(2, 1, '-') (False, True, False) none 
+(2, 1, '-') (False, False, True) FOUND cyc+=[1, 3] cyc-=[3] anti=[2, 2, None] paired=True LP=False lead=0
+(2, 1, '-') (False, False, False) none 
+worlds found 42 / 56
