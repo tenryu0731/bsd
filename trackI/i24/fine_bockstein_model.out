@@ -1,0 +1,16 @@
+P1: 2660 checks, 0 failures
+P2: 2660 checks, 0 failures
+P3: 2660 checks, 0 failures
+P4: 1072 checks, 0 failures
+P5: 2660 checks, 0 failures
+P6: 665 checks, 0 failures
+P7: 1811 checks, 0 failures
+p=2 r=1 {'n': 334, 'AS28': 178, 'AS58': 334, 'AS59': 178, 'caseB': 0, 'AS58not28': 156, 'AS59not28': 0}
+p=2 r=2 {'n': 353, 'AS28': 113, 'AS58': 162, 'AS59': 168, 'caseB': 61, 'AS58not28': 49, 'AS59not28': 55}
+p=2 r=3 {'n': 178, 'AS28': 48, 'AS58': 73, 'AS59': 76, 'caseB': 0, 'AS58not28': 25, 'AS59not28': 28}
+p=3 r=1 {'n': 357, 'AS28': 254, 'AS58': 357, 'AS59': 254, 'caseB': 0, 'AS58not28': 103, 'AS59not28': 0}
+p=3 r=2 {'n': 359, 'AS28': 159, 'AS58': 230, 'AS59': 198, 'caseB': 62, 'AS58not28': 71, 'AS59not28': 39}
+p=3 r=3 {'n': 179, 'AS28': 80, 'AS58': 106, 'AS59': 106, 'caseB': 0, 'AS58not28': 26, 'AS59not28': 26}
+p=5 r=1 {'n': 360, 'AS28': 283, 'AS58': 360, 'AS59': 283, 'caseB': 0, 'AS58not28': 77, 'AS59not28': 0}
+p=5 r=2 {'n': 360, 'AS28': 183, 'AS58': 273, 'AS59': 227, 'caseB': 36, 'AS58not28': 90, 'AS59not28': 44}
+p=5 r=3 {'n': 180, 'AS28': 96, 'AS58': 142, 'AS59': 109, 'caseB': 0, 'AS58not28': 46, 'AS59not28': 13}
