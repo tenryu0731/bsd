@@ -1,0 +1,32 @@
+P1 g2 under SL2^S x SL2^L (highest weights (n_S, n_L)): [(0, 2), (2, 0), (3, 1)]
+   => g2 = sl2^L + sl2^S + V3^S (x) V1^L   [P1 holds]
+   7 under SL2^S x SL2^L: [(1, 1), (2, 0)]  (V2^S + V1^S(x)V1^L)
+
+P2 infinitesimal character: singular roots (h_S, h_L) by weight k
+   Sym3  k=2: singular roots [(-1, 1), (1, -1)]
+   Sym3  k=4: singular roots none (regular)
+   Sym3  k=6: singular roots none (regular)
+   Sym3  k=8: singular roots none (regular)
+   nu4   k=2: singular roots [(-1, 1), (1, -1)]
+   nu4   k=4: singular roots [(-3, 1), (3, -1)]
+   nu4   k=6: singular roots none (regular)
+   nu4   k=8: singular roots none (regular)
+
+P3/P4 E-pieces h^1(E)(n) of Ad psi^*(1) and epsilon_psi inputs
+   Sym3  nCM: pieces [('Sym2 rho', 1), ('1', 3), ('Sym3 rho', 2)]
+         h^1(E)(n) in Ad*(1): n in -;  eps_psi = eps(1/2,Sym3 rho)
+   Sym3  CM : pieces [('chi_K', 1), ('Ind psi^2', 1), ('1', 3), ('Ind psi^3', 2), ('rho_E', 2)]
+         h^1(E)(n) in Ad*(1): n in ['1', '2'];  eps_psi = eps(1/2,Ind psi^3) * eps(1/2,rho_E)
+   nu4   nCM: pieces [('Sym2 rho', 1), ('1', 3), ('rho_E', 4)]
+         h^1(E)(n) in Ad*(1): n in ['0', '1', '2', '3'];  eps_psi = eps(1/2,rho_E)
+   nu4   CM : pieces [('chi_K', 1), ('Ind psi^2', 1), ('1', 3), ('rho_E', 4)]
+         h^1(E)(n) in Ad*(1): n in ['0', '1', '2', '3'];  eps_psi = eps(1/2,rho_E)
+
+   singular roots (+-1,-+1) lie in V3^S (x) V1^L with h_S-weight +-1:
+     Sym3-type: the (z/zbar)^{+-1/2} part of Sym^3 rho_inf = rho_E part for CM, inside irreducible Sym^3 for non-CM
+     nu4-type : the middle nu(4)-weights +-1 times rho_inf weights -+1
+   => 'E-piece => singular' holds in both families; the converse fails (non-CM Sym3-type is singular, no E-piece).
+
+P4 other non-tempered orbits: G2(a1) centralizer S3 (Artin parts only), regular: trivial -> no h^1(E).
+
+all assertions passed
