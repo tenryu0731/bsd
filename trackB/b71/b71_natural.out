@@ -1,0 +1,11 @@
+N1 Lemma L (Jordan type of x on coker = elementary divisors; ker A(0) = #blocks; ord det = length): 40/40
+N2 f=x+y: length=2 mu=1 dim(m_S/m_S^2)=1 commutant_dim=2 min dim ker over nilpotent R-linear ops=1  -> natural op with ker=mu exists: True
+N2 f=x+y^2: length=3 mu=1 dim(m_S/m_S^2)=1 commutant_dim=3 min dim ker over nilpotent R-linear ops=1  -> natural op with ker=mu exists: True
+N2 f=x^2+y^2: length=4 mu=1 dim(m_S/m_S^2)=2 commutant_dim=4 min dim ker over nilpotent R-linear ops=2  -> natural op with ker=mu exists: False
+N2 f=x^2+y^3: length=5 mu=1 dim(m_S/m_S^2)=2 commutant_dim=5 min dim ker over nilpotent R-linear ops=2  -> natural op with ker=mu exists: False
+N2 f=x^3+y^3: length=6 mu=1 dim(m_S/m_S^2)=2 commutant_dim=6 min dim ker over nilpotent R-linear ops=2  -> natural op with ker=mu exists: False
+N2 criterion 'natural op with ker = mu  <=>  m_S principal': holds on 5 models
+N2 branches of f=x^2+y^2: y=0 gives Q[[x]]/(x^2) (Jordan (2)), x=0 gives Q[[y]]/(y^2) (Jordan (2)); each branch has the natural operator (its uniformizer) with ker 1 = mu
+N3 zero-operator lemma (mu = length => m Q = 0, Theta = 0 natural; DVR check A ~ x I_m): 4/4
+N4 11a1: eps(E^(d)) = eps(E)*chi_d(-N) on 139/139 fundamental d, |d|<=250; analytic rank counts {0: 59, 1: 75, 2: 5}
+N4 37a1: eps(E^(d)) = eps(E)*chi_d(-N) on 149/149 fundamental d, |d|<=250; analytic rank counts {0: 60, 1: 74, 2: 15}
