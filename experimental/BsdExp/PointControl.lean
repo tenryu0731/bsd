@@ -76,6 +76,15 @@ theorem finrank_quot_range_eq {X U : Type*} [AddCommGroup X] [Module K X] [AddCo
   rw [← h]
   exact (g.quotKerEquivOfSurjective hg).finrank_eq
 
+theorem prodMap_surjective {X U X' U' : Type*} [AddCommGroup X] [Module K X] [AddCommGroup U]
+    [Module K U] [AddCommGroup X'] [Module K X'] [AddCommGroup U'] [Module K U']
+    {f : X →ₗ[K] U} {g : X' →ₗ[K] U'} (hf : Function.Surjective f) (hg : Function.Surjective g) :
+    Function.Surjective (f.prodMap g) := by
+  rintro ⟨u, v⟩
+  obtain ⟨x, rfl⟩ := hf u
+  obtain ⟨y, rfl⟩ := hg v
+  exact ⟨(x, y), rfl⟩
+
 /-! ### Jordan blocks of size `2` and `3` -/
 
 /-- The nilpotent Jordan block of size `2`: `e₀ ↦ e₁ ↦ 0`. -/
@@ -201,7 +210,7 @@ theorem finrank_quot_tmB : finrank K (MB K ⧸ LinearMap.range (tmB (K := K))) =
       LinearMap.ker ((LinearMap.proj 0 : (Fin 2 → K) →ₗ[K] K).prodMap
         (LinearMap.proj 0 : (Fin 3 → K) →ₗ[K] K)) := by
     rw [tmB, LinearMap.range_prodMap, LinearMap.ker_prodMap, range_sh2, range_sh3]
-  rw [finrank_quot_range_eq _ _ (LinearMap.prodMap_surjective_of_surjective
+  rw [finrank_quot_range_eq _ _ (prodMap_surjective
       (LinearMap.proj_surjective 0) (LinearMap.proj_surjective 0)) hr.symm]
   simp
 
@@ -212,8 +221,8 @@ theorem finrank_quot_tyB : finrank K (YB K ⧸ LinearMap.range (tyB (K := K))) =
         ((LinearMap.proj 0 : (Fin 2 → K) →ₗ[K] K).prodMap LinearMap.id)) := by
     rw [tyB, LinearMap.range_prodMap, LinearMap.range_prodMap, LinearMap.ker_prodMap,
       LinearMap.ker_prodMap, range_sh2, range_sh3, LinearMap.range_zero, LinearMap.ker_id]
-  rw [finrank_quot_range_eq _ _ (LinearMap.prodMap_surjective_of_surjective
-      (LinearMap.proj_surjective 0) (LinearMap.prodMap_surjective_of_surjective
+  rw [finrank_quot_range_eq _ _ (prodMap_surjective
+      (LinearMap.proj_surjective 0) (prodMap_surjective
         (LinearMap.proj_surjective 0) Function.surjective_id)) hr.symm]
   simp
 
@@ -222,10 +231,9 @@ theorem t12_parity_inputs :
   nilpotent := by
     refine ⟨3, LinearMap.ext fun x => ?_⟩
     obtain ⟨a, b⟩ := x
-    simp only [pow_succ, pow_zero, one_mul, Module.End.mul_apply, LinearMap.zero_apply]
-    refine Prod.ext ?_ (sh3_cube b)
-    show sh2 (sh2 (sh2 a)) = 0
-    rw [sh2_sq, map_zero]
+    refine Prod.ext ?_ ?_
+    · ext i; fin_cases i <;> rfl
+    · ext i; fin_cases i <;> rfl
   q_surj y := by
     obtain ⟨b, a, z⟩ := y
     exact ⟨((0, b), (a, ![z, 0, 0])), rfl⟩
@@ -282,8 +290,8 @@ theorem t12_parity_square : SquareType (tmB (K := K)) qB := by
       simp only [Prod.mk_eq_zero] at h
       obtain ⟨hb₁, ha₂, hb₂⟩ := h
       refine ⟨(a₁, ![b₂ 1, b₂ 2]), ?_⟩
-      simp only [jB, LinearMap.coe_mk, AddHom.coe_mk, Prod.mk.injEq]
-      refine ⟨⟨rfl, hb₁.symm⟩, ⟨ha₂.symm, ?_⟩⟩
+      refine Prod.ext (Prod.ext rfl hb₁.symm) (Prod.ext ha₂.symm ?_)
+      show ![0, b₂ 1, b₂ 2] = b₂
       ext i
       fin_cases i
       · exact hb₂.symm

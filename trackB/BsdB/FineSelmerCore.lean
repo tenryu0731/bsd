@@ -129,7 +129,7 @@ theorem map_mem_cyclicSpan (T : Module.End K V) (c : V) :
     apply Submodule.subset_span
     refine ⟨i + 1, ?_⟩
     show (T ^ (i + 1)) c = T ((T ^ i) c)
-    rw [pow_succ', Module.End.mul_apply]
+    rw [pow_succ', mul_apply_eq_comp]
   exact fun x hx => hle hx
 
 /-- Every element of `K[T]·c` is `a • c + T u` with `u ∈ K[T]·c`. -/
@@ -144,7 +144,7 @@ theorem mem_cyclicSpan_decomp {T : Module.End K V} {c w : V} (hw : w ∈ cyclicS
     | succ i =>
       refine ⟨0, (T ^ i) c, Submodule.subset_span ⟨i, rfl⟩, ?_⟩
       show (T ^ (i + 1)) c = (0 : K) • c + T ((T ^ i) c)
-      rw [pow_succ', Module.End.mul_apply, zero_smul, zero_add]
+      rw [pow_succ', mul_apply_eq_comp, zero_smul, zero_add]
   | zero => exact ⟨0, 0, Submodule.zero_mem _, by simp⟩
   | add x y _ _ hx hy =>
     obtain ⟨a, u, hu, rfl⟩ := hx
