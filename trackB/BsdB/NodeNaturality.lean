@@ -71,8 +71,10 @@ theorem commutant_entries (M : Matrix (Fin 4) (Fin 4) K) (hX : M * X = X * M)
     M 0 1 = 0 ∧ M 1 1 = M 0 0 ∧ M 2 1 = 0 ∧ M 3 1 = M 1 0 ∧
       M 0 2 = 0 ∧ M 1 2 = 0 ∧ M 2 2 = M 0 0 ∧ M 3 2 = -M 2 0 ∧
       M 0 3 = 0 ∧ M 1 3 = 0 ∧ M 2 3 = 0 ∧ M 3 3 = M 0 0 := by
-  have e : ∀ i j : Fin 4, (M * X) i j = (X * M) i j := fun i j => congrFun (congrFun hX i) j
-  have f : ∀ i j : Fin 4, (M * Y) i j = (Y * M) i j := fun i j => congrFun (congrFun hY i) j
+  have e : ∀ i j : Fin 4, (M * (X : Matrix (Fin 4) (Fin 4) K)) i j =
+      ((X : Matrix (Fin 4) (Fin 4) K) * M) i j := fun i j => by rw [hX]
+  have f : ∀ i j : Fin 4, (M * (Y : Matrix (Fin 4) (Fin 4) K)) i j =
+      ((Y : Matrix (Fin 4) (Fin 4) K) * M) i j := fun i j => by rw [hY]
   have e00 := e 0 0
   have e01 := e 0 1
   have e10 := e 1 0
