@@ -1,0 +1,16 @@
+Q8 (quaternionic): dim_R End_RQ(rho_R) = 4
+  m=1: dim_C Hom_Q(R^m (x) rho_R, rho) = 2
+  m=2: dim_C Hom_Q(R^m (x) rho_R, rho) = 4
+  m=3: dim_C Hom_Q(R^m (x) rho_R, rho) = 6
+  antilinear J (v -> J conj v) commutes with rho: True; J conj(J) = True (= -1)
+S3 (real type): dim_R End_RQ(rho_R) = 4
+  m=1: dim_C Hom_Q(R^m (x) rho_R, rho) = 2
+  m=2: dim_C Hom_Q(R^m (x) rho_R, rho) = 4
+  m=3: dim_C Hom_Q(R^m (x) rho_R, rho) = 6
+  m=1: dim_C Hom_Q(R^m (x) sigma, rho) = 1  (real form)
+  m=2: dim_C Hom_Q(R^m (x) sigma, rho) = 2  (real form)
+  m=3: dim_C Hom_Q(R^m (x) sigma, rho) = 3  (real form)
+Z/3 omega (complex type): dim_R End_RQ(rho_R) = 2
+  m=1: dim_C Hom_Q(R^m (x) rho_R, rho) = 1
+  m=2: dim_C Hom_Q(R^m (x) rho_R, rho) = 2
+  m=3: dim_C Hom_Q(R^m (x) rho_R, rho) = 3
