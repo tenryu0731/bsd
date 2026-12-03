@@ -1,0 +1,171 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+PARI (2, 19, 1), 精度 p^20, |D| ≤ 200
+
+== 11a1 N=11 p=11 a_p=1（分裂） r(E/Q)=0 ρ̄ 既約(同種の次数に p なし)=True
+   ℒ_p = 354322229153222648406  (v_p = 1)
+   D=   -7 h=1 ord ϖ=1  v_p(ℒ^+)=1  v_p(ℒ^-)=2  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=   -8 h=1 ord ϖ=1  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -19 h=1 ord ϖ=1  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -24 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -35 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -39 h=4 ord ϖ=4  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -40 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=2  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -43 h=1 ord ϖ=1  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -51 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -52 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -68 h=4 ord ϖ=4  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -79 h=5 ord ϖ=5  v_p(ℒ^+)=2  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -83 h=3 ord ϖ=3  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -84 h=4 ord ϖ=4  v_p(ℒ^+)=2  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -87 h=6 ord ϖ=6  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -95 h=8 ord ϖ=8  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -107 h=3 ord ϖ=3  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -116 h=6 ord ϖ=6  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -120 h=4 ord ϖ=4  v_p(ℒ^+)=1  v_p(ℒ^-)=2  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -123 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -127 h=5 ord ϖ=5  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -131 h=5 ord ϖ=5  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -139 h=3 ord ϖ=3  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -151 h=7 ord ϖ=7  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -164 h=8 ord ϖ=8  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -167 h=11 ord ϖ=11  v_p(ℒ^+)=0  v_p(ℒ^-)=0  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -183 h=8 ord ϖ=8  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -184 h=4 ord ϖ=4  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -195 h=4 ord ϖ=4  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   集計：K の数 29、ℒ^± 共に非零 29/29、r_K 奇数 29/29、r_K=1 29/29、r_K≥3 の D []
+
+== 17a1 N=17 p=17 a_p=1（分裂） r(E/Q)=0 ρ̄ 既約(同種の次数に p なし)=True
+   ℒ_p = 66169491712616951377992055  (v_p = 1)
+   D=   -4 h=1 ord ϖ=1  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=   -8 h=1 ord ϖ=1  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -15 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -19 h=1 ord ϖ=1  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -35 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -43 h=1 ord ϖ=1  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -47 h=5 ord ϖ=5  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -52 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -55 h=4 ord ϖ=4  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -59 h=3 ord ϖ=3  v_p(ℒ^+)=1  v_p(ℒ^-)=2  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -67 h=1 ord ϖ=1  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -83 h=3 ord ϖ=3  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -84 h=4 ord ϖ=4  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -87 h=6 ord ϖ=6  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -103 h=5 ord ϖ=5  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -104 h=6 ord ϖ=6  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -111 h=8 ord ϖ=8  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -115 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -120 h=4 ord ϖ=4  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -123 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -127 h=5 ord ϖ=5  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -132 h=4 ord ϖ=4  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -151 h=7 ord ϖ=7  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -152 h=6 ord ϖ=6  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -155 h=4 ord ϖ=4  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -168 h=4 ord ϖ=4  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -179 h=5 ord ϖ=5  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -183 h=8 ord ϖ=8  v_p(ℒ^+)=1  v_p(ℒ^-)=2  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -191 h=13 ord ϖ=13  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -195 h=4 ord ϖ=4  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   集計：K の数 30、ℒ^± 共に非零 30/30、r_K 奇数 30/30、r_K=1 30/30、r_K≥3 の D []
+
+== 19a1 N=19 p=19 a_p=1（分裂） r(E/Q)=0 ρ̄ 既約(同種の次数に p なし)=True
+   ℒ_p = 30105925022362567918543540  (v_p = 1)
+   D=   -3 h=1 ord ϖ=1  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=   -8 h=1 ord ϖ=1  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -15 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -31 h=3 ord ϖ=3  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -40 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -51 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -52 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -56 h=4 ord ϖ=4  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -59 h=3 ord ϖ=3  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -67 h=1 ord ϖ=1  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -71 h=7 ord ϖ=7  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -79 h=5 ord ϖ=5  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -84 h=4 ord ϖ=4  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -88 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D=  -91 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -103 h=5 ord ϖ=5  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -107 h=3 ord ϖ=3  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -116 h=6 ord ϖ=6  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -127 h=5 ord ϖ=5  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -132 h=4 ord ϖ=4  v_p(ℒ^+)=2  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -136 h=4 ord ϖ=4  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -143 h=10 ord ϖ=10  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -148 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -151 h=7 ord ϖ=7  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -155 h=4 ord ϖ=4  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -164 h=8 ord ϖ=8  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -167 h=11 ord ϖ=11  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -179 h=5 ord ϖ=5  v_p(ℒ^+)=1  v_p(ℒ^-)=2  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -183 h=8 ord ϖ=8  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   D= -184 h=4 ord ϖ=4  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=1  dim Sel_p-strict ≥ 0（Ш 有限なら下界）
+   集計：K の数 30、ℒ^± 共に非零 30/30、r_K 奇数 30/30、r_K=1 30/30、r_K≥3 の D []
+
+== 389a1 N=389 p=389 a_p=1（分裂） r(E/Q)=2 ρ̄ 既約(同種の次数に p なし)=True
+   ℒ_p = 2609059628231186740256548534538546490643413341700880  (v_p = 1)
+   D=   -4 h=1 ord ϖ=1  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=   -7 h=1 ord ϖ=1  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -11 h=1 ord ϖ=1  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -19 h=1 ord ϖ=1  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -20 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -24 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -35 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -52 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -55 h=4 ord ϖ=4  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -59 h=3 ord ϖ=3  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -67 h=1 ord ϖ=1  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -68 h=4 ord ϖ=4  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -79 h=5 ord ϖ=5  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -87 h=6 ord ϖ=6  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -91 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -95 h=8 ord ϖ=8  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D= -111 h=8 ord ϖ=8  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D= -119 h=10 ord ϖ=10  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D= -120 h=4 ord ϖ=4  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   集計：K の数 19、ℒ^± 共に非零 19/19、r_K 奇数 19/19、r_K=1 0/19、r_K≥3 の D [-4, -7, -11, -19, -20, -24, -35, -52, -55, -59, -67, -68, -79, -87, -91, -95, -111, -119, -120]
+
+== 433a1 N=433 p=433 a_p=1（分裂） r(E/Q)=2 ρ̄ 既約(同種の次数に p なし)=True
+   ℒ_p = 2900138128621364518728451887351998447714357898249677999087  (v_p = 1)
+   D=   -3 h=1 ord ϖ=1  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=   -4 h=1 ord ϖ=1  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=   -8 h=1 ord ϖ=1  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -11 h=1 ord ϖ=1  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -24 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -35 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -39 h=4 ord ϖ=4  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -51 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -52 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -59 h=3 ord ϖ=3  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -68 h=4 ord ϖ=4  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -79 h=5 ord ϖ=5  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -88 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -95 h=8 ord ϖ=8  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D= -104 h=6 ord ϖ=6  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D= -111 h=8 ord ϖ=8  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D= -115 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   集計：K の数 17、ℒ^± 共に非零 17/17、r_K 奇数 17/17、r_K=1 0/17、r_K≥3 の D [-3, -4, -8, -11, -24, -35, -39, -51, -52, -59, -68, -79, -88, -95, -104, -111, -115]
+
+== 563a1 N=563 p=563 a_p=1（分裂） r(E/Q)=2 ρ̄ 既約(同種の次数に p なし)=True
+   ℒ_p = 2659455272347738444535925691751016515749808913584712833733971  (v_p = 1)
+   D=   -8 h=1 ord ϖ=1  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -15 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -20 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -24 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -31 h=3 ord ϖ=3  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -35 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -43 h=1 ord ϖ=1  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -55 h=4 ord ϖ=4  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -56 h=4 ord ϖ=4  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -79 h=5 ord ϖ=5  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -83 h=3 ord ϖ=3  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -87 h=6 ord ϖ=6  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -88 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D=  -95 h=8 ord ϖ=8  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D= -104 h=6 ord ϖ=6  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D= -111 h=8 ord ϖ=8  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D= -115 h=2 ord ϖ=2  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   D= -116 h=6 ord ϖ=6  v_p(ℒ^+)=1  v_p(ℒ^-)=1  r_K=3  dim Sel_p-strict ≥ 1（Ш 有限なら下界）
+   集計：K の数 18、ℒ^± 共に非零 18/18、r_K 奇数 18/18、r_K=1 0/18、r_K≥3 の D [-8, -15, -20, -24, -31, -35, -43, -55, -56, -79, -83, -87, -88, -95, -104, -111, -115, -116]
+
+全体 1.6 秒
