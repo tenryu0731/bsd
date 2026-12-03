@@ -120,3 +120,4 @@ import BsdB.FineSelmerCore
 import BsdB.FineHeight
 import BsdB.QuaternionicParity
 import BsdB.AltRadicalParity
+import BsdB.IsotropicRadical
