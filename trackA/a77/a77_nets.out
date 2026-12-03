@@ -1,0 +1,25 @@
+== N4 graded net (weight, chi_K, chi_K'): (a,b,c,d) | dim U∩Sel(E/Q) | rank beta on Sel(E/Q)^* | parity ok | monomial bound | partner bound corank+b+c | min of bounds
+  (3, 2, 2, 0) n=7: dimU1=3 rank beta|1=3 parity:True mono=3 partner=5 min=3
+  (5, 2, 2, 0) n=9: dimU1=4 rank beta|1=4 parity:True mono=6 partner=5 min=5  <
+  (6, 3, 3, 1) n=13: dimU1=6 rank beta|1=6 parity:True mono=10 partner=6 min=6
+  (2, 1, 1, 1) n=5: dimU1=2 rank beta|1=2 parity:True mono=3 partner=2 min=2
+  (4, 1, 1, 1) n=7: dimU1=2 rank beta|1=2 parity:True mono=3 partner=2 min=2
+  (5, 1, 1, 0) n=7: dimU1=1 rank beta|1=1 parity:True mono=1 partner=3 min=1
+  (7, 2, 2, 0) n=11: dimU1=4 rank beta|1=4 parity:True mono=6 partner=5 min=5  <
+  (7, 4, 4, 0) n=15: dimU1=7 rank beta|1=7 parity:True mono=10 partner=9 min=7
+  (9, 2, 2, 0) n=13: dimU1=4 rank beta|1=4 parity:True mono=10 partner=5 min=5  <
+  (9, 3, 3, 0) n=15: dimU1=4 rank beta|1=4 parity:True mono=6 partner=7 min=6  <
+  (8, 3, 3, 1) n=15: dimU1=6 rank beta|1=6 parity:True mono=10 partner=6 min=6
+  (11, 4, 4, 0) n=19: dimU1=8 rank beta|1=8 parity:True mono=15 partner=9 min=9  <
+  (5, 3, 1, 0) n=9: dimU1=2 rank beta|1=2 parity:True mono=3 partner=5 min=3  <
+  (6, 2, 1, 0) n=9: dimU1=2 rank beta|1=2 parity:True mono=3 partner=3 min=3  <
+  (4, 4, 4, 1) n=13: dimU1=3 rank beta|1=3 parity:True mono=6 partner=8 min=4  <
+  rank mismatches 0/15, parity failures 0/15, bound violations 0/15, equality 7/15
+== N5 degree ceiling: d variables, homogeneous degree e skew forms, n=2m+1: dim U vs min(n, C(e*m+d-1, d-1))
+  d=2 e=1: n=3:2/2 n=5:3/3 n=7:4/4 n=9:5/5 n=11:6/6
+  d=2 e=2: n=3:3/3 n=5:5/5 n=7:7/7 n=9:9/9 n=11:11/11
+  d=2 e=3: n=3:3/3 n=5:5/5 n=7:7/7 n=9:9/9 n=11:11/11
+  d=3 e=1: n=3:3/3 n=5:5/5 n=7:7/7 n=9:9/9 n=11:11/11
+  d=4 e=1: n=3:3/3 n=5:5/5 n=7:7/7 n=9:9/9 n=11:11/11
+  d=3 e=2: n=3:3/3 n=5:5/5 n=7:7/7 n=9:9/9 n=11:11/11
+  mismatches 0/30
