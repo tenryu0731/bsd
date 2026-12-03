@@ -1,0 +1,14 @@
+MODEL short
+{'name': '389a1', 'mwrank': 2, 'rank_ub': 2, 'ngens': 2, 'tors': 1, 'n': 300, 'irr': 300, 'red': 0, 'red_lin': 0, 'degen': 0, 'out': 0, 'tot0': 300, 'imrank': [300, 0, 0], 'rank2_lin2': 0, 'rank2': 0}
+  partition types (degree x multiplicity): [('9', 256), ('8', 36), ('7', 8)]
+{'name': '433a1', 'mwrank': 2, 'rank_ub': 2, 'ngens': 2, 'tors': 1, 'n': 299, 'irr': 299, 'red': 0, 'red_lin': 0, 'degen': 1, 'out': 0, 'tot0': 299, 'imrank': [299, 0, 0], 'rank2_lin2': 0, 'rank2': 0}
+  partition types (degree x multiplicity): [('9', 257), ('8', 37), ('7', 4), ('6', 1)]
+{'name': '446d1', 'mwrank': 2, 'rank_ub': 2, 'ngens': 2, 'tors': 1, 'n': 300, 'irr': 299, 'red': 1, 'red_lin': 0, 'degen': 0, 'out': 0, 'tot0': 300, 'imrank': [300, 0, 0], 'rank2_lin2': 0, 'rank2': 0}
+  partition types (degree x multiplicity): [('9', 262), ('8', 33), ('7', 4), ('3+6', 1)]
+MODEL small
+{'name': '389a1', 'mwrank': 2, 'rank_ub': 2, 'ngens': 2, 'tors': 1, 'n': 293, 'irr': 210, 'red': 83, 'red_lin': 83, 'degen': 7, 'out': 0, 'tot0': 293, 'imrank': [210, 75, 8], 'rank2_lin2': 8, 'rank2': 8, 'examples': [([1, 8], 1, -1, [0, -1]), ([1, 8], 2, 1, [0, -1]), ([1, 8], 1, -1, [0, -1]), ([1, 8], 2, -1, [0, 1])]}
+  partition types (degree x multiplicity): [('9', 181), ('1+8', 61), ('8', 25), ('1+7', 10), ('1+1+7', 6), ('7', 4), ('1+6', 4), ('1+1+1+6', 1), ('1+2+6', 1)]
+{'name': '433a1', 'mwrank': 2, 'rank_ub': 2, 'ngens': 2, 'tors': 1, 'n': 297, 'irr': 255, 'red': 42, 'red_lin': 37, 'degen': 3, 'out': 0, 'tot0': 297, 'imrank': [255, 42, 0], 'rank2_lin2': 0, 'rank2': 0, 'examples': [([1, 8], 1, -1, [0, -1]), ([1, 8], 2, -1, [0, 1]), ([2, 7], 1, 1, [0, -1]), ([2, 7], 2, -1, [0, -1])]}
+  partition types (degree x multiplicity): [('9', 215), ('8', 36), ('1+8', 31), ('2+7', 6), ('7', 3), ('1+2+6', 3), ('6', 1), ('1+6', 1), ('1+7', 1)]
+{'name': '446d1', 'mwrank': 2, 'rank_ub': 2, 'ngens': 2, 'tors': 1, 'n': 296, 'irr': 259, 'red': 37, 'red_lin': 35, 'degen': 4, 'out': 0, 'tot0': 296, 'imrank': [260, 36, 0], 'rank2_lin2': 0, 'rank2': 0, 'examples': [([1, 7], 1, -1, [0, 1]), ([1, 7], 2, 1, [0, 1]), ([1, 8], 1, -1, [-1, -1]), ([1, 8], 2, 1, [-1, -1])]}
+  partition types (degree x multiplicity): [('9', 230), ('1+8', 27), ('8', 25), ('1+7', 8), ('7', 4), ('3+6', 1), ('2+7', 1)]
