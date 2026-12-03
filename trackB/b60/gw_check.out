@@ -1,0 +1,7 @@
+C1 squarefree a in [-300,300]: prediction failures = 0 []
+C2 p=2 orders in W(Q_p): {1: 8, 3: 8, 5: 8, 7: 8, 2: 8, 6: 8, 10: 8, 14: 8} all finite & |8: True
+C2 p=3 orders in W(Q_p): {1: 4, 2: 4, 3: 4, 6: 4} all finite & |8: True
+C2 p=5 orders in W(Q_p): {1: 2, 2: 2, 5: 2, 10: 2} all finite & |8: True
+C2 p=7 orders in W(Q_p): {1: 4, 3: 4, 7: 4, 21: 4} all finite & |8: True
+C2 p=11 orders in W(Q_p): {1: 4, 2: 4, 11: 4, 22: 4} all finite & |8: True
+C2 p=13 orders in W(Q_p): {1: 2, 2: 2, 13: 2, 26: 2} all finite & |8: True
