@@ -1,0 +1,16 @@
+== B-72: tame local complex with Fox term c*N over R=F_p[x]/(x^{p^m}) ==
+(d,2d,d) holds 72/72
+== X-42: bordered Pfaffian equivalence, U = span of generic kernel lines ==
+generic                s=5: dim U=5, rank(Pfaffian values)=5, span incl. kernels of W,Q1,Q2=5
+C1 compressed          s=5: dim U=4, rank(Pfaffian values)=4, span incl. kernels of W,Q1,Q2=4
+C3 Q rank 2            s=5: dim U=4, rank(Pfaffian values)=4, span incl. kernels of W,Q1,Q2=5
+generic                s=7: dim U=7, rank(Pfaffian values)=7, span incl. kernels of W,Q1,Q2=7
+C1 compressed          s=7: dim U=6, rank(Pfaffian values)=6, span incl. kernels of W,Q1,Q2=6
+C3 Q rank 2            s=7: dim U=4, rank(Pfaffian values)=4, span incl. kernels of W,Q1,Q2=7
+dim U == rank of Pfaffian span: 6 / 6
+== I-38: Lie algebra dims of stabilisers, s=4, exact over F_P ==
+O(H)           Lie dim 6, fixed vectors dim 0
+Stab(H,W)      Lie dim 2, fixed vectors dim 0
+Stab(H,lam)    Lie dim 3, fixed vectors dim 1
+Stab(lam)      Lie dim 12, fixed vectors dim 0
+Stab(H,W,lam)  Lie dim 0, fixed vectors dim 4
