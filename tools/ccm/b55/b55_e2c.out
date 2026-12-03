@@ -1,0 +1,9 @@
+p=2 rank<=2: additive f = g on ALL classes: False
+  non-transversal classes addable (lam, trivial?): count -> {((1,), 'trivial'): 1, ((1, 1), 'trivial'): 1, ((1, 1), 'nontrivial'): 2}
+  non-transversal classes NOT addable: {((2,), 'trivial'): 1, ((2,), 'nontrivial'): 1}
+p=3 rank<=2: additive f = g on ALL classes: False
+  non-transversal classes addable (lam, trivial?): count -> {((1,), 'trivial'): 1, ((1, 1), 'trivial'): 1, ((1, 1), 'nontrivial'): 3}
+  non-transversal classes NOT addable: {((2,), 'trivial'): 1, ((2,), 'nontrivial'): 2}
+p=2 rank<=3: additive f = g on ALL classes: False
+  non-transversal classes addable (lam, trivial?): count -> {((1,), 'trivial'): 1, ((1, 1), 'trivial'): 1, ((1, 1), 'nontrivial'): 2, ((1, 1, 1), 'trivial'): 1, ((1, 1, 1), 'nontrivial'): 7, ((2, 1), 'nontrivial'): 2}
+  non-transversal classes NOT addable: {((2,), 'trivial'): 1, ((2,), 'nontrivial'): 1, ((2, 1), 'trivial'): 1, ((2, 1), 'nontrivial'): 7, ((3,), 'trivial'): 1, ((3,), 'nontrivial'): 3}

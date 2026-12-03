@@ -1,0 +1,28 @@
+E1: e = ord_eps det(N0+eps N1) >= g, (e == g) <=> compression invertible [, e = length_A coker]
+  p=2 n=2 all lenA-check=True: cases=32 failures=0 transversal=14
+  p=2 n=3 all lenA-check=True: cases=1536 failures=0 transversal=616
+  p=3 n=2 all lenA-check=True: cases=162 failures=0 transversal=102
+  p=3 n=3 all lenA-check=True: cases=59049 failures=0 transversal=36018
+  p=2 n=4 all lenA-check=False: cases=327680 failures=0 transversal=123584
+  p=5 n=3 sample 200000 lenA-check=False: cases=600000 failures=0 transversal=465796
+  p=2 n=5 sample 100000 lenA-check=False: cases=700000 failures=0 transversal=250845
+  p=3 n=4 sample 100000 lenA-check=False: cases=500000 failures=0 transversal=298139
+E1 detail p=3 n=3 (type, T/N, e): count
+    ((1, 1, 1), 'N', None) 8451
+    ((1, 1, 1), 'T', 3) 11232
+    ((2, 1), 'N', None) 4563
+    ((2, 1), 'N', 3) 3456
+    ((2, 1), 'T', 2) 11664
+    ((3,), 'N', None) 1809
+    ((3,), 'N', 2) 3888
+    ((3,), 'N', 3) 864
+    ((3,), 'T', 1) 13122
+E2: Q-valued additive functions on A-flat modules, A=F[eps]/eps^2
+  p=2 rank<= 2: classes=12 relations=10 dim(additive)=4
+  p=3 rank<= 2: classes=24 relations=21 dim(additive)=10
+  p=2 rank<= 3: classes=48 relations=126 dim(additive)=10
+E3: P(T,eps) collisions across g (linear deformations, all N1)
+  p=2 n=2: distinct P=8, P shared by different g=3, non-transversal=18, of which P also from a transversal deformation with other g=2
+  p=3 n=2: distinct P=27, P shared by different g=6, non-transversal=60, of which P also from a transversal deformation with other g=12
+  p=2 n=3: distinct P=62, P shared by different g=24, non-transversal=920, of which P also from a transversal deformation with other g=160
+  p=3 n=3: distinct P=711, P shared by different g=243, non-transversal=23031, of which P also from a transversal deformation with other g=5940
