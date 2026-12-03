@@ -1,0 +1,29 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+== 389a1 N = 389 gens [[0, -1], [1, 0]]
+  p= 5 a_p= -3 sign=- v(det H_a - Reg_p)=zero | v(adj diff)=['zero', 'zero', 'zero', 'zero'] | v(Reg0)=3 v(detH_a)=2 v(h_a(u,u))=5 v(ident)=zero
+       u1/u2: v=1 precision(ratio)=24 bestappr=-120746485/55255758  height ~ p^11.6 (bound p^24)
+  p= 7 a_p= -5 sign=- v(det H_a - Reg_p)=zero | v(adj diff)=['zero', 'zero', 'zero', 'zero'] | v(Reg0)=3 v(detH_a)=2 v(h_a(u,u))=5 v(ident)=zero
+       u1/u2: v=0 precision(ratio)=24 bestappr=[]  height ~ p^none (bound p^24)
+  p=11 a_p= -4 sign=- v(det H_a - Reg_p)=zero | v(adj diff)=['zero', 'zero', 'zero', 'zero'] | v(Reg0)=3 v(detH_a)=2 v(h_a(u,u))=5 v(ident)=zero
+       u1/u2: v=0 precision(ratio)=24 bestappr=[]  height ~ p^none (bound p^24)
+  p=13 a_p= -3 sign=- v(det H_a - Reg_p)=zero | v(adj diff)=['zero', 'zero', 'zero', 'zero'] | v(Reg0)=3 v(detH_a)=2 v(h_a(u,u))=5 v(ident)=zero
+       u1/u2: v=0 precision(ratio)=24 bestappr=-9092673723968/1255789801215  height ~ p^11.6 (bound p^24)
+== 433a1 N = 433 gens [[0, 1], [-1, 0]]
+  p= 5 a_p= -4 sign=- v(det H_a - Reg_p)=zero | v(adj diff)=['zero', 'zero', 'zero', 'zero'] | v(Reg0)=1 v(detH_a)=0 v(h_a(u,u))=1 v(ident)=zero
+       u1/u2: v=1 precision(ratio)=22 bestappr=52569890/4650911  height ~ p^11.0 (bound p^24)
+  p= 7 a_p= -3 sign=- v(det H_a - Reg_p)=zero | v(adj diff)=['zero', 'zero', 'zero', 'zero'] | v(Reg0)=3 v(detH_a)=2 v(h_a(u,u))=5 v(ident)=zero
+       u1/u2: v=0 precision(ratio)=24 bestappr=1845441932/8080131391  height ~ p^11.7 (bound p^24)
+  p=11 a_p= -4 sign=- v(det H_a - Reg_p)=zero | v(adj diff)=['zero', 'zero', 'zero', 'zero'] | v(Reg0)=3 v(detH_a)=2 v(h_a(u,u))=5 v(ident)=zero
+       u1/u2: v=0 precision(ratio)=24 bestappr=2077712033469/2118377595280  height ~ p^11.8 (bound p^24)
+  p=13 a_p= -5 sign=- v(det H_a - Reg_p)=zero | v(adj diff)=['zero', 'zero', 'zero', 'zero'] | v(Reg0)=3 v(detH_a)=3 v(h_a(u,u))=6 v(ident)=zero
+       u1/u2: v=0 precision(ratio)=24 bestappr=-13440024424445/1729591470129  height ~ p^11.8 (bound p^24)
+563a1 rank bounds 1 1 skip
+== 643a1 N = 643 gens [[1, 0], [2, -3]]
+  p= 5 a_p= -2 sign=- v(det H_a - Reg_p)=zero | v(adj diff)=['zero', 'zero', 'zero', 'zero'] | v(Reg0)=3 v(detH_a)=2 v(h_a(u,u))=5 v(ident)=zero
+       u1/u2: v=0 precision(ratio)=24 bestappr=160710419/128518016  height ~ p^11.7 (bound p^24)
+  p= 7 a_p= -3 sign=- v(det H_a - Reg_p)=zero | v(adj diff)=['zero', 'zero', 'zero', 'zero'] | v(Reg0)=3 v(detH_a)=2 v(h_a(u,u))=5 v(ident)=zero
+       u1/u2: v=0 precision(ratio)=24 bestappr=-6385544572/289737089  height ~ p^11.6 (bound p^24)
+  p=11 a_p= -6 sign=- v(det H_a - Reg_p)=zero | v(adj diff)=['zero', 'zero', 'zero', 'zero'] | v(Reg0)=3 v(detH_a)=2 v(h_a(u,u))=5 v(ident)=zero
+       u1/u2: v=0 precision(ratio)=24 bestappr=788452612659/233130677993  height ~ p^11.4 (bound p^24)
+  p=13 a_p= -4 sign=- v(det H_a - Reg_p)=zero | v(adj diff)=['zero', 'zero', 'zero', 'zero'] | v(Reg0)=3 v(detH_a)=2 v(h_a(u,u))=5 v(ident)=zero
+       u1/u2: v=1 precision(ratio)=24 bestappr=[]  height ~ p^none (bound p^24)

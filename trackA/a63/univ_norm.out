@@ -1,0 +1,9 @@
+symbolic r=2 (a,b,c,det-linear,H_k u*=det ell): (True, True, True, True, True)
+symbolic r=3 (a,b,c,det-linear,H_k u*=det ell): (True, True, True, True, True)
+symbolic r=4 (a,b,c,det-linear,H_k u*=det ell): (True, True, True, True, True)
+GF(3) r=2: {'cases': 216, 'as32': 192, 'reg0nz': 144, 'reg0z_as32': 48, 'bad': 0}
+GF(5) r=2: {'cases': 3000, 'as32': 2880, 'reg0nz': 2400, 'reg0z_as32': 480, 'bad': 0}
+GF(7) r=2: {'cases': 16464, 'as32': 16128, 'reg0nz': 14112, 'reg0z_as32': 2016, 'bad': 0}
+GF(3) r=3: {'cases': 18954, 'as32': 16380, 'reg0nz': 12636, 'reg0z_as32': 3744, 'bad': 0}
+GF(5) r=3: {'cases': 1937500, 'as32': 1847600, 'reg0nz': 1550000, 'reg0z_as32': 297600, 'bad': 0}
+TOTAL BAD: 0

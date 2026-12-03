@@ -1,0 +1,3 @@
+r=2  w == (-1)^(r-1) * l_r^(r-2) * adj(H) l : True
+r=3  w == (-1)^(r-1) * l_r^(r-2) * adj(H) l : True
+r=4  w == (-1)^(r-1) * l_r^(r-2) * adj(H) l : True
