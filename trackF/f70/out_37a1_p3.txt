@@ -1,0 +1,4 @@
+curve [0,0,1,-1,0] p 3 LMAX 3000 orderly l used 129
+h_global/h_eds per self-pairing {2: 91, '0': 38}
+(c_r==0, det==0) {(False, False): 91, (True, True): 38}
+c_r/(card*det) {2: 91}
