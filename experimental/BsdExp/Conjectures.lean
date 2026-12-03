@@ -518,7 +518,14 @@ Our formulation (A-36, X-17); not a published conjecture. Nearest published stat
 abelian varieties only, trivial for `g = 1`); Poonen's bound `dim Γ̄ ≤ d(Γ)` (an inequality only;
 equality fails in general, Waldschmidt §7.3); Roy's structural rank (stated for linear groups).
 It follows from `AU_p` (X-15) and implies nothing about `L(E,s)`. For `r = 1` it holds whenever
-`ℓ_1 ≠ 0` (`BsdExp.LeopoldtG.leopoldtG_of_unique`). Strength: open for `r ≥ 2`. -/
+`ℓ_1 ≠ 0` (`BsdExp.LeopoldtG.leopoldtG_of_unique`). Strength: open for `r ≥ 2`.
+(F-54 N1, S-65; Lean L-27) For `ℓ ≠ 0` (automatic for `r ≥ 1`, `log_ω` of a point of infinite order
+being nonzero) and any splitting `c`, `[AS-32]` holds iff `adj(h) ℓ ≠ 0` for `h = X - ℓ cᵀ`
+(`BSDTrackA.AdjWidthNR.adjugate_mulVec_ne_zero_iff_linearIndependent`, no hypotheses). By BKS
+(arXiv:1910.07404, Thm 5.6 and Lemma 5.9, original) `adj(h) ℓ` is their Bockstein regulator element
+`R^Boc_ω`, so the hypothesis `R^Boc_ω ≠ 0` of their Thm 7.6 is `[AS-32]`. For `ℓ = 0` the
+equivalence fails (`adj(h) 0 = 0`, while `RadInfKer h 0 ↔ det h ≠ 0`,
+`BSDTrackA.AdjWidthNR.radInfKer_zero_iff`). -/
 def LeopoldtG {K : Type*} [Field K] {ι : Type*} (ℓ : ι → K) (X : Matrix ι ι K) : Prop :=
   LinearIndependent K (fun i => (ℓ i, X i))
 
@@ -527,7 +534,12 @@ vector `(1, c)`, does not lie in the `K`-span of the logarithms `(ℓ_i, X_i)` o
 Lie algebra of the `p`-adic closure of `Γ` is transverse to the unit-root splitting. Given
 `[AS-32]` and `c = κ ℓ` with `X` symmetric it excludes exactly one value of `κ`
 (`BsdExp.LeopoldtG.bad_slope_subsingleton`). Our formulation (A-36, X-17). Strength: open; for
-`r = 1` it is the whole of `[AS-13]` (known for CM curves by Bertrand, recalled from memory). -/
+`r = 1` it is the whole of `[AS-13]` (known for CM curves by Bertrand, recalled from memory).
+(S-64 A-63; S-65 F-54 M3) The normalised universal norm `u* = adj(h) ℓ` (`h = X - ℓ cᵀ` the
+cyclotomic height) is BKS's Bockstein regulator element `R^Boc_ω` (arXiv:1910.07404, Thm 5.6 and
+Lemma 5.9, original; an identity, not a conjecture), and under `[AS-32]` their Thm 6.2 gives
+`κ_∞ ∈ K·u*` without conjectures. `u* ≠ 0 ↔ [AS-32]` for `ℓ ≠ 0`
+(`BSDTrackA.AdjWidthNR.adjugate_mulVec_ne_zero_iff_radInfKer`). This statement is unchanged. -/
 def UnitRootTransverse {K : Type*} [Field K] {ι : Type*} (ℓ : ι → K) (X : Matrix ι ι K)
     (c : ι → K) : Prop :=
   ((1 : K), c) ∉ Submodule.span K (Set.range fun i => (ℓ i, X i))

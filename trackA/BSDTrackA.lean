@@ -98,4 +98,5 @@ import BSDTrackA.BSD41Vanish
 import BSDTrackA.SplittingPencil
 import BSDTrackA.HeightLinAlg
 import BSDTrackA.FourBits
+import BSDTrackA.AdjWidthNR
 import BSDTrackA.HasseLSeries
