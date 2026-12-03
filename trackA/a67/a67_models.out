@@ -1,0 +1,25 @@
+C1 sl2 homology
+  V_0: betti [1, 0, 0, 1]  expected [1, 0, 0, 1]
+  V_1: betti [0, 0, 0, 0]  expected [0, 0, 0, 0]
+  V_2: betti [0, 0, 0, 0]  expected [0, 0, 0, 0]
+  V_3: betti [0, 0, 0, 0]  expected [0, 0, 0, 0]
+  V_4: betti [0, 0, 0, 0]  expected [0, 0, 0, 0]
+  V_5: betti [0, 0, 0, 0]  expected [0, 0, 0, 0]
+  det Ad(g)|wedge^3 sl2 = 1 for 20 random g in GL2(Q): ok
+  aff1 (false Tate): Ad(e) on Lie H = Q f has eigenvalue 1 -> H_1 twisted by chi (A-47)
+C2 gl2 = sl2 + centre, z acts on W by arbitrary matrix
+  18 modules: Jordan type of z on H_0 equals that on H_3; Akashi factor = 1; every Jordan type realised
+C3 semilinear model X = Q[S3]^d, gamma x = A.phi(x)
+  A0=J: triv: xi=(x - 1)**2, JT@1=(2,); sign: xi=(x - 1)**2, JT@1=(2,); std: xi=(x - 1)**4*(x + 1)**4, JT@1=(2, 2)
+  A0=S: triv: xi=(x - 1)**2, JT@1=(1, 1); sign: xi=(x - 1)**2, JT@1=(1, 1); std: xi=(x - 1)**4*(x + 1)**4, JT@1=(1, 1, 1, 1)
+  C3b: 29 random B in M_2(I_S3): trivial component Jordan type stays (2)
+C4 Bockstein ker T -> coker T on (+) Lambda/T^k
+  k=(1,): rank(Bockstein)=1, dim ker=1, gen. EC finite=True
+  k=(2,): rank(Bockstein)=0, dim ker=1, gen. EC finite=False
+  k=(1, 1): rank(Bockstein)=2, dim ker=2, gen. EC finite=True
+  k=(2, 1): rank(Bockstein)=1, dim ker=2, gen. EC finite=False
+  k=(3,): rank(Bockstein)=0, dim ker=1, gen. EC finite=False
+  k=(1, 1, 1): rank(Bockstein)=3, dim ker=3, gen. EC finite=True
+  k=(2, 2): rank(Bockstein)=0, dim ker=2, gen. EC finite=False
+  k=(3, 1, 1): rank(Bockstein)=2, dim ker=3, gen. EC finite=False
+failures: 0
