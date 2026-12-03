@@ -1,0 +1,37 @@
+N1 identity f = detH*det(x+yT), odd y-powers 0: 24 / 24
+  note: dim U = 0 draw (u* = 0 since l = 0): 4 [0, 0, 0, 0]
+N2 nilpotent T in so(H), all with the SAME leading form x^s detH (non-nilpotent draws skipped: 0 )
+  s=3 Jordan (1, 1, 1)          dim U in [1]  max block 1  even-parts-even-mult True
+  s=3 Jordan (3,)               dim U in [1, 2, 3]  max block 3  even-parts-even-mult True
+  s=4 Jordan (1, 1, 1, 1)       dim U in [0, 1]  max block 1  even-parts-even-mult True
+  s=4 Jordan (2, 2)             dim U in [2]  max block 2  even-parts-even-mult True
+  s=4 Jordan (3, 1)             dim U in [3]  max block 3  even-parts-even-mult True
+  s=5 Jordan (1, 1, 1, 1, 1)    dim U in [1]  max block 1  even-parts-even-mult True
+  s=5 Jordan (2, 2, 1)          dim U in [2]  max block 2  even-parts-even-mult True
+  s=5 Jordan (3, 1, 1)          dim U in [3]  max block 3  even-parts-even-mult True
+  s=5 Jordan (5,)               dim U in [4, 5]  max block 5  even-parts-even-mult True
+  s=6 Jordan (1, 1, 1, 1, 1, 1) dim U in [1]  max block 1  even-parts-even-mult True
+  s=6 Jordan (2, 2, 1, 1)       dim U in [2]  max block 2  even-parts-even-mult True
+  s=6 Jordan (3, 1, 1, 1)       dim U in [3]  max block 3  even-parts-even-mult True
+  s=6 Jordan (3, 3)             dim U in [3]  max block 3  even-parts-even-mult True
+  s=6 Jordan (5, 1)             dim U in [5]  max block 5  even-parts-even-mult True
+  s=7 Jordan (1, 1, 1, 1, 1, 1, 1) dim U in [1]  max block 1  even-parts-even-mult True
+  s=7 Jordan (2, 2, 1, 1, 1)    dim U in [2]  max block 2  even-parts-even-mult True
+  s=7 Jordan (3, 1, 1, 1, 1)    dim U in [3]  max block 3  even-parts-even-mult True
+  s=7 Jordan (3, 2, 2)          dim U in [2, 3]  max block 3  even-parts-even-mult True
+  s=7 Jordan (3, 3, 1)          dim U in [3]  max block 3  even-parts-even-mult True
+  s=7 Jordan (5, 1, 1)          dim U in [3, 4, 5]  max block 5  even-parts-even-mult True
+  s=7 Jordan (7,)               dim U in [6, 7]  max block 7  even-parts-even-mult True
+  s=8 Jordan (1, 1, 1, 1, 1, 1, 1, 1) dim U in [1]  max block 1  even-parts-even-mult True
+  s=8 Jordan (2, 2, 1, 1, 1, 1) dim U in [2]  max block 2  even-parts-even-mult True
+  s=8 Jordan (2, 2, 2, 2)       dim U in [2]  max block 2  even-parts-even-mult True
+  s=8 Jordan (3, 3, 1, 1)       dim U in [3]  max block 3  even-parts-even-mult True
+  s=8 Jordan (4, 4)             dim U in [4]  max block 4  even-parts-even-mult True
+  s=8 Jordan (5, 3)             dim U in [5]  max block 5  even-parts-even-mult True
+  s=8 Jordan (7, 1)             dim U in [7]  max block 7  even-parts-even-mult True
+  Jordan types violating the so(n) rule: 0
+N2b semisimple f = (x - 2*y)**2*(x + 2*y)**2  Jordan [[-2, 0, 0, 0], [0, -2, 0, 0], [0, 0, 2, 0], [0, 0, 0, 2]]  dim U = 2
+N2b block2 f = (x - 2*y)**2*(x + 2*y)**2  Jordan [[-2, 1, 0, 0], [0, -2, 0, 0], [0, 0, 2, 1], [0, 0, 0, 2]]  dim U = 4
+N3 residues of (xH+yW)^-1 l at zeros of f are eigenvectors: 175 / 175 ; span = Krylov U: 35 / 35
+N4 g/f series = moments, odd moments 0, rank Gram <= dim U : 20 / 20
+N4b hyperbolic s=2: f = -(x - y)*(x + y)  g = 0  u(x,y) = [0, -x + y]  dim U = 1  Gram rank = 0
