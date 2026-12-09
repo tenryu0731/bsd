@@ -46,8 +46,8 @@ theorem finite_nsmul_eq_zero_of_prime {G : Type*} [AddCommGroup G]
         have hmpos := Nat.pos_of_ne_zero hm0
         rw [hm]
         nlinarith
-      haveI := ih m hmlt hm0
-      haveI := h _ hpp
+      have := ih m hmlt hm0
+      have := h _ hpp
       let p := Nat.minFac n
       let g : {x : G // n • x = 0} → {y : G // m • y = 0} := fun x =>
         ⟨p • x.1, by rw [smul_smul, mul_comm, ← hm]; exact x.2⟩
@@ -81,10 +81,10 @@ theorem finite_tateShafarevich_iff_exponent {K : Type*} [Field K] [NumberField K
     Finite E.tateShafarevich ↔ ∃ n : ℕ, n ≠ 0 ∧ ∀ x : E.tateShafarevich, n • x = 0 := by
   constructor
   · intro hfin
-    haveI := hfin
-    refine ⟨Nat.card E.tateShafarevich, Nat.card_pos.ne', fun x => card_nsmul_eq_zero⟩
+    have := hfin
+    refine ⟨Nat.card E.tateShafarevich, Nat.card_pos.ne', fun x => card_nsmul_eq_zero'⟩
   · rintro ⟨n, hn, hx⟩
-    haveI := finite_tateShafarevich_torsion E hp n hn
+    have := finite_tateShafarevich_torsion E hp n hn
     exact Finite.of_injective (fun x => (⟨x, hx x⟩ : {x : E.tateShafarevich // n • x = 0}))
       (fun a b hab => congrArg Subtype.val hab)
 
