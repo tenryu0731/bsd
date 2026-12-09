@@ -102,3 +102,7 @@ import BSDTrackA.AdjWidthNR
 import BSDTrackA.TwoFlags
 import BSDTrackA.BorderedDet
 import BSDTrackA.HasseLSeries
+import BSDTrackA.Sha.Defs
+import BSDTrackA.Sha.Torsion
+import BSDTrackA.Sha.Exponent
+import BSDTrackA.ModSymDistribution
