@@ -39,3 +39,4 @@ import BsdExp.NonDetEffect
 import BsdExp.PointSaturation
 import BsdExp.ConjecturesSha
 import BsdExp.ShaSkeleton
+import BsdExp.ShaSkeletonGenuine

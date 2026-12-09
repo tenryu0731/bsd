@@ -69,6 +69,8 @@ finitely many `p` — the uniform half of `O1` itself, not a regulator statement
 
 open AddCommGroup
 
+universe u
+
 namespace BsdExp.ShaSkeleton
 
 /-- **The data and known theorems at one prime `p`** for a curve of Mordell–Weil rank `r`
@@ -172,7 +174,7 @@ torsion, known). `S0` is the finite excluded set; `layer p` is the `PrimeLayer` 
 `p ∉ S0` (junk elsewhere). The two link fields identify `Ш[p^∞]` (the `p`-primary component of
 `A`) with the layer: it is finite iff `c = 0`, and then it has order `p^t`. -/
 structure ShaModel (r : ℕ) where
-  A : Type
+  A : Type u
   [grp : AddCommGroup A]
   torsion : IsAddTorsion A
   S0 : Finset ℕ
@@ -314,7 +316,7 @@ theorem punit_primary_eq (p : ℕ) : ∀ a ∈ primaryComponent PUnit p, a = 0 :
 
 /-- **Non-vacuity**: a model with `Ш = 0` and the perfect layer at every prime satisfies every
 premise of `shaFinite_of_slack_unit` and `shaFinite_of_slack_exact`. -/
-def perfectModel (r : ℕ) : ShaModel r where
+def perfectModel (r : ℕ) : ShaModel.{0} r where
   A := PUnit
   torsion := isAddTorsion_of_finite
   S0 := ∅
@@ -404,7 +406,7 @@ theorem f3_primary_three_not_finite : ¬ Finite (primaryComponent (ℕ →₀ ZM
 
 /-- The rank-`2` model `A = ℕ →₀ ZMod 3` (`Ш[3^∞]` infinite, `Ш[q^∞] = 0` for `q ≠ 3`) with the
 corank-two layer at `3` and the perfect layer elsewhere. -/
-noncomputable def infiniteModel : ShaModel 2 where
+noncomputable def infiniteModel : ShaModel.{0} 2 where
   A := ℕ →₀ ZMod 3
   torsion := fun x => (isOfFinAddOrder_iff_nsmul_eq_zero).2 ⟨3, by norm_num, three_nsmul_eq_zero x⟩
   S0 := ∅
@@ -473,7 +475,7 @@ def degenerateLayer (t : ℕ) : PrimeLayer 2 where
   parity := rfl
 
 /-- `Ш = 0`, the degenerate layer at `5`, the perfect layer elsewhere. -/
-def slackModel : ShaModel 2 where
+def slackModel : ShaModel.{0} 2 where
   A := PUnit
   torsion := isAddTorsion_of_finite
   S0 := ∅
@@ -540,7 +542,7 @@ theorem zmod5_card_primary : Nat.card (primaryComponent (ZMod 5) 5) = 5 := by
   rw [htop, AddSubgroup.card_top, Nat.card_zmod]
 
 /-- `Ш = ℤ/5`, the degenerate layer with `t = 1` at `5`, the perfect layer elsewhere. -/
-def sha5Model : ShaModel 2 where
+def sha5Model : ShaModel.{0} 2 where
   A := ZMod 5
   torsion := isAddTorsion_of_finite
   S0 := ∅

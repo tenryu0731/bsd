@@ -164,3 +164,5 @@ BsdExp.ShaSkeleton.ShaModel.finite_of_layers [assumes: BsdExp.Conj.ShaPrimaryFin
 BsdExp.ShaSkeleton.ShaModel.shaFinite_of_slack_unit [assumes: BsdExp.Conj.ShaPrimaryFin, BsdExp.Conj.PadicRankSlack, BsdExp.Conj.UnitLeadingTerm]
 BsdExp.ShaSkeleton.ShaModel.shaFinite_of_slack_exact [assumes: BsdExp.Conj.ShaPrimaryFin, BsdExp.Conj.PadicRankSlack, BsdExp.Conj.IMCLayer, BsdExp.Conj.ExactLeadingTerm]
 BsdExp.ShaSkeleton.ShaModel.exact_cofinite_of_finite [assumes: BsdExp.Conj.IMCLayer]
+BsdExp.ShaSkeleton.finite_tateShafarevich_of_slack_exact [assumes: BsdExp.Conj.ShaPrimaryFin, BsdExp.Conj.PadicRankSlack, BsdExp.Conj.IMCLayer, BsdExp.Conj.ExactLeadingTerm]
+BsdExp.ShaSkeleton.finite_tateShafarevich_389 [assumes: BsdExp.Conj.ShaPrimaryFin, BsdExp.Conj.PadicRankSlack, BsdExp.Conj.IMCLayer, BsdExp.Conj.ExactLeadingTerm]
