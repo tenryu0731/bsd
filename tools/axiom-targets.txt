@@ -369,3 +369,9 @@ BsdB.PositionSaturation.det_neg_id_sq [infrastructure]
 BsdB.PositionSaturation.neg_comp_ne [infrastructure]
 BsdB.PositionSaturation.det_gram_smul [infrastructure]
 BsdB.PositionSaturation.det_effect_iff_saturation [infrastructure]
+
+# --- T-01 (2026-12-09): imported from Left to Solve / open-math-agents (Apache-2.0)
+WeierstrassCurve.Affine.tateShafarevich_isOfFinAddOrder [infrastructure]
+WeierstrassCurve.Affine.tateShafarevich_isOfFinAddOrder_rat [infrastructure]
+BSDTrackA.ModSym.distribution_of_hecke [infrastructure]
+BSDTrackA.ModSym.stable_moment [infrastructure]
