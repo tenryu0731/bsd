@@ -370,6 +370,10 @@ BsdB.PositionSaturation.neg_comp_ne [infrastructure]
 BsdB.PositionSaturation.det_gram_smul [infrastructure]
 BsdB.PositionSaturation.det_effect_iff_saturation [infrastructure]
 
+# --- K-01: finiteness of a torsion abelian group from its primary components (Ш assembly)
+BsdB.ShaAssembly.finite_of_primaryComponent [infrastructure]
+BsdB.ShaAssembly.primaryComponent_eq_zero_of_not_dvd_card [infrastructure]
+BsdB.ShaAssembly.finite_iff_primaryComponent [infrastructure]
 # --- T-01 (2026-12-09): imported from Left to Solve / open-math-agents (Apache-2.0)
 WeierstrassCurve.Affine.tateShafarevich_isOfFinAddOrder [infrastructure]
 WeierstrassCurve.Affine.tateShafarevich_isOfFinAddOrder_rat [infrastructure]

@@ -124,3 +124,4 @@ import BsdB.ResidualPresentation
 import BsdB.IsotropicRadical
 import BsdB.NodeNaturality
 import BsdB.PositionSaturation
+import BsdB.ShaAssembly
