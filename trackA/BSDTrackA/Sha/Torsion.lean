@@ -1,4 +1,5 @@
 import BSDTrackA.Sha.Defs
+import Mathlib
 
 -- Imported (T-01, 2026-12-09) from lefttosolve2/open-math-agents, commit
 -- 0aa0c96868aadd48d9767678dfade041c1d1df5c, file

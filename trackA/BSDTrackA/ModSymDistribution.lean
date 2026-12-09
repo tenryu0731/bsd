@@ -84,7 +84,7 @@ theorem distribution_of_hecke (p k : ℕ) (A : ℤ) (s : ℕ → ℕ → ℤ) (�
     (Nat.dvd_add_iff_left (dvd_mul_of_dvd_left (dvd_pow_self p (Nat.succ_ne_zero n)) b.val)).symm
   by_cases ha : p ∣ a
   · simp [hdvd, ha]
-  · simp only [hdvd, ha, if_false]
+  · simp only [hdvd, ha, ite_false]
     have hcast := congrArg (Int.castRingHom (ZMod (p ^ k))) (hhecke n a)
     rw [map_sum, map_sub, map_mul] at hcast
     change (∑ b : Fin p, (s (n + 2) (a + p ^ (n + 1) * b.val) : ZMod (p ^ k))) =
