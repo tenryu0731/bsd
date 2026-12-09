@@ -1,12 +1,14 @@
-import BSDTrackA.Sha.FinitePrime
+import BSDTrackA.Sha.Defs
 
 /-!
 # O1 for the genuine `Ш` is "`Ш` has finite exponent" (T-01)
 
-Original to this repository. With `Ш(E/ℚ)[p]` finite for every prime `p`
-(`finite_tateShafarevich_torsion_prime`, imported from Left to Solve), every `Ш[n]` (`n ≠ 0`) is
-finite, so the wall O1 (`Ш(E/ℚ)` finite) is equivalent to the existence of one nonzero integer
-killing `Ш(E/ℚ)`. The statement is about the group of `BSDTrackA.Sha.Defs`, i.e. the
+Original to this repository. Given that `Ш(E/ℚ)[p]` is finite for every prime `p` (hypothesis
+`hp` below: a **known theorem**, Silverman X.4.2; a sorry-free Lean proof exists in Left to Solve /
+open-math-agents, proofs/WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R2.H1.lean, at
+Lean 4.33.1 / Mathlib 0df444a, and its port to our pin is left to an L thread), every `Ш[n]`
+(`n ≠ 0`) is finite, so the wall O1 (`Ш(E/ℚ)` finite) is equivalent to the existence of one
+nonzero integer killing `Ш(E/ℚ)`. The statement is about the group of `BSDTrackA.Sha.Defs`, i.e. the
 `formal-conjectures` `Ш` used in `StrongBSD`. This does not prove anything new about O1; it fixes
 the exact Lean form of the remaining gap: a uniform exponent (equivalently: each `Ш[p^∞]` has
 bounded exponent and `Ш[p] = 0` for all but finitely many `p`).
@@ -64,21 +66,25 @@ theorem finite_nsmul_eq_zero_of_prime {G : Type*} [AddCommGroup G]
       rw [h1] at h2
       exact Subtype.ext (sub_left_injective h2)
 
-/-- **`Ш(E/ℚ)[n]` is finite for every `n ≠ 0`.** -/
-theorem finite_tateShafarevich_torsion (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic]
+/-- **`Ш(E/K)[n]` is finite for every `n ≠ 0`**, given the prime case. -/
+theorem finite_tateShafarevich_torsion {K : Type*} [Field K] [NumberField K]
+    (E : WeierstrassCurve.Affine K)
+    (hp : ∀ p : ℕ, p.Prime → Finite {x : E.tateShafarevich // p • x = 0})
     (n : ℕ) (hn : n ≠ 0) : Finite {x : E.tateShafarevich // n • x = 0} :=
-  finite_nsmul_eq_zero_of_prime
-    (fun p hp => E.finite_tateShafarevich_torsion_prime p hp) n hn
+  finite_nsmul_eq_zero_of_prime hp n hn
 
-/-- **O1 in the genuine `Ш`: `Ш(E/ℚ)` is finite iff some `n ≠ 0` kills it.** -/
-theorem finite_tateShafarevich_iff_exponent (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] :
+/-- **O1 in the genuine `Ш`: given the prime case, `Ш(E/K)` is finite iff some `n ≠ 0` kills
+it.** -/
+theorem finite_tateShafarevich_iff_exponent {K : Type*} [Field K] [NumberField K]
+    (E : WeierstrassCurve.Affine K)
+    (hp : ∀ p : ℕ, p.Prime → Finite {x : E.tateShafarevich // p • x = 0}) :
     Finite E.tateShafarevich ↔ ∃ n : ℕ, n ≠ 0 ∧ ∀ x : E.tateShafarevich, n • x = 0 := by
   constructor
   · intro hfin
     haveI := hfin
     refine ⟨Nat.card E.tateShafarevich, Nat.card_pos.ne', fun x => card_nsmul_eq_zero⟩
   · rintro ⟨n, hn, hx⟩
-    haveI := finite_tateShafarevich_torsion E n hn
+    haveI := finite_tateShafarevich_torsion E hp n hn
     exact Finite.of_injective (fun x => (⟨x, hx x⟩ : {x : E.tateShafarevich // n • x = 0}))
       (fun a b hab => congrArg Subtype.val hab)
 

@@ -104,6 +104,5 @@ import BSDTrackA.BorderedDet
 import BSDTrackA.HasseLSeries
 import BSDTrackA.Sha.Defs
 import BSDTrackA.Sha.Torsion
-import BSDTrackA.Sha.FinitePrime
 import BSDTrackA.Sha.Exponent
 import BSDTrackA.ModSymDistribution
