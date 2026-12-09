@@ -1,0 +1,8 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+t=2 disc=229 index=1 certified=1 checked=300 p|t(p,rank)=[] fails(p∤t)=[727]
+t=3 disc=2889 index=3 certified=1 checked=300 p|t(p,rank)=[] fails(p∤t)=[5, 751]
+t=4 disc=16357 index=1 certified=1 checked=299 p|t(p,rank)=[] fails(p∤t)=[5]
+t=5 disc=62473 index=1 certified=1 checked=301 p|t(p,rank)=[[5, 1]] fails(p∤t)=[]
+t=6 disc=186597 index=3 certified=1 checked=301 p|t(p,rank)=[] fails(p∤t)=[]
+t=7 disc=470569 index=11 certified=1 checked=300 p|t(p,rank)=[[7, 1]] fails(p∤t)=[761]
+total fails 5
