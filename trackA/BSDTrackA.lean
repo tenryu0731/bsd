@@ -106,3 +106,7 @@ import BSDTrackA.Sha.Defs
 import BSDTrackA.Sha.Torsion
 import BSDTrackA.Sha.Exponent
 import BSDTrackA.ModSymDistribution
+import BSDTrackA.OMA.J1728Modularity
+import BSDTrackA.OMA.J0Modularity
+import BSDTrackA.OMA.TunnellOddCentral
+import BSDTrackA.OMA.Bridge
