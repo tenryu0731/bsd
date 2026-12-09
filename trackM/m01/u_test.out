@@ -1,0 +1,25 @@
+PARI stack size set to 4000000000 bytes, maximum size set to 4000002048
+32a2 N= 32
+32a2 p= 5 a_p= -2 N= 215 valuation 215 -> (1, 'x', 1, 3.7122544203983646e+35)
+32a2 p= 13 a_p= 6 N= 135 valuation 135 -> (1, 'x', 1, 3.940833990189086e+35)
+32a2 p= 17 a_p= 2 N= 122 valuation 122 -> (1, 'x', 1, 3.3782524627412344e+35)
+32a2 p= 29 a_p= -10 N= 103 valuation 103 -> (1, 'x', 1, 4.53678758576397e+35)
+27a3 N= 27
+27a3 p= 7 a_p= -1 N= 178 valuation 178 -> (1, 'x', 1, 4.044480823881398e+35)
+27a3 p= 13 a_p= 5 N= 135 valuation 135 -> (1, 'x', 1, 3.940833990189086e+35)
+27a3 p= 19 a_p= -7 N= 118 valuation 118 -> (1, 'x', 1, 5.287266827755139e+35)
+27a3 p= 31 a_p= -4 N= 101 valuation 101 -> (1, 'x', 1, 4.538190990797992e+35)
+389a1 N= 389
+389a1 p= 5 a_p= -3 N= 215 valuation 0 -> not found up to deg 8
+389a1 p= 7 a_p= -5 N= 178 valuation 0 -> not found up to deg 8
+389a1 p= 11 a_p= -4 N= 145 valuation 0 -> not found up to deg 8
+389a1 p= 13 a_p= -3 N= 135 valuation 0 -> not found up to deg 8
+389a1 p= 17 a_p= -6 N= 122 valuation 0 -> not found up to deg 8
+11a1 N= 11
+11a1 p= 7 a_p= -2 N= 178 valuation 1 -> not found up to deg 8
+11a1 p= 13 a_p= 4 N= 135 valuation 0 -> not found up to deg 8
+11a1 p= 17 a_p= -2 N= 122 valuation 0 -> not found up to deg 8
+37a1 N= 37
+37a1 p= 5 a_p= -2 N= 215 valuation 0 -> not found up to deg 8
+37a1 p= 7 a_p= -1 N= 178 valuation 0 -> not found up to deg 8
+37a1 p= 11 a_p= -5 N= 145 valuation 0 -> not found up to deg 8
