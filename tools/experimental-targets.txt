@@ -155,3 +155,12 @@ BsdExp.W2Versions.le_rank_of_le_finrank_sha [assumes: BsdExp.Conj.ShaPrimaryFini
 BsdExp.HowardGeneric.odd_finrank_of_howardGeneric [assumes: BsdExp.Conj.HowardGeneric]
 BsdExp.NonDetEffect.bsdRank_iff_remainder_any_position [assumes: BsdExp.Conj.IMC, BsdExp.Conj.W2Ord]
 BsdExp.PointSaturation.orderLink_iff_selmerNoJordan [assumes: BsdExp.Conj.IMC, BsdExp.Conj.W2Ord]
+
+# K-01: premise-carrying skeleton for "Ш(E/ℚ) finite" (ladder L1, L1′; experimental/BsdExp/ShaSkeleton.lean)
+BsdExp.ShaSkeleton.PrimeLayer.c_eq_zero_of_slack [assumes: BsdExp.Conj.PadicRankSlack]
+BsdExp.ShaSkeleton.PrimeLayer.trivial_of_unit [assumes: BsdExp.Conj.UnitLeadingTerm]
+BsdExp.ShaSkeleton.PrimeLayer.exact_iff [assumes: BsdExp.Conj.IMCLayer]
+BsdExp.ShaSkeleton.ShaModel.finite_of_layers [assumes: BsdExp.Conj.ShaPrimaryFin]
+BsdExp.ShaSkeleton.ShaModel.shaFinite_of_slack_unit [assumes: BsdExp.Conj.ShaPrimaryFin, BsdExp.Conj.PadicRankSlack, BsdExp.Conj.UnitLeadingTerm]
+BsdExp.ShaSkeleton.ShaModel.shaFinite_of_slack_exact [assumes: BsdExp.Conj.ShaPrimaryFin, BsdExp.Conj.PadicRankSlack, BsdExp.Conj.IMCLayer, BsdExp.Conj.ExactLeadingTerm]
+BsdExp.ShaSkeleton.ShaModel.exact_cofinite_of_finite [assumes: BsdExp.Conj.IMCLayer]

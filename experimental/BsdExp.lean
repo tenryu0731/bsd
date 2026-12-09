@@ -37,3 +37,5 @@ import BsdExp.W2Versions
 import BsdExp.HowardGeneric
 import BsdExp.NonDetEffect
 import BsdExp.PointSaturation
+import BsdExp.ConjecturesSha
+import BsdExp.ShaSkeleton
