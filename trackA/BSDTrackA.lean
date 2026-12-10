@@ -110,6 +110,10 @@ import BSDTrackA.OMA.J1728Modularity
 import BSDTrackA.OMA.J0Modularity
 import BSDTrackA.OMA.TunnellOddCentral
 import BSDTrackA.OMA.Bridge
+import BSDTrackA.CarrierShadow
+import BSDTrackA.IsolatedPrimes
+import BSDTrackA.BlindSpot
+import BSDTrackA.MultiplicityCodim
 import BSDTrackA.Selmer.ConcreteH1
 import BSDTrackA.Selmer.Kummer
 import BSDTrackA.Selmer.Elliptic
