@@ -1,0 +1,6 @@
+389a1: ordinary good p tested=1218 (max p 9973); vT<0: []; vT>=1: [] (expect 1.63); vT>=2: [] (expect 0.091)
+  anomalous (p,ap,idx,vR,vT): [(859, 1, 0, 0, 0), (1213, 1, 0, 0, 0), (1493, 1, 0, 0, 0), (1951, 1, 0, 0, 0), (2521, 1, 0, 0, 0)]
+  ellpadicbsd vSha by p: [(5, 2, 0), (7, 2, 0), (11, 2, 0), (13, 2, 0), (17, 2, 0), (19, 2, 0), (23, 2, 0), (29, 2, 0), (31, 2, 0), (37, 2, 0), (41, 2, 0), (43, 2, 0)]; overflow at [47, 53, 59]
+5077a1: ordinary good p tested=1212 (max p 9967); vT<0: []; vT>=1: [(661, 1)] (expect 1.58); vT>=2: [] (expect 0.090)
+  anomalous (p,ap,idx,vR,vT): [(5, -4, 0, 1, 0), (887, 1, 0, 1, 0), (2381, 1, 0, 1, 0)]
+  ellpadicbsd vSha by p: [(5, 1, 0), (7, 3, 0)]; overflow at [11, 13]
