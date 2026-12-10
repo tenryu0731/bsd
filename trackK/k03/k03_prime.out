@@ -1,0 +1,6 @@
+-16 -1 N 15 r 0 dimE 2 #l 25 #inC 25 viol 0 incr [2] #outC 0 #outC_lower 0
+-15 1 N 15 r 0 dimE 2 #l 25 #inC 25 viol 0 incr [2] #outC 0 #outC_lower 0
+-25 16 N 205 r 1 dimE 3 #l 25 #inC 25 viol 0 incr [2] #outC 0 #outC_lower 0
+-35 -3 N 210 r 1 dimE 3 #l 10 #inC 10 viol 0 incr [2] #outC 0 #outC_lower 0
+-29 -21 N 9744 r 2 dimE 4 #l 10 #inC 10 viol 0 incr [2] #outC 0 #outC_lower 0
+-28 -13 N 10920 r 2 dimE 4 #l 1 #inC 1 viol 0 incr [2] #outC 0 #outC_lower 0
