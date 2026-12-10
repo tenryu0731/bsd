@@ -1,0 +1,15 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+optimal curves 2164260 max N 499998
+rank=0 p=2 red=None  n=78841  p|m_E=78841  invisible=0  frac_vis=1.0000
+rank=0 p=3 red=False  n=26209  p|m_E=23611  invisible=2598  frac_vis=0.9009
+rank=0 p=3 red=True  n=2327  p|m_E=2326  invisible=1  frac_vis=0.9996
+rank=0 p=5 red=False  n=5420  p|m_E=3611  invisible=1809  frac_vis=0.6662
+rank=0 p=5 red=True  n=44  p|m_E=44  invisible=0  frac_vis=1.0000
+rank=0 p=7 red=False  n=1493  p|m_E=772  invisible=721  frac_vis=0.5171
+rank=0 p=7 red=True  n=13  p|m_E=13  invisible=0  frac_vis=1.0000
+rank=0 p=>7 red=False  n=433  p|m_E=145  invisible=288  frac_vis=0.3349
+rank=0 p=>7 red=True  n=1  p|m_E=1  invisible=0  frac_vis=1.0000
+rank=1 p=2 red=None  n=4163  p|m_E=4163  invisible=0  frac_vis=1.0000
+rank=1 p=3 red=False  n=338  p|m_E=307  invisible=31  frac_vis=0.9083
+rank=1 p=3 red=True  n=62  p|m_E=62  invisible=0  frac_vis=1.0000
+rank=1 p=5 red=False  n=14  p|m_E=10  invisible=4  frac_vis=0.7143
