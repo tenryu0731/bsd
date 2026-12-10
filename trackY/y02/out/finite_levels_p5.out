@@ -1,0 +1,12 @@
+p=5 NMAX=2 PREC=60
+(A) Q_p-rank = #blocks, finite order = p^(sum(e-1)n): ok=33 bad=0
+   type (2,): n=0:free=1,tors=[]; n=1:free=1,tors=[1]; n=2:free=1,tors=[2]
+   type (1, 1): n=0:free=2,tors=[]; n=1:free=2,tors=[]; n=2:free=2,tors=[]
+   type (3,): n=0:free=1,tors=[]; n=1:free=1,tors=[1, 1]; n=2:free=1,tors=[2, 2]
+   type (2, 2): n=0:free=2,tors=[]; n=1:free=2,tors=[1, 1]; n=2:free=2,tors=[2, 2]
+   type (3, 1): n=0:free=2,tors=[]; n=1:free=2,tors=[1, 1]; n=2:free=2,tors=[2, 2]
+(B) (T(T-p^k),omega_n) == (T^2,omega_n) iff n<=k : checked 12 pairs, mismatches 0
+   n=0: Lambda/T+Lambda/(T-p): (1, [1])   Lambda/T^2: (1, [])
+   n=1: Lambda/T+Lambda/(T-p): (1, [2])   Lambda/T^2: (1, [1])
+   n=2: Lambda/T+Lambda/(T-p): (1, [3])   Lambda/T^2: (1, [2])
+(C) finite level Q_p: gamma acts trivially on the T-part (block length invisible): ok=12
