@@ -1,0 +1,132 @@
+q=3 n=2 kind=o1 |G|=8
+BAD {'P37-6': 0, 'OB': 0, 'P18': 0, 'P38-3': 0}
+  SO: k=0 #(dimker>=k)=4 frac=1.00000  #(algmult>=k)=4 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=1 #(dimker>=k)=1 frac=0.25000  #(algmult>=k)=1 frac=0.25000  q^-k(k-1)/2=1.00000
+  SO: k=2 #(dimker>=k)=1 frac=0.25000  #(algmult>=k)=1 frac=0.25000  q^-k(k-1)/2=0.33333
+q=3 n=2 kind=o2 |G|=4
+BAD {'P37-6': 0, 'OB': 0, 'P18': 0, 'P38-3': 0}
+  SO: k=0 #(dimker>=k)=2 frac=1.00000  #(algmult>=k)=2 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=1 #(dimker>=k)=1 frac=0.50000  #(algmult>=k)=1 frac=0.50000  q^-k(k-1)/2=1.00000
+  SO: k=2 #(dimker>=k)=1 frac=0.50000  #(algmult>=k)=1 frac=0.50000  q^-k(k-1)/2=0.33333
+q=3 n=3 kind=o1 |G|=48
+BAD {'P37-6': 0, 'OB': 0, 'P18': 0, 'P38-3': 0}
+  SO: k=0 #(dimker>=k)=24 frac=1.00000  #(algmult>=k)=24 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=1 #(dimker>=k)=24 frac=1.00000  #(algmult>=k)=24 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=2 #(dimker>=k)=1 frac=0.04167  #(algmult>=k)=9 frac=0.37500  q^-k(k-1)/2=0.33333
+  SO: k=3 #(dimker>=k)=1 frac=0.04167  #(algmult>=k)=9 frac=0.37500  q^-k(k-1)/2=0.03704
+q=3 n=3 kind=o2 |G|=48
+BAD {'P37-6': 0, 'OB': 0, 'P18': 0, 'P38-3': 0}
+  SO: k=0 #(dimker>=k)=24 frac=1.00000  #(algmult>=k)=24 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=1 #(dimker>=k)=24 frac=1.00000  #(algmult>=k)=24 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=2 #(dimker>=k)=1 frac=0.04167  #(algmult>=k)=9 frac=0.37500  q^-k(k-1)/2=0.33333
+  SO: k=3 #(dimker>=k)=1 frac=0.04167  #(algmult>=k)=9 frac=0.37500  q^-k(k-1)/2=0.03704
+q=3 n=4 kind=o1 |G|=1152
+BAD {'P37-6': 0, 'OB': 0, 'P18': 0, 'P38-3': 0}
+  SO: k=0 #(dimker>=k)=576 frac=1.00000  #(algmult>=k)=576 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=1 #(dimker>=k)=207 frac=0.35938  #(algmult>=k)=207 frac=0.35938  q^-k(k-1)/2=1.00000
+  SO: k=2 #(dimker>=k)=207 frac=0.35938  #(algmult>=k)=207 frac=0.35938  q^-k(k-1)/2=0.33333
+  SO: k=3 #(dimker>=k)=1 frac=0.00174  #(algmult>=k)=81 frac=0.14062  q^-k(k-1)/2=0.03704
+  SO: k=4 #(dimker>=k)=1 frac=0.00174  #(algmult>=k)=81 frac=0.14062  q^-k(k-1)/2=0.00137
+q=3 n=4 kind=o2 |G|=1440
+BAD {'P37-6': 0, 'OB': 0, 'P18': 0, 'P38-3': 0}
+  SO: k=0 #(dimker>=k)=720 frac=1.00000  #(algmult>=k)=720 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=1 #(dimker>=k)=261 frac=0.36250  #(algmult>=k)=261 frac=0.36250  q^-k(k-1)/2=1.00000
+  SO: k=2 #(dimker>=k)=261 frac=0.36250  #(algmult>=k)=261 frac=0.36250  q^-k(k-1)/2=0.33333
+  SO: k=3 #(dimker>=k)=1 frac=0.00139  #(algmult>=k)=81 frac=0.11250  q^-k(k-1)/2=0.03704
+  SO: k=4 #(dimker>=k)=1 frac=0.00139  #(algmult>=k)=81 frac=0.11250  q^-k(k-1)/2=0.00137
+q=5 n=2 kind=o1 |G|=8
+BAD {'P37-6': 0, 'OB': 0, 'P18': 0, 'P38-3': 0}
+  SO: k=0 #(dimker>=k)=4 frac=1.00000  #(algmult>=k)=4 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=1 #(dimker>=k)=1 frac=0.25000  #(algmult>=k)=1 frac=0.25000  q^-k(k-1)/2=1.00000
+  SO: k=2 #(dimker>=k)=1 frac=0.25000  #(algmult>=k)=1 frac=0.25000  q^-k(k-1)/2=0.20000
+q=5 n=2 kind=o2 |G|=12
+BAD {'P37-6': 0, 'OB': 0, 'P18': 0, 'P38-3': 0}
+  SO: k=0 #(dimker>=k)=6 frac=1.00000  #(algmult>=k)=6 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=1 #(dimker>=k)=1 frac=0.16667  #(algmult>=k)=1 frac=0.16667  q^-k(k-1)/2=1.00000
+  SO: k=2 #(dimker>=k)=1 frac=0.16667  #(algmult>=k)=1 frac=0.16667  q^-k(k-1)/2=0.20000
+q=5 n=3 kind=o1 |G|=240
+BAD {'P37-6': 0, 'OB': 0, 'P18': 0, 'P38-3': 0}
+  SO: k=0 #(dimker>=k)=120 frac=1.00000  #(algmult>=k)=120 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=1 #(dimker>=k)=120 frac=1.00000  #(algmult>=k)=120 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=2 #(dimker>=k)=1 frac=0.00833  #(algmult>=k)=25 frac=0.20833  q^-k(k-1)/2=0.20000
+  SO: k=3 #(dimker>=k)=1 frac=0.00833  #(algmult>=k)=25 frac=0.20833  q^-k(k-1)/2=0.00800
+q=5 n=3 kind=o2 |G|=240
+BAD {'P37-6': 0, 'OB': 0, 'P18': 0, 'P38-3': 0}
+  SO: k=0 #(dimker>=k)=120 frac=1.00000  #(algmult>=k)=120 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=1 #(dimker>=k)=120 frac=1.00000  #(algmult>=k)=120 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=2 #(dimker>=k)=1 frac=0.00833  #(algmult>=k)=25 frac=0.20833  q^-k(k-1)/2=0.20000
+  SO: k=3 #(dimker>=k)=1 frac=0.00833  #(algmult>=k)=25 frac=0.20833  q^-k(k-1)/2=0.00800
+q=5 n=4 kind=o1 |G|=28800
+BAD {'P37-6': 0, 'OB': 0, 'P18': 0, 'P38-3': 0}
+  SO: k=0 #(dimker>=k)=14400 frac=1.00000  #(algmult>=k)=14400 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=1 #(dimker>=k)=2975 frac=0.20660  #(algmult>=k)=2975 frac=0.20660  q^-k(k-1)/2=1.00000
+  SO: k=2 #(dimker>=k)=2975 frac=0.20660  #(algmult>=k)=2975 frac=0.20660  q^-k(k-1)/2=0.20000
+  SO: k=3 #(dimker>=k)=1 frac=0.00007  #(algmult>=k)=625 frac=0.04340  q^-k(k-1)/2=0.00800
+  SO: k=4 #(dimker>=k)=1 frac=0.00007  #(algmult>=k)=625 frac=0.04340  q^-k(k-1)/2=0.00006
+q=5 n=4 kind=o2 |G|=31200
+BAD {'P37-6': 0, 'OB': 0, 'P18': 0, 'P38-3': 0}
+  SO: k=0 #(dimker>=k)=15600 frac=1.00000  #(algmult>=k)=15600 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=1 #(dimker>=k)=3225 frac=0.20673  #(algmult>=k)=3225 frac=0.20673  q^-k(k-1)/2=1.00000
+  SO: k=2 #(dimker>=k)=3225 frac=0.20673  #(algmult>=k)=3225 frac=0.20673  q^-k(k-1)/2=0.20000
+  SO: k=3 #(dimker>=k)=1 frac=0.00006  #(algmult>=k)=625 frac=0.04006  q^-k(k-1)/2=0.00800
+  SO: k=4 #(dimker>=k)=1 frac=0.00006  #(algmult>=k)=625 frac=0.04006  q^-k(k-1)/2=0.00006
+q=7 n=2 kind=o1 |G|=16
+BAD {'P37-6': 0, 'OB': 0, 'P18': 0, 'P38-3': 0}
+  SO: k=0 #(dimker>=k)=8 frac=1.00000  #(algmult>=k)=8 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=1 #(dimker>=k)=1 frac=0.12500  #(algmult>=k)=1 frac=0.12500  q^-k(k-1)/2=1.00000
+  SO: k=2 #(dimker>=k)=1 frac=0.12500  #(algmult>=k)=1 frac=0.12500  q^-k(k-1)/2=0.14286
+q=7 n=2 kind=o2 |G|=12
+BAD {'P37-6': 0, 'OB': 0, 'P18': 0, 'P38-3': 0}
+  SO: k=0 #(dimker>=k)=6 frac=1.00000  #(algmult>=k)=6 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=1 #(dimker>=k)=1 frac=0.16667  #(algmult>=k)=1 frac=0.16667  q^-k(k-1)/2=1.00000
+  SO: k=2 #(dimker>=k)=1 frac=0.16667  #(algmult>=k)=1 frac=0.16667  q^-k(k-1)/2=0.14286
+q=7 n=3 kind=o1 |G|=672
+BAD {'P37-6': 0, 'OB': 0, 'P18': 0, 'P38-3': 0}
+  SO: k=0 #(dimker>=k)=336 frac=1.00000  #(algmult>=k)=336 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=1 #(dimker>=k)=336 frac=1.00000  #(algmult>=k)=336 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=2 #(dimker>=k)=1 frac=0.00298  #(algmult>=k)=49 frac=0.14583  q^-k(k-1)/2=0.14286
+  SO: k=3 #(dimker>=k)=1 frac=0.00298  #(algmult>=k)=49 frac=0.14583  q^-k(k-1)/2=0.00292
+q=7 n=3 kind=o2 |G|=672
+BAD {'P37-6': 0, 'OB': 0, 'P18': 0, 'P38-3': 0}
+  SO: k=0 #(dimker>=k)=336 frac=1.00000  #(algmult>=k)=336 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=1 #(dimker>=k)=336 frac=1.00000  #(algmult>=k)=336 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=2 #(dimker>=k)=1 frac=0.00298  #(algmult>=k)=49 frac=0.14583  q^-k(k-1)/2=0.14286
+  SO: k=3 #(dimker>=k)=1 frac=0.00298  #(algmult>=k)=49 frac=0.14583  q^-k(k-1)/2=0.00292
+q=7 n=4 kind=o1 |G|=225792
+BAD {'P37-6': 0, 'OB': 0, 'P18': 0, 'P38-3': 0}
+  SO: k=0 #(dimker>=k)=112896 frac=1.00000  #(algmult>=k)=112896 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=1 #(dimker>=k)=16415 frac=0.14540  #(algmult>=k)=16415 frac=0.14540  q^-k(k-1)/2=1.00000
+  SO: k=2 #(dimker>=k)=16415 frac=0.14540  #(algmult>=k)=16415 frac=0.14540  q^-k(k-1)/2=0.14286
+  SO: k=3 #(dimker>=k)=1 frac=0.00001  #(algmult>=k)=2401 frac=0.02127  q^-k(k-1)/2=0.00292
+  SO: k=4 #(dimker>=k)=1 frac=0.00001  #(algmult>=k)=2401 frac=0.02127  q^-k(k-1)/2=0.00001
+q=7 n=4 kind=o2 |G|=235200
+BAD {'P37-6': 0, 'OB': 0, 'P18': 0, 'P38-3': 0}
+  SO: k=0 #(dimker>=k)=117600 frac=1.00000  #(algmult>=k)=117600 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=1 #(dimker>=k)=17101 frac=0.14542  #(algmult>=k)=17101 frac=0.14542  q^-k(k-1)/2=1.00000
+  SO: k=2 #(dimker>=k)=17101 frac=0.14542  #(algmult>=k)=17101 frac=0.14542  q^-k(k-1)/2=0.14286
+  SO: k=3 #(dimker>=k)=1 frac=0.00001  #(algmult>=k)=2401 frac=0.02042  q^-k(k-1)/2=0.00292
+  SO: k=4 #(dimker>=k)=1 frac=0.00001  #(algmult>=k)=2401 frac=0.02042  q^-k(k-1)/2=0.00001
+q=3 n=5 kind=o1 |G|=103680
+BAD {'P37-6': 0, 'OB': 0, 'P18': 0, 'P38-3': 0}
+  SO: k=0 #(dimker>=k)=51840 frac=1.00000  #(algmult>=k)=51840 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=1 #(dimker>=k)=51840 frac=1.00000  #(algmult>=k)=51840 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=2 #(dimker>=k)=2151 frac=0.04149  #(algmult>=k)=18711 frac=0.36094  q^-k(k-1)/2=0.33333
+  SO: k=3 #(dimker>=k)=2151 frac=0.04149  #(algmult>=k)=18711 frac=0.36094  q^-k(k-1)/2=0.03704
+  SO: k=4 #(dimker>=k)=1 frac=0.00002  #(algmult>=k)=6561 frac=0.12656  q^-k(k-1)/2=0.00137
+  SO: k=5 #(dimker>=k)=1 frac=0.00002  #(algmult>=k)=6561 frac=0.12656  q^-k(k-1)/2=0.00002
+q=3 n=5 kind=o2 |G|=103680
+BAD {'P37-6': 0, 'OB': 0, 'P18': 0, 'P38-3': 0}
+  SO: k=0 #(dimker>=k)=51840 frac=1.00000  #(algmult>=k)=51840 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=1 #(dimker>=k)=51840 frac=1.00000  #(algmult>=k)=51840 frac=1.00000  q^-k(k-1)/2=1.00000
+  SO: k=2 #(dimker>=k)=2151 frac=0.04149  #(algmult>=k)=18711 frac=0.36094  q^-k(k-1)/2=0.33333
+  SO: k=3 #(dimker>=k)=2151 frac=0.04149  #(algmult>=k)=18711 frac=0.36094  q^-k(k-1)/2=0.03704
+  SO: k=4 #(dimker>=k)=1 frac=0.00002  #(algmult>=k)=6561 frac=0.12656  q^-k(k-1)/2=0.00137
+  SO: k=5 #(dimker>=k)=1 frac=0.00002  #(algmult>=k)=6561 frac=0.12656  q^-k(k-1)/2=0.00002
+q=3 n=4 kind=sp |G|=51840
+BAD {'P37-6': 0, 'OB': 0, 'P18': 27520, 'P38-3': 0}
+  example ('P18', [[0, 0, 0, 1], [0, 0, 2, 1], [0, 2, 0, 0], [1, 0, 0, 0]], {2: 1})
+  example ('P18', [[0, 0, 0, 1], [0, 0, 2, 2], [0, 2, 0, 0], [1, 0, 0, 0]], {2: 1})
+  example ('P18', [[0, 0, 1, 2], [0, 0, 0, 1], [0, 2, 0, 0], [1, 0, 0, 0]], {2: 1})
+  example ('P18', [[0, 0, 1, 0], [0, 0, 1, 1], [0, 2, 0, 0], [1, 0, 0, 0]], {2: 1})
+  example ('P18', [[0, 0, 1, 1], [0, 0, 2, 0], [0, 2, 0, 0], [1, 0, 0, 0]], {2: 1})
+  example ('P18', [[0, 0, 2, 2], [0, 0, 0, 2], [0, 2, 0, 0], [1, 0, 0, 0]], {2: 1})

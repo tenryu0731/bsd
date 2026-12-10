@@ -1,0 +1,5 @@
+p=5 n=3 mode=all
+  (k, eps, dimU, U_isotropic)= (1, 0, 1, True) count= 744
+  (k, eps, dimU, U_isotropic)= (1, 1, 2, True) count= 14880
+  (k, eps, dimU, U_isotropic)= (3, None, 3, True) count= 1
+BAD {'C4a': 0, 'C4b': 0, 'C5': 0}

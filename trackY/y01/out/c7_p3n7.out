@@ -1,0 +1,6 @@
+p=3 n=7 samples=2000
+  (k, dimU, rank beta, U^perp==ker beta)= (1, 1, 1, True) 3
+  (k, dimU, rank beta, U^perp==ker beta)= (1, 2, 2, True) 28
+  (k, dimU, rank beta, U^perp==ker beta)= (1, 3, 3, True) 278
+  (k, dimU, rank beta, U^perp==ker beta)= (1, 4, 4, True) 1691
+BAD(k=1) 0

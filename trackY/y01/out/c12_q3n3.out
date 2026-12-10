@@ -1,0 +1,22 @@
+partition [3] done 0 222
+partition [2, 1] done 0 505
+partition [1, 1, 1] done 71 505
+q=3 n=3 models: N=0 feature-classes 71, N!=0 feature-classes 505; forcing sets 8614; minimal 18
+  MINIMAL {adjm, adjp}
+  MINIMAL {comm, twist}
+  MINIMAL {comm, Areg}
+  MINIMAL {twist, Areg}
+  MINIMAL {twist, Npoly}
+  MINIMAL {Areg, Npoly}
+  MINIMAL {Ass, Npoly}
+  MINIMAL {adjm, Uker, Unondeg}
+  MINIMAL {adjp, Uker, Unondeg}
+  MINIMAL {sym, adjm, Unondeg, Upos}
+  MINIMAL {Aisom, Uker, Unondeg, Npoly}
+  MINIMAL {adjm, twist, Aisom, Unondeg, Upos}
+  MINIMAL {adjp, twist, Aisom, Unondeg, Upos}
+  MINIMAL {adjp, Areg, Aisom, Ufix, Upos}
+  MINIMAL {adjp, Aisom, Uker, Ufix, Npoly}
+  MINIMAL {sym, adjm, Areg, Aisom, Ufix, Upos}
+  MINIMAL {sym, Aisom, Unondeg, Ufix, Upos, Npoly}
+  MINIMAL {adjp, Aisom, Unondeg, Ufix, Upos, Npoly}
