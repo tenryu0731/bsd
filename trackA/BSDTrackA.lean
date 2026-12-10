@@ -114,3 +114,7 @@ import BSDTrackA.CarrierShadow
 import BSDTrackA.IsolatedPrimes
 import BSDTrackA.BlindSpot
 import BSDTrackA.MultiplicityCodim
+import BSDTrackA.Selmer.ConcreteH1
+import BSDTrackA.Selmer.Kummer
+import BSDTrackA.Selmer.Elliptic
+import BSDTrackA.Selmer.Count
