@@ -1,0 +1,25 @@
+p=3 n=1 eps'=+1 det(B)=1 eps=+1 dim=1 mode=all N=3 unpaired_factors=0 bad=0
+p=3 n=1 eps'=+1 det(B)=1 eps=-1 dim=0 mode=all N=1 unpaired_factors=0 bad=0
+p=3 n=1 eps'=+1 det(B)=2 eps=+1 dim=1 mode=all N=3 unpaired_factors=0 bad=0
+p=3 n=1 eps'=+1 det(B)=2 eps=-1 dim=0 mode=all N=1 unpaired_factors=0 bad=0
+p=3 n=2 eps'=+1 det(B)=1 eps=+1 dim=3 mode=all N=27 unpaired_factors=0 bad=0
+p=3 n=2 eps'=+1 det(B)=1 eps=-1 dim=1 mode=all N=3 unpaired_factors=0 bad=0
+p=3 n=2 eps'=+1 det(B)=2 eps=+1 dim=3 mode=all N=27 unpaired_factors=0 bad=0
+p=3 n=2 eps'=+1 det(B)=2 eps=-1 dim=1 mode=all N=3 unpaired_factors=4 bad=0
+p=3 n=2 eps'=-1 det(B)=1 eps=+1 dim=1 mode=all N=3 unpaired_factors=0 bad=0
+p=3 n=2 eps'=-1 det(B)=1 eps=-1 dim=3 mode=all N=27 unpaired_factors=24 bad=0
+p=3 n=3 eps'=+1 det(B)=1 eps=+1 dim=6 mode=all N=729 unpaired_factors=0 bad=0
+p=3 n=3 eps'=+1 det(B)=1 eps=-1 dim=3 mode=all N=27 unpaired_factors=24 bad=0
+p=3 n=3 eps'=+1 det(B)=2 eps=+1 dim=6 mode=all N=729 unpaired_factors=0 bad=0
+p=3 n=3 eps'=+1 det(B)=2 eps=-1 dim=3 mode=all N=27 unpaired_factors=24 bad=0
+p=3 n=4 eps'=+1 det(B)=1 eps=+1 dim=10 mode=all N=59049 unpaired_factors=0 bad=0
+p=3 n=4 eps'=+1 det(B)=1 eps=-1 dim=6 mode=all N=729 unpaired_factors=1008 bad=0
+p=3 n=4 eps'=+1 det(B)=2 eps=+1 dim=10 mode=all N=59049 unpaired_factors=0 bad=0
+p=3 n=4 eps'=+1 det(B)=2 eps=-1 dim=6 mode=all N=729 unpaired_factors=540 bad=0
+p=3 n=4 eps'=-1 det(B)=1 eps=+1 dim=6 mode=all N=729 unpaired_factors=0 bad=0
+p=3 n=4 eps'=-1 det(B)=1 eps=-1 dim=10 mode=all N=59049 unpaired_factors=64800 bad=0
+p=3 n=5 eps'=+1 det(B)=1 eps=+1 dim=15 mode=rand30000 N=30000 unpaired_factors=0 bad=0
+p=3 n=5 eps'=+1 det(B)=1 eps=-1 dim=10 mode=all N=59049 unpaired_factors=64800 bad=0
+p=3 n=5 eps'=+1 det(B)=2 eps=+1 dim=15 mode=rand30000 N=30000 unpaired_factors=0 bad=0
+p=3 n=5 eps'=+1 det(B)=2 eps=-1 dim=10 mode=all N=59049 unpaired_factors=64800 bad=0
+TOTAL_BAD 0

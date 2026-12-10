@@ -1,0 +1,21 @@
+p=5 n=1 eps'=+1 det(B)=1 eps=+1 dim=1 mode=all N=5 unpaired_factors=0 bad=0
+p=5 n=1 eps'=+1 det(B)=1 eps=-1 dim=0 mode=all N=1 unpaired_factors=0 bad=0
+p=5 n=1 eps'=+1 det(B)=2 eps=+1 dim=1 mode=all N=5 unpaired_factors=0 bad=0
+p=5 n=1 eps'=+1 det(B)=2 eps=-1 dim=0 mode=all N=1 unpaired_factors=0 bad=0
+p=5 n=2 eps'=+1 det(B)=1 eps=+1 dim=3 mode=all N=125 unpaired_factors=0 bad=0
+p=5 n=2 eps'=+1 det(B)=1 eps=-1 dim=1 mode=all N=5 unpaired_factors=8 bad=0
+p=5 n=2 eps'=+1 det(B)=2 eps=+1 dim=3 mode=all N=125 unpaired_factors=0 bad=0
+p=5 n=2 eps'=+1 det(B)=2 eps=-1 dim=1 mode=all N=5 unpaired_factors=0 bad=0
+p=5 n=2 eps'=-1 det(B)=1 eps=+1 dim=1 mode=all N=5 unpaired_factors=0 bad=0
+p=5 n=2 eps'=-1 det(B)=1 eps=-1 dim=3 mode=all N=125 unpaired_factors=120 bad=0
+p=5 n=3 eps'=+1 det(B)=1 eps=+1 dim=6 mode=all N=15625 unpaired_factors=0 bad=0
+p=5 n=3 eps'=+1 det(B)=1 eps=-1 dim=3 mode=all N=125 unpaired_factors=120 bad=0
+p=5 n=3 eps'=+1 det(B)=2 eps=+1 dim=6 mode=all N=15625 unpaired_factors=0 bad=0
+p=5 n=3 eps'=+1 det(B)=2 eps=-1 dim=3 mode=all N=125 unpaired_factors=120 bad=0
+p=5 n=4 eps'=+1 det(B)=1 eps=+1 dim=10 mode=rand30000 N=30000 unpaired_factors=0 bad=0
+p=5 n=4 eps'=+1 det(B)=1 eps=-1 dim=6 mode=all N=15625 unpaired_factors=26400 bad=0
+p=5 n=4 eps'=+1 det(B)=2 eps=+1 dim=10 mode=rand30000 N=30000 unpaired_factors=0 bad=0
+p=5 n=4 eps'=+1 det(B)=2 eps=-1 dim=6 mode=all N=15625 unpaired_factors=13000 bad=0
+p=5 n=4 eps'=-1 det(B)=1 eps=+1 dim=6 mode=all N=15625 unpaired_factors=0 bad=0
+p=5 n=4 eps'=-1 det(B)=1 eps=-1 dim=10 mode=rand30000 N=30000 unpaired_factors=38354 bad=0
+TOTAL_BAD 0
