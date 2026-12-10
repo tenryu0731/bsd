@@ -1,0 +1,1511 @@
+{
+  "table": "ec_curvedata",
+  "timestamp": "2026-12-10T02:36:01.294377",
+  "data": [
+    {
+      "id": 1078,
+      "lmfdb_label": "275.b1",
+      "lmfdb_iso": "275.b",
+      "degree": 700,
+      "conductor": 275,
+      "optimality": 0,
+      "ainvs": [
+        0,
+        1,
+        1,
+        -195508,
+        -33338481
+      ]
+    },
+    {
+      "id": 2584,
+      "lmfdb_label": "570.l2",
+      "lmfdb_iso": "570.l",
+      "degree": 12000,
+      "conductor": 570,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        0,
+        0,
+        -3301465,
+        -2309192023
+      ]
+    },
+    {
+      "id": 2585,
+      "lmfdb_label": "570.l1",
+      "lmfdb_iso": "570.l",
+      "degree": 24000,
+      "conductor": 570,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        0,
+        0,
+        -52823445,
+        -147775056075
+      ]
+    },
+    {
+      "id": 4300,
+      "lmfdb_label": "870.h1",
+      "lmfdb_iso": "870.h",
+      "degree": 16000,
+      "conductor": 870,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        0,
+        0,
+        -2136610,
+        -1202204578
+      ]
+    },
+    {
+      "id": 4299,
+      "lmfdb_label": "870.h2",
+      "lmfdb_iso": "870.h",
+      "degree": 8000,
+      "conductor": 870,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        0,
+        0,
+        -2136580,
+        -1202240020
+      ]
+    },
+    {
+      "id": 5430,
+      "lmfdb_label": "1050.r1",
+      "lmfdb_iso": "1050.r",
+      "degree": 3000,
+      "conductor": 1050,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        0,
+        0,
+        -109388,
+        -13934358
+      ]
+    },
+    {
+      "id": 5480,
+      "lmfdb_label": "1058.e1",
+      "lmfdb_iso": "1058.e",
+      "degree": 19320,
+      "conductor": 1058,
+      "optimality": 1,
+      "ainvs": [
+        1,
+        -1,
+        0,
+        -332311,
+        -73733731
+      ]
+    },
+    {
+      "id": 6640,
+      "lmfdb_label": "1246.g2",
+      "lmfdb_iso": "1246.g",
+      "degree": 25920,
+      "conductor": 1246,
+      "optimality": 1,
+      "ainvs": [
+        1,
+        1,
+        0,
+        -10688904,
+        -13455247360
+      ]
+    },
+    {
+      "id": 6641,
+      "lmfdb_label": "1246.g1",
+      "lmfdb_iso": "1246.g",
+      "degree": 51840,
+      "conductor": 1246,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        1,
+        0,
+        -10688944,
+        -13455141672
+      ]
+    },
+    {
+      "id": 7236,
+      "lmfdb_label": "1342.b1",
+      "lmfdb_iso": "1342.b",
+      "degree": 80000,
+      "conductor": 1342,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        1,
+        1,
+        -117257250,
+        -488766109679
+      ]
+    },
+    {
+      "id": 8628,
+      "lmfdb_label": "1584.g1",
+      "lmfdb_iso": "1584.g",
+      "degree": 6000,
+      "conductor": 1584,
+      "optimality": 0,
+      "ainvs": [
+        0,
+        0,
+        0,
+        -1126128,
+        -459970256
+      ]
+    },
+    {
+      "id": 9136,
+      "lmfdb_label": "1664.r2",
+      "lmfdb_iso": "1664.r",
+      "degree": 8960,
+      "conductor": 1664,
+      "optimality": 0,
+      "ainvs": [
+        0,
+        -1,
+        0,
+        -76157,
+        -8065915
+      ]
+    },
+    {
+      "id": 9135,
+      "lmfdb_label": "1664.r1",
+      "lmfdb_iso": "1664.r",
+      "degree": 4480,
+      "conductor": 1664,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        -1,
+        0,
+        -76162,
+        -8064798
+      ]
+    },
+    {
+      "id": 10918,
+      "lmfdb_label": "1938.i2",
+      "lmfdb_iso": "1938.i",
+      "degree": 114000,
+      "conductor": 1938,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        0,
+        0,
+        3598190,
+        517296968
+      ]
+    },
+    {
+      "id": 11003,
+      "lmfdb_label": "1950.bb1",
+      "lmfdb_iso": "1950.bb",
+      "degree": 168000,
+      "conductor": 1950,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        0,
+        0,
+        -227906263,
+        -1324307174983
+      ]
+    },
+    {
+      "id": 12463,
+      "lmfdb_label": "2178.m2",
+      "lmfdb_iso": "2178.m",
+      "degree": 192000,
+      "conductor": 2178,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        -1,
+        1,
+        -10949918,
+        -13993684801
+      ]
+    },
+    {
+      "id": 12462,
+      "lmfdb_label": "2178.m1",
+      "lmfdb_iso": "2178.m",
+      "degree": 96000,
+      "conductor": 2178,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        -1,
+        1,
+        -10960808,
+        -13964543161
+      ]
+    },
+    {
+      "id": 13625,
+      "lmfdb_label": "2366.g1",
+      "lmfdb_iso": "2366.g",
+      "degree": 59280,
+      "conductor": 2366,
+      "optimality": 1,
+      "ainvs": [
+        1,
+        -1,
+        0,
+        -528241,
+        -147664867
+      ]
+    },
+    {
+      "id": 13698,
+      "lmfdb_label": "2370.m1",
+      "lmfdb_iso": "2370.m",
+      "degree": 51000,
+      "conductor": 2370,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        0,
+        0,
+        -4635130,
+        -3841356970
+      ]
+    },
+    {
+      "id": 14962,
+      "lmfdb_label": "2550.bf1",
+      "lmfdb_iso": "2550.bf",
+      "degree": 18000,
+      "conductor": 2550,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        0,
+        0,
+        -690638,
+        -220971858
+      ]
+    },
+    {
+      "id": 15050,
+      "lmfdb_label": "2574.j2",
+      "lmfdb_iso": "2574.j",
+      "degree": 1975680,
+      "conductor": 2574,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        -1,
+        0,
+        147177801,
+        9059661330291
+      ]
+    },
+    {
+      "id": 15049,
+      "lmfdb_label": "2574.j1",
+      "lmfdb_iso": "2574.j",
+      "degree": 282240,
+      "conductor": 2574,
+      "optimality": 1,
+      "ainvs": [
+        1,
+        -1,
+        0,
+        -51969609,
+        -144342625779
+      ]
+    },
+    {
+      "id": 16777,
+      "lmfdb_label": "2834.e1",
+      "lmfdb_iso": "2834.e",
+      "degree": 6540,
+      "conductor": 2834,
+      "optimality": 1,
+      "ainvs": [
+        1,
+        -1,
+        1,
+        -8109,
+        -279017
+      ]
+    },
+    {
+      "id": 17284,
+      "lmfdb_label": "2900.e1",
+      "lmfdb_iso": "2900.e",
+      "degree": 12960,
+      "conductor": 2900,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        0,
+        0,
+        -120775,
+        -16155250
+      ]
+    },
+    {
+      "id": 19009,
+      "lmfdb_label": "3185.f1",
+      "lmfdb_iso": "3185.f",
+      "degree": 203280,
+      "conductor": 3185,
+      "optimality": 1,
+      "ainvs": [
+        1,
+        -1,
+        1,
+        -12071478,
+        -16140317294
+      ]
+    },
+    {
+      "id": 19651,
+      "lmfdb_label": "3270.h1",
+      "lmfdb_iso": "3270.h",
+      "degree": 9000,
+      "conductor": 3270,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        0,
+        0,
+        -41810,
+        -3294198
+      ]
+    },
+    {
+      "id": 20375,
+      "lmfdb_label": "3384.f2",
+      "lmfdb_iso": "3384.f",
+      "degree": 168960,
+      "conductor": 3384,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        0,
+        0,
+        -3940059,
+        -3832955098
+      ]
+    },
+    {
+      "id": 20376,
+      "lmfdb_label": "3384.f1",
+      "lmfdb_iso": "3384.f",
+      "degree": 337920,
+      "conductor": 3384,
+      "optimality": 0,
+      "ainvs": [
+        0,
+        0,
+        0,
+        -67712979,
+        -214449400690
+      ]
+    },
+    {
+      "id": 24037,
+      "lmfdb_label": "3952.g1",
+      "lmfdb_iso": "3952.g",
+      "degree": 53040,
+      "conductor": 3952,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        0,
+        0,
+        -362249,
+        -165197113
+      ]
+    },
+    {
+      "id": 25065,
+      "lmfdb_label": "4092.d2",
+      "lmfdb_iso": "4092.d",
+      "degree": 36480,
+      "conductor": 4092,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        -1,
+        0,
+        -923517,
+        -341295030
+      ]
+    },
+    {
+      "id": 25066,
+      "lmfdb_label": "4092.d1",
+      "lmfdb_iso": "4092.d",
+      "degree": 72960,
+      "conductor": 4092,
+      "optimality": 0,
+      "ainvs": [
+        0,
+        -1,
+        0,
+        -14776332,
+        -21857487288
+      ]
+    },
+    {
+      "id": 28255,
+      "lmfdb_label": "4592.k1",
+      "lmfdb_iso": "4592.k",
+      "degree": 391680,
+      "conductor": 4592,
+      "optimality": 0,
+      "ainvs": [
+        0,
+        -1,
+        0,
+        -10992616,
+        -14009730192
+      ]
+    },
+    {
+      "id": 28254,
+      "lmfdb_label": "4592.k2",
+      "lmfdb_iso": "4592.k",
+      "degree": 195840,
+      "conductor": 4592,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        -1,
+        0,
+        -506856,
+        -336299152
+      ]
+    },
+    {
+      "id": 31590,
+      "lmfdb_label": "5082.h1",
+      "lmfdb_iso": "5082.h",
+      "degree": 720720,
+      "conductor": 5082,
+      "optimality": 1,
+      "ainvs": [
+        1,
+        1,
+        0,
+        6568846,
+        -15986285388
+      ]
+    },
+    {
+      "id": 34791,
+      "lmfdb_label": "5586.d1",
+      "lmfdb_iso": "5586.d",
+      "degree": 1787520,
+      "conductor": 5586,
+      "optimality": 1,
+      "ainvs": [
+        1,
+        1,
+        0,
+        -1195106203,
+        -15902721896291
+      ]
+    },
+    {
+      "id": 36989,
+      "lmfdb_label": "5887.c1",
+      "lmfdb_iso": "5887.c",
+      "degree": 201600,
+      "conductor": 5887,
+      "optimality": 0,
+      "ainvs": [
+        0,
+        1,
+        1,
+        -1808430,
+        -936762155
+      ]
+    },
+    {
+      "id": 37064,
+      "lmfdb_label": "5904.o1",
+      "lmfdb_iso": "5904.o",
+      "degree": 322560,
+      "conductor": 5904,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        0,
+        0,
+        -65361099,
+        -203388840070
+      ]
+    },
+    {
+      "id": 37065,
+      "lmfdb_label": "5904.o2",
+      "lmfdb_iso": "5904.o",
+      "degree": 645120,
+      "conductor": 5904,
+      "optimality": 0,
+      "ainvs": [
+        0,
+        0,
+        0,
+        -65268939,
+        -203990995078
+      ]
+    },
+    {
+      "id": 38283,
+      "lmfdb_label": "6080.u1",
+      "lmfdb_iso": "6080.u",
+      "degree": 71680,
+      "conductor": 6080,
+      "optimality": 0,
+      "ainvs": [
+        0,
+        -1,
+        0,
+        -1666641,
+        -827598895
+      ]
+    },
+    {
+      "id": 38282,
+      "lmfdb_label": "6080.u2",
+      "lmfdb_iso": "6080.u",
+      "degree": 35840,
+      "conductor": 6080,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        -1,
+        0,
+        -104141,
+        -12911395
+      ]
+    },
+    {
+      "id": 39458,
+      "lmfdb_label": "6258.t1",
+      "lmfdb_iso": "6258.t",
+      "degree": 60000,
+      "conductor": 6258,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        0,
+        0,
+        -394650,
+        -95458872
+      ]
+    },
+    {
+      "id": 40780,
+      "lmfdb_label": "6432.n1",
+      "lmfdb_iso": "6432.n",
+      "degree": 172800,
+      "conductor": 6432,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        1,
+        0,
+        -24361802,
+        -46290133200
+      ]
+    },
+    {
+      "id": 40781,
+      "lmfdb_label": "6432.n2",
+      "lmfdb_iso": "6432.n",
+      "degree": 345600,
+      "conductor": 6432,
+      "optimality": 0,
+      "ainvs": [
+        0,
+        1,
+        0,
+        -24361792,
+        -46290173092
+      ]
+    },
+    {
+      "id": 41063,
+      "lmfdb_label": "6471.c1",
+      "lmfdb_iso": "6471.c",
+      "degree": 103488,
+      "conductor": 6471,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        -1,
+        0,
+        -8502921,
+        -9541213106
+      ]
+    },
+    {
+      "id": 41062,
+      "lmfdb_label": "6471.c2",
+      "lmfdb_iso": "6471.c",
+      "degree": 51744,
+      "conductor": 6471,
+      "optimality": 1,
+      "ainvs": [
+        1,
+        -1,
+        0,
+        -531306,
+        -149056313
+      ]
+    },
+    {
+      "id": 41296,
+      "lmfdb_label": "6498.y1",
+      "lmfdb_iso": "6498.y",
+      "degree": 108000,
+      "conductor": 6498,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        -1,
+        1,
+        -227498,
+        -46176001
+      ]
+    },
+    {
+      "id": 41409,
+      "lmfdb_label": "6516.d1",
+      "lmfdb_iso": "6516.d",
+      "degree": 70272,
+      "conductor": 6516,
+      "optimality": 0,
+      "ainvs": [
+        0,
+        0,
+        0,
+        -4717575,
+        -3943903986
+      ]
+    },
+    {
+      "id": 41408,
+      "lmfdb_label": "6516.d2",
+      "lmfdb_iso": "6516.d",
+      "degree": 35136,
+      "conductor": 6516,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        0,
+        0,
+        -294840,
+        -61627203
+      ]
+    },
+    {
+      "id": 42969,
+      "lmfdb_label": "6727.b1",
+      "lmfdb_iso": "6727.b",
+      "degree": 53568,
+      "conductor": 6727,
+      "optimality": 1,
+      "ainvs": [
+        1,
+        -1,
+        0,
+        -202951,
+        -34841040
+      ]
+    },
+    {
+      "id": 42970,
+      "lmfdb_label": "6727.b2",
+      "lmfdb_iso": "6727.b",
+      "degree": 107136,
+      "conductor": 6727,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        -1,
+        0,
+        -53996,
+        -84979293
+      ]
+    },
+    {
+      "id": 44837,
+      "lmfdb_label": "7014.k1",
+      "lmfdb_iso": "7014.k",
+      "degree": 2035040,
+      "conductor": 7014,
+      "optimality": 1,
+      "ainvs": [
+        1,
+        0,
+        1,
+        -83567088,
+        287037688894
+      ]
+    },
+    {
+      "id": 45398,
+      "lmfdb_label": "7084.j1",
+      "lmfdb_iso": "7084.j",
+      "degree": 11520,
+      "conductor": 7084,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        -1,
+        0,
+        -65205,
+        -6387007
+      ]
+    },
+    {
+      "id": 45545,
+      "lmfdb_label": "7104.m1",
+      "lmfdb_iso": "7104.m",
+      "degree": 476928,
+      "conductor": 7104,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        -1,
+        0,
+        -11668321,
+        -15337479167
+      ]
+    },
+    {
+      "id": 45958,
+      "lmfdb_label": "7170.k1",
+      "lmfdb_iso": "7170.k",
+      "degree": 24000,
+      "conductor": 7170,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        0,
+        0,
+        -22440,
+        -1316478
+      ]
+    },
+    {
+      "id": 48300,
+      "lmfdb_label": "7518.e1",
+      "lmfdb_iso": "7518.e",
+      "degree": 628000,
+      "conductor": 7518,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        0,
+        0,
+        -49824480,
+        -135370987434
+      ]
+    },
+    {
+      "id": 51786,
+      "lmfdb_label": "8070.e1",
+      "lmfdb_iso": "8070.e",
+      "degree": 54000,
+      "conductor": 8070,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        0,
+        0,
+        -151820,
+        -22785828
+      ]
+    },
+    {
+      "id": 54946,
+      "lmfdb_label": "8526.f2",
+      "lmfdb_iso": "8526.f",
+      "degree": 1081080,
+      "conductor": 8526,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        1,
+        0,
+        3373184,
+        10914316288
+      ]
+    },
+    {
+      "id": 54945,
+      "lmfdb_label": "8526.f1",
+      "lmfdb_iso": "8526.f",
+      "degree": 360360,
+      "conductor": 8526,
+      "optimality": 1,
+      "ainvs": [
+        1,
+        1,
+        0,
+        -377521,
+        -421064363
+      ]
+    },
+    {
+      "id": 55236,
+      "lmfdb_label": "8568.j2",
+      "lmfdb_iso": "8568.j",
+      "degree": 1105920,
+      "conductor": 8568,
+      "optimality": 0,
+      "ainvs": [
+        0,
+        0,
+        0,
+        -102281619,
+        -394473389042
+      ]
+    },
+    {
+      "id": 55234,
+      "lmfdb_label": "8568.j3",
+      "lmfdb_iso": "8568.j",
+      "degree": 552960,
+      "conductor": 8568,
+      "optimality": 0,
+      "ainvs": [
+        0,
+        0,
+        0,
+        -102019179,
+        -396616526570
+      ]
+    },
+    {
+      "id": 55233,
+      "lmfdb_label": "8568.j4",
+      "lmfdb_iso": "8568.j",
+      "degree": 276480,
+      "conductor": 8568,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        0,
+        0,
+        -6359799,
+        -6230596790
+      ]
+    },
+    {
+      "id": 56581,
+      "lmfdb_label": "8778.v1",
+      "lmfdb_iso": "8778.v",
+      "degree": 780000,
+      "conductor": 8778,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        0,
+        0,
+        -165742940,
+        -821311633692
+      ]
+    },
+    {
+      "id": 57121,
+      "lmfdb_label": "8866.g1",
+      "lmfdb_iso": "8866.g",
+      "degree": 927360,
+      "conductor": 8866,
+      "optimality": 1,
+      "ainvs": [
+        1,
+        -1,
+        0,
+        -20911198,
+        -36800704492
+      ]
+    },
+    {
+      "id": 62508,
+      "lmfdb_label": "9680.x1",
+      "lmfdb_iso": "9680.x",
+      "degree": 288000,
+      "conductor": 9680,
+      "optimality": 0,
+      "ainvs": [
+        0,
+        1,
+        0,
+        -11499880,
+        -15014090060
+      ]
+    },
+    {
+      "id": 64317,
+      "lmfdb_label": "9936.bp1",
+      "lmfdb_iso": "9936.bp",
+      "degree": 1693440,
+      "conductor": 9936,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        0,
+        0,
+        -26667819,
+        156707071578
+      ]
+    },
+    {
+      "id": 65387,
+      "lmfdb_label": "10086.o1",
+      "lmfdb_iso": "10086.o",
+      "degree": 2520000,
+      "conductor": 10086,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        1,
+        1,
+        -974198370,
+        -11703998947377
+      ]
+    },
+    {
+      "id": 66369,
+      "lmfdb_label": "10252.e1",
+      "lmfdb_iso": "10252.e",
+      "degree": 1426656,
+      "conductor": 10252,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        1,
+        0,
+        -45655996,
+        -120108946748
+      ]
+    },
+    {
+      "id": 66594,
+      "lmfdb_label": "10304.bk1",
+      "lmfdb_iso": "10304.bk",
+      "degree": 391680,
+      "conductor": 10304,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        0,
+        0,
+        97700,
+        -297725608
+      ]
+    },
+    {
+      "id": 67914,
+      "lmfdb_label": "10498.b1",
+      "lmfdb_iso": "10498.b",
+      "degree": 20245680,
+      "conductor": 10498,
+      "optimality": 1,
+      "ainvs": [
+        1,
+        1,
+        1,
+        -16932021275,
+        -848037278203287
+      ]
+    },
+    {
+      "id": 68597,
+      "lmfdb_label": "10580.n1",
+      "lmfdb_iso": "10580.n",
+      "degree": 99360,
+      "conductor": 10580,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        -1,
+        0,
+        -519125,
+        -143810335
+      ]
+    },
+    {
+      "id": 70208,
+      "lmfdb_label": "10816.bn1",
+      "lmfdb_iso": "10816.bn",
+      "degree": 74880,
+      "conductor": 10816,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        0,
+        0,
+        -114244,
+        -14851720
+      ]
+    },
+    {
+      "id": 70499,
+      "lmfdb_label": "10850.q1",
+      "lmfdb_iso": "10850.q",
+      "degree": 51840,
+      "conductor": 10850,
+      "optimality": 1,
+      "ainvs": [
+        1,
+        -1,
+        0,
+        -59092,
+        -5514184
+      ]
+    },
+    {
+      "id": 70858,
+      "lmfdb_label": "10890.be1",
+      "lmfdb_iso": "10890.be",
+      "degree": 360000,
+      "conductor": 10890,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        -1,
+        1,
+        -6468683,
+        -6330834903
+      ]
+    },
+    {
+      "id": 70942,
+      "lmfdb_label": "10906.h1",
+      "lmfdb_iso": "10906.h",
+      "degree": 400000,
+      "conductor": 10906,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        1,
+        1,
+        -22532215,
+        -41176836177
+      ]
+    },
+    {
+      "id": 71439,
+      "lmfdb_label": "10982.e1",
+      "lmfdb_iso": "10982.e",
+      "degree": 50400,
+      "conductor": 10982,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        0,
+        0,
+        -20236,
+        -1228202
+      ]
+    },
+    {
+      "id": 72645,
+      "lmfdb_label": "11154.u2",
+      "lmfdb_iso": "11154.u",
+      "degree": 432000,
+      "conductor": 11154,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        0,
+        1,
+        -1699299,
+        -855809576
+      ]
+    },
+    {
+      "id": 72644,
+      "lmfdb_label": "11154.u1",
+      "lmfdb_iso": "11154.u",
+      "degree": 216000,
+      "conductor": 11154,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        0,
+        1,
+        -1700989,
+        -854028316
+      ]
+    },
+    {
+      "id": 72733,
+      "lmfdb_label": "11163.e1",
+      "lmfdb_iso": "11163.e",
+      "degree": 768600,
+      "conductor": 11163,
+      "optimality": 1,
+      "ainvs": [
+        1,
+        0,
+        1,
+        -21057217,
+        -37209936487
+      ]
+    },
+    {
+      "id": 73301,
+      "lmfdb_label": "11259.d1",
+      "lmfdb_iso": "11259.d",
+      "degree": 12420,
+      "conductor": 11259,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        0,
+        1,
+        -12087,
+        -511477
+      ]
+    },
+    {
+      "id": 78197,
+      "lmfdb_label": "11998.d1",
+      "lmfdb_iso": "11998.d",
+      "degree": 3421440,
+      "conductor": 11998,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        1,
+        0,
+        -715870750,
+        -7372547963148
+      ]
+    },
+    {
+      "id": 78196,
+      "lmfdb_label": "11998.d2",
+      "lmfdb_iso": "11998.d",
+      "degree": 1710720,
+      "conductor": 11998,
+      "optimality": 1,
+      "ainvs": [
+        1,
+        1,
+        0,
+        -44782110,
+        -114992757004
+      ]
+    },
+    {
+      "id": 79423,
+      "lmfdb_label": "12168.v1",
+      "lmfdb_iso": "12168.v",
+      "degree": 798720,
+      "conductor": 12168,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        0,
+        0,
+        -8311251,
+        -9306830338
+      ]
+    },
+    {
+      "id": 79696,
+      "lmfdb_label": "12210.y1",
+      "lmfdb_iso": "12210.y",
+      "degree": 520000,
+      "conductor": 12210,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        0,
+        0,
+        -80278440,
+        -276857947410
+      ]
+    },
+    {
+      "id": 79719,
+      "lmfdb_label": "12220.e1",
+      "lmfdb_iso": "12220.e",
+      "degree": 657720,
+      "conductor": 12220,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        -1,
+        0,
+        -721646,
+        -729212179
+      ]
+    },
+    {
+      "id": 80209,
+      "lmfdb_label": "12300.d1",
+      "lmfdb_iso": "12300.d",
+      "degree": 875520,
+      "conductor": 12300,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        -1,
+        0,
+        -46770133,
+        -123097296863
+      ]
+    },
+    {
+      "id": 80682,
+      "lmfdb_label": "12376.d1",
+      "lmfdb_iso": "12376.d",
+      "degree": 1378080,
+      "conductor": 12376,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        1,
+        0,
+        -790255200,
+        -8550913954208
+      ]
+    },
+    {
+      "id": 81154,
+      "lmfdb_label": "12441.f1",
+      "lmfdb_iso": "12441.f",
+      "degree": 2274048,
+      "conductor": 12441,
+      "optimality": 0,
+      "ainvs": [
+        1,
+        1,
+        0,
+        -171539758,
+        -864830883365
+      ]
+    },
+    {
+      "id": 81153,
+      "lmfdb_label": "12441.f2",
+      "lmfdb_iso": "12441.f",
+      "degree": 1137024,
+      "conductor": 12441,
+      "optimality": 1,
+      "ainvs": [
+        1,
+        1,
+        0,
+        -10708373,
+        -13550362560
+      ]
+    },
+    {
+      "id": 82445,
+      "lmfdb_label": "12635.i1",
+      "lmfdb_iso": "12635.i",
+      "degree": 1080000,
+      "conductor": 12635,
+      "optimality": 0,
+      "ainvs": [
+        0,
+        1,
+        1,
+        -6014380,
+        7454518071
+      ]
+    },
+    {
+      "id": 82680,
+      "lmfdb_label": "12669.d1",
+      "lmfdb_iso": "12669.d",
+      "degree": 64560,
+      "conductor": 12669,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        -1,
+        1,
+        -209110,
+        -36735681
+      ]
+    },
+    {
+      "id": 82783,
+      "lmfdb_label": "12673.d1",
+      "lmfdb_iso": "12673.d",
+      "degree": 3906560,
+      "conductor": 12673,
+      "optimality": 1,
+      "ainvs": [
+        1,
+        -1,
+        1,
+        41866449,
+        -64339381412
+      ]
+    },
+    {
+      "id": 82841,
+      "lmfdb_label": "12675.bk1",
+      "lmfdb_iso": "12675.bk",
+      "degree": 70200,
+      "conductor": 12675,
+      "optimality": 0,
+      "ainvs": [
+        0,
+        1,
+        1,
+        -35208,
+        -2618131
+      ]
+    },
+    {
+      "id": 82932,
+      "lmfdb_label": "12696.m1",
+      "lmfdb_iso": "12696.m",
+      "degree": 31680,
+      "conductor": 12696,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        -1,
+        0,
+        -196872,
+        -33556500
+      ]
+    },
+    {
+      "id": 83048,
+      "lmfdb_label": "12705.q1",
+      "lmfdb_iso": "12705.q",
+      "degree": 3600000,
+      "conductor": 12705,
+      "optimality": 0,
+      "ainvs": [
+        0,
+        1,
+        1,
+        -3241630,
+        42469124539
+      ]
+    },
+    {
+      "id": 85222,
+      "lmfdb_label": "13055.i1",
+      "lmfdb_iso": "13055.i",
+      "degree": 3010392,
+      "conductor": 13055,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        -1,
+        1,
+        21659134,
+        -123665374653
+      ]
+    },
+    {
+      "id": 85497,
+      "lmfdb_label": "13101.b1",
+      "lmfdb_iso": "13101.b",
+      "degree": 444960,
+      "conductor": 13101,
+      "optimality": 1,
+      "ainvs": [
+        1,
+        1,
+        0,
+        -9055458,
+        -10492282755
+      ]
+    },
+    {
+      "id": 85533,
+      "lmfdb_label": "13104.ci1",
+      "lmfdb_iso": "13104.ci",
+      "degree": 7096320,
+      "conductor": 13104,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        0,
+        0,
+        -997915476,
+        12133817347948
+      ]
+    },
+    {
+      "id": 87244,
+      "lmfdb_label": "13328.z1",
+      "lmfdb_iso": "13328.z",
+      "degree": 1048320,
+      "conductor": 13328,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        0,
+        0,
+        -1198099,
+        1819424978
+      ]
+    },
+    {
+      "id": 87394,
+      "lmfdb_label": "13356.h2",
+      "lmfdb_iso": "13356.h",
+      "degree": 349440,
+      "conductor": 13356,
+      "optimality": 1,
+      "ainvs": [
+        0,
+        0,
+        0,
+        -2470788,
+        -1494538155
+      ]
+    },
+    {
+      "id": 87395,
+      "lmfdb_label": "13356.h1",
+      "lmfdb_iso": "13356.h",
+      "degree": 698880,
+      "conductor": 13356,
+      "optimality": 0,
+      "ainvs": [
+        0,
+        0,
+        0,
+        -39530223,
+        -95662562490
+      ]
+    }
+  ],
+  "start": 0,
+  "offset": 100,
+  "query": "/api/ec_curvedata/?sha=25&rank=0&_fields=lmfdb_label,lmfdb_iso,degree,conductor,optimality,ainvs&_sort=conductor&_limit=60&_format=json&_offset=0",
+  "next": "/api/ec_curvedata/?sha=25&rank=0&_fields=lmfdb_label,lmfdb_iso,degree,conductor,optimality,ainvs&_sort=conductor&_limit=60&_format=json&_offset=100",
+  "rec_id": "lmfdb_label"
+}
