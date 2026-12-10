@@ -1,0 +1,31 @@
+total rows 1505
+mu>0: 0  lambda-r odd (mu=0): 0 []  lambda<r: 0
+r=1: curves=248 pairs=670 lambda>r: 72  expected(sum 1/p)=80.0  ratio=0.90  ~2sigma band [62.1,97.9]
+    p=5: n=117 f=0.188  1/p=0.200  dist(lambda-r)={0: 95, 2: 8, 4: 13, 6: 1}
+    p=7: n=175 f=0.131  1/p=0.143  dist(lambda-r)={0: 152, 2: 18, 4: 2, 6: 3}
+    p=11: n=180 f=0.072  1/p=0.091  dist(lambda-r)={0: 167, 2: 13}
+    p=13: n=198 f=0.071  1/p=0.077  dist(lambda-r)={0: 184, 2: 14}
+r=2: curves=250 pairs=782 lambda>r: 86  expected(sum 1/p)=95.3  ratio=0.90  ~2sigma band [75.7,114.8]
+    p=5: n=154 f=0.156  1/p=0.200  dist(lambda-r)={0: 130, 2: 4, 4: 16, 6: 3, 8: 1}
+    p=7: n=201 f=0.169  1/p=0.143  dist(lambda-r)={0: 167, 2: 29, 6: 3, 8: 1, 10: 1}
+    p=11: n=207 f=0.072  1/p=0.091  dist(lambda-r)={0: 192, 2: 13, 10: 2}
+    p=13: n=220 f=0.059  1/p=0.077  dist(lambda-r)={0: 207, 2: 12, 4: 1}
+r=3: curves=18 pairs=53 lambda>r: 6  expected(sum 1/p)=6.1  ratio=0.99  ~2sigma band [1.1,11.0]
+    p=5: n=6 f=0.167  1/p=0.200  dist(lambda-r)={0: 5, 4: 1}
+    p=7: n=16 f=0.188  1/p=0.143  dist(lambda-r)={0: 13, 2: 1, 6: 2}
+    p=11: n=14 f=0.071  1/p=0.091  dist(lambda-r)={0: 13, 2: 1}
+    p=13: n=17 f=0.059  1/p=0.077  dist(lambda-r)={0: 16, 2: 1}
+
+post hoc (not pre-registered): P(lambda-r = 2) at p >= 7 vs model leading term (1/p)(1-1/p)
+  r=1 p=7: 18/175 = 0.103  model 0.122
+  r=1 p=11: 13/180 = 0.072  model 0.083
+  r=1 p=13: 14/198 = 0.071  model 0.071
+  r=1: lambda-r = p-1 exactly: 16/670
+  r=2 p=7: 29/201 = 0.144  model 0.122
+  r=2 p=11: 13/207 = 0.063  model 0.083
+  r=2 p=13: 12/220 = 0.055  model 0.071
+  r=2: lambda-r = p-1 exactly: 21/782
+  r=3 p=7: 1/16 = 0.062  model 0.122
+  r=3 p=11: 1/14 = 0.071  model 0.083
+  r=3 p=13: 1/17 = 0.059  model 0.071
+  r=3: lambda-r = p-1 exactly: 3/53
