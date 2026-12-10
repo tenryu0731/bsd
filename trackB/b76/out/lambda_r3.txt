@@ -1,0 +1,154 @@
+5077a1 3 7 3 0
+5077a1 3 11 3 0
+5077a1 3 13 3 0
+13766a1 3 7 3 0
+13766a1 3 11 3 0
+13766a1 3 13 3 0
+18745a1 3 7 3 0
+18745a1 3 11 3 0
+18745a1 3 13 3 0
+22481a1 3 5 3 0
+22481a1 3 7 3 0
+22481a1 3 11 3 0
+22481a1 3 13 3 0
+#ERR 24646b1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 24646b1 11 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 24646b1 13 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 25751a1 5 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 25751a1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 25751a1 13 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 26743a1 5 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 26743a1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 26743a1 11 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 26743a1 13 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27584bd1 5 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27584bd1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27584bd1 11 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27584bd1 13 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27808a1 5 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27808a1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27808a1 13 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 29157b1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 29157b1 11 the PARI stack overflows (current size: 3000000512; maximum 
+11197a1 3 5 3 0
+11197a1 3 7 9 0
+11197a1 3 11 3 0
+11197a1 3 13 3 0
+16811a1 3 5 3 0
+16811a1 3 7 3 0
+16811a1 3 11 3 0
+16811a1 3 13 3 0
+#ERR 20888a1 11 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 20888a1 13 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 22696a1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 22696a1 11 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 22696a1 13 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 25071a1 5 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 25071a1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 25071a1 11 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 25071a1 13 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 26171a1 5 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 26171a1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 26171a1 11 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 26171a1 13 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27262c1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27262c1 11 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27746a1 5 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27746a1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27746a1 11 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27746a1 13 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 28042b1 11 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 28042b1 13 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 30064c1 5 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 30064c1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 30064c1 11 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 30064c1 13 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 30487a1 5 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 30487a1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 30487a1 11 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 30487a1 13 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 31737a1 5 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 31737a1 7 the PARI stack overflows (current size: 3000000512; maximum 
+11642a1 3 5 3 0
+11642a1 3 7 3 0
+11642a1 3 11 3 0
+11642a1 3 13 3 0
+18097b1 3 7 3 0
+18097b1 3 11 3 0
+18097b1 3 13 3 0
+21443a1 3 7 9 0
+21443a1 3 11 5 0
+21443a1 3 13 3 0
+24301a1 3 5 7 0
+24301a1 3 7 3 0
+24301a1 3 11 3 0
+24301a1 3 13 3 0
+#ERR 25383a1 5 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 25383a1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 25383a1 11 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 25383a1 13 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 26198a1 5 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 26198a1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 26198a1 11 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 26198a1 13 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27382a1 5 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27382a1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27382a1 11 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27382a1 13 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27747c1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27747c1 11 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27747c1 13 the PARI stack overflows (current size: 3000000512; maximum 
+12279a1 3 7 5 0
+12279a1 3 11 3 0
+12279a1 3 13 3 0
+#ERR 18562c1 5 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 18562c1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 18562c1 11 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 18562c1 13 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 21858a1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 21858a1 11 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 21858a1 13 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 24546a1 5 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 24546a1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 24546a1 11 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 24546a1 13 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 25451a1 5 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 25451a1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 25451a1 11 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 25451a1 13 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 26284a1 5 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 26284a1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 26284a1 11 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 26284a1 13 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27448d1 5 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27448d1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27448d1 11 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27448d1 13 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27773a1 5 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27773a1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27773a1 11 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 27773a1 13 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 28571a1 5 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 28571a1 7 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 28571a1 11 the PARI stack overflows (current size: 3000000512; maximum 
+#ERR 28571a1 13 the PARI stack overflows (current size: 3000000512; maximum 
+18562c1 3 11 3 0
+18562c1 3 5 3 0
+20888a1 3 11 3 0
+#ERR2 21858a1 11 the PARI stack overflows (current size: 7000002560
+#ERR2 21858a1 7 the PARI stack overflows (current size: 7000002560
+22696a1 3 13 3 0
+#ERR2 24546a1 11 the PARI stack overflows (current size: 7000002560
+#ERR2 24546a1 5 the PARI stack overflows (current size: 7000002560
+24646b1 3 11 3 0
+24646b1 3 7 3 0
+25071a1 3 13 3 0
+25071a1 3 7 3 0
+25383a1 3 13 3 0
+25383a1 3 7 3 0
+25451a1 3 13 3 0
+25451a1 3 7 3 0
+18562c1 3 13 3 0
+18562c1 3 7 3 0
+20888a1 3 13 5 0
+#ERR2 21858a1 13 the PARI stack overflows (current size: 7000002560

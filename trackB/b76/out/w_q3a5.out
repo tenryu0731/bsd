@@ -1,0 +1,36 @@
+a=1 o1 |O|=2 unipotents=1 types={(1,): 1}
+a=1 o2 |O|=2 unipotents=1 types={(1,): 1}
+a=2 o1 |O|=8 unipotents=1 types={(1, 1): 1}
+a=2 o2 |O|=4 unipotents=1 types={(1, 1): 1}
+a=3 o1 |O|=48 unipotents=9 types={(1, 1, 1): 1, (3,): 8}
+a=3 o2 |O|=48 unipotents=9 types={(1, 1, 1): 1, (3,): 8}
+a=4 o1 |O|=1152 unipotents=81 types={(1, 1, 1, 1): 1, (2, 2): 16, (3, 1): 64}
+a=4 o2 |O|=1440 unipotents=81 types={(1, 1, 1, 1): 1, (3, 1): 80}
+a=5 o1 |O|=103680 unipotents=6561 types={(1, 1, 1, 1, 1): 1, (2, 2, 1): 80, (3, 1, 1): 720, (5,): 5760}
+a=5 o2 |O|=103680 unipotents=6561 types={(1, 1, 1, 1, 1): 1, (2, 2, 1): 80, (3, 1, 1): 720, (5,): 5760}
+weights w(lam) = sum_eps #U_lam/|O|:
+(1,) 1 1.0
+(1, 1) 3/8 0.375
+(1, 1, 1) 1/24 0.041666666666666664
+(3,) 1/3 0.3333333333333333
+(1, 1, 1, 1) 1/640 0.0015625
+(2, 2) 1/72 0.013888888888888888
+(3, 1) 1/9 0.1111111111111111
+(1, 1, 1, 1, 1) 1/51840 1.9290123456790123e-05
+(2, 2, 1) 1/648 0.0015432098765432098
+(3, 1, 1) 1/72 0.013888888888888888
+(5,) 1/9 0.1111111111111111
+
+algebraic conditioning  P(lam = 1^a | alg = a):
+a=1: 1   q^-(a(a-1)/2-floor(a/2)) = 1
+a=2: 1   q^-(a(a-1)/2-floor(a/2)) = 1
+a=3: 0.111111   q^-(a(a-1)/2-floor(a/2)) = 0.111111
+a=4: 0.0123457   q^-(a(a-1)/2-floor(a/2)) = 0.0123457
+a=5: 0.000152416   q^-(a(a-1)/2-floor(a/2)) = 0.000152416
+
+geometric conditioning  P(alg > r | geom = r), from types with r parts and |lam| <= amax:
+r=1: P(alg>r | geom=r) >= 0.307692 (truncated at |lam|<=5); ratios w(lam)/w(1^r) = {(3,): 0.3333333333333333, (5,): 0.1111111111111111}; 1/q = 0.3333
+r=2: P(alg>r | geom=r) >= 0.25 (truncated at |lam|<=5); ratios w(lam)/w(1^r) = {(2, 2): 0.037037037037037035, (3, 1): 0.2962962962962963}; 1/q = 0.3333
+r=3: P(alg>r | geom=r) >= 0.27027 (truncated at |lam|<=5); ratios w(lam)/w(1^r) = {(2, 2, 1): 0.037037037037037035, (3, 1, 1): 0.3333333333333333}; 1/q = 0.3333
+r=4: P(alg>r | geom=r) >= 0 (truncated at |lam|<=5); ratios w(lam)/w(1^r) = {}; 1/q = 0.3333
+r=5: P(alg>r | geom=r) >= 0 (truncated at |lam|<=5); ratios w(lam)/w(1^r) = {}; 1/q = 0.3333
