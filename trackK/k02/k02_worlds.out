@@ -1,0 +1,7 @@
+explicit p=3 det ok True FE True skew-herm True  X_B: rank 1 tors [3, 3] ; X_A=Λ/(T g): rank 1 tors []
+explicit p=5 det ok True FE True skew-herm True  X_B: rank 1 tors [5, 5] ; X_A=Λ/(T g): rank 1 tors []
+explicit p=7 det ok True FE True skew-herm True  X_B: rank 1 tors [7, 7] ; X_A=Λ/(T g): rank 1 tors []
+general p=3 v(g0)=2 det ok True FE True  X_B: rank 1 tors [3, 3]  height v=0
+general p=5 v(g0)=3 det ok True FE True  X_B: rank 1 tors [5, 5]  height v=1
+general p=5 v(g0)=5 det ok True FE True  X_B: rank 1 tors [5, 5]  height v=3
+ALL OK
